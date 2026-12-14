@@ -61,7 +61,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
-- The 56 Cannes rows from gt have the director's name only, without IDs.
+- The 28 Cannes rows from gt have the director's name only, without IDs.
 
 ## What counts
 
@@ -96,7 +96,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Rows | Source | Licence |
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
-| 56 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
+| 28 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 270, mostly newsreels and TV productions).
@@ -156,6 +156,6 @@ The data is free to use without asking. If it helps your project, a mention with
 ## Licence
 
 - **Code** (`scripts/`): MIT, see [LICENSE](LICENSE).
-- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 56 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
+- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 28 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
 
 Award names are trademarks of their owners. This project is not affiliated with the Golden Globes, BAFTA, the Festival de Cannes, La Biennale di Venezia or the Berlinale.
