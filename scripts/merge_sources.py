@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Combine the sources into one awards CSV (one row per film per category per ceremony).
+
+  Golden Globes  <- build_awards_db.py output (English Wikipedia + Wikidata)
+  Cannes         <- build_awards_db.py output, plus competition films that only the
+                    gt package's films.csv has (Posit; MIT)  https://github.com/rstudio/gt
+  Oscars         <- optional: oscars.csv from DLu/oscar_data (official Academy database,
+                    IMDb IDs; BSD-2-Clause)  https://github.com/DLu/oscar_data
+
+Usage:
+  Rebuild the Golden Globes and Cannes file from a fresh Wikipedia build:
+    python3 -I merge_sources.py --wikipedia wikipedia.csv --gt gt_films.csv --out data/awards-db.csv
+  Add the Oscars from DLu's current file to the published data:
+    python3 -I merge_sources.py --base data/awards-db.csv --oscars oscars.csv --out all-awards.csv
+"""
+import argparse, csv, json, re, sys, time, urllib.parse, urllib.request
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument('--out', required=True, help='CSV to write')
+ap.add_argument('--base', help='an existing file in this format (e.g. data/awards-db.csv) to start from')
+ap.add_argument('--wikipedia', help='build_awards_db.py output (Golden Globes and Cannes rows are used)')
+ap.add_argument('--gt', help="gt's data-raw/films.csv (Cannes competition films)")
+ap.add_argument('--oscars', help="DLu/oscar_data's oscars.csv (tab-separated)")
+args = ap.parse_args()
+if not (args.base or args.wikipedia or args.oscars):
+    ap.error('give at least one of --base, --wikipedia, --oscars')
+UA = {'User-Agent': 'film-awards-db/0.1 (https://github.com/fluzao/film-awards-db)',
+      'Accept': 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded'}
+OSCAR_EARLY = {1: 1929, 2: 1930, 3: 1930, 4: 1931, 5: 1932, 6: 1934}
+SMALL = {'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with'}
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def nice(cat):
+    words = re.split(r'(\s+|\(|\))', cat.lower())
+    out, first = [], True
+    for w in words:
+        if w.strip() and w not in '()':
+            out.append(w.upper() if re.fullmatch(r'[ivx]+', w) and w not in ('vi', 'x') or w in ('ii', 'iii', 'iv') else
+                       w if (w in SMALL and not first) else w[:1].upper() + w[1:])
+            first = False
+        else:
+            out.append(w)
+            if w == '(':
+                first = True
+    return ''.join(out)
+
+
+def clean_detail(s):
+    """Turn a leftover wikitable row ("| colspan=2| Film || data-sort-value=..| Director || Country") into "Film – Director – Country"."""
+    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r'\1', s).replace("''", '')
+    s = re.sub(r'(?:colspan|rowspan|style|align|scope|class|data-sort-value|width)\s*=\s*("[^"]*"|[^\s|]+)\s*\|?', '', s)
+    cells = [c.strip(" '") for c in re.split(r'\|+|!!|^\s*!', s)]
+    return re.sub(r'\s+', ' ', ' – '.join(c for c in cells if c)).strip()
+
+
+def sparql(query):
+    for attempt in range(6):
+        try:
+            req = urllib.request.Request('https://query.wikidata.org/sparql',
+                                         data=urllib.parse.urlencode({'query': query}).encode(), headers=UA)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)['results']['bindings']
+        except Exception:
+            time.sleep(8 * (attempt + 1))
+    raise RuntimeError('SPARQL failed')
+
+
+def ids_for_imdb(imdbs):
+    """IMDb title ID -> (Wikidata QID, TMDB ID, English label)."""
+    out = {}
+    imdbs = sorted(imdbs)
+    for i in range(0, len(imdbs), 300):
+        batch = imdbs[i:i + 300]
+        q = ('SELECT ?imdb ?item ?tmdb ?label WHERE { VALUES ?imdb {' + ' '.join(f'"{x}"' for x in batch) + '} '
+             '?item wdt:P345 ?imdb . OPTIONAL { ?item wdt:P4947 ?tmdb } '
+             'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } }')
+        for b in sparql(q):
+            e = out.setdefault(b['imdb']['value'], {'wikidata': b['item']['value'].rsplit('/', 1)[1], 'tmdb': '', 'label': ''})
+            if b.get('tmdb') and not e['tmdb']:
+                e['tmdb'] = b['tmdb']['value']
+            if b.get('label') and not e['label']:
+                e['label'] = b['label']['value']
+        time.sleep(1.5)
+        print(f'  wikidata ids {i + len(batch)}/{len(imdbs)}', flush=True)
+    return out
+
+
+COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'imdb', 'tmdb', 'wikidata',
+        'wikipedia', 'nominees', 'nominee_imdb', 'detail', 'source']
+rows = []
+
+if args.base:
+    for r in csv.DictReader(open(args.base)):
+        if args.oscars and r['award'] == 'Oscars':
+            continue  # replaced by the --oscars file
+        if args.wikipedia and r['source'] != 'Academy Awards database via DLu/oscar_data':
+            continue  # replaced by the --wikipedia build
+        r['ceremony_year'] = int(r['ceremony_year'])
+        rows.append(r)
+
+# --- Oscars from DLu/oscar_data
+dlu = [{k: (v or '') for k, v in x.items() if k} for x in csv.DictReader(open(args.oscars), delimiter='\t')] if args.oscars else []
+for x in dlu:
+    n = int(x['Ceremony'])
+    films = x['Film'].split('|') if x['Film'] else ['']
+    fids = x['FilmId'].split('|') if x['FilmId'] else ['']
+    details = x['Detail'].split('|') if x['Detail'] else []
+    for k, f in enumerate(films):
+        fid = fids[k] if k < len(fids) else ''
+        rows.append({'award': 'Oscars', 'ceremony_year': OSCAR_EARLY.get(n, 1928 + n), 'ceremony': f'{ordinal(n)} Academy Awards',
+                     'category': nice(x['CanonicalCategory']), 'category_label': nice(x['Category']),
+                     'result': 'won' if x['Winner'] == 'True' else 'nominated', 'film': f,
+                     'imdb': fid if fid.startswith('tt') else '', 'tmdb': '', 'wikidata': '', 'wikipedia': '',
+                     'nominees': x['Nominees'] or x['Name'], 'nominee_imdb': x['NomineeIds'],
+                     'detail': details[k] if len(details) == len(films) else x['Detail'],
+                     'source': 'Academy Awards database via DLu/oscar_data'})
+
+# --- Golden Globes and Cannes from the Wikipedia build
+wiki = list(csv.DictReader(open(args.wikipedia))) if args.wikipedia else []
+for r in wiki:
+    if r['award'] == 'Oscars':
+        continue  # the Wikipedia Oscars rows serve only to check the reader against the official data
+    rows.append({'award': r['award'], 'ceremony_year': int(r['ceremony_year']), 'ceremony': r['ceremony'],
+                 'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
+                 'film': r['film'], 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
+                 'wikipedia': r['wikipedia'], 'nominees': '', 'nominee_imdb': '', 'detail': clean_detail(r['detail']),
+                 'source': 'English Wikipedia + Wikidata'})
+
+# --- Cannes competition films only gt has
+gt = list(csv.DictReader(open(args.gt))) if args.gt else []
+have = {(int(r['ceremony_year']), r['imdb']) for r in rows if r['award'] == 'Cannes' and r['imdb']}
+added = 0
+for g in gt:
+    m = re.search(r'(tt\d+)', g['imdb_url'])
+    if not m:
+        continue
+    y = int(g['year'])
+    if (y, m.group(1)) in have:
+        continue
+    rows.append({'award': 'Cannes', 'ceremony_year': y, 'ceremony': f'{y} Cannes Film Festival', 'category': 'In Competition',
+                 'category_label': 'In Competition', 'result': 'selected', 'film': g['title'], 'imdb': m.group(1),
+                 'tmdb': '', 'wikidata': '', 'wikipedia': '', 'nominees': g['director'], 'nominee_imdb': '',
+                 'detail': (g['original_title'] + ' – ' if g['original_title'] else '') + g['director'],
+                 'source': 'gt package films dataset (Posit)'})
+    added += 1
+if args.gt:
+    print('Cannes competition films added from gt:', added)
+
+# --- a prize line often names a film without linking it: borrow the IDs of the same title in the same year
+norm = lambda t: re.sub(r'[^0-9a-z]+', ' ', t.lower()).strip()
+known = {}
+for r in rows:
+    if r['imdb'] and r['award'] != 'Oscars':
+        known.setdefault((r['award'], r['ceremony_year'], norm(r['film'])), r)
+filled = 0
+for r in rows:
+    if not r['imdb'] and r['film']:
+        k = known.get((r['award'], r['ceremony_year'], norm(r['film'])))
+        if k:
+            r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            filled += 1
+print('IDs borrowed from the same film in the same year:', filled)
+
+# --- fill Wikidata / TMDB / English titles for rows that have only an IMDb ID
+need = {r['imdb'] for r in rows if r['imdb'] and not r['wikidata']}
+ids = ids_for_imdb(need)
+for r in rows:
+    e = ids.get(r['imdb'])
+    if e and not r['wikidata']:
+        r['wikidata'], r['tmdb'] = e['wikidata'], r['tmdb'] or e['tmdb']
+
+order = {'Oscars': 0, 'Golden Globes': 1, 'Cannes': 2}
+rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))
+with open(args.out, 'w', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=COLS)
+    w.writeheader()
+    w.writerows(rows)
+print('wrote', len(rows), 'rows to', args.out, {a: sum(1 for r in rows if r['award'] == a) for a in order})
