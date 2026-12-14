@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Turn the pages saved by fetch_official.py into one CSV of what the awards themselves list.
+
+  python3 -I parse_official.py CACHE_DIR OUT_CSV
+
+Columns: award, year, section, prize, result, title, other_title, people, official_ref.
+Golden Globes: film nominations only (television is left out). Cannes: selection and awards.
+Berlin: the programme archive (films and sections; prizes are not on those pages).
+"""
+import csv, glob, html, json, os, re, sys
+
+strip = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
+
+
+def article_first(t):
+    m = re.match(r'^(.*), (The|A|An|Le|La|Les|L\'|Il|El|Los|Las|Das|Der|Die)$', t)
+    return f'{m.group(2)} {m.group(1)}'.replace("' ", "'") if m else t
+
+
+def globes(cache):
+    for fn in sorted(glob.glob(os.path.join(cache, 'official', 'globes-*.json'))):
+        year = int(re.search(r'(\d{4})\.json$', fn).group(1))
+        try:
+            data = json.load(open(fn, encoding='utf-8'))
+        except ValueError:
+            continue
+        for aw in data if isinstance(data, list) else []:
+            for n in aw.get('nominations', []):
+                noms = n.get('nominees') or []
+                show = n.get('show') or {}
+                film = show if show.get('title') else next((x for x in noms if x.get('type') == 'film'), {})
+                link = film.get('link', '')
+                if '/tv-show/' in link or (not film and any(x.get('type') == 'tv-show' for x in noms)):
+                    continue
+                yield {'award': 'Golden Globes', 'year': year, 'section': '', 'prize': strip(aw.get('award')),
+                       'result': 'won' if n.get('winner') else 'nominated',
+                       'title': article_first(strip(film.get('title'))), 'other_title': '',
+                       'people': '|'.join(strip(x.get('title')) for x in noms if x.get('type') == 'person'),
+                       'official_ref': link or (noms[0].get('link', '') if noms else '')}
+
+
+def cannes(cache):
+    for fn in sorted(glob.glob(os.path.join(cache, 'official', 'cannes-*-*.html'))):
+        year, kind = re.search(r'cannes-(\d{4})-(\w+)\.html$', fn).groups()
+        t = open(fn, encoding='utf-8', errors='replace').read()
+        sec = sub = ''
+        for m in re.finditer(r'<h2[^>]*>(.*?)</h2>|<h3[^>]*>(.*?)</h3>|<div class="list_item .*?<!-- \.list_item -->', t, re.S):
+            s = m.group(0)
+            if s.startswith('<h2'):
+                sec, sub = strip(s), ''
+                continue
+            if s.startswith('<h3'):
+                sub = strip(s)
+                continue
+            s = re.sub(r'<picture>.*?</picture>', '', s, flags=re.S)
+            film = re.search(r'href="[^"]*(/en/f/[^/"]+)', s)
+            title = strip((re.search(r'<p[^>]*>(.*?)</p>', s, re.S) or [0, ''])[1])
+            spans = [strip(x) for x in re.findall(r'<span[^>]*>(.*?)</span>', s, re.S)]
+            spans = [x for x in spans if x]
+            by = next((x[3:] for x in spans if x.startswith('by ')), '')
+            forfilm = next((x[4:] for x in spans if x.startswith('for ')), '')
+            prize = next((x for x in spans if not x.startswith(('by ', 'for '))), '') if kind == 'awards' else ''
+            person = '' if film else title
+            yield {'award': 'Cannes', 'year': int(year), 'section': ' – '.join(x for x in (sec, sub) if x), 'prize': prize,
+                   'result': 'won' if kind == 'awards' else 'selected',
+                   'title': forfilm if person else title, 'other_title': '',
+                   'people': person or by, 'official_ref': film.group(1) if film else ''}
+
+
+def berlin(cache):
+    seen = set()
+    for fn in sorted(glob.glob(os.path.join(cache, 'official', 'berlin-*-*.html'))):
+        t = open(fn, encoding='utf-8', errors='replace').read()
+        i = t.find('initial_result:')
+        if i < 0:
+            continue
+        try:
+            d = json.loads(t[i + 15:t.find('\n', i)].strip().rstrip(','))
+        except ValueError:
+            continue
+        for it in d.get('items', []):
+            if it['id'] in seen:
+                continue
+            seen.add(it['id'])
+            mk = it.get('markup', '')
+            g = lambda cls: strip((re.search(r'class="[^"]*' + cls + r'[^"]*"[^>]*>(.*?)</(?:span|h2)>\s*(?:</a>|<span class="film-meta|</div>)', mk, re.S) or [0, ''])[1])
+            sec = strip((re.search(r'section-tag[^>]*>(.*?)</span>\s*(?:<span class="film-meta|</div>)', mk, re.S) or [0, ''])[1])
+            staff = strip((re.search(r'film-meta staff">(.*?)</span>\s*(?:<span class="film-meta|</div>)', mk, re.S) or [0, ''])[1])
+            other = strip((re.search(r'ft__other-title[^>]*>(.*?)</span>', mk, re.S) or [0, ''])[1])
+            yield {'award': 'Berlin', 'year': int(it.get('year') or re.search(r'berlin-(\d{4})', fn).group(1)), 'section': re.sub(r'\s*\d{4}$', '', sec), 'prize': '',
+                   'result': 'selected', 'title': strip(it.get('titleOriginal')), 'other_title': other,
+                   'people': re.sub(r'^by ', '', staff), 'official_ref': it.get('targetPath', '')}
+
+
+def main():
+    cache, out = sys.argv[1], sys.argv[2]
+    cols = ['award', 'year', 'section', 'prize', 'result', 'title', 'other_title', 'people', 'official_ref']
+    rows = [r for f in (globes, cannes, berlin) for r in f(cache)]
+    w = csv.DictWriter(open(out, 'w', newline='', encoding='utf-8'), cols)
+    w.writeheader()
+    w.writerows(rows)
+    n = {}
+    for r in rows:
+        n[r['award']] = n.get(r['award'], 0) + 1
+    print(len(rows), n)
+
+
+if __name__ == '__main__':
+    main()

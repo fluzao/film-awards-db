@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Download the awards' own published lists, as raw pages, into CACHE_DIR/official/.
+
+  python3 -I fetch_official.py CACHE_DIR [globes] [cannes] [berlin]
+
+Golden Globes: the site's public JSON, one request per ceremony year (1944 on).
+Cannes: the retrospective pages, selection and awards, one pair per year (1946 on).
+Berlin: the programme archive, 40 films per page, per year (1951 on).
+One request a second; pages already downloaded are skipped. These lists carry no IMDb or
+Wikidata IDs: they are used to check the Wikipedia-based rows and to find films it misses.
+"""
+import json, os, re, sys, time, urllib.error, urllib.request
+
+UA = 'film-awards-db/1.0 (open dataset build; python-urllib)'
+
+
+def fetch(url, path, gap=1.0):
+    if os.path.exists(path) and os.path.getsize(path) > 200:
+        return open(path, encoding='utf-8', errors='replace').read()
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'en'})
+            body = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
+            open(path, 'w', encoding='utf-8').write(body)
+            time.sleep(gap)
+            return body
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                open(path + '.404', 'w').write(url)
+                time.sleep(gap)
+                return ''
+            time.sleep(10 * (attempt + 1))
+        except Exception:
+            time.sleep(10 * (attempt + 1))
+    print('FAILED', url, flush=True)
+    return ''
+
+
+def main():
+    cache = sys.argv[1]
+    what = sys.argv[2:] or ['globes', 'cannes', 'berlin']
+    out = os.path.join(cache, 'official')
+    os.makedirs(out, exist_ok=True)
+    this_year = time.gmtime().tm_year
+    if 'globes' in what:
+        for y in range(1944, this_year + 2):
+            fetch(f'https://goldenglobes.com/wp-json/awdb/v1/winners-and-nominees?year={y}', f'{out}/globes-{y}.json')
+        print('globes done', flush=True)
+    if 'cannes' in what:
+        for y in range(1946, this_year + 1):
+            for kind in ('selection', 'awards'):
+                fetch(f'https://www.festival-cannes.com/en/retrospective/{y}/{kind}/', f'{out}/cannes-{y}-{kind}.html')
+        print('cannes done', flush=True)
+    if 'berlin' in what:
+        for y in range(1951, this_year + 1):
+            p, last = 1, 1
+            while p <= last:
+                t = fetch(f'https://www.berlinale.de/en/archive/programme/programme-archive.html/y={y}/o=asc/p={p}/rp=40',
+                          f'{out}/berlin-{y}-{p}.html')
+                m = re.search(r'"last":\s*([\d.]+)', t)
+                last = int(float(m.group(1))) if m else last
+                p += 1
+        print('berlin done', flush=True)
+
+
+if __name__ == '__main__':
+    main()

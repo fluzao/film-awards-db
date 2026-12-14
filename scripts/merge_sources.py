@@ -161,7 +161,7 @@ for r in wiki:
                  'film': r['film'], 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
                  'wikipedia': r['wikipedia'], 'nominees': r.get('nominees', ''), 'nominee_imdb': r.get('nominee_imdb', ''),
                  'nominee_tmdb': r.get('nominee_tmdb', ''), 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
-                 'source': 'English Wikipedia + Wikidata'})
+                 'source': 'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else '')})
 
 # --- Cannes competition films only gt has
 gt = list(csv.DictReader(open(args.gt))) if args.gt else []

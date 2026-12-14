@@ -16,6 +16,9 @@ Covers:
 
 One row per film per category per ceremony. result is won / nominated / selected.
 Films are linked to Wikidata, IMDb and TMDB IDs through the Wikipedia article.
+A film that has no English Wikipedia article is looked up on Wikidata by its title
+(English or original, in any language), and accepted only when the year and the director
+or another credited person agree, so it does not depend on English Wikipedia coverage.
 The people linked on the same line (the nominee; for a Cannes selection, the director)
 are linked to Wikidata, IMDb name IDs and TMDB person IDs the same way.
 
@@ -24,7 +27,7 @@ Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N
 The cache keeps each page's wikitext; delete a page's file to fetch it again
 (e.g. after a ceremony, to pick up the winners).
 """
-import csv, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 UA = {'User-Agent': 'film-awards-db/0.1 (https://github.com/fluzao/film-awards-db)'}
 _last = [0.0]
@@ -58,6 +61,11 @@ def get(url, data=None, accept=None, gap=0.8):
 def wp(**p):
     p.update(format='json', formatversion=2)
     return get('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(p))
+
+
+def wp_lang(lang, **p):
+    p.update(format='json', formatversion=2)
+    return get(f'https://{lang}.wikipedia.org/w/api.php?' + urllib.parse.urlencode(p))
 
 
 def cache_file(page, cache):
@@ -262,6 +270,9 @@ def parse_ag(body, path, award='Oscars'):
                     cat = headers[col]
                 if re.search(r'\{\{\s*Award category', cell, re.I):
                     cat = category_of(cell)
+                content = cell.split('|', 1)[1].strip() if ('|' in cell and '[[' not in cell.split('|', 1)[0]) else cell.strip()
+                if content.startswith("'''") and FILM_LINK.search(content):
+                    entries.append((cat, 1, content))  # winner written in the cell itself, above the nominee bullets
             continue
         if re.match(r'\{\{\s*Award category', s, re.I):
             cat = category_of(s)
@@ -279,6 +290,10 @@ def parse_ag(body, path, award='Oscars'):
     for c, d, _ in entries:
         if d >= 2:
             nested[c] = True
+    if winners_only:  # a "Winners" heading over lists that still mark the winner (bold, or nominees nested below)
+        bolds = {bool(re.match(r"\s*'''", line)) for _, _, line in entries}
+        if len(bolds) == 2 or len({d for _, d, _ in entries}) > 1:
+            winners_only = False
     rows = []
     for c, d, line in entries:
         if film_first and not first_link_is_film(line):
@@ -443,6 +458,10 @@ def jobs(max_oscars, max_globes, max_cannes, max_bafta=0, max_venice=0, max_berl
         yield 'Cannes', f'{y} Cannes Film Festival', y
     for n in range(1, max_venice + 1):
         yield 'Venice', f'{ordinal(n)} Venice International Film Festival', None
+    if max_venice:  # editions outside the official count: the wartime ones, later declared void, and 1946
+        for page in ('8th Venice International Film Festival (void)', '9th Venice International Film Festival (void)',
+                     '10th Venice International Film Festival (void)', '7th Venice International Film Festival (1946)'):
+            yield 'Venice', page, None
     for n in range(1, max_berlin + 1):
         yield 'Berlin', f'{ordinal(n)} Berlin International Film Festival', 1950 + n
 
@@ -577,6 +596,188 @@ def wikidata_people(qids, log, cache):
     return out
 
 
+LANGS = ('en fr it de es pt nl sv da nb fi pl cs hu ro tr ru el he ar fa ja zh ko hi sr hr bg uk ca').split()
+
+
+def norm_title(t):
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', t or '').casefold() if ch.isalnum())
+
+
+def alt_titles(title, detail):
+    """The title as listed, plus the original title when the entry is a table row (the cell after the title)."""
+    out = [title]
+    if '|' in detail and 'colspan' not in detail.split(title)[0]:
+        cells = [c.strip(" '") for c in re.split(r'\|+', detail) if c.strip() and '=' not in c]
+        for i, c in enumerate(cells[:-1]):
+            if norm_title(c) == norm_title(title) and 1 < len(cells[i + 1]) < 90:
+                out.append(cells[i + 1])
+                break
+    return [t for t in dict.fromkeys(out) if len(norm_title(t)) > 1]
+
+
+def sparql(query, gap=1.5):
+    r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
+            accept='application/sparql-results+json', gap=gap)
+    return r['results']['bindings']
+
+
+def resolve_unlinked(items, log, cache):
+    """items: key -> {'year', 'titles', 'people' (Wikidata QIDs), 'detail'}. Returns key -> film QID.
+    Cached in CACHE_DIR/unlinked.json ('' = looked up, nothing safe found)."""
+    fn = os.path.join(cache, 'unlinked.json')
+    known = json.load(open(fn)) if os.path.exists(fn) else {}
+    todo = {k: v for k, v in items.items() if k not in known}
+    log(f'unlinked films: {len(items) - len(todo)} cached, {len(todo)} to look up')
+    year_ok = lambda years, y: not years or any(y - 3 <= x <= y + 1 for x in years)
+    found = {}
+    # 1. films directed or written by a person linked on the line, with a matching title in any language
+    people = sorted({p for v in todo.values() for p in v['people']})
+    by_person = {}
+    for i in range(0, len(people), 40):
+        batch = people[i:i + 40]
+        q = ('SELECT ?p ?film ?l ?d WHERE { VALUES ?p {' + ' '.join('wd:' + x for x in batch) + '} '
+             '?film wdt:P57|wdt:P58 ?p . ?film wdt:P31/wdt:P279* wd:Q11424 . ?film rdfs:label|skos:altLabel ?l . '
+             'OPTIONAL { ?film wdt:P577 ?d } }')
+        for b in sparql(q):
+            f = by_person.setdefault(b['p']['value'].rsplit('/', 1)[1], {}).setdefault(
+                b['film']['value'].rsplit('/', 1)[1], {'labels': set(), 'years': set()})
+            f['labels'].add(norm_title(b['l']['value']))
+            if b.get('d') and b['d']['value'][:4].isdigit():
+                f['years'].add(int(b['d']['value'][:4]))
+        log(f'unlinked: films of linked people {i + len(batch)}/{len(people)}')
+    for k, v in todo.items():
+        want = {norm_title(t) for t in v['titles']}
+        c = {f for p in v['people'] for f, e in by_person.get(p, {}).items() if want & e['labels'] and year_ok(e['years'], v['year'])}
+        if len(c) == 1:
+            found[k] = c.pop()
+    log(f'unlinked: {len(found)} matched through a linked person')
+    # 2. the rest: exact title in any language, checked against year and director
+    rest = {k: v for k, v in todo.items() if k not in found}
+    titles = sorted({t for v in rest.values() for t in v['titles']})
+    cand = {}
+    for i in range(0, len(titles), 40):
+        batch = titles[i:i + 40]
+        vals = ' '.join(json.dumps(t, ensure_ascii=False) + '@' + l for t in batch for l in LANGS)
+        q = ('SELECT ?t ?film ?d ?dirLabel WHERE { VALUES ?t {' + vals + '} ?film rdfs:label|skos:altLabel ?t . '
+             '?film wdt:P31/wdt:P279* wd:Q11424 . OPTIONAL { ?film wdt:P577 ?d } '
+             'OPTIONAL { ?film wdt:P57 ?dir . ?dir rdfs:label ?dirLabel FILTER(LANG(?dirLabel) = "en") } }')
+        try:
+            res = sparql(q)
+        except RuntimeError:
+            res = []
+        for b in res:
+            f = cand.setdefault(norm_title(b['t']['value']), {}).setdefault(
+                b['film']['value'].rsplit('/', 1)[1], {'years': set(), 'dirs': set()})
+            if b.get('d') and b['d']['value'][:4].isdigit():
+                f['years'].add(int(b['d']['value'][:4]))
+            if b.get('dirLabel'):
+                f['dirs'].add(norm_title(b['dirLabel']['value']))
+        if (i // 40) % 5 == 0:
+            log(f'unlinked: title search {i + len(batch)}/{len(titles)}')
+    second = 0
+    for k, v in rest.items():
+        c = {}
+        for t in v['titles']:
+            c.update(cand.get(norm_title(t), {}))
+        det = norm_title(v['detail'])
+        named = len(det) > max((len(norm_title(t)) for t in v['titles']), default=0) + 6  # the entry names someone besides the film
+        ok = {f: e for f, e in c.items() if e['years'] and year_ok(e['years'], v['year'])}
+        strong = [f for f, e in ok.items() if any(d and d in det for d in e['dirs'])]
+        weak = [f for f, e in ok.items() if not e['dirs'] or not named]
+        pick = strong[0] if len(strong) == 1 else (weak[0] if not strong and len(weak) == 1 and len(ok) == 1 else '')
+        if pick:
+            found[k] = pick
+            second += 1
+    log(f'unlinked: {second} matched by title, year and director; {len(todo) - len(found)} left without an ID')
+    for k in todo:
+        known[k] = found.get(k, '')
+    json.dump(known, open(fn, 'w'))
+    return {k: known[k] for k in items if known.get(k)}
+
+
+SISTER_LANGS = {'Cannes': ('fr', 'it', 'de'), 'Venice': ('it', 'fr', 'de'), 'Berlin': ('de', 'fr', 'it'),
+                'BAFTA': ('fr',), 'Golden Globes': ()}
+
+
+def resolve_sisters(items, log, cache):
+    """For films still without an ID: read the same ceremony's article in other-language Wikipedias,
+    take every film it links to, and match by title (any language). items: key -> {'award', 'page', 'year', 'titles'}.
+    Caches: sisters.json (page -> lang -> Wikidata items linked), sister_films.json (item -> labels, years; null = not a film)."""
+    fn, ffn = os.path.join(cache, 'sisters.json'), os.path.join(cache, 'sister_films.json')
+    sis = json.load(open(fn)) if os.path.exists(fn) else {}
+    films = json.load(open(ffn)) if os.path.exists(ffn) else {}
+    pages = sorted({(v['award'], v['page']) for v in items.values()})
+    need = [pg for a, pg in pages if pg not in sis]
+    for i in range(0, len(need), 50):  # the article's name in the other languages
+        batch = need[i:i + 50]
+        got, cont = {pg: {} for pg in batch}, {}
+        while True:
+            r = wp(action='query', titles='|'.join(batch), prop='langlinks', lllimit=500, redirects=1, **cont)
+            q = r.get('query', {})
+            back = {x['to']: x['from'] for x in q.get('redirects', [])}
+            for pg in q.get('pages', []):
+                for ll in pg.get('langlinks', []):
+                    got.setdefault(back.get(pg['title'], pg['title']), {})[ll['lang']] = ll['title']
+            cont = r.get('continue', {})
+            if not cont:
+                break
+        for pg in batch:
+            sis[pg] = {'_titles': got.get(pg, {})}
+    done = 0
+    for a, pg in pages:  # every article each language's page links to, as Wikidata items
+        for lang in SISTER_LANGS.get(a, ()):
+            title = sis[pg]['_titles'].get(lang)
+            if not title or lang in sis[pg]:
+                continue
+            qids, cont = set(), {}
+            while True:
+                r = wp_lang(lang, action='query', generator='links', titles=title, gplnamespace=0, gpllimit=500,
+                            prop='pageprops', ppprop='wikibase_item', redirects=1, **cont)
+                for x in r.get('query', {}).get('pages', []):
+                    if x.get('pageprops', {}).get('wikibase_item'):
+                        qids.add(x['pageprops']['wikibase_item'])
+                cont = r.get('continue', {})
+                if not cont:
+                    break
+            sis[pg][lang] = sorted(qids)
+            done += 1
+            if done % 40 == 0:
+                log(f'sister pages read: {done}')
+                json.dump(sis, open(fn, 'w'))
+    json.dump(sis, open(fn, 'w'))
+    allq = sorted({q for a, pg in pages for lang in SISTER_LANGS.get(a, ()) for q in sis[pg].get(lang, []) if q not in films})
+    log(f'sister pages: {len(allq)} linked items to check')
+    for i in range(0, len(allq), 200):
+        batch = allq[i:i + 200]
+        for q in batch:
+            films[q] = None
+        qs = ('SELECT ?film ?l ?d WHERE { VALUES ?film {' + ' '.join('wd:' + x for x in batch) + '} '
+              '?film wdt:P31/wdt:P279* wd:Q11424 . ?film rdfs:label|skos:altLabel ?l . OPTIONAL { ?film wdt:P577 ?d } }')
+        for b in sparql(qs):
+            q = b['film']['value'].rsplit('/', 1)[1]
+            e = films[q] or {'labels': [], 'years': []}
+            n = norm_title(b['l']['value'])
+            if n not in e['labels']:
+                e['labels'].append(n)
+            if b.get('d') and b['d']['value'][:4].isdigit() and int(b['d']['value'][:4]) not in e['years']:
+                e['years'].append(int(b['d']['value'][:4]))
+            films[q] = e
+        if (i // 200) % 10 == 0:
+            log(f'sister pages: checked {i + len(batch)}/{len(allq)} items')
+            json.dump(films, open(ffn, 'w'))
+    json.dump(films, open(ffn, 'w'))
+    out = {}
+    for k, v in items.items():
+        want = {norm_title(t) for t in v['titles']}
+        linked = {q for lang in SISTER_LANGS.get(v['award'], ()) for q in sis[v['page']].get(lang, [])}
+        c = [q for q in linked if films.get(q) and want & set(films[q]['labels'])
+             and (not films[q]['years'] or any(v['year'] - 4 <= y <= v['year'] + 1 for y in films[q]['years']))]
+        if len(c) == 1:
+            out[k] = c[0]
+    log(f'sister pages: {len(out)} of {len(items)} films matched')
+    return out
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -609,9 +810,25 @@ def main():
     wd = wikidata({v[1] for v in res.values()}, log, cache)
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     pwd = wikidata_people({v[1] for v in pres.values() if v[1]}, log, cache)
+    key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
+    items = {}
+    for r in rows:
+        if r['award'] == 'Oscars' or (r['link'] and res.get(r['link'], (None, None))[1]):
+            continue
+        it = items.setdefault(key(r), {'year': r['ceremony_year'], 'titles': [], 'people': set(), 'detail': '',
+                                       'award': r['award'], 'page': r['ceremony']})
+        it['titles'] = list(dict.fromkeys(it['titles'] + alt_titles(r['title'], r['detail'])))
+        it['detail'] += ' ' + r['detail']
+        it['people'] |= {pres[p][1] for p in r['people'] if pres.get(p, (0, 0))[1] and pwd.get(pres[p][1], {}).get('person')}
+    extra = resolve_unlinked(items, log, cache)
+    extra.update(resolve_sisters({k: v for k, v in items.items() if k not in extra}, log, cache))
+    wd.update(wikidata(set(extra.values()), log, cache))
     final, dropped = [], {}
     for r in rows:
         art, q = res.get(r['link'], (None, None)) if r['link'] else (None, None)
+        by_title = False
+        if not q and extra.get(key(r)) and wd.get(extra[key(r)], {}).get('film'):
+            art, q, by_title = None, extra[key(r)], True
         e = wd.get(q, {}) if q else {}
         if r['link'] and q and not e.get('film'):
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
@@ -627,7 +844,8 @@ def main():
                 pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
-                      'film': e.get('label') or r['title'], 'film_as_listed': r['title'],
+                      'film': (r['title'] if by_title else e.get('label')) or r['title'], 'film_as_listed': r['title'],
+                      'matched_by': 'title' if by_title else ('link' if q else ''),
                       'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
                       'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),

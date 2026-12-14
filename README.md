@@ -13,14 +13,16 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,237 | 2,575 | 786 | 99.7% | 3,822 |
-| BAFTA | 1st–79th (1949–2026) | 6,356 | 2,759 | 867 | 92.1% | 5,297 |
-| Cannes | 1946–2026 | 4,575 | 3,784 | 756 | 94.0% | 4,211 |
-| Venice | 1st–83rd (1932–2026) | 4,133 | 3,456 | 700 | 80.8% | 3,494 |
-| Berlin | 1st–76th (1951–2026) | 3,272 | 2,625 | 616 | 86.2% | 2,684 |
-| **Total** | | **23,573** | | | | |
+| Golden Globes | 1st–84th (1944–2027) | 5,333 | 2,595 | 811 | 99.8% | 3,894 |
+| BAFTA | 1st–79th (1949–2026) | 6,356 | 2,761 | 867 | 93.2% | 5,297 |
+| Cannes | 1946–2026 | 4,547 | 3,778 | 756 | 97.4% | 4,176 |
+| Venice | 1932–2026 | 4,198 | 3,511 | 733 | 88.6% | 3,535 |
+| Berlin | 1st–76th (1951–2026) | 3,272 | 2,624 | 616 | 95.8% | 2,684 |
+| **Total** | | **23,706** | | | | |
 
 Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
+
+**Also available on** [Kaggle](https://www.kaggle.com/datasets/piripak/golden-globes-and-cannes-awards-with-imdbtmdb-ids) and [Hugging Face](https://huggingface.co/datasets/piripak/film-awards-db). This repository is the home of the dataset: the code is here, and corrections are welcome as issues.
 
 ## Files
 
@@ -44,7 +46,7 @@ Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `wikipedia` | English Wikipedia article of the film |
 | `nominees`, `nominee_imdb`, `nominee_tmdb`, `nominee_wikidata` | The people credited on the row, with IMDb `nm` IDs, TMDB person IDs and Wikidata items. Several people are separated by `\|`, in the same order in all four columns; `?` marks an unknown ID. See [People](#people). |
 | `detail` | The entry as listed, e.g. `Sicario – Denis Villeneuve` or `Best Actor: Wagner Moura for The Secret Agent` |
-| `source` | Where the row comes from (see below) |
+| `source` | Where the row comes from (see below); `(film matched by title)` marks films identified without a Wikipedia link |
 
 ```csv
 award,ceremony_year,ceremony,category,category_label,result,film,original_title,imdb,tmdb,wikidata,wikipedia,nominees,nominee_imdb,nominee_tmdb,nominee_wikidata,detail,source
@@ -65,7 +67,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 
 - **Golden Globes:**
   - Film categories only, nominees and winners. Television is left out.
-  - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees, as on the Wikipedia pages.
+  - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database has no nominees for those years either; nominations were introduced in 1950.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
   - Category names are unified where Wikipedia links them to a category article; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
@@ -80,11 +82,13 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
   - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future. In the 1930s the top prize was the Mussolini Cup.
   - *Not included:* Venice Classics, Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
-  - No prizes were given in 1969–1979, and no Golden Lion in 1953 or 1956. The 34th edition has no Wikipedia article.
+  - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury.
+  - No prizes were given in 1969–1979, and no Golden Lion in 1953 or 1956. There are no rows for 1973–1975, 1977 and 1978, years with no regular edition.
 - **Berlin:**
   - *Selected:* the competition, out of competition, Berlinale Special, Encounters, Perspectives and Panorama.
   - *Won:* the official prizes of the main competition (Golden Bear, Silver Bears), Encounters, Perspectives, and the first-feature and documentary awards.
   - *Not included:* Forum, Generation, shorts, series, retrospectives and the independent juries' awards.
+  - In 1952–1955 the prizes were decided by audience vote; an international jury returned in 1956.
   - The 1970 festival ended without prizes.
 
 ## Sources
@@ -95,11 +99,26 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | 56 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
-Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 260, mostly newsreels and TV productions). When a prize line names a film without linking it, the row takes the IDs of the same film's other row that year, or of the same title at another award within a year either way when that title points to one film only. Rows without an IMDb ID are entries whose film has no English Wikipedia article.
+Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 270, mostly newsreels and TV productions).
+
+A film without an English Wikipedia article is looked up on Wikidata directly, by its English or original title in any language, and accepted only when the year fits and the director or another person credited on the entry agrees; the same ceremony's page on French, Italian and German Wikipedia is tried last. These rows say `(film matched by title)` in `source` (about 1,000 rows). When a prize line names a film without linking it, the row takes the IDs of the same film's other row that year. Rows still without an ID are mostly short films and films that Wikidata does not have.
 
 ## Accuracy
 
-The same Wikipedia reader was run on the Oscars ceremony pages and compared with the Academy's official data. It found 93.8% of nominated films, with 0.2% of its matches wrong, and 98% of winners. Most of the misses were 1940s shorts and documentaries. All the rows here come from the same reader, so expect similar accuracy. The festival pages are less uniform than the ceremony pages, and fewer of their films have an English Wikipedia article, which is why Venice and Berlin have more rows without an ID. Corrections are welcome as issues or pull requests.
+Two checks, both reproducible with the scripts.
+
+**Against the Academy's data.** The same Wikipedia reader was run on the Oscars ceremony pages and compared with the Academy's official data. It found 93.8% of nominated films, with 0.2% of its matches wrong, and 98% of winners. Most of the misses were 1940s shorts and documentaries.
+
+**Against the awards' own lists.** `fetch_official.py`, `parse_official.py` and `compare_official.py` download what the Golden Globes, the Festival de Cannes and the Berlinale publish themselves and compare it year by year, matching on titles (these lists carry no IDs).
+
+| Award | Official films found here | Official winners marked as winners here |
+|---|--:|--:|
+| Golden Globes | 94.5% | 92.1% |
+| Cannes (same sections) | 89.3% | 81.5% |
+
+These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes attach a film to "New Star" awards where Wikipedia names only the person. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
+
+This comparison found and fixed two errors in the first release: the Golden Globes winners of 1992–1999 were missing, and in 1967 and 1980 every nominee was marked as a winner. Corrections are welcome as issues or pull requests.
 
 ## Adding the Oscars
 
@@ -117,11 +136,22 @@ python3 -I scripts/build_awards_db.py wikipedia.csv cache/     # --globes N --ba
 curl -L -o gt_films.csv https://raw.githubusercontent.com/rstudio/gt/master/data-raw/films.csv
 python3 -I scripts/merge_sources.py --wikipedia wikipedia.csv --gt gt_films.csv --out data/awards-db.csv
 python3 -I scripts/make_tables.py data/awards-db.csv --table data/by-year.md
+
+# optional: check against the awards' own lists
+python3 -I scripts/fetch_official.py cache/
+python3 -I scripts/parse_official.py cache/ official.csv
+python3 -I scripts/compare_official.py data/awards-db.csv official.csv --years-out by-year-check.csv
 ```
 
 The first step reads about 500 Wikipedia pages, including the Oscars pages used for the accuracy check, and resolves about 30,000 links to films and people. It works in batches of 50 with polite delays, so it takes roughly 40 minutes. The cache keeps pages and IDs; delete a page's cache file to fetch it again after a ceremony.
 
 `make_tables.py --library films.json --library-csv mine.csv` also counts, per year, how many of the films are in your own collection, given a JSON list of films with IMDb IDs.
+
+## If you use it
+
+The data is free to use without asking. If it helps your project, a mention with a link to this repository is appreciated: it helps other people find it.
+
+> Film awards dataset, https://github.com/fluzao/film-awards-db
 
 ## Licence
 
