@@ -10,6 +10,8 @@ Covers:
 
 One row per film per category per ceremony. result is won / nominated / selected.
 Films are linked to Wikidata, IMDb and TMDB IDs through the Wikipedia article.
+The people linked on the same line (the nominee; for a Cannes selection, the director)
+are linked to Wikidata and IMDb name IDs the same way.
 
 Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N] [--cannes YEAR]
 The cache keeps each page's wikitext; delete a page's file to fetch it again
@@ -161,6 +163,43 @@ def film_in(t):
     return None, None
 
 
+SORTNAME = re.compile(r'\{\{\s*sortname\s*\|([^{}]*)\}\}', re.I)
+
+
+def _sortname(m):
+    parts = [x.strip() for x in m.group(1).split('|')]
+    pos = [x for x in parts if '=' not in x]
+    if len(pos) < 2 or any(re.match(r'nolink\s*=', x) for x in parts):
+        return ' '.join(pos[:2])
+    name = f'{pos[0]} {pos[1]}'.strip()
+    return f'[[{pos[2]}|{name}]]' if len(pos) > 2 and pos[2] else f'[[{name}]]'
+
+
+def people_in(t):
+    """Link targets on a line that may be people: every link except the italic film links,
+    files/categories, and anything after " as " (the character played) or after
+    "based on" / "from the novel by" (the author of the source material)."""
+    t = SORTNAME.sub(_sortname, clean(t))
+    films = {m.start(1) for m in FILM_LINK.finditer(t)}
+    masked = LINK.sub(lambda m: 'x' * len(m.group(0)), t)
+    cut = re.search(r"\bas\b(?=\s*(?:'|x|[A-Z\"“]))", masked)
+    end = cut.start() if cut else len(t)
+    src = re.search(r"\b(?:based (?:up)?on|adapted from|inspired by|suggested by|from (?:the|an?|his|her|their|stories|material)\b|"
+                    r"from\s+(?:''+|\")[^'\"]*(?:''+|\")\s+by\b)", masked, re.I)  # the source material's author
+    if src:
+        end = min(end, src.start())
+    out = []
+    for m in LINK.finditer(t):
+        if m.start() >= end or m.start(1) in films:
+            continue
+        target = m.group(1).split('#')[0].strip()
+        if not target or ':' in target[:12] and re.match(r'(?i)(file|image|category|wikt|[a-z]{2,3}):', target):
+            continue
+        if target not in out:
+            out.append(target)
+    return out
+
+
 def first_link_is_film(t):
     t = templates_to_text(clean(t))
     fl = FILM_LINK.search(t)
@@ -242,7 +281,7 @@ def parse_ag(body, path, award='Oscars'):
         bold = bool(re.match(r"\s*'''", line))
         won = winners_only or special or '‡' in line or bold or (d == 1 and nested.get(c, False))
         rows.append({'category': c[0], 'category_label': c[1], 'result': 'won' if won else 'nominated',
-                     'link': target, 'title': title, 'detail': plain(line)[:300]})
+                     'link': target, 'title': title, 'detail': plain(line)[:300], 'people': people_in(line)})
     return rows
 
 
@@ -270,7 +309,7 @@ def parse_cannes_selection(body, path):
         target, title = film_in(ch)
         if title:
             rows.append({'category': cat, 'category_label': cat, 'result': 'selected', 'link': target, 'title': title,
-                         'detail': plain(ch)[:300]})
+                         'detail': plain(ch)[:300], 'people': people_in(ch)})
     return rows
 
 
@@ -303,20 +342,20 @@ def parse_cannes_awards(body, path):
             target, title = film_in(rest)
             if title:
                 rows.append({'category': prize, 'category_label': prize, 'result': 'won', 'link': target, 'title': title,
-                             'detail': plain(content)[:300]})
+                             'detail': plain(content)[:300], 'people': people_in(content)})
             continue
         if d >= 2 and prize:
             target, title = film_in(content)
             if title:
                 rows.append({'category': prize, 'category_label': prize, 'result': 'won', 'link': target, 'title': title,
-                             'detail': plain(content)[:300]})
+                             'detail': plain(content)[:300], 'people': people_in(content)})
             continue
         if d == 1:
             prize = None
             target, title = film_in(content)
             if title and path:
                 rows.append({'category': path[-1], 'category_label': path[-1], 'result': 'won', 'link': target,
-                             'title': title, 'detail': plain(content)[:300]})
+                             'title': title, 'detail': plain(content)[:300], 'people': people_in(content)})
     return rows
 
 
@@ -422,6 +461,38 @@ def wikidata(qids, log, cache):
     return out
 
 
+def wikidata_people(qids, log, cache):
+    """Wikidata QID -> {'imdb': nm ID, 'label': name, 'person': bool}. Cached in CACHE_DIR/people.json."""
+    fn = os.path.join(cache, 'people.json')
+    known = json.load(open(fn)) if os.path.exists(fn) else {}
+    out = {q: known[q] for q in qids if q in known}
+    qids = sorted(q for q in qids if q and q not in known)
+    log(f'people: {len(out)} cached, {len(qids)} to look up')
+    for i in range(0, len(qids), 250):
+        batch = qids[i:i + 250]
+        query = ('SELECT ?item ?imdb ?label ?isHuman WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
+                 'OPTIONAL { ?item wdt:P345 ?imdb } '
+                 'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } '
+                 'BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?isHuman) }')
+        r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
+                accept='application/sparql-results+json', gap=1.5)
+        for q in batch:
+            out[q] = {'imdb': '', 'label': '', 'person': False}
+        for b in r['results']['bindings']:
+            e = out[b['item']['value'].rsplit('/', 1)[1]]
+            v = b.get('imdb', {}).get('value', '')
+            if v.startswith('nm') and not e['imdb']:
+                e['imdb'] = v
+            if b.get('label') and not e['label']:
+                e['label'] = b['label']['value']
+            if b.get('isHuman', {}).get('value') == 'true':
+                e['person'] = True
+        log(f'people {i + len(batch)}/{len(qids)}')
+        known.update(out)
+        json.dump(known, open(fn, 'w'))
+    return out
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -447,6 +518,8 @@ def main():
     log(f'parsed: {len(rows)} rows; missing pages: {missing}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = wikidata({v[1] for v in res.values()}, log, cache)
+    pres = resolve({p for r in rows for p in r['people']}, log, cache)
+    pwd = wikidata_people({v[1] for v in pres.values() if v[1]}, log, cache)
     final, dropped = [], {}
     for r in rows:
         art, q = res.get(r['link'], (None, None)) if r['link'] else (None, None)
@@ -454,11 +527,20 @@ def main():
         if r['link'] and q and not e.get('film'):
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
             continue
+        names, nms, pqs = [], [], []
+        for p in r['people']:
+            pq = pres.get(p, (None, None))[1]
+            pe = pwd.get(pq) if pq else None
+            if pe and pe['person'] and pq not in pqs:
+                names.append(pe['label'] or p)
+                nms.append(pe['imdb'] or '?')
+                pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
                       'film': e.get('label') or r['title'], 'film_as_listed': r['title'],
                       'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
-                      'section': r['section'], 'detail': r['detail']})
+                      'section': r['section'], 'detail': r['detail'],
+                      'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_wikidata': '|'.join(pqs)})
     seen, dedup = set(), []
     for r in final:
         key = (r['award'], r['ceremony'], r['category'], r['wikidata'] or r['film_as_listed'], r['result'], r['detail'])

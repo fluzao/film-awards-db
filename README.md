@@ -32,7 +32,7 @@ Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `film` | Film title (English title where one is known) |
 | `imdb`, `tmdb`, `wikidata` | Identifiers of the film |
 | `wikipedia` | English Wikipedia article of the film |
-| `nominees`, `nominee_imdb` | People nominated, with IMDb `nm` IDs (filled for Oscars rows when merged with DLu's data; for the gt Cannes rows, the director) |
+| `nominees`, `nominee_imdb`, `nominee_wikidata` | The people credited on the row, with IMDb `nm` IDs and Wikidata items. Several people are separated by `\|`, in the same order in all three columns; `?` marks an unknown ID. See [People](#people). |
 | `detail` | The entry as listed, e.g. `Sicario – Denis Villeneuve` or `Best Actor: Wagner Moura for The Secret Agent` |
 | `source` | Where the row comes from (see below) |
 
@@ -40,6 +40,16 @@ Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations o
 award,ceremony_year,ceremony,category,category_label,result,film,imdb,tmdb,wikidata,wikipedia,...
 Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),...
 ```
+
+## People
+
+The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a Cannes selection, the winner for a prize. 3,822 of the 5,237 Golden Globes rows and 4,147 of the 4,575 Cannes rows carry at least one person (about 2,000 and 2,200 distinct people).
+
+- A name written as plain text, without a link, is not picked up; it remains in `detail`.
+- Best-film categories at the Golden Globes have no people, because the ceremony pages list the film alone.
+- The character played and the author of the source material ("based on the novel by ...") are left out.
+- Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
+- The 56 Cannes rows from gt have the director's name only, without IDs.
 
 ## What counts
 

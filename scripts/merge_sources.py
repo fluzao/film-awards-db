@@ -7,6 +7,9 @@
   Oscars         <- optional: oscars.csv from DLu/oscar_data (official Academy database,
                     IMDb IDs; BSD-2-Clause)  https://github.com/DLu/oscar_data
 
+nominees / nominee_imdb / nominee_wikidata hold the people on the row, separated by "|"
+and aligned with each other; "?" stands for an ID that is not known.
+
 Usage:
   Rebuild the Golden Globes and Cannes file from a fresh Wikipedia build:
     python3 -I merge_sources.py --wikipedia wikipedia.csv --gt gt_films.csv --out data/awards-db.csv
@@ -90,7 +93,7 @@ def ids_for_imdb(imdbs):
 
 
 COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'imdb', 'tmdb', 'wikidata',
-        'wikipedia', 'nominees', 'nominee_imdb', 'detail', 'source']
+        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_wikidata', 'detail', 'source']
 rows = []
 
 if args.base:
@@ -100,6 +103,7 @@ if args.base:
         if args.wikipedia and r['source'] != 'Academy Awards database via DLu/oscar_data':
             continue  # replaced by the --wikipedia build
         r['ceremony_year'] = int(r['ceremony_year'])
+        r.setdefault('nominee_wikidata', '')
         rows.append(r)
 
 # --- Oscars from DLu/oscar_data
@@ -115,7 +119,7 @@ for x in dlu:
                      'category': nice(x['CanonicalCategory']), 'category_label': nice(x['Category']),
                      'result': 'won' if x['Winner'] == 'True' else 'nominated', 'film': f,
                      'imdb': fid if fid.startswith('tt') else '', 'tmdb': '', 'wikidata': '', 'wikipedia': '',
-                     'nominees': x['Nominees'] or x['Name'], 'nominee_imdb': x['NomineeIds'],
+                     'nominees': x['Nominees'] or x['Name'], 'nominee_imdb': x['NomineeIds'], 'nominee_wikidata': '',
                      'detail': details[k] if len(details) == len(films) else x['Detail'],
                      'source': 'Academy Awards database via DLu/oscar_data'})
 
@@ -127,7 +131,8 @@ for r in wiki:
     rows.append({'award': r['award'], 'ceremony_year': int(r['ceremony_year']), 'ceremony': r['ceremony'],
                  'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
                  'film': r['film'], 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
-                 'wikipedia': r['wikipedia'], 'nominees': '', 'nominee_imdb': '', 'detail': clean_detail(r['detail']),
+                 'wikipedia': r['wikipedia'], 'nominees': r.get('nominees', ''), 'nominee_imdb': r.get('nominee_imdb', ''),
+                 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
                  'source': 'English Wikipedia + Wikidata'})
 
 # --- Cannes competition films only gt has
@@ -143,7 +148,7 @@ for g in gt:
         continue
     rows.append({'award': 'Cannes', 'ceremony_year': y, 'ceremony': f'{y} Cannes Film Festival', 'category': 'In Competition',
                  'category_label': 'In Competition', 'result': 'selected', 'film': g['title'], 'imdb': m.group(1),
-                 'tmdb': '', 'wikidata': '', 'wikipedia': '', 'nominees': g['director'], 'nominee_imdb': '',
+                 'tmdb': '', 'wikidata': '', 'wikipedia': '', 'nominees': g['director'], 'nominee_imdb': '', 'nominee_wikidata': '',
                  'detail': (g['original_title'] + ' – ' if g['original_title'] else '') + g['director'],
                  'source': 'gt package films dataset (Posit)'})
     added += 1
@@ -162,6 +167,8 @@ for r in rows:
         k = known.get((r['award'], r['ceremony_year'], norm(r['film'])))
         if k:
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            if not r['nominees'] and r['category'] == k['category']:
+                r.update({f: k[f] for f in ('nominees', 'nominee_imdb', 'nominee_wikidata')})
             filled += 1
 print('IDs borrowed from the same film in the same year:', filled)
 
@@ -172,6 +179,13 @@ for r in rows:
     e = ids.get(r['imdb'])
     if e and not r['wikidata']:
         r['wikidata'], r['tmdb'] = e['wikidata'], r['tmdb'] or e['tmdb']
+
+# --- Wikidata items for people who have only an IMDb name ID (the Oscars rows)
+need = {n for r in rows if r['nominee_imdb'] and not r['nominee_wikidata'] for n in r['nominee_imdb'].split('|') if n.startswith('nm')}
+pq = {k: v['wikidata'] for k, v in ids_for_imdb(need).items()} if need else {}
+for r in rows:
+    if r['nominee_imdb'] and not r['nominee_wikidata'] and any(n in pq for n in r['nominee_imdb'].split('|')):
+        r['nominee_wikidata'] = '|'.join(pq.get(n, '?') for n in r['nominee_imdb'].split('|'))
 
 order = {'Oscars': 0, 'Golden Globes': 1, 'Cannes': 2}
 rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))
