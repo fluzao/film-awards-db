@@ -1,6 +1,6 @@
-# Golden Globes and Cannes awards database, with IMDb, TMDB and Wikidata IDs
+# Golden Globes and Cannes Film Festival dataset (CSV): nominees and winners with IMDb, TMDB and Wikidata IDs
 
-One CSV file with every film nominated at the **Golden Globes** in the film categories (1944–2027), and every film in the **Cannes Film Festival**'s official selection or prize list (1946–2026). Each row carries the film's **IMDb, TMDB and Wikidata IDs**, so it can be joined to other film data.
+A dataset in one CSV file: every film nominated at the **Golden Globes** in the film categories (1944–2027), with nominees and winners, and every film in the **Cannes Film Festival**'s official selection or prize list (1946–2026), with the Palme d'Or and the other prize winners. Each row carries the film's **IMDb, TMDB and Wikidata IDs** and the same three IDs for the **people** (actors, directors, writers), so it can be joined to other film data.
 
 For the Golden Globes there was no open dataset with identifiers: Wikidata holds only a handful of nominations per year. For Cannes, the [gt](https://github.com/rstudio/gt) package covers the films in competition, but not the other sections or the prizes. This dataset fills those gaps.
 
