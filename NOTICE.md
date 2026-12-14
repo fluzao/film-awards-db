@@ -28,7 +28,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Golden Globes and other Cannes rows — Wikipedia and Wikidata
+## All other rows — Wikipedia and Wikidata
 
 Nominations, selections and prizes were read from the ceremony and festival articles of the [English Wikipedia](https://en.wikipedia.org/) (text available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); thanks to its contributors). Only facts were extracted: what was nominated or selected, in which category, and the result. IMDb, TMDB and Wikidata identifiers come from [Wikidata](https://www.wikidata.org/), whose data is [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 

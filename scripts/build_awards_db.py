@@ -4,16 +4,23 @@
 Covers:
   - Oscars: every ceremony (1st 1929 .. latest), every category, nominees and winners.
   - Golden Globes: every ceremony, film categories only (television left out).
+  - BAFTA: every British Academy Film Awards ceremony, nominees and winners.
   - Cannes: every festival's official selection (competition, out of competition,
     Un Certain Regard, Cannes Premiere, special/midnight screenings) and its
     official prizes (main competition, Un Certain Regard, Camera d'Or).
+  - Venice: official selection (competition, out of competition, Orizzonti, special
+    screenings) and official prizes (main competition, Orizzonti, Lion of the Future).
+  - Berlin: official selection (competition, out of competition, Berlinale Special,
+    Encounters, Perspectives, Panorama) and official prizes (main competition,
+    Encounters, Perspectives, first feature and documentary awards).
 
 One row per film per category per ceremony. result is won / nominated / selected.
 Films are linked to Wikidata, IMDb and TMDB IDs through the Wikipedia article.
 The people linked on the same line (the nominee; for a Cannes selection, the director)
 are linked to Wikidata, IMDb name IDs and TMDB person IDs the same way.
 
-Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N] [--cannes YEAR]
+Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N] [--bafta N]
+                                    [--cannes YEAR] [--venice N] [--berlin N]   (0 leaves an award out)
 The cache keeps each page's wikitext; delete a page's file to fetch it again
 (e.g. after a ceremony, to pick up the winners).
 """
@@ -123,13 +130,14 @@ def plain(t):
 def category_of(t):
     """Canonical category from a header/template text: prefer the award article it links to."""
     t = clean(t)
-    m = re.search(r'\{\{\s*Award category\s*\|[^|}]*\|(.*)\}\}', t, re.I | re.S)
+    m = re.search(r'\{\{\s*Award category\s*\|(?:\{\{[^{}]*\}\}|[^|{}])*\|(.*)\}\}', t, re.I | re.S)
     if m:
         t = m.group(1)
+    t = re.sub(r'^(?:\s*(?:colspan|rowspan|style|valign|width|align|class|scope)\s*=\s*(?:"[^"]*"|[^\s|]+)\s*)+\|', '', t)
     label = plain(t)
     canon = label
     for target, _ in LINK.findall(t):
-        mm = re.match(r'(?:Academy Award|Golden Globe Award|Golden Globe)s? for (.+)$', target.strip())
+        mm = re.match(r'(?:Academy Award|Golden Globe Award|Golden Globe|BAFTA Award)s? for (.+)$', target.strip())
         if mm:
             canon = mm.group(1).strip()
             break
@@ -296,10 +304,52 @@ EXC_AW = re.compile(r'short|cin[ée]fondation|independent|fipresci|ecumenical|oc
                     r'see also|youth|junior|golden eye|cannes classics|jur(y|ies)|other|honorary|commission', re.I)
 
 
+# Venice and Berlin: the same page layout as Cannes, with their own section names
+INC_SEL_VB = re.compile(r'competition|main selection|official selection|orizzonti|horizons|special screening|venezia|'
+                        r'berlinale special|encounters|perspectives|panorama|gala|opening|closing', re.I)
+EXC_SEL_VB = re.compile(r'short|classic|immersive|virtual|\bvr\b|biennale college|final cut|critic|independent|venice days|giornate|'
+                        r'series|generation|forum|homage|retrospect|kino|talents|culinary|native|jur(y|ies)|award|prize|'
+                        r'reference|note|external|see also|controvers|tribute|restored|market|documentar|\btv\b|officina|italian', re.I)
+INC_AW_VB = re.compile(r'award|prize|palmar', re.I)
+EXC_AW_VB = re.compile(r'independent|collateral|parallel|short|jur(y|ies)|honorary|lifetime|career|camera$|classic|immersive|virtual|'
+                       r'final cut|series|generation|panorama|forum|teddy|critic|venice days|giornate|reference|note|external', re.I)
+OK_AW_VB = re.compile(r'main competition|in competition|competition$|venezia|official|orizzonti|horizons|lion of the future|'
+                      r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$', re.I)
+
+
+def selection_category(name):
+    """A stable name for a selection section: "In Competition (Venezia 80)" -> "In Competition"."""
+    n = re.sub(r'\s*\([^)]*\)', '', name).strip()
+    low = n.lower()
+    if re.fullmatch(r'(main |official )?(competition|selection)s?|in[- ]competition( films?)?|films? in competition|main (film )?competition', low):
+        return 'In Competition'
+    if re.fullmatch(r'(films? )?out of competition( films?)?', low):
+        return 'Out of Competition'
+    if low in ('horizons', 'orizzonti'):
+        return 'Orizzonti'
+    if low in ('special screening', 'special screenings'):
+        return 'Special Screenings'
+    return n
+
+
+def page_year(text):
+    """Year a ceremony or festival was held, from the infobox or the first sentence."""
+    m = re.search(r'^\s*\|\s*(?:date|dates|year)\s*=\s*([^\n]*)', text, re.M)
+    ys = re.findall(r'(?:19|20)\d\d', m.group(1)) if m else []
+    if ys:
+        return int(ys[-1])
+    lead = clean(text.split('\n==', 1)[0])
+    m = re.search(r"'{3}.{0,400}?(?:held|took place|take place|presented|opened|ran)[^.]{0,200}?((?:19|20)\d\d)", lead, re.S)
+    if m:
+        return int(m.group(1))
+    ys = re.findall(r'(?:19|20)\d\d', lead[max(lead.find("'" * 3), 0):])
+    return int(ys[0]) if ys else None
+
+
 def parse_cannes_selection(body, path):
     rows = []
     b = clean(body)
-    cat = path[-1]
+    cat = selection_category(path[-1])
     if '{|' in b:
         chunks = re.split(r'\n\s*\|-[^\n]*', b)[1:]
     else:
@@ -328,7 +378,8 @@ def split_colon(content):
     return None, content
 
 
-def parse_cannes_awards(body, path):
+def parse_cannes_awards(body, path, grouped=False):
+    """grouped: a bullet naming a prize with no film ("* Volpi Cup") heads the nested bullets below it."""
     rows = []
     prize = None
     for ln in clean(body).split('\n'):
@@ -337,6 +388,8 @@ def parse_cannes_awards(body, path):
             continue
         d, content = len(m.group(1)), m.group(2)
         head, rest = split_colon(content)
+        if head is not None and head.rstrip().endswith("''") and not head.lstrip().startswith("''"):
+            rest = "''" + rest.lstrip()  # misplaced italics: [[Prize]]'': [[Film]]''
         if head is not None and d == 1:
             prize = plain(head)
             target, title = film_in(rest)
@@ -346,13 +399,23 @@ def parse_cannes_awards(body, path):
             continue
         if d >= 2 and prize:
             target, title = film_in(content)
-            if title:
+            if title and grouped:
+                pre = re.split(r"''", templates_to_text(clean(content)), maxsplit=1)[0]
+                label = plain(pre)
+                ok = '[[' not in pre and 2 < len(label) < 50 and label.lower() != prize.lower() and not re.search(r'\b(for|by|in|to)$', label)
+                cat = f'{prize} – {label}' if ok else prize
+                rows.append({'category': cat, 'category_label': cat, 'result': 'won', 'link': target, 'title': title,
+                             'detail': plain(content)[:300], 'people': people_in(content)})
+            elif title:
                 rows.append({'category': prize, 'category_label': prize, 'result': 'won', 'link': target, 'title': title,
                              'detail': plain(content)[:300], 'people': people_in(content)})
             continue
         if d == 1:
             prize = None
             target, title = film_in(content)
+            if grouped and not title and 2 < len(plain(content)) < 60:
+                prize = plain(content)
+                continue
             if title and path:
                 rows.append({'category': path[-1], 'category_label': path[-1], 'result': 'won', 'link': target,
                              'title': title, 'detail': plain(content)[:300], 'people': people_in(content)})
@@ -368,13 +431,20 @@ def ordinal(n):
 OSCAR_EARLY = {1: 1929, 2: 1930, 3: 1930, 4: 1931, 5: 1932, 6: 1934}
 
 
-def jobs(max_oscars, max_globes, max_cannes):
+def jobs(max_oscars, max_globes, max_cannes, max_bafta=0, max_venice=0, max_berlin=0):
+    """(award, Wikipedia page, year held). Year None = read it from the page."""
     for n in range(1, max_oscars + 1):
         yield 'Oscars', f'{ordinal(n)} Academy Awards', OSCAR_EARLY.get(n, 1928 + n)
     for n in range(1, max_globes + 1):
         yield 'Golden Globes', f'{ordinal(n)} Golden Globe Awards', 1943 + n
+    for n in range(1, max_bafta + 1):
+        yield 'BAFTA', f'{ordinal(n)} British Academy Film Awards', None
     for y in range(1946, max_cannes + 1):
         yield 'Cannes', f'{y} Cannes Film Festival', y
+    for n in range(1, max_venice + 1):
+        yield 'Venice', f'{ordinal(n)} Venice International Film Festival', None
+    for n in range(1, max_berlin + 1):
+        yield 'Berlin', f'{ordinal(n)} Berlin International Film Festival', 1950 + n
 
 
 def parse_page(award, text):
@@ -383,12 +453,23 @@ def parse_page(award, text):
         path = sec['path']
         if not path:
             continue
-        if award in ('Oscars', 'Golden Globes'):
+        if award in ('Oscars', 'Golden Globes', 'BAFTA'):
             if any(EXC_AG.search(p) for p in path) or not any(INC_AG.search(p) for p in path):
                 continue
             for r in parse_ag(sec['body'], path, award):
                 r['section'] = ' > '.join(path)
                 rows.append(r)
+        elif award in ('Venice', 'Berlin'):
+            joined = ' > '.join(path)
+            if INC_AW_VB.search(joined) and not EXC_AW_VB.search(joined) and (len(path) == 1 or OK_AW_VB.search(path[-1])):
+                for r in parse_cannes_awards(sec['body'], path, grouped=True):
+                    r['section'] = joined
+                    rows.append(r)
+            elif ((INC_SEL_VB.search(path[-1]) or (award == 'Venice' and re.search(r'official selections?$', path[0], re.I)))
+                  and not any(EXC_SEL_VB.search(p) for p in path)):
+                for r in parse_cannes_selection(sec['body'], path):
+                    r['section'] = joined
+                    rows.append(r)
         else:
             joined = ' > '.join(path)
             if INC_AW.search(joined) and not EXC_AW.search(joined) and not re.search(r'^jur', path[0], re.I):
@@ -504,14 +585,19 @@ def main():
     def opt(name, default):
         return int(args[args.index(name) + 1]) if name in args else default
     max_o, max_g, max_c = opt('--oscars', 98), opt('--globes', 84), opt('--cannes', 2026)
+    all_jobs = list(jobs(max_o, max_g, max_c, opt('--bafta', 79), opt('--venice', 83), opt('--berlin', 76)))
     os.makedirs(cache, exist_ok=True)
     log = lambda m: print(time.strftime('%H:%M:%S'), m, flush=True)
     rows, missing = [], []
-    prefetch([p for _, p, _ in jobs(max_o, max_g, max_c)], cache, log)
-    for k, (award, page, year) in enumerate(jobs(max_o, max_g, max_c)):
+    prefetch([p for _, p, _ in all_jobs], cache, log)
+    for k, (award, page, year) in enumerate(all_jobs):
         text = page_text(page, cache)
-        if text is None:
+        if text is None or text.lstrip()[:9].upper() == '#REDIRECT':
             missing.append(page)
+            continue
+        year = year or page_year(text)
+        if not year:
+            missing.append(page + ' (no year found)')
             continue
         for r in parse_page(award, text):
             r.update(award=award, ceremony=page, ceremony_year=year)
@@ -553,7 +639,7 @@ def main():
             continue
         seen.add(key)
         dedup.append(r)
-    order = {'Oscars': 0, 'Golden Globes': 1, 'Cannes': 2}
+    order = {a: i for i, a in enumerate(('Oscars', 'Golden Globes', 'BAFTA', 'Cannes', 'Venice', 'Berlin'))}
     dedup.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['section'], r['category']))
     with open(out_csv, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(dedup[0].keys()))

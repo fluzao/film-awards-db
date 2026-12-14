@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Combine the sources into one awards CSV (one row per film per category per ceremony).
 
-  Golden Globes  <- build_awards_db.py output (English Wikipedia + Wikidata)
+  Golden Globes, BAFTA, Venice, Berlin
+                 <- build_awards_db.py output (English Wikipedia + Wikidata)
   Cannes         <- build_awards_db.py output, plus competition films that only the
                     gt package's films.csv has (Posit; MIT)  https://github.com/rstudio/gt
   Oscars         <- optional: oscars.csv from DLu/oscar_data (official Academy database,
@@ -24,7 +25,7 @@ import argparse, csv, json, re, sys, time, urllib.parse, urllib.request
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--out', required=True, help='CSV to write')
 ap.add_argument('--base', help='an existing file in this format (e.g. data/awards-db.csv) to start from')
-ap.add_argument('--wikipedia', help='build_awards_db.py output (Golden Globes and Cannes rows are used)')
+ap.add_argument('--wikipedia', help='build_awards_db.py output (every award except the Oscars is used)')
 ap.add_argument('--gt', help="gt's data-raw/films.csv (Cannes competition films)")
 ap.add_argument('--oscars', help="DLu/oscar_data's oscars.csv (tab-separated)")
 args = ap.parse_args()
@@ -199,6 +200,22 @@ for r in rows:
             filled += 1
 print('IDs borrowed from the same film in the same year:', filled)
 
+# --- still no ID: the same title at another award within a year either way, if it points to one film only
+near = {}
+for r in rows:
+    if r['imdb'] and r['film']:
+        for y in (r['ceremony_year'] - 1, r['ceremony_year'], r['ceremony_year'] + 1):
+            near.setdefault((y, norm(r['film'])), {})[r['imdb']] = r
+filled = 0
+for r in rows:
+    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3:
+        c = near.get((r['ceremony_year'], norm(r['film'])), {})
+        if len(c) == 1:
+            k = next(iter(c.values()))
+            r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            filled += 1
+print('IDs borrowed from the same title at another award:', filled)
+
 # --- fill Wikidata / TMDB / English titles for rows that have only an IMDb ID
 need = {r['imdb'] for r in rows if r['imdb'] and not r['wikidata']}
 ids = ids_for_imdb(need)
@@ -225,7 +242,7 @@ for r in rows:
     if not r['original_title']:
         r['original_title'] = ot.get(r['wikidata'], '')
 
-order = {'Oscars': 0, 'Golden Globes': 1, 'Cannes': 2}
+order = {a: i for i, a in enumerate(('Oscars', 'Golden Globes', 'BAFTA', 'Cannes', 'Venice', 'Berlin'))}
 rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))
 with open(args.out, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=COLS)
