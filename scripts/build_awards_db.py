@@ -309,7 +309,7 @@ def parse_ag(body, path, award='Oscars'):
 
 
 # ---------- Cannes ----------
-INC_SEL = re.compile(r'competition|un certain regard|official selection|premiere|special screening|midnight|feature|gala|opening|closing', re.I)
+INC_SEL = re.compile(r'competition|un certain regard|official selection|premiere|special screening|midnight|feature|gala|opening|closing|cinema for the climate', re.I)
 EXC_SEL = re.compile(r'short|classic|cin[ée]fondation|plage|beach|immersive|critic|fortnight|quinzaine|acid|jur(y|ies)|award|prize|palme|'
                      r'cam[ée]ra|parallel|tribute|homage|hommage|restored|retrospect|junior|ecumenical|fipresci|queer|[œo]e?il|'
                      r'march[ée]|market|poster|controvers|ukraine|reference|note|external|independent|see also|ocic|program', re.I)
@@ -371,11 +371,40 @@ def parse_cannes_selection(body, path):
         chunks = [ln for ln in b.split('\n') if ln.strip().startswith('*')]
     for ch in chunks:
         ch = ch.split('|}')[0]
+        if re.search(r'\((?:short|short film)\)', ch, re.I):
+            continue  # a short film, marked so on the page: out of scope
         target, title = film_in(ch)
+        people_src = ch
+        if not title and '{|' in b:
+            target, title, people_src = first_cell_title(ch)
         if title:
             rows.append({'category': cat, 'category_label': cat, 'result': 'selected', 'link': target, 'title': title,
-                         'detail': plain(ch)[:300], 'people': people_in(ch)})
+                         'detail': plain(ch)[:300], 'people': people_in(people_src)})
     return rows
+
+
+def first_cell_title(ch):
+    """A table row whose title cell has no italics ({{lang|fr|[[La Bouche de Jean-Pierre]]}}, or plain text):
+    the title is the first non-empty cell. Returns (link target or None, title, the row without that cell)."""
+    lines = ch.strip('\n').split('\n')
+    for i, ln in enumerate(lines):
+        if not ln.lstrip().startswith('|') or ln.lstrip().startswith(('|}', '|+')):
+            continue
+        cells = re.split(r'\|\|', ln.lstrip()[1:])
+        c = cells[0]
+        if '=' in c.split('[[')[0].split('{{')[0] and '|' in c:
+            c = c.split('|', 1)[1]  # cell attributes: colspan="2" | title
+        c = c.strip()
+        if not c:
+            continue
+        m = re.search(r'\[\[([^\]|]+)(?:\|([^\]]*))?\]\]', c)
+        title = plain(m.group(2) if m and m.group(2) else (m.group(1) if m else c))
+        if len(title) < 2 or re.match(r'^(rowspan|colspan|style|scope|data-)', title, re.I):
+            return None, None, ch
+        target = m.group(1).split('#')[0].strip() if m else None
+        rest = '\n'.join(lines[:i] + [lines[i].replace(ln.lstrip()[1:].split('||')[0], '', 1)] + lines[i + 1:])
+        return target, title, rest
+    return None, None, ch
 
 
 def split_colon(content):

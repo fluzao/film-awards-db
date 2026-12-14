@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,333 | 2,595 | 811 | 99.8% | 3,894 |
 | BAFTA | 1st–79th (1949–2026) | 6,356 | 2,761 | 867 | 93.2% | 5,297 |
-| Cannes | 1946–2026 | 4,547 | 3,778 | 756 | 97.4% | 4,176 |
-| Venice | 1932–2026 | 4,198 | 3,511 | 733 | 88.6% | 3,535 |
-| Berlin | 1st–76th (1951–2026) | 3,272 | 2,624 | 616 | 95.8% | 2,684 |
-| **Total** | | **23,706** | | | | |
+| Cannes | 1946–2026 | 4,560 | 3,788 | 756 | 97.4% | 4,181 |
+| Venice | 1932–2026 | 4,220 | 3,530 | 733 | 88.2% | 3,546 |
+| Berlin | 1st–76th (1951–2026) | 3,286 | 2,636 | 616 | 95.5% | 2,686 |
+| **Total** | | **23,755** | | | | |
 
 Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -61,13 +61,13 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
-- The 28 Cannes rows from gt have the director's name only, without IDs.
+- The 25 Cannes rows from gt have the director's name only, without IDs.
 
 ## What counts
 
 - **Golden Globes:**
   - Film categories only, nominees and winners. Television is left out.
-  - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database has no nominees for those years either; nominations were introduced in 1950.
+  - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database also lists only winners for those years (the Wikipedia page for 1955 notes one award as "exceptionally preceded by nominations"); no source found explains why. Nominees are present for 1950–1953 and from 1957 on.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
   - Category names are unified where Wikipedia links them to a category article; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
@@ -96,7 +96,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Rows | Source | Licence |
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
-| 28 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
+| 25 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 270, mostly newsreels and TV productions).
@@ -114,7 +114,7 @@ Two checks, both reproducible with the scripts.
 | Award | Official films found here | Official winners marked as winners here |
 |---|--:|--:|
 | Golden Globes | 94.5% | 92.1% |
-| Cannes (same sections) | 89.3% | 81.5% |
+| Cannes (same sections) | 89.5% | 81.5% |
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes attach a film to "New Star" awards where Wikipedia names only the person. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
@@ -156,6 +156,6 @@ The data is free to use without asking. If it helps your project, a mention with
 ## Licence
 
 - **Code** (`scripts/`): MIT, see [LICENSE](LICENSE).
-- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 28 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
+- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 25 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
 
 Award names are trademarks of their owners. This project is not affiliated with the Golden Globes, BAFTA, the Festival de Cannes, La Biennale di Venezia or the Berlinale.
