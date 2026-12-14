@@ -7,7 +7,10 @@
   Oscars         <- optional: oscars.csv from DLu/oscar_data (official Academy database,
                     IMDb IDs; BSD-2-Clause)  https://github.com/DLu/oscar_data
 
-nominees / nominee_imdb / nominee_wikidata hold the people on the row, separated by "|"
+film is the English title; original_title is the title in the film's original language,
+from Wikidata (empty where Wikidata has none).
+
+nominees / nominee_imdb / nominee_tmdb / nominee_wikidata hold the people on the row, separated by "|"
 and aligned with each other; "?" stands for an ID that is not known.
 
 Usage:
@@ -72,14 +75,14 @@ def sparql(query):
     raise RuntimeError('SPARQL failed')
 
 
-def ids_for_imdb(imdbs):
-    """IMDb title ID -> (Wikidata QID, TMDB ID, English label)."""
+def ids_for_imdb(imdbs, tmdb_prop='P4947'):
+    """IMDb ID -> Wikidata QID, TMDB ID, English label. tmdb_prop: P4947 for films, P4985 for people."""
     out = {}
     imdbs = sorted(imdbs)
     for i in range(0, len(imdbs), 300):
         batch = imdbs[i:i + 300]
         q = ('SELECT ?imdb ?item ?tmdb ?label WHERE { VALUES ?imdb {' + ' '.join(f'"{x}"' for x in batch) + '} '
-             '?item wdt:P345 ?imdb . OPTIONAL { ?item wdt:P4947 ?tmdb } '
+             '?item wdt:P345 ?imdb . OPTIONAL { ?item wdt:' + tmdb_prop + ' ?tmdb } '
              'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } }')
         for b in sparql(q):
             e = out.setdefault(b['imdb']['value'], {'wikidata': b['item']['value'].rsplit('/', 1)[1], 'tmdb': '', 'label': ''})
@@ -92,8 +95,31 @@ def ids_for_imdb(imdbs):
     return out
 
 
-COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'imdb', 'tmdb', 'wikidata',
-        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_wikidata', 'detail', 'source']
+def original_titles(qids):
+    """Wikidata QID -> the film's title in its original language (Wikidata's "title" statement)."""
+    out = {}
+    qids = sorted(qids)
+    for i in range(0, len(qids), 300):
+        batch = qids[i:i + 300]
+        q = ('SELECT ?item ?title ?olang WHERE { VALUES ?item {' + ' '.join('wd:' + x for x in batch) + '} '
+             '?item wdt:P1476 ?title . OPTIONAL { ?item wdt:P364/wdt:P424 ?olang } }')
+        found = {}
+        for b in sparql(q):
+            e = found.setdefault(b['item']['value'].rsplit('/', 1)[1], {'titles': set(), 'langs': set()})
+            e['titles'].add((b['title'].get('xml:lang', ''), b['title']['value']))
+            if b.get('olang'):
+                e['langs'].add(b['olang']['value'])
+        for k, e in found.items():
+            # prefer a title in the film's original language, then any non-English one, then whatever there is
+            ranked = sorted(e['titles'], key=lambda t: (t[0] not in e['langs'], t[0] in ('en', ''), t))
+            out[k] = ranked[0][1]
+        time.sleep(1.5)
+        print(f'  original titles {i + len(batch)}/{len(qids)}', flush=True)
+    return out
+
+
+COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'imdb', 'tmdb', 'wikidata',
+        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source']
 rows = []
 
 if args.base:
@@ -104,6 +130,7 @@ if args.base:
             continue  # replaced by the --wikipedia build
         r['ceremony_year'] = int(r['ceremony_year'])
         r.setdefault('nominee_wikidata', '')
+        r.setdefault('nominee_tmdb', '')
         rows.append(r)
 
 # --- Oscars from DLu/oscar_data
@@ -119,7 +146,7 @@ for x in dlu:
                      'category': nice(x['CanonicalCategory']), 'category_label': nice(x['Category']),
                      'result': 'won' if x['Winner'] == 'True' else 'nominated', 'film': f,
                      'imdb': fid if fid.startswith('tt') else '', 'tmdb': '', 'wikidata': '', 'wikipedia': '',
-                     'nominees': x['Nominees'] or x['Name'], 'nominee_imdb': x['NomineeIds'], 'nominee_wikidata': '',
+                     'nominees': x['Nominees'] or x['Name'], 'nominee_imdb': x['NomineeIds'], 'nominee_tmdb': '', 'nominee_wikidata': '',
                      'detail': details[k] if len(details) == len(films) else x['Detail'],
                      'source': 'Academy Awards database via DLu/oscar_data'})
 
@@ -132,7 +159,7 @@ for r in wiki:
                  'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
                  'film': r['film'], 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
                  'wikipedia': r['wikipedia'], 'nominees': r.get('nominees', ''), 'nominee_imdb': r.get('nominee_imdb', ''),
-                 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
+                 'nominee_tmdb': r.get('nominee_tmdb', ''), 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
                  'source': 'English Wikipedia + Wikidata'})
 
 # --- Cannes competition films only gt has
@@ -148,7 +175,7 @@ for g in gt:
         continue
     rows.append({'award': 'Cannes', 'ceremony_year': y, 'ceremony': f'{y} Cannes Film Festival', 'category': 'In Competition',
                  'category_label': 'In Competition', 'result': 'selected', 'film': g['title'], 'imdb': m.group(1),
-                 'tmdb': '', 'wikidata': '', 'wikipedia': '', 'nominees': g['director'], 'nominee_imdb': '', 'nominee_wikidata': '',
+                 'tmdb': '', 'wikidata': '', 'wikipedia': '', 'nominees': g['director'], 'nominee_imdb': '', 'nominee_tmdb': '', 'nominee_wikidata': '',
                  'detail': (g['original_title'] + ' – ' if g['original_title'] else '') + g['director'],
                  'source': 'gt package films dataset (Posit)'})
     added += 1
@@ -168,7 +195,7 @@ for r in rows:
         if k:
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
             if not r['nominees'] and r['category'] == k['category']:
-                r.update({f: k[f] for f in ('nominees', 'nominee_imdb', 'nominee_wikidata')})
+                r.update({f: k[f] for f in ('nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata')})
             filled += 1
 print('IDs borrowed from the same film in the same year:', filled)
 
@@ -181,11 +208,22 @@ for r in rows:
         r['wikidata'], r['tmdb'] = e['wikidata'], r['tmdb'] or e['tmdb']
 
 # --- Wikidata items for people who have only an IMDb name ID (the Oscars rows)
-need = {n for r in rows if r['nominee_imdb'] and not r['nominee_wikidata'] for n in r['nominee_imdb'].split('|') if n.startswith('nm')}
-pq = {k: v['wikidata'] for k, v in ids_for_imdb(need).items()} if need else {}
+need = {n for r in rows if r['nominee_imdb'] and not (r['nominee_wikidata'] and r['nominee_tmdb'])
+        for n in r['nominee_imdb'].split('|') if n.startswith('nm')}
+pq = ids_for_imdb(need, 'P4985') if need else {}
 for r in rows:
-    if r['nominee_imdb'] and not r['nominee_wikidata'] and any(n in pq for n in r['nominee_imdb'].split('|')):
-        r['nominee_wikidata'] = '|'.join(pq.get(n, '?') for n in r['nominee_imdb'].split('|'))
+    nms = r['nominee_imdb'].split('|') if r['nominee_imdb'] else []
+    if any(n in pq for n in nms):
+        r['nominee_wikidata'] = r['nominee_wikidata'] or '|'.join(pq[n]['wikidata'] if n in pq else '?' for n in nms)
+        r['nominee_tmdb'] = r['nominee_tmdb'] or '|'.join(pq[n]['tmdb'] or '?' if n in pq else '?' for n in nms)
+
+# --- original-language titles
+for r in rows:
+    r.setdefault('original_title', '')
+ot = original_titles({r['wikidata'] for r in rows if r['wikidata'] and not r['original_title']})
+for r in rows:
+    if not r['original_title']:
+        r['original_title'] = ot.get(r['wikidata'], '')
 
 order = {'Oscars': 0, 'Golden Globes': 1, 'Cannes': 2}
 rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))

@@ -29,21 +29,22 @@ Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `category` | Golden Globes: the category under one name across the years, e.g. `Best Motion Picture – Drama`. Cannes: the section (`In Competition`, `Un Certain Regard`…) or the prize. |
 | `category_label` | The category as it was named that year |
 | `result` | `won`, `nominated`, or `selected` (Cannes official selection) |
-| `film` | Film title (English title where one is known) |
+| `film` | Film title in English (Wikidata's English label, else the title as listed) |
+| `original_title` | Title in the film's original language, from Wikidata; empty where Wikidata has none |
 | `imdb`, `tmdb`, `wikidata` | Identifiers of the film |
 | `wikipedia` | English Wikipedia article of the film |
-| `nominees`, `nominee_imdb`, `nominee_wikidata` | The people credited on the row, with IMDb `nm` IDs and Wikidata items. Several people are separated by `\|`, in the same order in all three columns; `?` marks an unknown ID. See [People](#people). |
+| `nominees`, `nominee_imdb`, `nominee_tmdb`, `nominee_wikidata` | The people credited on the row, with IMDb `nm` IDs, TMDB person IDs and Wikidata items. Several people are separated by `\|`, in the same order in all four columns; `?` marks an unknown ID. See [People](#people). |
 | `detail` | The entry as listed, e.g. `Sicario – Denis Villeneuve` or `Best Actor: Wagner Moura for The Secret Agent` |
 | `source` | Where the row comes from (see below) |
 
 ```csv
-award,ceremony_year,ceremony,category,category_label,result,film,imdb,tmdb,wikidata,wikipedia,...
-Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),...
+award,ceremony_year,ceremony,category,category_label,result,film,original_title,imdb,tmdb,wikidata,wikipedia,nominees,nominee_imdb,nominee_tmdb,nominee_wikidata,detail,source
+Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,O Agente Secreto,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),Wagner Moura,nm0609944,52583,Q922503,Wagner Moura – The Secret Agent as Marcelo Alves / Armando Solimões / Fernando Solimões,English Wikipedia + Wikidata
 ```
 
 ## People
 
-The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a Cannes selection, the winner for a prize. 3,822 of the 5,237 Golden Globes rows and 4,147 of the 4,575 Cannes rows carry at least one person (about 2,000 and 2,200 distinct people).
+The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a Cannes selection, the winner for a prize. 3,822 of the 5,237 Golden Globes rows and 4,147 of the 4,575 Cannes rows carry at least one person (about 2,000 and 2,200 distinct people). Nearly all have an IMDb ID, and about 98% a TMDB person ID.
 
 - A name written as plain text, without a link, is not picked up; it remains in `detail`.
 - Best-film categories at the Golden Globes have no people, because the ceremony pages list the film alone.
@@ -55,8 +56,8 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 
 - **Golden Globes:**
   - Film categories only, nominees and winners. Television is left out.
+  - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees, as on the Wikipedia pages.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
-  - The earliest ceremonies list winners only.
   - Category names are unified where Wikipedia links them to a category article; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
   - *Selected:* the official selection — competition, out of competition, Un Certain Regard, Cannes Premiere, and special and midnight screenings.

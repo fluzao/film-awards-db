@@ -11,7 +11,7 @@ Covers:
 One row per film per category per ceremony. result is won / nominated / selected.
 Films are linked to Wikidata, IMDb and TMDB IDs through the Wikipedia article.
 The people linked on the same line (the nominee; for a Cannes selection, the director)
-are linked to Wikidata and IMDb name IDs the same way.
+are linked to Wikidata, IMDb name IDs and TMDB person IDs the same way.
 
 Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N] [--cannes YEAR]
 The cache keeps each page's wikitext; delete a page's file to fetch it again
@@ -462,27 +462,30 @@ def wikidata(qids, log, cache):
 
 
 def wikidata_people(qids, log, cache):
-    """Wikidata QID -> {'imdb': nm ID, 'label': name, 'person': bool}. Cached in CACHE_DIR/people.json."""
+    """Wikidata QID -> {'imdb': nm ID, 'tmdb': TMDB person ID, 'label': name, 'person': bool}. Cached in CACHE_DIR/people.json."""
     fn = os.path.join(cache, 'people.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
+    known = {q: e for q, e in known.items() if 'tmdb' in e}
     out = {q: known[q] for q in qids if q in known}
     qids = sorted(q for q in qids if q and q not in known)
     log(f'people: {len(out)} cached, {len(qids)} to look up')
     for i in range(0, len(qids), 250):
         batch = qids[i:i + 250]
-        query = ('SELECT ?item ?imdb ?label ?isHuman WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
-                 'OPTIONAL { ?item wdt:P345 ?imdb } '
+        query = ('SELECT ?item ?imdb ?tmdb ?label ?isHuman WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
+                 'OPTIONAL { ?item wdt:P345 ?imdb } OPTIONAL { ?item wdt:P4985 ?tmdb } '
                  'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } '
                  'BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?isHuman) }')
         r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
                 accept='application/sparql-results+json', gap=1.5)
         for q in batch:
-            out[q] = {'imdb': '', 'label': '', 'person': False}
+            out[q] = {'imdb': '', 'tmdb': '', 'label': '', 'person': False}
         for b in r['results']['bindings']:
             e = out[b['item']['value'].rsplit('/', 1)[1]]
             v = b.get('imdb', {}).get('value', '')
             if v.startswith('nm') and not e['imdb']:
                 e['imdb'] = v
+            if b.get('tmdb') and not e['tmdb']:
+                e['tmdb'] = b['tmdb']['value']
             if b.get('label') and not e['label']:
                 e['label'] = b['label']['value']
             if b.get('isHuman', {}).get('value') == 'true':
@@ -527,20 +530,22 @@ def main():
         if r['link'] and q and not e.get('film'):
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
             continue
-        names, nms, pqs = [], [], []
+        names, nms, tms, pqs = [], [], [], []
         for p in r['people']:
             pq = pres.get(p, (None, None))[1]
             pe = pwd.get(pq) if pq else None
             if pe and pe['person'] and pq not in pqs:
                 names.append(pe['label'] or p)
                 nms.append(pe['imdb'] or '?')
+                tms.append(pe['tmdb'] or '?')
                 pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
                       'film': e.get('label') or r['title'], 'film_as_listed': r['title'],
                       'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
-                      'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_wikidata': '|'.join(pqs)})
+                      'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
+                      'nominee_wikidata': '|'.join(pqs)})
     seen, dedup = set(), []
     for r in final:
         key = (r['award'], r['ceremony'], r['category'], r['wikidata'] or r['film_as_listed'], r['result'], r['detail'])
