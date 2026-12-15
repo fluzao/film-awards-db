@@ -119,7 +119,7 @@ def original_titles(qids):
     return out
 
 
-COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'imdb', 'tmdb', 'wikidata',
+COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'work_type', 'imdb', 'tmdb', 'wikidata',
         'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source', 'note']
 rows = []
 
@@ -158,7 +158,7 @@ for r in wiki:
         continue  # the Wikipedia Oscars rows serve only to check the reader against the official data
     rows.append({'award': r['award'], 'ceremony_year': int(r['ceremony_year']), 'ceremony': r['ceremony'],
                  'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
-                 'film': r['film'], 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
+                 'film': r['film'], 'work_type': r.get('work_type') or 'film', 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
                  'wikipedia': r['wikipedia'], 'nominees': r.get('nominees', ''), 'nominee_imdb': r.get('nominee_imdb', ''),
                  'nominee_tmdb': r.get('nominee_tmdb', ''), 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
                  'source': 'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else '')})
@@ -246,6 +246,7 @@ for r in rows:
 # --- original-language titles
 for r in rows:
     r.setdefault('original_title', '')
+    r['work_type'] = r.get('work_type') or 'film'
 ot = original_titles({r['wikidata'] for r in rows if r['wikidata'] and not r['original_title']})
 for r in rows:
     if not r['original_title']:

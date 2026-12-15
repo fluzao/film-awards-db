@@ -14,11 +14,11 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,368 | 2,605 | 820 | 99.8% | 3,927 |
-| BAFTA | 1st–79th (1949–2026) | 6,409 | 2,776 | 876 | 93.2% | 5,349 |
+| BAFTA | 1st–79th (1949–2026) | 6,427 | 2,788 | 883 | 93.2% | 5,359 |
 | Cannes | 1946–2026 | 4,560 | 3,788 | 758 | 97.4% | 4,181 |
 | Venice | 1932–2026 | 4,219 | 3,528 | 741 | 88.5% | 3,552 |
 | Berlin | 1st–76th (1951–2026) | 3,295 | 2,641 | 616 | 95.6% | 2,694 |
-| **Total** | | **23,851** | | | | |
+| **Total** | | **23,869** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -42,6 +42,7 @@ Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `result` | `won`, `nominated`, or `selected` (a festival's official selection) |
 | `film` | Film title in English (Wikidata's English label, else the title as listed) |
 | `original_title` | Title in the film's original language, from Wikidata; empty where Wikidata has none |
+| `work_type` | `film`, or `tv` for a television programme that BAFTA honoured in one of its film-award categories (short animation, short film, documentary in the 1980s and 1990s). Filter on `film` for films only |
 | `imdb`, `tmdb`, `wikidata` | Identifiers of the film |
 | `wikipedia` | English Wikipedia article of the film |
 | `nominees`, `nominee_imdb`, `nominee_tmdb`, `nominee_wikidata` | The people credited on the row, with IMDb `nm` IDs, TMDB person IDs and Wikidata items. Several people are separated by `\|`, in the same order in all four columns; `?` marks an unknown ID. See [People](#people). |
@@ -50,8 +51,8 @@ Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `note` | A footnote where the data needs one: a known gap, or a place where sources disagree and how it was settled. Empty for most rows. The notes live in [`data/notes.csv`](data/notes.csv) |
 
 ```csv
-award,ceremony_year,ceremony,category,category_label,result,film,original_title,imdb,tmdb,wikidata,wikipedia,nominees,nominee_imdb,nominee_tmdb,nominee_wikidata,detail,source,note
-Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,O Agente Secreto,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),Wagner Moura,nm0609944,52583,Q922503,Wagner Moura – The Secret Agent as Marcelo Alves / Armando Solimões / Fernando Solimões,English Wikipedia + Wikidata,
+award,ceremony_year,ceremony,category,category_label,result,film,original_title,work_type,imdb,tmdb,wikidata,wikipedia,nominees,nominee_imdb,nominee_tmdb,nominee_wikidata,detail,source,note
+Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,O Agente Secreto,film,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),Wagner Moura,nm0609944,52583,Q922503,Wagner Moura – The Secret Agent as Marcelo Alves / Armando Solimões / Fernando Solimões,English Wikipedia + Wikidata,
 ```
 
 ## People
@@ -80,6 +81,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - **BAFTA:**
   - The British Academy Film Awards, every category, nominees and winners, plus special awards where the page names a film.
   - The first two ceremonies were both held in 1949.
+  - Some short animation, short film and documentary winners and nominees of the 1980s and 1990s were television programmes (for example *Henry's Cat*, *SuperTed*, *This Week*). They are kept, with `work_type` = `tv`.
 - **Venice:**
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
   - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future. In the 1930s the top prize was the Mussolini Cup.
@@ -101,7 +103,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | 20 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
-Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 270, mostly newsreels and TV productions).
+Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 120: TV series shown at the festivals, which are left out by choice, and links that land on a novel, a person or an event; these are being checked one by one). BAFTA's television programmes are the exception (see `work_type`).
 
 A film without an English Wikipedia article is looked up on Wikidata directly, by its English or original title in any language, and accepted only when the year fits and the director or another person credited on the entry agrees; the same ceremony's page on French, Italian and German Wikipedia is tried last. These rows say `(film matched by title)` in `source` (about 1,000 rows). When a prize line names a film without linking it, the row takes the IDs of the same film's other row that year. Rows still without an ID are mostly short films and films that Wikidata does not have.
 

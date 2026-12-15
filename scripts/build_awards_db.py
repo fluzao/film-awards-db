@@ -582,20 +582,22 @@ def resolve(links, log, cache):
 def wikidata(qids, log, cache):
     fn = os.path.join(cache, 'wikidata.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
-    out = {q: known[q] for q in qids if q in known}
-    qids = sorted(q for q in qids if q and q not in known)
+    fresh = lambda q: q in known and (known[q].get('film') or 'tv' in known[q])  # items cached before the tv flag existed are looked up again unless they are films
+    out = {q: known[q] for q in qids if fresh(q)}
+    qids = sorted(q for q in qids if q and not fresh(q))
     log(f'wikidata: {len(out)} cached, {len(qids)} to look up')
     for i in range(0, len(qids), 250):
         batch = qids[i:i + 250]
-        query = ('SELECT ?item ?imdb ?tmdb ?label ?isFilm WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
+        query = ('SELECT ?item ?imdb ?tmdb ?label ?isFilm ?isTV WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
                  'OPTIONAL { ?item wdt:P345 ?imdb } OPTIONAL { ?item wdt:P4947 ?tmdb } '
                  'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } '
-                 'BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:Q11424 } AS ?isFilm) }')
+                 'BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:Q11424 } AS ?isFilm) '
+                 'BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:Q15416 } AS ?isTV) }')
         r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
                 accept='application/sparql-results+json', gap=1.5)
         for b in r['results']['bindings']:
             q = b['item']['value'].rsplit('/', 1)[1]
-            e = out.setdefault(q, {'imdb': '', 'tmdb': '', 'label': '', 'film': False})
+            e = out.setdefault(q, {'imdb': '', 'tmdb': '', 'label': '', 'film': False, 'tv': False})
             v = b.get('imdb', {}).get('value', '')
             if v.startswith('tt') and not e['imdb']:
                 e['imdb'] = v
@@ -605,6 +607,8 @@ def wikidata(qids, log, cache):
                 e['label'] = b['label']['value']
             if b.get('isFilm', {}).get('value') == 'true':
                 e['film'] = True
+            if b.get('isTV', {}).get('value') == 'true':
+                e['tv'] = True
         log(f'wikidata {i + len(batch)}/{len(qids)}')
     known.update(out)
     json.dump(known, open(fn, 'w'))
@@ -912,7 +916,8 @@ def main():
             if kn:
                 art, q = kn
         e = wd.get(q, {}) if q else {}
-        if r['link'] and q and not e.get('film'):
+        tv_kept = r['award'] == 'BAFTA' and bool(q) and not e.get('film') and e.get('tv')  # BAFTA honoured TV programmes in its film-section categories: kept and marked
+        if r['link'] and q and not e.get('film') and not tv_kept:
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
             dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
                                  'title': r['title'], 'link': r['link'], 'wikidata': q, 'wikidata_label': e.get('label', ''), 'detail': r['detail']})
@@ -930,7 +935,7 @@ def main():
                       'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
                       'film': (r['title'] if by_title else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'title' if by_title else ('link' if q else ''),
-                      'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
+                      'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
                       'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
                       'nominee_wikidata': '|'.join(pqs)})
