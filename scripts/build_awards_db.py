@@ -27,7 +27,7 @@ Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N
 The cache keeps each page's wikitext; delete a page's file to fetch it again
 (e.g. after a ceremony, to pick up the winners).
 """
-import csv, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import collections, csv, difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 UA = {'User-Agent': 'film-awards-db/0.1 (https://github.com/fluzao/film-awards-db)'}
 _last = [0.0]
@@ -330,7 +330,7 @@ def parse_ag(body, path, award='Oscars'):
                 if re.search(r'\{\{\s*Award category', cell, re.I):
                     cat = category_of(cell)
                 content = cell.split('|', 1)[1].strip() if ('|' in cell and '[[' not in cell.split('|', 1)[0]) else cell.strip()
-                if content.startswith("'''") and FILM_LINK.search(content):
+                if content.startswith("'''") and (FILM_LINK.search(content) or FILM_LINK.search(italic_person_to_film(content))):
                     entries.append((cat, 1, content))  # winner written in the cell itself, above the nominee bullets
             continue
         if re.match(r'\{\{\s*Award category', s, re.I):
@@ -340,7 +340,7 @@ def parse_ag(body, path, award='Oscars'):
         if m:
             entries.append((cat, len(m.group(1)), m.group(2)))
             continue
-        if s.startswith("'''") and (FILM_LINK.search(s) or re.match(r"'''\s*''", s)):
+        if s.startswith("'''") and (FILM_LINK.search(s) or FILM_LINK.search(italic_person_to_film(s)) or re.match(r"'''\s*''", s)):
             entries.append((cat, 1, s))  # winner written as a bold line above the nominee bullets (linked, or a bold italic title)
             continue
         if re.fullmatch(r"'''[^']{2,120}'''", s) and not s.startswith("''''"):
@@ -715,51 +715,80 @@ def wikidata_people(qids, log, cache):
     return out
 
 
+# Wikidata property for the people a craft category credits (Golden Globes and BAFTA); festivals use the director
+CRAFT_PROPS = [(r'\bedit', 'P1040'), (r'production design|art direction', 'P2554'), (r'make-?up|hair', 'P4805'),
+               (r'cinematograph', 'P344'), (r'\bscore\b|\bmusic\b|soundtrack', 'P86'), (r'costume', 'P2515'),
+               (r'screenplay|writ', 'P58'), (r'\bdirect', 'P57')]
+
+
+def craft_prop(r):
+    if r['award'] in ('Cannes', 'Venice', 'Berlin'):
+        return 'P57'
+    if r['award'] in ('BAFTA', 'Golden Globes') and not re.search(r'song|television|series|musical or comedy|film\b.*music', r['category'], re.I):
+        for pat, prop in CRAFT_PROPS:
+            if re.search(pat, r['category'], re.I):
+                return prop
+    return None
+
+
 def add_unlinked_directors(final, log, cache):
-    """Festival rows that name the director in plain text (no link): take the director from the film's Wikidata item
-    when one of that person's names, in any language, is written on the line. A prize row needs the name after "by",
-    so an acting prize ("Best Actress: X for Film by Director") never gets the director. Cached in CACHE_DIR/directors.json."""
-    todo = [r for r in final if r['award'] in ('Cannes', 'Venice', 'Berlin') and r['wikidata'] and not r['nominees']]
+    """Rows that name their people in plain text (no link) and have none: take the people from the film's Wikidata item
+    when one of that person's names, in any language, is written on the line. Festivals: the director (P57). Golden
+    Globes and BAFTA craft categories: the matching role (editor, production designer, make-up artist, cinematographer,
+    composer, costume designer, writer, director). A festival prize row needs the name after "by", so an acting prize
+    ("Best Actress: X for Film by Director") never gets the director. Cached in CACHE_DIR/directors.json."""
+    todo = [(r, craft_prop(r)) for r in final if r['wikidata'] and not r['nominees']]
+    todo = [(r, prop) for r, prop in todo if prop]
     fn = os.path.join(cache, 'directors.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
-    qids = sorted({r['wikidata'] for r in todo} - set(known))
-    for i in range(0, len(qids), 100):
-        batch = qids[i:i + 100]
-        q = ('SELECT ?film ?d ?n WHERE { VALUES ?film {' + ' '.join('wd:' + x for x in batch) + '} '
-             '?film wdt:P57 ?d . ?d wdt:P31 wd:Q5 . ?d rdfs:label|skos:altLabel ?n }')
-        for x in batch:
-            known[x] = {}
-        for b in sparql(q):
-            known[b['film']['value'].rsplit('/', 1)[1]].setdefault(b['d']['value'].rsplit('/', 1)[1], []).append(b['n']['value'])
-        log(f'directors {i + len(batch)}/{len(qids)}')
+    ck = lambda q, prop: q if prop == 'P57' else f'{q}|{prop}'  # director entries keep their old keys
+    for prop in sorted({p for _, p in todo}):
+        qids = sorted({r['wikidata'] for r, p in todo if p == prop and ck(r['wikidata'], p) not in known})
+        for i in range(0, len(qids), 100):
+            batch = qids[i:i + 100]
+            q = ('SELECT ?film ?d ?n WHERE { VALUES ?film {' + ' '.join('wd:' + x for x in batch) + '} '
+                 '?film wdt:' + prop + ' ?d . ?d wdt:P31 wd:Q5 . ?d rdfs:label|skos:altLabel ?n }')
+            for x in batch:
+                known[ck(x, prop)] = {}
+            for b in sparql(q):
+                known[ck(b['film']['value'].rsplit('/', 1)[1], prop)].setdefault(b['d']['value'].rsplit('/', 1)[1], []).append(b['n']['value'])
+            log(f'credits {prop} {i + len(batch)}/{len(qids)}')
     json.dump(known, open(fn, 'w'))
     hits, seen_as = {}, {}
-    for r in todo:
-        text = r['detail'] if r['result'] != 'won' else (r['detail'].rsplit(' by ', 1)[1] if ' by ' in r['detail'] else '')
+    for r, prop in todo:
+        festival_prize = r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'won'
+        text = r['detail'] if not festival_prize else (r['detail'].rsplit(' by ', 1)[1] if ' by ' in r['detail'] else '')
         t = norm_title(text)
-        for d, names in known.get(r['wikidata'], {}).items():
-            full = [n for n in names if len(n.split()) >= 2] or names  # a bare surname alias ("Zucker") is not enough; a one-name director is
+        cands = known.get(ck(r['wikidata'], prop), {})
+        for d, names in cands.items():
+            full = [n for n in names if len(n.split()) >= 2] or names  # a bare surname alias ("Zucker") is not enough; a one-name person is
             m = [n for n in full if len(norm_title(n)) >= 6 and norm_title(n) in t]
             if m:
                 hits.setdefault(id(r), []).append(d)
-                seen_as[d] = max(m, key=len)
-        if id(r) in hits:  # "Paolo and Vittorio Taviani": a co-director whose given name and surname are both on the line
-            for d, names in known.get(r['wikidata'], {}).items():
+                seen_as[(id(r), d)] = max(m, key=len)
+        if id(r) in hits:  # "Paolo and Vittorio Taviani": a co-credit whose given name and surname are both on the line
+            for d, names in cands.items():
                 if d not in hits[id(r)] and any(len(n.split()) >= 2 and len(norm_title(n.split()[0])) >= 3 and norm_title(n.split()[0]) in t
                                                 and norm_title(n.split()[-1]) in t for n in names):
                     hits[id(r)].append(d)
-                    seen_as.setdefault(d, d)
+                    seen_as.setdefault((id(r), d), d)
     pwd = wikidata_people({d for ds in hits.values() for d in ds}, log, cache)
-    n = 0
-    for r in todo:
+    n = collections.Counter()
+    for r, prop in todo:
         ds = [d for d in hits.get(id(r), []) if pwd.get(d, {}).get('person')]
+        # the name as written must share a word with the person's own name: an alias such as a band name ("Son Lux"
+        # for Ryan Lott) or a pen name credits someone else, or more than the person
+        words = lambda x: {norm_title(w) for w in re.split(r'[\s.\-]+', x or '') if len(norm_title(w)) >= 3}
+        same = lambda w, lab: (norm_title(w) == norm_title(lab) or bool(words(w) & words(lab))
+                               or difflib.SequenceMatcher(None, norm_title(w.split()[-1]), norm_title(lab.split()[-1])).ratio() >= 0.75)  # Belikov / Bielikov
+        ds = [d for d in ds if not pwd[d]['label'] or seen_as.get((id(r), d)) == d or same(seen_as.get((id(r), d)), pwd[d]['label'])]
         if ds:
-            r['nominees'] = '|'.join(pwd[d]['label'] or seen_as.get(d) or d for d in ds)  # no English label: the name as written
+            r['nominees'] = '|'.join(pwd[d]['label'] or seen_as.get((id(r), d)) or d for d in ds)  # no English label: the name as written
             r['nominee_imdb'] = '|'.join(pwd[d]['imdb'] or '?' for d in ds)
             r['nominee_tmdb'] = '|'.join(pwd[d]['tmdb'] or '?' for d in ds)
             r['nominee_wikidata'] = '|'.join(ds)
-            n += 1
-    log(f'directors named without a link: {n} of {len(todo)} festival rows given their director from Wikidata')
+            n[r['award']] += 1
+    log(f'people named without a link, taken from Wikidata: {dict(n)} of {len(todo)} rows without people')
 
 
 LANGS = ('en fr it de es pt nl sv da nb fi pl cs hu ro tr ru el he ar fa ja zh ko hi sr hr bg uk ca').split()

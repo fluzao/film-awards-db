@@ -109,8 +109,12 @@ for r in rows:
         if r['wikipedia']:
             articles[k].add(r['wikipedia'])
         sample.setdefault(k, r)
+# checked: two films of one name in one year (15 Dec 2026)
+TWO_FILMS = {('The Party', 2017)}  # Sally Potter's feature (Berlin) and Andrea Harkin's Irish short (BAFTA)
 for (t, y), ids in titles.items():
     # two different Wikipedia articles under one title are two films (Dreams 2025, Limbo): not a conflict
+    if (sample[(t, y)]['film'], y) in TWO_FILMS:
+        continue
     if len(ids) > 1 and len(t) > 2 and len(articles[(t, y)]) < 2:
         r = sample[(t, y)]
         add('same title, different IDs', r['award'], y, r['category'], f'"{r["film"]}" in {y} has {sorted(ids)} (two films of one name, or a wrong match)')

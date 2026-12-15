@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,932 |
-| BAFTA | 1st–79th (1949–2026) | 6,498 | 2,845 | 906 | 92.7% | 5,393 |
+| Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,944 |
+| BAFTA | 1st–79th (1949–2026) | 6,499 | 2,845 | 906 | 92.7% | 5,453 |
 | Cannes | 1946–2026 | 4,594 | 3,822 | 760 | 97.4% | 4,482 |
 | Venice | 1932–2026 | 4,089 | 3,384 | 769 | 92.5% | 3,829 |
 | Berlin | 1st–76th (1951–2026) | 3,289 | 2,635 | 617 | 95.8% | 3,065 |
-| **Total** | | **23,847** | | | | |
+| **Total** | | **23,848** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -59,7 +59,7 @@ Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – D
 
 The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a festival selection, the winner for a prize. Nearly all have an IMDb ID, and about 98% a TMDB person ID.
 
-- A name written as plain text, without a link, is not picked up; it remains in `detail`. One exception: in the festival selections and the festival prizes for a film, a director named without a link is taken from the film's Wikidata item when that person's full name is written on the line (for prizes, after "by").
+- A name written as plain text, without a link, is not picked up; it remains in `detail`. One exception: when a row has no people, a name written on the line is taken from the film's Wikidata item if that item credits the person in the matching role: the director for festival selections and festival prizes for a film (for prizes, the name must follow "by"); the editor, production designer, cinematographer, composer, costume designer, make-up artist, writer or director for the Golden Globes' and BAFTA's craft categories. The full name must be written, and a band name or a pen name does not count.
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
