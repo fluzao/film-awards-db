@@ -6,6 +6,7 @@
 Columns: award, year, section, prize, result, title, other_title, people, official_ref.
 Golden Globes: film nominations only (television is left out). Cannes: selection and awards.
 Berlin: the programme archive (films and sections; prizes are not on those pages).
+Venice: the Biennale's archive (ASAC): every section of each edition with its films, and the prizes.
 """
 import csv, glob, html, json, os, re, sys
 
@@ -92,10 +93,29 @@ def berlin(cache):
                    'people': re.sub(r'^by ', '', staff), 'official_ref': it.get('targetPath', '')}
 
 
+def venice(cache):
+    for fn in sorted(glob.glob(os.path.join(cache, 'official', 'venice', '*.json'))):
+        for h in json.load(open(fn, encoding='utf-8')):
+            s = h['_source']
+            year = int(s['anno'])
+            for z in s.get('sezione') or []:
+                for o in z.get('elenco_opere') or []:
+                    if o.get('tipologia', 'cinema') != 'cinema':
+                        continue
+                    yield {'award': 'Venice', 'year': year, 'section': strip(z['titolo']), 'prize': '', 'result': 'selected',
+                           'title': strip(o['titolo']), 'other_title': '', 'people': '',
+                           'official_ref': f"https://asac.labiennale.org/attivita/cinema/{o['id']}"}
+            for p in s.get('premi') or []:
+                yield {'award': 'Venice', 'year': year, 'section': '', 'prize': strip(p['titolo']), 'result': 'won',
+                       'title': strip(p.get('opera')), 'other_title': '',
+                       'people': '|'.join(x for x in [strip(p.get('persona'))] + [strip(r['nome_cognome']) for r in p.get('regia_opera') or []] if x),
+                       'official_ref': f"https://asac.labiennale.org/attivita/cinema/{p['id_opera']}" if p.get('id_opera') else ''}
+
+
 def main():
     cache, out = sys.argv[1], sys.argv[2]
     cols = ['award', 'year', 'section', 'prize', 'result', 'title', 'other_title', 'people', 'official_ref']
-    rows = [r for f in (globes, cannes, berlin) for r in f(cache)]
+    rows = [r for f in (globes, cannes, berlin, venice) for r in f(cache)]
     w = csv.DictWriter(open(out, 'w', newline='', encoding='utf-8'), cols)
     w.writeheader()
     w.writerows(rows)

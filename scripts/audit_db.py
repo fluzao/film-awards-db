@@ -182,6 +182,11 @@ for r in rows:
     if r['award'] in awards and r['film'] not in REAL_TITLES and re.search(r"[\[\]{}|<>]|''|&amp;|&quot;", r['film']):
         add('markup in title', r['award'], r['ceremony_year'], r['category'], r['film'])
 
+# 9. a role read as the film ("as Mrs. Mingott"): the page misplaced the italics around the film
+for r in rows:
+    if r['award'] in awards and re.match(r'as [A-Z]', r['film']):
+        add('role as title', r['award'], r['ceremony_year'], r['category'], f'film "{r["film"]}" ({r["detail"][:80]})')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()

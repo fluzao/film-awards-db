@@ -108,11 +108,13 @@ COMMENT = re.compile(r'<!--.*?-->', re.S)
 HEAD = re.compile(r'^(={2,6})\s*(.*?)\s*\1\s*$', re.M)
 LINK = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]*))?\]\]')
 FILM_LINK = re.compile(r"(?<!')(?:''|''''')\s*\[\[([^\]|]+)(?:\|([^\]]*))?\]\]")
-FILM_TEXT = re.compile(r"(?<!')(?:''|''''')([^'\[\]{}\n|]{2,}?)''")
+FILM_TEXT = re.compile(r"(?<!')(?:''|''''')([^'\[\]{}\n|](?:[^'\[\]{}\n|]|'(?!'))+?)''")  # a single apostrophe may be part of the title (Daumier's Law)
 
 
 def clean(t):
-    return COMMENT.sub('', REF.sub('', t))
+    t = COMMENT.sub('', REF.sub('', t))
+    # ''{{lang|de|[[Der große König]]}}'' and ''{{lang|it|Alfa Tau!}}'' (Venice 1942): keep the title, drop the language wrapper
+    return re.sub(r"(''\s*)\{\{\s*lang(?:-[a-z]+)?\s*\|[^|{}]*\|(\[\[[^\]]+\]\]|[^|{}\[\]]+)\}\}", r'\1\2', t, flags=re.I)
 
 
 def templates_to_text(t):
@@ -200,7 +202,10 @@ LINK_FIXES = {
     ('Venice', 2009, 'Faces of Seoul'): ('', 'Faces of Seoul'),  # Gina Kim
     ('Venice', 2009, 'Haibin Du'): ('', '1428'),
     ('Berlin', 2012, 'Dollhouse'): ('', 'Dollhouse'),  # Kirsten Sheridan
+    ('Venice', 1942, 'Noi vivi, Addio Kira!'): ('Q3344956', 'We the Living'),  # the link goes to the novel's section on the film
 }
+# a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
+SERIES_MARK = re.compile(r'\((?:[^()]*\bseries|\d+ episodes|episodes? [\d–\-, and]+)\)', re.I)
 # Films that Wikidata files under another class (unfinished film project, television series, film duology): shown as films, kept
 FILM_ANYWAY = {'Q473579', 'Q2257521', 'Q3035888', 'Q828806', 'Q7024871', 'Q29401253', 'Q7714459', 'Q137393022'}
 SCORE_PAGE = re.compile(r'\((?:\d{4} )?(?:soundtrack|album|score|film score|musical score|original soundtrack)\)$', re.I)
@@ -280,6 +285,8 @@ ITALIC_PERSON_IN_FILM = re.compile(r"''\s*(\[\[[^\]]+\]\]|[^'\[\]{}]+?)\s+in\s+(
 def italic_person_to_film(line):
     """Early BAFTA pages italicise the whole entry, person and film: ''[[Dirk Bogarde]] in [[The Servant]]''.
     Only the film should be italic, so the person is not read as the film."""
+    if re.match(r"^\s*(?:'''(?!')\s*)?\[\[[^\]]+\]\]''\s*[–-]\s*\[\[", line):  # starts with the person, not an italic title
+        line = re.sub(r"(\]\])''\s*([–-])\s*(\[\[[^\]]+\]\])''", r"\1 \2 ''\3''", line, count=1)  # [[Person]]'' – [[Film]]'' (italics misplaced on some 1968-1994 pages)
     return ITALIC_PERSON_IN_FILM.sub(lambda m: f"{m.group(1)} in ''{m.group(2)}''", line, count=1)
 
 
@@ -332,8 +339,8 @@ def parse_ag(body, path, award='Oscars'):
         if m:
             entries.append((cat, len(m.group(1)), m.group(2)))
             continue
-        if s.startswith("'''") and FILM_LINK.search(s):
-            entries.append((cat, 1, s))  # winner written as a bold line above the nominee bullets
+        if s.startswith("'''") and (FILM_LINK.search(s) or re.match(r"'''\s*''", s)):
+            entries.append((cat, 1, s))  # winner written as a bold line above the nominee bullets (linked, or a bold italic title)
             continue
         if re.fullmatch(r"'''[^']{2,120}'''", s) and not s.startswith("''''"):
             cat = category_of(s)
@@ -351,6 +358,7 @@ def parse_ag(body, path, award='Oscars'):
             line = italic_person_to_film(line)
         if film_first and not first_link_is_film(line):
             continue
+        line = re.sub(r"^(\s*'*\s*)\{\{lang\|[^|{}]+\|([^{}|]+)\}\}", r"\1''\2''", line)  # a title written as {{lang|es|Adiós}} without italics
         target, title = film_in(line)
         if not title:
             continue
@@ -481,6 +489,8 @@ def parse_cannes_awards(body, path, grouped=False):
     rows = []
     prize = None
     for ln in clean(body).split('\n'):
+        if re.match(r'^\[\[[^\]|]+(?:\|[^\]]*)?\]\]\s*:', ln) and not re.match(r'^\[\[(?:File|Image|Category):', ln, re.I):
+            ln = '* ' + ln  # a prize line that lost its bullet (Venice 1989: [[Volpi Cup for Best Actress]]: ...)
         m = re.match(r'^\s*(\*+)\s*(.*)$', ln)
         if not m:
             continue
@@ -914,17 +924,32 @@ def main():
             rows.append(r)
         if k % 20 == 0:
             log(f'{k} pages, {len(rows)} rows ({page})')
+    # Venice editions the English pages cover thinly (1932: prizes only; 1946: French and Italian films only; 1970: one film
+    # missing). data/venice-additions.csv holds the films and prizes confirmed by at least two independent sources
+    # (other-language Wikipedias, the Biennale's own archive at asac.labiennale.org, the prizes); the sources are in its last column.
+    va = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'venice-additions.csv')
+    pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == 'Venice'}
+    if os.path.exists(va):
+        for m in csv.DictReader(open(va, encoding='utf-8')):
+            if m['ceremony_year'] not in pages:
+                continue
+            LINK_FIXES[('Venice', int(m['ceremony_year']), m['film'])] = (m['wikidata'], m['film'])
+            rows.append({'award': 'Venice', 'ceremony': pages[m['ceremony_year']], 'ceremony_year': int(m['ceremony_year']),
+                         'category': m['category'], 'category_label': m['category'], 'result': m['result'], 'link': '',
+                         'title': m['film'], 'section': 'Added from other sources',
+                         'detail': f"{m['film']} ({m['directors'].replace('|', ', ')}); sources: {m['sources']}",
+                         'people': [], 'people_q': [q for q in m['director_wikidata'].split('|') if q], 'manual': True})
     log(f'parsed: {len(rows)} rows; missing pages: {missing}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = wikidata({v[1] for v in res.values()}, log, cache)
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
-    pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people, log, cache)
+    pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}, log, cache)
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
         lq = res.get(r['link'], (None, None))[1] if r['link'] else None
-        if r['award'] == 'Oscars' or (lq and wd.get(lq, {}).get('film')):
+        if r['award'] == 'Oscars' or r.get('manual') or (lq and wd.get(lq, {}).get('film')):
             continue  # a link to a film needs no lookup; one to a play, novel or album does
         it = items.setdefault(key(r), {'year': r['ceremony_year'], 'titles': [], 'people': set(), 'detail': '',
                                        'award': r['award'], 'page': r['ceremony']})
@@ -960,6 +985,12 @@ def main():
                 linked_person = (pe['label'] or r['title'], pe['imdb'] or '?', pe['tmdb'] or '?', q)
             art, q, by_title = None, fix[0] or None, False
         e = wd.get(q, {}) if q else {}
+        if r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']):
+            # a series shown at a festival (festival series are left out by choice), even when Wikidata calls it a film or has no item
+            dropped[r['title']] = dropped.get(r['title'], 0) + 1
+            dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
+                                 'title': r['title'], 'link': r['link'], 'wikidata': q or '', 'wikidata_label': 'series (listing)', 'detail': r['detail']})
+            continue
         tv_kept = r['award'] == 'BAFTA' and bool(q) and not e.get('film') and e.get('tv')  # BAFTA honoured TV programmes in its film-section categories: kept and marked
         if r['link'] and q and not e.get('film') and not tv_kept:
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
@@ -975,6 +1006,10 @@ def main():
                 nms.append(pe['imdb'] or '?')
                 tms.append(pe['tmdb'] or '?')
                 pqs.append(pq)
+        for pq in r.get('people_q', []):
+            pe = pwd.get(pq)
+            if pe and pe['person'] and pq not in pqs:
+                names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         if linked_person and linked_person[3] not in pqs:
             names.append(linked_person[0]); nms.append(linked_person[1]); tms.append(linked_person[2]); pqs.append(linked_person[3])
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],

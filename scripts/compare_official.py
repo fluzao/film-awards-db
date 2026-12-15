@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 """Compare the database with the awards' own lists (from parse_official.py), year by year.
 
-  python3 -I compare_official.py DB_CSV OFFICIAL_CSV [--years-out FILE.csv]
+  python3 -I compare_official.py DB_CSV OFFICIAL_CSV [--years-out FILE.csv] [--titles TITLES.json]
+
+--titles: a JSON of Wikidata item -> its titles in other languages (the Biennale lists films under their
+original or Italian title), added to our titles. Titles also match when one contains the other (6+ letters).
 
 An official film counts as found when, in the same award and year, one of our titles (English,
 original or as listed) matches it ignoring case, accents, punctuation, a leading article and a
 year in brackets, or, failing that, when its director is credited on exactly one of our films.
 Only the sections the database covers are compared (no shorts, classics, student films).
 """
-import argparse, collections, csv, re, unicodedata
+import argparse, collections, csv, json, re, unicodedata
 
 ART = re.compile(r"^(the|a|an|le|la|les|l'|il|lo|i|gli|el|los|las|der|die|das|un|une|uno|una|o|os|as)\s+", re.I)
 SKIP = re.compile(r'short|classic|cin[ée]fondation|cinef|plage|retrospective|tribute|restored|junior|perspectives cin|'
                   r'cin[ée]mas en france|forum|generation|kplus|14plus|homage|kinderfilm|series|talents|lola|expanded|'
                   r'culinary|native|berlinale goes|special gala', re.I)
+# Venice (the Biennale archive, in Italian): parallel events and side programmes the database does not cover
+VENICE_SKIP = re.compile(r'documentar|cortometragg|\bcort[io]\b|ragazzi|sull.arte|retrospettiv|personale|omaggio|ricordo|classici|'
+                         r'college|settimana|giornate|animazion|video|underground|resistenza|rassegna|immersive|cinegiornale|'
+                         r'passo ridotto|16 ?mm|sic@sic|pre-apertura|carriera|collateral|series|restaur|scientific|educativ|'
+                         r'didattic|muto|griffith|telev|eventi|mostra del libro|cinema italiano|tendenze|controcampo|'
+                         r'premio|tribute|meticcia|leone|autori|fuoriprogramma|fuori programma|interpreti|spettacolo', re.I)
 
 
 def norm(t):
@@ -21,28 +30,42 @@ def norm(t):
     return ''.join(ch for ch in unicodedata.normalize('NFKD', t).casefold() if ch.isalnum())
 
 
+def variants(t):
+    """A title, the title without a bracketed part, the bracketed part, and each side of a ' / ' or ' - '."""
+    t = t or ''
+    out = [t, re.sub(r'\s*\([^)]*\)', '', t), *re.findall(r'\(([^)]*)\)', t)]
+    for sep in (' / ', ' - ', ': '):
+        out += [x for x in t.split(sep) if len(x) > 3] if sep in t else []
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('db'); ap.add_argument('official'); ap.add_argument('--years-out')
+    ap.add_argument('db'); ap.add_argument('official'); ap.add_argument('--years-out'); ap.add_argument('--titles')
     a = ap.parse_args()
+    more = json.load(open(a.titles, encoding='utf-8')) if a.titles else {}
     ours = collections.defaultdict(dict)  # (award, year) -> film key -> {'t': titles, 'won': bool, 'p': people}
     for r in csv.DictReader(open(a.db, encoding='utf-8')):
         k = (r['award'], int(r['ceremony_year']))
         f = ours[k].setdefault(r.get('wikidata') or norm(r['film']), {'t': set(), 'won': False, 'p': set()})
         f['t'] |= {norm(r.get(x)) for x in ('film', 'original_title', 'film_as_listed') if norm(r.get(x))}
+        f['t'] |= {norm(t) for t in more.get(r.get('wikidata'), []) if norm(t)}
         f['won'] |= r['result'] == 'won'
         f['p'] |= {norm(p) for p in (r.get('nominees') or '').split('|') if p}
     off = collections.defaultdict(dict)
     for r in csv.DictReader(open(a.official, encoding='utf-8')):
-        if SKIP.search(r['section'] + ' ' + r['prize']) or not norm(r['title']):
+        if SKIP.search(r['section'] + ' ' + r['prize']) or not norm(r['title']) or \
+                (r['award'] == 'Venice' and r['result'] != 'won' and VENICE_SKIP.search(r['section'])):
             continue
         k = (r['award'], int(r['year']))
         f = off[k].setdefault(norm(r['title']), {'t': set(), 'won': False, 'p': set(), 'name': r['title']})
-        f['t'] |= {norm(t) for t in (r['title'], r['other_title']) if norm(t)}
+        f['t'] |= {norm(t) for t in variants(r['title']) + variants(r['other_title']) if norm(t)}
         f['won'] |= r['result'] == 'won'
         if r['result'] != 'won' or r['award'] != 'Golden Globes':
             f['p'] |= {norm(p) for p in re.split(r'\||,| and | & ', r['people']) if norm(p)}
     out, tot = [], collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+    def same(a_, b_):
+        return bool(a_ & b_) or any(len(x) >= 6 and len(y) >= 6 and (x in y or y in x) for x in a_ for y in b_)
     for k in sorted(off):
         if k not in ours:
             out.append({'award': k[0], 'year': k[1], 'official_films': len(off[k]), 'found': 0, 'official_winners': 0,
@@ -50,7 +73,7 @@ def main():
             continue
         u, used, found, wf, missing = ours[k], set(), 0, 0, []
         for f in off[k].values():
-            hit = [x for x, e in u.items() if e['t'] & f['t']]
+            hit = [x for x, e in u.items() if same(e['t'], f['t'])]
             if not hit and f['p'] and k[0] != 'Golden Globes':
                 hit = [x for x, e in u.items() if e['p'] & f['p'] and x not in used]
                 hit = hit if len(hit) == 1 else []

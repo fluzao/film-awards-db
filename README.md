@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,374 | 2,606 | 821 | 99.8% | 3,931 |
-| BAFTA | 1st–79th (1949–2026) | 6,432 | 2,793 | 883 | 93.2% | 5,362 |
-| Cannes | 1946–2026 | 4,597 | 3,822 | 760 | 97.3% | 4,211 |
-| Venice | 1932–2026 | 4,230 | 3,535 | 746 | 88.4% | 3,561 |
-| Berlin | 1st–76th (1951–2026) | 3,296 | 2,643 | 616 | 95.6% | 2,695 |
-| **Total** | | **23,929** | | | | |
+| Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,932 |
+| BAFTA | 1st–79th (1949–2026) | 6,498 | 2,845 | 906 | 92.7% | 5,393 |
+| Cannes | 1946–2026 | 4,598 | 3,823 | 760 | 97.3% | 4,212 |
+| Venice | 1932–2026 | 4,307 | 3,587 | 768 | 88.6% | 3,637 |
+| Berlin | 1st–76th (1951–2026) | 3,294 | 2,640 | 617 | 95.7% | 2,693 |
+| **Total** | | **24,074** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -86,7 +86,9 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
   - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future. In the 1930s the top prize was the Mussolini Cup.
   - *Not included:* Venice Classics, the 1989 retrospective (Venezia Risguardi), Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
-  - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury.
+  - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury: a committee of journalists named a best film and commended others (`Journalists' Commendation`).
+  - 1932, the first edition, had no competition and no jury: its films are under `Official Selection`, and its prizes came from an audience referendum.
+  - English Wikipedia lists only the prizes for 1932 and only the French and Italian films for 1946. Those films, and a few prizes no Wikipedia page has (1980, 1991), come from [`data/venice-additions.csv`](data/venice-additions.csv): each line names its sources, at least two independent ones (Italian and French Wikipedia, the Biennale's own archive, TCM, Unifrance).
   - No prizes were given in 1969–1979, and no Golden Lion in 1953 or 1956. There are no rows for 1973–1975, 1977 and 1978, years with no regular edition.
 - **Berlin:**
   - *Selected:* the competition, out of competition, Berlinale Special, Encounters, Perspectives and Panorama.
@@ -101,6 +103,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
+| 65 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), TCM, Unifrance, each line naming two or more | Facts only |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped: TV series shown at the festivals (left out by choice) and the Golden Globes' television awards. BAFTA's television programmes are the exception (see `work_type`). Entries whose link lands on the winner, a novel or a song instead of the film were corrected by hand; a few with no film item in Wikidata are kept without IDs.
@@ -113,14 +116,16 @@ Two checks, both reproducible with the scripts.
 
 **Against the Academy's data.** The same Wikipedia reader was run on the Oscars ceremony pages and compared with the Academy's official data. It found 93.8% of nominated films, with 0.2% of its matches wrong, and 98% of winners. Most of the misses were 1940s shorts and documentaries.
 
-**Against the awards' own lists.** `fetch_official.py`, `parse_official.py` and `compare_official.py` download what the Golden Globes, the Festival de Cannes and the Berlinale publish themselves and compare it year by year, matching on titles (these lists carry no IDs).
+**Against the awards' own lists.** `fetch_official.py`, `parse_official.py` and `compare_official.py` download what the Golden Globes, the Festival de Cannes, the Berlinale and the Venice Biennale (its historical archive, ASAC) publish themselves and compare it year by year, matching on titles (these lists carry no IDs; for Venice the films' titles in other languages are taken from Wikidata, since the archive uses original or Italian titles).
 
 | Award | Official films found here | Official winners marked as winners here |
 |---|--:|--:|
-| Golden Globes | 94.9% | 92.5% |
-| Cannes (same sections) | 89.5% | 81.8% |
+| Golden Globes | 96.3% | 93.8% |
+| Cannes (same sections) | 90.8% | 82.1% |
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes attach a film to "New Star" awards where Wikipedia names only the person. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
+
+For Venice the archive also lists the documentary, children's and art-film festivals and the newsreels of earlier decades inside the same country sections, so a share of films found says little; it was used instead to check the prizes and the thin years, which found and fixed missing prizes in 1942, 1980, 1989 and 1991 and the film lists of 1932, 1946 and 1970.
 
 This comparison found and fixed two errors in the first release: the Golden Globes winners of 1992–1999 were missing, and in 1967 and 1980 every nominee was marked as a winner. Corrections are welcome as issues or pull requests.
 
