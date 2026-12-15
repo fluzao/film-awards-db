@@ -169,6 +169,7 @@ def sections(text):
 
 # Links that Wikipedia redirects to the wrong film (found by checking IDs against IMDb's title file).
 WRONG_REDIRECTS = {'Glory Day'}
+SCORE_PAGE = re.compile(r'\((?:\d{4} )?(?:soundtrack|album|score|film score|musical score|original soundtrack)\)$', re.I)
 
 
 def film_in(t):
@@ -176,8 +177,8 @@ def film_in(t):
     m = FILM_LINK.search(t)
     if m:
         target = m.group(1).split('#')[0].strip()
-        if target in WRONG_REDIRECTS:
-            target = None  # the link lands on a different film: look the film up by title instead
+        if target in WRONG_REDIRECTS or SCORE_PAGE.search(target):
+            target = None  # the link lands on a different film, or on the film's soundtrack or album: look the film up by title instead
         return target, plain(m.group(2) if m.group(2) is not None else m.group(1))
     m = FILM_TEXT.search(templates_to_text(t))
     if m:
@@ -236,6 +237,16 @@ EXC_AG = re.compile(r'televis|series|presenter|performer|ceremony|box office|cri
                     r'sawyer|governors|thalberg|hersholt|humanitarian|demille|cecil|carol burnett|jur(y|ies)|footnote|'
                     r'nomination process|voting|snub|ratings|production|sources|further reading|in memoriam', re.I)
 INC_AG = re.compile(r'winner|nominee|nominat|award|film|honorary|special|best |picture|actor|actress|director', re.I)
+
+
+PERSON_CATEGORY = re.compile(r'actor|actress|newcomer|promising|director|screenplay|writer|cinematograph|composer|score|editing|design|costume|make|sound|effects|animator', re.I)
+ITALIC_PERSON_IN_FILM = re.compile(r"''\s*(\[\[[^\]]+\]\]|[^'\[\]{}]+?)\s+in\s+(\[\[[^\]]+\]\]|[^'\[\]{}]+?)\s*''")
+
+
+def italic_person_to_film(line):
+    """Early BAFTA pages italicise the whole entry, person and film: ''[[Dirk Bogarde]] in [[The Servant]]''.
+    Only the film should be italic, so the person is not read as the film."""
+    return ITALIC_PERSON_IN_FILM.sub(lambda m: f"{m.group(1)} in ''{m.group(2)}''", line, count=1)
 
 
 def parse_ag(body, path, award='Oscars'):
@@ -302,6 +313,8 @@ def parse_ag(body, path, award='Oscars'):
             winners_only = False
     rows = []
     for c, d, line in entries:
+        if award == 'BAFTA' and PERSON_CATEGORY.search(c[0]):
+            line = italic_person_to_film(line)
         if film_first and not first_link_is_film(line):
             continue
         target, title = film_in(line)
@@ -690,6 +703,7 @@ def resolve_unlinked(items, log, cache):
     rest = {k: v for k, v in todo.items() if k not in found}
     titles = sorted({t for v in rest.values() for t in v['titles']})
     cand = {}
+    failed_titles = set()
     for i in range(0, len(titles), 40):
         batch = titles[i:i + 40]
         vals = ' '.join(json.dumps(t, ensure_ascii=False) + '@' + l for t in batch for l in LANGS)
@@ -700,6 +714,7 @@ def resolve_unlinked(items, log, cache):
             res = sparql(q)
         except RuntimeError:
             res = []
+            failed_titles.update(norm_title(t) for t in batch)  # not "nothing found": try again next build
         for b in res:
             f = cand.setdefault(norm_title(b['t']['value']), {}).setdefault(
                 b['film']['value'].rsplit('/', 1)[1], {'years': set(), 'dirs': set()})
@@ -720,11 +735,19 @@ def resolve_unlinked(items, log, cache):
         strong = [f for f, e in ok.items() if any(d and d in det for d in e['dirs'])]
         weak = [f for f, e in ok.items() if not e['dirs'] or not named]
         pick = strong[0] if len(strong) == 1 else (weak[0] if not strong and len(weak) == 1 and len(ok) == 1 else '')
+        if not pick and len(ok) == 1 and len(c) == 1:
+            # the only film of that title anywhere in Wikidata, released within two years before the ceremony year:
+            # a line naming an actor or a country (not a director) does not make it doubtful
+            f, e = next(iter(ok.items()))
+            if any(v['year'] - 2 <= x <= v['year'] for x in e['years']) and max(len(t.split()) for t in v['titles']) >= 3:
+                pick = f
         if pick:
             found[k] = pick
             second += 1
     log(f'unlinked: {second} matched by title, year and director; {len(todo) - len(found)} left without an ID')
     for k in todo:
+        if k not in found and any(norm_title(t) in failed_titles for t in todo[k]['titles']):
+            continue
         known[k] = found.get(k, '')
     json.dump(known, open(fn, 'w'))
     return {k: known[k] for k in items if known.get(k)}
@@ -835,7 +858,19 @@ def main():
         if not year:
             missing.append(page + ' (no year found)')
             continue
-        for r in parse_page(award, text):
+        page_rows = parse_page(award, text)
+        if award == 'Golden Globes' and 1955 <= int(year) <= 1960:
+            # In these years the Globes honoured every foreign-language film they listed (their own data marks all as
+            # winners; the Wikipedia page for 1960 lists them unmarked), so a foreign-language group with no winner is all winners.
+            groups = {}
+            for r in page_rows:
+                if re.search(r'foreign|non-english', r['category'], re.I) and not re.search(r'english-language foreign', r['category'], re.I):
+                    groups.setdefault(r['category'], []).append(r)
+            for g in groups.values():
+                if not any(r['result'] == 'won' for r in g):
+                    for r in g:
+                        r['result'] = 'won'
+        for r in page_rows:
             r.update(award=award, ceremony=page, ceremony_year=year)
             rows.append(r)
         if k % 20 == 0:
@@ -848,8 +883,9 @@ def main():
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
-        if r['award'] == 'Oscars' or (r['link'] and res.get(r['link'], (None, None))[1]):
-            continue
+        lq = res.get(r['link'], (None, None))[1] if r['link'] else None
+        if r['award'] == 'Oscars' or (lq and wd.get(lq, {}).get('film')):
+            continue  # a link to a film needs no lookup; one to a play, novel or album does
         it = items.setdefault(key(r), {'year': r['ceremony_year'], 'titles': [], 'people': set(), 'detail': '',
                                        'award': r['award'], 'page': r['ceremony']})
         it['titles'] = list(dict.fromkeys(it['titles'] + alt_titles(r['title'], r['detail'])))
@@ -858,12 +894,21 @@ def main():
     extra = resolve_unlinked(items, log, cache)
     extra.update(resolve_sisters({k: v for k, v in items.items() if k not in extra}, log, cache))
     wd.update(wikidata(set(extra.values()), log, cache))
+    # a film the same year's ceremonies link properly elsewhere (A Majority of One has a film link at the Oscars)
+    known = {}
+    for r in rows:
+        if r['link'] and res.get(r['link'], (None, None))[1] and wd.get(res[r['link']][1], {}).get('film'):
+            known.setdefault((re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year']), res[r['link']])
     final, dropped = [], {}
     for r in rows:
         art, q = res.get(r['link'], (None, None)) if r['link'] else (None, None)
         by_title = False
-        if not q and extra.get(key(r)) and wd.get(extra[key(r)], {}).get('film'):
+        if not (q and wd.get(q, {}).get('film')) and extra.get(key(r)) and wd.get(extra[key(r)], {}).get('film'):
             art, q, by_title = None, extra[key(r)], True
+        elif not (q and wd.get(q, {}).get('film')):
+            kn = known.get((re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year']))
+            if kn:
+                art, q = kn
         e = wd.get(q, {}) if q else {}
         if r['link'] and q and not e.get('film'):
             dropped[r['title']] = dropped.get(r['title'], 0) + 1

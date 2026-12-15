@@ -1,0 +1,187 @@
+"""Looks for discontinuities and oddities inside the database itself, with no outside source.
+
+A reader bug usually shows as a break in a pattern: a category that vanishes for some years and comes back,
+a year with far fewer rows than its neighbours, a year with winners only between years with nominees, a
+category with no winner, a row whose "film" is really a person. Each finding is a prompt to look at the
+source page, not a verdict.
+
+    python3 scripts/audit_db.py data/awards-db.csv --out audit.csv
+"""
+import argparse
+import collections
+import csv
+import re
+import statistics
+
+ap = argparse.ArgumentParser()
+ap.add_argument('db')
+ap.add_argument('--out', default='audit.csv')
+ap.add_argument('--awards', default='Golden Globes,BAFTA,Cannes,Venice,Berlin,Oscars')
+a = ap.parse_args()
+
+rows = list(csv.DictReader(open(a.db, encoding='utf-8')))
+FUTURE_CUTOFF = max(int(r['ceremony_year']) for r in rows if r['result'] == 'won')  # a ceremony with no winner yet is not a finding
+awards = [x for x in a.awards.split(',') if any(r['award'] == x for r in rows)]
+findings = []
+
+
+def add(kind, award, year, category, detail):
+    findings.append({'check': kind, 'award': award, 'year': year, 'category': category, 'detail': detail})
+
+
+for aw in awards:
+    R = [r for r in rows if r['award'] == aw]
+    years = sorted({int(r['ceremony_year']) for r in R})
+    yidx = {y: i for i, y in enumerate(years)}
+
+    # 1. a category that disappears and comes back
+    by_cat = collections.defaultdict(set)
+    for r in R:
+        by_cat[r['category']].add(int(r['ceremony_year']))
+    for cat, ys in by_cat.items():
+        idx = sorted(yidx[y] for y in ys)
+        for i, j in zip(idx, idx[1:]):
+            if j - i > 1 and j - i <= 12:
+                gap = [years[k] for k in range(i + 1, j)]
+                add('category gap', aw, f'{gap[0]}-{gap[-1]}' if len(gap) > 1 else gap[0], cat,
+                    f'present in {years[i]} and {years[j]}, absent in {len(gap)} ceremony(ies) between')
+
+    # 2. a year with far fewer rows than its neighbours
+    per_year = collections.Counter(int(r['ceremony_year']) for r in R)
+    for y in years:
+        i = yidx[y]
+        near = [per_year[years[k]] for k in range(max(0, i - 2), min(len(years), i + 3)) if k != i]
+        if len(near) >= 2:
+            med = statistics.median(near)
+            if med >= 8 and per_year[y] < 0.6 * med:
+                add('thin year', aw, y, '', f'{per_year[y]} rows against about {med:.0f} in the years around it')
+
+    # 3 and 4. nominees vs winners inside a category-year (awards with nominees only)
+    if aw in ('Golden Globes', 'BAFTA', 'Oscars'):
+        cy = collections.defaultdict(list)
+        for r in R:
+            cy[(r['category'], int(r['ceremony_year']))].append(r)
+        for (cat, y), rs in cy.items():
+            won = sum(1 for r in rs if r['result'] == 'won')
+            nom = sum(1 for r in rs if r['result'] == 'nominated')
+            if won == 0 and nom and y <= FUTURE_CUTOFF:
+                add('no winner', aw, y, cat, f'{nom} nominees, none marked as winner')
+            if won > 1 and len(rs) >= 3 and won >= 0.5 * len(rs):
+                add('mostly winners', aw, y, cat, f'{won} of {len(rs)} rows marked as winners')
+            i = yidx[y]
+            if nom == 0 and won >= 1 and 0 < i < len(years) - 1:
+                before = cy.get((cat, years[i - 1]), [])
+                after = cy.get((cat, years[i + 1]), [])
+                if sum(1 for r in before if r['result'] == 'nominated') >= 2 and sum(1 for r in after if r['result'] == 'nominated') >= 2:
+                    add('winner only', aw, y, cat, 'nominees listed the year before and after, only the winner here')
+
+    # 5. ID coverage of a year far below the award's norm
+    have = collections.Counter(int(r['ceremony_year']) for r in R if r['imdb'])
+    for y in years:
+        n = per_year[y]
+        if n >= 15 and have[y] / n < 0.5:
+            add('few IDs', aw, y, '', f'{have[y]} of {n} rows have an IMDb ID')
+
+def norm(t):
+    return re.sub(r'\s+', ' ', re.sub(r'[^\w ]', ' ', (t or '').casefold())).strip()
+
+
+# 9. the same film carrying different IDs (a wrong match shows up as a conflict)
+for key_col, other, label in (('wikidata', 'imdb', 'same Wikidata item, different IMDb IDs'),
+                              ('imdb', 'wikidata', 'same IMDb ID, different Wikidata items')):
+    groups = collections.defaultdict(set)
+    where = {}
+    for r in rows:
+        if r['award'] in awards and r[key_col] and r[other]:
+            groups[r[key_col]].add(r[other])
+            where.setdefault(r[key_col], r)
+    for k, v in groups.items():
+        if len(v) > 1:
+            r = where[k]
+            add('conflicting IDs', r['award'], r['ceremony_year'], r['category'], f'{label}: {k} -> {sorted(v)} ({r["film"]})')
+titles = collections.defaultdict(set)
+articles = collections.defaultdict(set)
+sample = {}
+for r in rows:
+    if r['award'] in awards and r['imdb'] and r['category'] and r['film']:
+        k = (norm(r['film']), int(r['ceremony_year']))
+        titles[k].add(r['imdb'])
+        if r['wikipedia']:
+            articles[k].add(r['wikipedia'])
+        sample.setdefault(k, r)
+for (t, y), ids in titles.items():
+    # two different Wikipedia articles under one title are two films (Dreams 2025, Limbo): not a conflict
+    if len(ids) > 1 and len(t) > 2 and len(articles[(t, y)]) < 2:
+        r = sample[(t, y)]
+        add('same title, different IDs', r['award'], y, r['category'], f'"{r["film"]}" in {y} has {sorted(ids)} (two films of one name, or a wrong match)')
+
+# 10. nominee counts that break the pattern of the years around them (awards with nominees only)
+for aw in ('Golden Globes', 'BAFTA', 'Oscars'):
+    if aw not in awards:
+        continue
+    R = [r for r in rows if r['award'] == aw]
+    years = sorted({int(r['ceremony_year']) for r in R})
+    cnt = collections.defaultdict(collections.Counter)
+    for r in R:
+        cnt[r['category']][int(r['ceremony_year'])] += 1
+    for cat, per in cnt.items():
+        ys = sorted(per)
+        if len(ys) < 12:
+            continue
+        for y in ys:
+            near = [per[z] for z in ys if z != y and abs(ys.index(z) - ys.index(y)) <= 3]
+            if len(near) >= 4:
+                med = statistics.median(near)
+                if med >= 4 and abs(per[y] - med) >= max(2, 0.4 * med):
+                    add('nominee count', aw, y, cat, f'{per[y]} entries, the years around it have about {med:.0f}')
+
+# 11. a person category in which one year has no people while the others do
+for aw in awards:
+    R = [r for r in rows if r['award'] == aw]
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in R:
+        by[r['category']][int(r['ceremony_year'])].append(r)
+    for cat, per in by.items():
+        allrows = [r for rs in per.values() for r in rs]
+        if len(allrows) < 30:
+            continue
+        share = sum(1 for r in allrows if r['nominees']) / len(allrows)
+        if share < 0.8:
+            continue
+        for y, rs in per.items():
+            if len(rs) >= 2 and sum(1 for r in rs if r['nominees']) / len(rs) < 0.5:
+                add('people missing', aw, y, cat, f'{sum(1 for r in rs if r["nominees"])} of {len(rs)} rows name people; the category usually does')
+            elif len(rs) >= 2 and rs[0]['nominees'] and all(set(p.strip() for p in r['nominee_imdb'].split('|')) <= {'?', ''} for r in rs):
+                add('people without IDs', aw, y, cat, f'{len(rs)} rows name people but none has an IMDb ID')
+
+# 6. a "film" that is really a person, or has a person as a prefix
+for r in rows:
+    if r['award'] not in awards or not r['nominees']:
+        continue
+    film = r['film']
+    ppl = [p.strip() for p in r['nominees'].split('|') if p.strip() and p.strip() != '?']
+    for p in ppl:
+        if film.casefold() == p.casefold():
+            add('film is a person', r['award'], r['ceremony_year'], r['category'], f'film "{film}" equals a credited person')
+        elif film.casefold().startswith(p.casefold() + ':') or film.casefold().startswith(p.casefold() + "'s "):
+            add('person in title', r['award'], r['ceremony_year'], r['category'], f'film "{film}" starts with credited person "{p}"')
+
+# 7. duplicates
+seen = collections.Counter((r['award'], r['ceremony'], r['category'], r['film'], r['nominees'], r['result']) for r in rows)
+for k, n in seen.items():
+    if n > 1 and k[0] in awards:
+        add('duplicate', k[0], k[1][:4], k[2], f'"{k[3]}" appears {n} times')
+
+# 8. odd characters in titles
+for r in rows:
+    if r['award'] in awards and re.search(r"[\[\]{}|<>]|''|&amp;|&quot;", r['film']):
+        add('markup in title', r['award'], r['ceremony_year'], r['category'], r['film'])
+
+with open(a.out, 'w', newline='', encoding='utf-8') as f:
+    w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
+    w.writeheader()
+    w.writerows(findings)
+c = collections.Counter((x['check'], x['award']) for x in findings)
+for (k, aw), n in sorted(c.items()):
+    print(f'{k:18} {aw:14} {n}')
+print(len(findings), 'findings written to', a.out)

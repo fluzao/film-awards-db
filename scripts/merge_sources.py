@@ -20,7 +20,7 @@ Usage:
   Add the Oscars from DLu's current file to the published data:
     python3 -I merge_sources.py --base data/awards-db.csv --oscars oscars.csv --out all-awards.csv
 """
-import argparse, csv, json, re, sys, time, urllib.parse, urllib.request
+import argparse, csv, json, os, re, sys, time, urllib.parse, urllib.request
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--out', required=True, help='CSV to write')
@@ -120,7 +120,7 @@ def original_titles(qids):
 
 
 COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'imdb', 'tmdb', 'wikidata',
-        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source']
+        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source', 'note']
 rows = []
 
 if args.base:
@@ -241,6 +241,26 @@ ot = original_titles({r['wikidata'] for r in rows if r['wikidata'] and not r['or
 for r in rows:
     if not r['original_title']:
         r['original_title'] = ot.get(r['wikidata'], '')
+
+# --- footnotes: data/notes.csv (award, years, category_contains, film, note); several matching notes are joined with " | "
+notes_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'notes.csv')
+notes = list(csv.DictReader(open(notes_file, encoding='utf-8'))) if os.path.exists(notes_file) else []
+
+
+def note_applies(n, r):
+    if n['award'] != r['award']:
+        return False
+    y0, _, y1 = n['years'].partition('-')
+    if not (int(y0) <= r['ceremony_year'] <= int(y1 or y0)):
+        return False
+    if n['category_contains'] not in ('', '*') and not any(x.lower() in r['category'].lower() for x in n['category_contains'].split('|')):
+        return False
+    return not n['film'] or n['film'].lower() == r['film'].lower()
+
+
+for r in rows:
+    r['note'] = ' | '.join(n['note'] for n in notes if note_applies(n, r))
+print('rows with a note:', sum(1 for r in rows if r['note']))
 
 order = {a: i for i, a in enumerate(('Oscars', 'Golden Globes', 'BAFTA', 'Cannes', 'Venice', 'Berlin'))}
 rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))

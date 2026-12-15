@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,333 | 2,595 | 811 | 99.8% | 3,894 |
-| BAFTA | 1st–79th (1949–2026) | 6,356 | 2,761 | 867 | 93.2% | 5,297 |
-| Cannes | 1946–2026 | 4,560 | 3,788 | 756 | 97.4% | 4,181 |
-| Venice | 1932–2026 | 4,193 | 3,508 | 733 | 88.3% | 3,529 |
-| Berlin | 1st–76th (1951–2026) | 3,286 | 2,636 | 616 | 95.5% | 2,686 |
-| **Total** | | **23,728** | | | | |
+| Golden Globes | 1st–84th (1944–2027) | 5,368 | 2,605 | 820 | 99.8% | 3,927 |
+| BAFTA | 1st–79th (1949–2026) | 6,409 | 2,776 | 876 | 93.2% | 5,349 |
+| Cannes | 1946–2026 | 4,563 | 3,789 | 758 | 97.4% | 4,184 |
+| Venice | 1932–2026 | 4,219 | 3,528 | 741 | 88.5% | 3,552 |
+| Berlin | 1st–76th (1951–2026) | 3,295 | 2,641 | 616 | 95.6% | 2,694 |
+| **Total** | | **23,854** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -47,10 +47,11 @@ Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `nominees`, `nominee_imdb`, `nominee_tmdb`, `nominee_wikidata` | The people credited on the row, with IMDb `nm` IDs, TMDB person IDs and Wikidata items. Several people are separated by `\|`, in the same order in all four columns; `?` marks an unknown ID. See [People](#people). |
 | `detail` | The entry as listed, e.g. `Sicario – Denis Villeneuve` or `Best Actor: Wagner Moura for The Secret Agent` |
 | `source` | Where the row comes from (see below); `(film matched by title)` marks films identified without a Wikipedia link |
+| `note` | A footnote where the data needs one: a known gap, or a place where sources disagree and how it was settled. Empty for most rows. The notes live in [`data/notes.csv`](data/notes.csv) |
 
 ```csv
-award,ceremony_year,ceremony,category,category_label,result,film,original_title,imdb,tmdb,wikidata,wikipedia,nominees,nominee_imdb,nominee_tmdb,nominee_wikidata,detail,source
-Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,O Agente Secreto,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),Wagner Moura,nm0609944,52583,Q922503,Wagner Moura – The Secret Agent as Marcelo Alves / Armando Solimões / Fernando Solimões,English Wikipedia + Wikidata
+award,ceremony_year,ceremony,category,category_label,result,film,original_title,imdb,tmdb,wikidata,wikipedia,nominees,nominee_imdb,nominee_tmdb,nominee_wikidata,detail,source,note
+Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – Drama,Best Male Actor in a Motion Picture – Drama,won,The Secret Agent,O Agente Secreto,tt27847051,1220564,Q132531438,The Secret Agent (2025 film),Wagner Moura,nm0609944,52583,Q922503,Wagner Moura – The Secret Agent as Marcelo Alves / Armando Solimões / Fernando Solimões,English Wikipedia + Wikidata,
 ```
 
 ## People
@@ -68,6 +69,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - **Golden Globes:**
   - Film categories only, nominees and winners. Television is left out.
   - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database also lists only winners for those years (the Wikipedia page for 1955 notes one award as "exceptionally preceded by nominations"); no source found explains why. Nominees are present for 1950–1953 and from 1957 on.
+  - From 1955 to 1960 the Golden Globes gave the foreign-language film award to every film they listed, so several films win in one category; Variety's report of the 1960 ceremony (16 March 1960) lists all five of that year's films as recipients, although Wikipedia's page for that ceremony marks no winner. From 1961 one film wins. These rows carry a `note`.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
   - Category names are unified where Wikipedia links them to a category article; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
@@ -113,8 +115,8 @@ Two checks, both reproducible with the scripts.
 
 | Award | Official films found here | Official winners marked as winners here |
 |---|--:|--:|
-| Golden Globes | 94.5% | 92.1% |
-| Cannes (same sections) | 89.5% | 81.5% |
+| Golden Globes | 94.9% | 92.5% |
+| Cannes (same sections) | 89.5% | 81.8% |
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes attach a film to "New Star" awards where Wikipedia names only the person. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
