@@ -217,9 +217,11 @@ for r in rows:
 print('IDs borrowed from the same title at another award:', filled)
 
 # --- a gt row that repeats a film the Wikipedia reader already has (same award, year and IMDb ID, or a known duplicate IMDb entry) is dropped
-GT_DUPLICATE_IDS = {'tt0243120': 'tt11378936'}  # IMDb lists Man in the Storm (Cannes 1952) twice; the Festival's own spelling "Arashi no naka no hara" is the duplicate entry
+GT_DUPLICATE_IDS = {'tt0243120': 'tt11378936'}
+GT_NOT_SELECTED = {(1975, 'tt0071324')}  # The Valiant Ones: not in the Festival's 1975 list; King Hu's entry that year was A Touch of Zen (Sha-nu)  # IMDb lists Man in the Storm (Cannes 1952) twice; the Festival's own spelling "Arashi no naka no hara" is the duplicate entry
 have_ids = {(r['award'], r['ceremony_year'], r['imdb']) for r in rows if r['imdb'] and not r['source'].startswith('gt package')}
 n_before = len(rows)
+rows = [r for r in rows if not (r['source'].startswith('gt package') and (r['ceremony_year'], r['imdb']) in GT_NOT_SELECTED)]
 rows = [r for r in rows if not (r['source'].startswith('gt package') and
                                 ((r['award'], r['ceremony_year'], r['imdb']) in have_ids or
                                  (r['award'], r['ceremony_year'], GT_DUPLICATE_IDS.get(r['imdb'])) in have_ids))]

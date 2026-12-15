@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,374 | 2,606 | 821 | 99.8% | 3,931 |
 | BAFTA | 1st–79th (1949–2026) | 6,432 | 2,793 | 883 | 93.2% | 5,362 |
-| Cannes | 1946–2026 | 4,598 | 3,823 | 760 | 97.3% | 4,212 |
+| Cannes | 1946–2026 | 4,597 | 3,822 | 760 | 97.3% | 4,211 |
 | Venice | 1932–2026 | 4,230 | 3,535 | 746 | 88.4% | 3,561 |
 | Berlin | 1st–76th (1951–2026) | 3,296 | 2,643 | 616 | 95.6% | 2,695 |
-| **Total** | | **23,930** | | | | |
+| **Total** | | **23,929** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -63,7 +63,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
-- The 6 Cannes rows from gt have the director's name only, without IDs.
+- The 5 Cannes rows from gt have the director's name only, without IDs.
 
 ## What counts
 
@@ -100,7 +100,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Rows | Source | Licence |
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
-| 6 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
+| 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped: TV series shown at the festivals (left out by choice) and the Golden Globes' television awards. BAFTA's television programmes are the exception (see `work_type`). Entries whose link lands on the winner, a novel or a song instead of the film were corrected by hand; a few with no film item in Wikidata are kept without IDs.
@@ -160,6 +160,6 @@ The data is free to use without asking. If it helps your project, a mention with
 ## Licence
 
 - **Code** (`scripts/`): MIT, see [LICENSE](LICENSE).
-- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 6 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
+- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 5 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
 
 Award names are trademarks of their owners. This project is not affiliated with the Golden Globes, BAFTA, the Festival de Cannes, La Biennale di Venezia or the Berlinale.
