@@ -82,11 +82,16 @@ def ids_for_imdb(imdbs, tmdb_prop='P4947'):
     imdbs = sorted(imdbs)
     for i in range(0, len(imdbs), 300):
         batch = imdbs[i:i + 300]
-        q = ('SELECT ?imdb ?item ?tmdb ?label WHERE { VALUES ?imdb {' + ' '.join(f'"{x}"' for x in batch) + '} '
-             '?item wdt:P345 ?imdb . OPTIONAL { ?item wdt:' + tmdb_prop + ' ?tmdb } '
+        q = ('SELECT ?imdb ?item ?tmdb ?label ?sl WHERE { VALUES ?imdb {' + ' '.join(f'"{x}"' for x in batch) + '} '
+             '?item wdt:P345 ?imdb . OPTIONAL { ?item wdt:' + tmdb_prop + ' ?tmdb } OPTIONAL { ?item wikibase:sitelinks ?sl } '
              'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } }')
-        for b in sparql(q):
+        # several items can share an IMDb ID (a re-release, a fresh duplicate): keep the one with the most
+        # sitelinks, then the oldest, so the choice does not depend on the order the query returns them in
+        rows = sorted(sparql(q), key=lambda b: (-int(b.get('sl', {}).get('value', 0)), int(b['item']['value'].rsplit('/Q', 1)[1])))
+        for b in rows:
             e = out.setdefault(b['imdb']['value'], {'wikidata': b['item']['value'].rsplit('/', 1)[1], 'tmdb': '', 'label': ''})
+            if e['wikidata'] != b['item']['value'].rsplit('/', 1)[1]:
+                continue
             if b.get('tmdb') and not e['tmdb']:
                 e['tmdb'] = b['tmdb']['value']
             if b.get('label') and not e['label']:

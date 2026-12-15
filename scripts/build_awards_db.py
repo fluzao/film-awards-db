@@ -183,6 +183,14 @@ def sections(text):
 # Links that Wikipedia redirects to the wrong film (found by checking IDs against IMDb's title file).
 WRONG_REDIRECTS = {'Glory Day'}
 # Wikidata items whose English label is wrong (checked against the article title and the page's own title); the title as listed is used
+# a row the page files under the wrong prize: (award, year, title as listed) -> (category, the award's own name for it)
+CATEGORY_MOVES = {
+    # 1961: the page lists the three foreign-film winners under the Samuel Goldwyn Award, which went to Never on Sunday
+    # (the Golden Globes' records; Variety, 22 March 1961, p. 21)
+    ('Golden Globes', 1961, 'The Trials of Oscar Wilde'): ('Best English-Language Foreign Film', 'Foreign Film – English Language'),
+    ('Golden Globes', 1961, 'La Vérité'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
+    ('Golden Globes', 1961, 'The Virgin Spring'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
+}
 LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
 # Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
 # (award, ceremony year, title as listed) -> (Wikidata film item or '' when no item exists, film title)
@@ -1226,8 +1234,11 @@ def main():
             cat = 'Best Documentary'
         cat = category_name(r['award'], cat, r.get('section', ''), int(r['ceremony_year']), r['category_label'])
         cat = CATEGORY_CURRENT.get((r['award'], cat), cat)  # a spelling fixed by the table may name a renamed article
+        moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
+        if moved:
+            cat = moved[0]
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
-                      'category': cat, 'category_label': VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'], 'result': r['result'],
+                      'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'], 'result': r['result'],
                       'film': (fix[1] if fix and fix[1] is not None else r['title'] if by_title and not fix else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
