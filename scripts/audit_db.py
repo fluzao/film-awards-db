@@ -7,7 +7,7 @@ source page, not a verdict.
 
     python3 scripts/audit_db.py data/awards-db.csv --out audit.csv
 """
-import argparse
+import unicodedata, argparse
 import collections
 import csv
 import re
@@ -188,6 +188,37 @@ twice = collections.Counter((r['award'], r['ceremony_year'], r['category'], r['w
 for k, n in twice.items():
     if n > 1 and k[0] in awards and k[0] != 'Oscars' and 'Song' not in k[2] and (k[0], k[1], k[3]) not in TWO_ENTRIES:
         add('same film twice', k[0], k[1], k[2], f'{k[3]} appears {n} times with the same people')
+
+# 7c. a row with no category (a prize name the reader could not unwrap: {{Lang|fr|[[Palme d'Or]]|italic=no}})
+for r in rows:
+    if r['award'] in awards and not r['category'].strip():
+        add('no category', r['award'], r['ceremony_year'], '', r['film'])
+
+# 7d. two category names within one award that differ only in case, spelling of a name or punctuation: one prize filed
+# twice (the fix is a line in data/category-names.csv)
+def squash(c):
+    c = unicodedata.normalize('NFKD', c).encode('ascii', 'ignore').decode().casefold()
+    c = re.sub(r'\b(the|a|an|for|of|award|prize|an outstanding|outstanding)\b', ' ', c)
+    return re.sub(r'[^a-z0-9]', '', c).replace('laurentis', 'laurentiis')
+names = collections.defaultdict(set)
+for r in rows:
+    if r['award'] in awards and r['award'] != 'Oscars' and r['result'] != 'selected':  # a section's selection is not its prize
+        names[(r['award'], squash(r['category']))].add(r['category'])
+NOT_ONE_PRIZE = {('Cannes', frozenset({'Special Award', 'Special Prize'}))}  # Prix exceptionnel and others (1951-1973) / Prix spécial (2024-)
+for (aw, _), cs in names.items():
+    if len(cs) > 1 and (aw, frozenset(cs)) not in NOT_ONE_PRIZE:
+        add('one prize, two names', aw, '', ' / '.join(sorted(cs)), 'differ only in case, spelling or punctuation')
+
+# 7e. an added row (from data/*-additions.csv) labelled with our category name while the page names the category otherwise
+page_labels = collections.defaultdict(set)
+for r in rows:
+    if '; sources:' not in r['detail']:
+        page_labels[(r['award'], r['ceremony_year'], r['category'])].add(r['category_label'])
+for r in rows:
+    if r['award'] in awards and '; sources:' in r['detail'] and r['category_label'] == r['category']:
+        other = page_labels.get((r['award'], r['ceremony_year'], r['category']), set()) - {r['category']}
+        if other:
+            add('added row, our label', r['award'], r['ceremony_year'], r['category'], f"the page calls it {' / '.join(sorted(other))}")
 
 # 8. odd characters in titles
 for r in rows:

@@ -265,7 +265,9 @@ def note_applies(n, r):
     y0, _, y1 = n['years'].partition('-')
     if not (int(y0) <= r['ceremony_year'] <= int(y1 or y0)):
         return False
-    if n['category_contains'] not in ('', '*') and not any(x.lower() in r['category'].lower() for x in n['category_contains'].split('|')):
+    # the category as unified or as the page named it that year (a note written for "Foreign Language Film" still finds
+    # the rows now filed under the award's current name)
+    if n['category_contains'] not in ('', '*') and not any(x.lower() in (r['category'] + ' || ' + r['category_label']).lower() for x in n['category_contains'].split('|')):
         return False
     return not n['film'] or n['film'].lower() == r['film'].lower()
 

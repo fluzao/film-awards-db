@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,944 |
 | BAFTA | 1st–79th (1949–2026) | 6,656 | 2,948 | 928 | 92.5% | 5,560 |
-| Cannes | 1946–2026 | 4,594 | 3,822 | 760 | 97.4% | 4,482 |
-| Venice | 1932–2026 | 4,089 | 3,384 | 769 | 92.5% | 3,829 |
-| Berlin | 1st–76th (1951–2026) | 3,289 | 2,635 | 617 | 95.8% | 3,065 |
-| **Total** | | **24,005** | | | | |
+| Cannes | 1946–2026 | 4,596 | 3,822 | 761 | 97.4% | 4,484 |
+| Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,830 |
+| Berlin | 1st–76th (1951–2026) | 3,303 | 2,649 | 631 | 95.6% | 3,076 |
+| **Total** | | **24,022** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -27,6 +27,7 @@ Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations o
 ## Files
 
 - [`data/awards-db.csv`](data/awards-db.csv) — the database, one row per film per category per ceremony.
+- [`data/category-names.csv`](data/category-names.csv) — how a prize written several ways is filed under one `category` (Venice's Luigi De Laurentiis award has 14 spellings across the years; Orizzonti's "Best Film" is the Orizzonti Award for Best Film), with the festival's own name where its archive gives one.
 - [`data/by-year.md`](data/by-year.md) — a summary table: per award and year, how many films were nominated or selected, and how many won.
 - [`scripts/`](scripts/) — the code that builds it (Python 3, standard library only).
 
@@ -37,8 +38,8 @@ Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations o
 | `award` | `Golden Globes`, `BAFTA`, `Cannes`, `Venice` or `Berlin` (`Oscars` too, when merged with DLu's data) |
 | `ceremony_year` | Year of the ceremony or festival, not the films' release year |
 | `ceremony` | e.g. `83rd Golden Globe Awards`, `2025 Cannes Film Festival` |
-| `category` | Golden Globes and BAFTA: the category under one name across the years, e.g. `Best Motion Picture – Drama`. Festivals: the section (`In Competition`, `Un Certain Regard`, `Orizzonti`, `Panorama`…) or the prize. |
-| `category_label` | The category as it was named that year |
+| `category` | One name for one category or prize across the years, within each award: Golden Globes and BAFTA take the current title of Wikipedia's article for the category (`Best Actor in a Motion Picture – Drama` also for the years it was `Best Actor – Motion Picture Drama`); festivals give the section (`In Competition`, `Un Certain Regard`, `Orizzonti`, `Panorama`…) or the prize, a section's prizes named with the section (`Orizzonti Award for Best Film`). The same name at two awards does not mean the same prize. |
+| `category_label` | The category as it was named that year, as the source wrote it |
 | `result` | `won`, `nominated`, or `selected` (a festival's official selection) |
 | `film` | Film title in English (Wikidata's English label, else the title as listed) |
 | `original_title` | Title in the film's original language, from Wikidata; empty where Wikidata has none |
@@ -72,7 +73,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database also lists only winners for those years (the Wikipedia page for 1955 notes one award as "exceptionally preceded by nominations"); no source found explains why. Nominees are present for 1950–1953 and from 1957 on.
   - From 1955 to 1960 the Golden Globes gave the foreign-language film award to every film they listed, so several films win in one category; Variety's report of the 1960 ceremony (16 March 1960) lists all five of that year's films as recipients, although Wikipedia's page for that ceremony marks no winner. From 1961 one film wins. These rows carry a `note`.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
-  - Category names are unified where Wikipedia links them to a category article; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
+  - Category names are unified where Wikipedia links them to a category article, following renamed articles to their current title; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
   - *Selected:* the official selection — competition, out of competition, Un Certain Regard, Cannes Premiere, and special and midnight screenings.
   - *Won:* the official prizes — the main competition, Un Certain Regard and the Caméra d'Or.

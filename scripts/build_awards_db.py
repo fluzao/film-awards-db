@@ -121,6 +121,9 @@ def templates_to_text(t):
     t = re.sub(r'\{\{\s*(?:ndash|snd|spaced ndash)\s*\}\}', ' – ', t, flags=re.I)
     t = re.sub(r'\{\{\s*(?:mdash|spaced mdash)\s*\}\}', ' — ', t, flags=re.I)
     t = re.sub(r'\{\{\s*(?:sortname)\s*\|([^|}]*)\|([^|}]*)[^}]*\}\}', r'\1 \2', t, flags=re.I)
+    # {{Lang|fr|[[Palme d'Or]]|italic=no}}: a link inside, or named options after the text, once emptied the whole template
+    t = re.sub(r'\{\{\s*lang\s*\|[^|{}\[\]]*\|((?:\[\[[^\]]*\]\]|[^|{}\[\]])*)(?:\|\s*[a-z]+\s*=[^|{}]*)*\}\}', r'\1', t, flags=re.I)
+    t = re.sub(r'\{\{\s*lang-[a-z]+\s*\|((?:\[\[[^\]]*\]\]|[^|{}\[\]])*)(?:\|\s*[a-z]+\s*=[^|{}]*)*\}\}', r'\1', t, flags=re.I)
     t = re.sub(r'\{\{\s*(?:lang|lang-[a-z]+)\s*\|(?:[^|}]*\|)?([^|}]*)\}\}', r'\1', t, flags=re.I)
     t = re.sub(r'\{\{\s*(?:abbr|small|nowrap|nobold|noitalic|sc|smallcaps)\s*\|([^|}]*)[^}]*\}\}', r'\1', t, flags=re.I)
     for _ in range(3):
@@ -137,6 +140,11 @@ def plain(t):
     return re.sub(r'\s+', ' ', t).strip(' :;,-–—')
 
 
+CATEGORY_CURRENT = {}  # (award, category as linked) -> the category article's current title, without the award's name
+CATEGORY_LINKS = {}  # category name as linked -> the award articles it links to (followed through redirects in main)
+CATEGORY_ARTICLE = re.compile(r'(?:Golden Globe Award|BAFTA Award)s? for (.+)$')
+
+
 def category_of(t):
     """Canonical category from a header/template text: prefer the award article it links to."""
     t = clean(t)
@@ -150,6 +158,7 @@ def category_of(t):
         mm = re.match(r'(?:Academy Award|Golden Globe Award|Golden Globe|BAFTA Award)s? for (.+)$', target.strip())
         if mm:
             canon = mm.group(1).strip()
+            CATEGORY_LINKS.setdefault(canon, set()).add(target.split('#')[0].strip())
             break
     # one name for one award across years: BAFTA's pages abbreviate or vary the wording
     canon = {'UN Award': 'United Nations Award', 'Most Promising Newcomer To Film': 'Most Promising Newcomer to Film'}.get(canon, canon)
@@ -537,12 +546,22 @@ def parse_cannes_awards(body, path, grouped=False):
         if head is not None and d == 1:
             prize = plain(head)
             target, title = film_in(rest)
+            m2 = None if title else re.match(r"\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\s+by\s", rest)
+            if m2:  # a film linked without italics, then "by" its director (Venice 2002 Oasis, Berlin 1958-1959 documentaries)
+                target, title = m2.group(1).split('#')[0].strip(), plain(m2.group(2) or m2.group(1))
             if title:
                 rows.append({'category': prize, 'category_label': prize, 'result': 'won', 'link': target, 'title': title,
                              'detail': plain(content)[:300], 'people': people_in(content)})
             continue
         if d >= 2 and prize:
             target, title = film_in(content)
+            if title and head is not None and re.fullmatch(r"\s*'''[^']*mention[^']*'''\s*", head, re.I):
+                # ** '''Special Mention''': a film under a prize is the jury's mention, not a second winner (Berlin 2021 Encounters)
+                cat = re.sub(r'\bmention\b', 'Mention', plain(head).strip())
+                cat = cat[:1].upper() + cat[1:]
+                rows.append({'category': cat, 'category_label': plain(head).strip(), 'result': 'won', 'link': target, 'title': title,
+                             'detail': plain(content)[:300], 'people': people_in(content)})
+                continue
             if title and grouped:
                 pre = re.split(r"''", templates_to_text(clean(content)), maxsplit=1)[0]
                 label = plain(pre)
@@ -613,6 +632,13 @@ def parse_page(award, text):
                 for r in parse_cannes_awards(sec['body'], path, grouped=True):
                     r['section'] = joined
                     rows.append(r)
+            elif award == 'Berlin' and INC_AW_VB.search(path[0]) and re.search(r'documentary and short', path[-1], re.I):
+                # 1956-1964: documentaries and shorts competed in one section; its documentary prizes went to feature-length
+                # films (Perri, White Wilderness) and are kept, the short-film prizes are out of scope
+                for r in parse_cannes_awards(sec['body'], path, grouped=True):
+                    if re.search(r'documentar', r['category'], re.I) and not re.search(r'short', r['category'], re.I):
+                        r['section'] = joined
+                        rows.append(r)
             elif ((INC_SEL_VB.search(path[-1]) or (award == 'Venice' and re.search(r'official selections?$', path[0], re.I)))
                   and not any(EXC_SEL_VB.search(p) for p in path)):
                 for r in parse_cannes_selection(sec['body'], path):
@@ -1009,6 +1035,27 @@ def resolve_sisters(items, log, cache):
     return out
 
 
+# data/category-names.csv: one name per prize within an award. Wikipedia spells a prize several ways over the years
+# (14 spellings of Venice's Luigi De Laurentiis award) and names section prizes bare ("Best Film" in Venice's Orizzonti
+# list); `category` takes the name in this table, `category_label` keeps the page's wording. First matching line wins:
+# award, label (any case: the category so far, or the page's own wording), the section heading containing `section`,
+# the year within from_year..to_year.
+_NAMES = None
+
+
+def category_name(award, label, section, year, as_listed=''):
+    global _NAMES
+    if _NAMES is None:
+        fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'category-names.csv')
+        _NAMES = list(csv.DictReader(open(fn, encoding='utf-8'))) if os.path.exists(fn) else []
+    for m in _NAMES:
+        if (m['award'] == award and m['category_label'].casefold() in (label.casefold(), as_listed.casefold())
+                and m['section'].casefold() in section.casefold()
+                and (not m['from_year'] or year >= int(m['from_year'])) and (not m['to_year'] or year <= int(m['to_year']))):
+            return m['category']
+    return label
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -1065,18 +1112,39 @@ def main():
         pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == award}
         if not os.path.exists(va):
             continue
+        # the label an added row carries: what the page calls the category that year, else the award's own name for it
+        page_label = {}
+        for r in rows:
+            if r['award'] == award:
+                page_label.setdefault((str(r['ceremony_year']), r['category']), collections.Counter())[r['category_label']] += 1
         for m in csv.DictReader(open(va, encoding='utf-8')):
             if m['ceremony_year'] not in pages:
                 continue
+            seen = page_label.get((m['ceremony_year'], m['category']))
+            label = seen.most_common(1)[0][0] if seen else (m.get('category_as_listed') or m['category'])
             who = m[names].replace('|', ', ')
             rows.append({'award': award, 'ceremony': pages[m['ceremony_year']], 'ceremony_year': int(m['ceremony_year']),
-                         'category': m['category'], 'category_label': m['category'], 'result': m['result'], 'link': '',
+                         'category': m['category'], 'category_label': label, 'result': m['result'], 'link': '',
                          'title': m['film'], 'section': 'Added from other sources',
                          'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources']}",
                          'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True,
                          # the item for this row only (a fix keyed on the title would also catch the film's other rows that year)
                          'add_fix': (m['wikidata'], m['film'] if award == 'Venice' else None) if m['wikidata'] else None})
     log(f'parsed: {len(rows)} rows; missing pages: {missing}')
+    # one name per prize across years: pages link the category article under the title it had then (Golden Globe Award
+    # for Best Actor - Motion Picture Drama, now ...Best Actor in a Motion Picture - Drama); follow the redirect and name
+    # the category after the article's current title. category_label keeps the page's wording.
+    cres = resolve({l for ls in CATEGORY_LINKS.values() for l in ls if CATEGORY_ARTICLE.match(l)}, log, cache)
+    current = CATEGORY_CURRENT
+    for canon, ls in CATEGORY_LINKS.items():
+        for prefix, award in (('Golden Globe', 'Golden Globes'), ('BAFTA', 'BAFTA')):
+            titles = {cres[l][0] for l in ls if l.startswith(prefix) and l in cres}
+            names = {CATEGORY_ARTICLE.match(x).group(1) for x in titles if CATEGORY_ARTICLE.match(x)}
+            if len(names) == 1 and names != {canon}:
+                current[(award, canon)] = names.pop()
+    for r in rows:
+        r['category'] = current.get((r['award'], r['category']), r['category'])
+    log(f'category names taken from the current article title: {len(current)}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = wikidata({v[1] for v in res.values()}, log, cache)
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
@@ -1156,8 +1224,10 @@ def main():
             cat = VENICE_NO_COMPETITION.get(int(r['ceremony_year']), cat)
         if r['award'] == 'BAFTA' and cat == 'Best Documentary Film':  # BAFTA 1953 and 1955; the Golden Globes' award keeps this name
             cat = 'Best Documentary'
+        cat = category_name(r['award'], cat, r.get('section', ''), int(r['ceremony_year']), r['category_label'])
+        cat = CATEGORY_CURRENT.get((r['award'], cat), cat)  # a spelling fixed by the table may name a renamed article
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
-                      'category': cat, 'category_label': cat if cat != r['category'] and r['award'] == 'Venice' else r['category_label'], 'result': r['result'],
+                      'category': cat, 'category_label': VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'], 'result': r['result'],
                       'film': (fix[1] if fix and fix[1] is not None else r['title'] if by_title and not fix else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
