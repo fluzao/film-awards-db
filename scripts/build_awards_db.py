@@ -395,6 +395,12 @@ OK_AW_VB = re.compile(r'main competition|in competition|competition$|venezia|off
                       r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$', re.I)
 
 
+EXC_SUBSECTION = re.compile(r"short|classic|restor|about cinema|on cinema|\bseries\b|immersive|virtual|\bvr\b|sic@sic|women.s tales|"
+                            r"lux (?:prize|award)|retrospect|generation|forum|critic|independent|venice days|giornate", re.I)
+# not tributes: a tribute inside the selection can hold an official special screening (Max Rose, Cannes 2013)
+SKIPPED_SUB = []  # (sub-section header, title) of rows left out by an in-table header, written to the dropped file
+
+
 def selection_category(name):
     """A stable name for a selection section: "In Competition (Venezia 80)" -> "In Competition"."""
     n = re.sub(r'\s*\([^)]*\)', '', name).strip()
@@ -432,8 +438,23 @@ def parse_cannes_selection(body, path):
         chunks = re.split(r'\n\s*\|-[^\n]*', b)[1:]
     else:
         chunks = [ln for ln in b.split('\n') if ln.strip().startswith('*')]
+    skip = False
     for ch in chunks:
         ch = ch.split('|}')[0]
+        lines = [ln.strip() for ln in ch.split('\n') if ln.strip()]
+        full_width = (len(lines) == 1 and '||' not in lines[0] and re.match(r'^\|\s*colspan\s*=\s*"?[3-9]"?[^|]*\|', lines[0])
+                      and re.search(r"'''", lines[0]) and not re.search(r"''\[\[|\[\[[^\]]*\]\]''", lines[0]))
+        if full_width or (lines and all(ln.startswith('!') for ln in lines) and any('colspan' in ln for ln in lines)):
+            # a header row inside the table ("! colspan=4 | Short films") starts a sub-section: one that is out of
+            # scope as a section of its own is out of scope here too; the rows keep the table's category
+            head = plain(lines[-1].rsplit('|', 1)[-1]).strip(" '")
+            skip = head if EXC_SUBSECTION.search(head) else False
+            continue
+        if skip:
+            t = film_in(ch)[1] or first_cell_title(ch)[1]
+            if t:
+                SKIPPED_SUB.append((path, skip, t, plain(ch)[:200]))
+            continue
         if re.search(r'\((?:short|short film)\)', ch, re.I):
             continue  # a short film, marked so on the page: out of scope
         target, title = film_in(ch)
@@ -956,7 +977,7 @@ def main():
     all_jobs = list(jobs(max_o, max_g, max_c, opt('--bafta', 79), opt('--venice', 83), opt('--berlin', 76)))
     os.makedirs(cache, exist_ok=True)
     log = lambda m: print(time.strftime('%H:%M:%S'), m, flush=True)
-    rows, missing = [], []
+    rows, missing, sub_dropped = [], [], []
     prefetch([p for _, p, _ in all_jobs], cache, log)
     for k, (award, page, year) in enumerate(all_jobs):
         text = page_text(page, cache)
@@ -967,7 +988,12 @@ def main():
         if not year:
             missing.append(page + ' (no year found)')
             continue
+        n_sub = len(SKIPPED_SUB)
         page_rows = parse_page(award, text)
+        for i in range(n_sub, len(SKIPPED_SUB)):
+            sp, head, t, det = SKIPPED_SUB[i]
+            sub_dropped.append({'award': award, 'ceremony_year': year, 'category': ' > '.join(sp), 'result': 'selected', 'title': t,
+                                'link': '', 'wikidata': '', 'wikidata_label': f'sub-section out of scope: {head}', 'detail': det})
         if award == 'Golden Globes' and 1955 <= int(year) <= 1960:
             # In these years the Globes honoured every foreign-language film they listed (their own data marks all as
             # winners; the Wikipedia page for 1960 lists them unmarked), so a foreign-language group with no winner is all winners.
@@ -1102,7 +1128,7 @@ def main():
     with open(out_csv.replace('.csv', '-dropped.csv'), 'w', newline='') as f:  # rows left out because the link is not a film, for review
         w = csv.DictWriter(f, fieldnames=['award', 'ceremony_year', 'category', 'result', 'title', 'link', 'wikidata', 'wikidata_label', 'detail'])
         w.writeheader()
-        w.writerows(dropped_rows)
+        w.writerows(dropped_rows + sub_dropped)
     top = sorted(dropped.items(), key=lambda x: -x[1])[:40]
     log(f'wrote {len(dedup)} rows to {out_csv}; dropped non-film links: {sum(dropped.values())} e.g. {top}')
 

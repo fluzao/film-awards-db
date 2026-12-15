@@ -47,7 +47,7 @@ def main():
     ours = collections.defaultdict(dict)  # (award, year) -> film key -> {'t': titles, 'won': bool, 'p': people}
     for r in csv.DictReader(open(a.db, encoding='utf-8')):
         k = (r['award'], int(r['ceremony_year']))
-        f = ours[k].setdefault(r.get('wikidata') or norm(r['film']), {'t': set(), 'won': False, 'p': set()})
+        f = ours[k].setdefault(r.get('wikidata') or norm(r['film']), {'t': set(), 'won': False, 'p': set(), 'name': r['film']})
         f['t'] |= {norm(r.get(x)) for x in ('film', 'original_title', 'film_as_listed') if norm(r.get(x))}
         f['t'] |= {norm(t) for t in more.get(r.get('wikidata'), []) if norm(t)}
         f['won'] |= r['result'] == 'won'
@@ -69,7 +69,7 @@ def main():
     for k in sorted(off):
         if k not in ours:
             out.append({'award': k[0], 'year': k[1], 'official_films': len(off[k]), 'found': 0, 'official_winners': 0,
-                        'winners_found': 0, 'ours_not_official': 0, 'missing': '(year not in the database)'})
+                        'winners_found': 0, 'ours_not_official': 0, 'missing': '(year not in the database)', 'ours_extra': ''})
             continue
         u, used, found, wf, missing = ours[k], set(), 0, 0, []
         for f in off[k].values():
@@ -86,7 +86,8 @@ def main():
         nw = sum(1 for f in off[k].values() if f['won'])
         extra = len(set(u) - used)
         out.append({'award': k[0], 'year': k[1], 'official_films': len(off[k]), 'found': found, 'official_winners': nw,
-                    'winners_found': wf, 'ours_not_official': extra, 'missing': ' | '.join(missing[:40])})
+                    'winners_found': wf, 'ours_not_official': extra, 'missing': ' | '.join(missing[:40]),
+                    'ours_extra': ' | '.join(u[x]['name'] for x in sorted(set(u) - used))})
         t = tot[k[0]]
         t[0] += len(off[k]); t[1] += found; t[2] += nw; t[3] += wf; t[4] += extra
     for aw, t in tot.items():

@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,932 |
 | BAFTA | 1st–79th (1949–2026) | 6,498 | 2,845 | 906 | 92.7% | 5,393 |
-| Cannes | 1946–2026 | 4,598 | 3,823 | 760 | 97.3% | 4,482 |
-| Venice | 1932–2026 | 4,311 | 3,591 | 768 | 88.6% | 3,923 |
-| Berlin | 1st–76th (1951–2026) | 3,294 | 2,640 | 617 | 95.7% | 3,069 |
-| **Total** | | **24,078** | | | | |
+| Cannes | 1946–2026 | 4,594 | 3,822 | 760 | 97.4% | 4,482 |
+| Venice | 1932–2026 | 4,089 | 3,384 | 769 | 92.5% | 3,829 |
+| Berlin | 1st–76th (1951–2026) | 3,289 | 2,635 | 617 | 95.8% | 3,065 |
+| **Total** | | **23,847** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -85,7 +85,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - **Venice:**
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
   - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future. In the 1930s the top prize was the Mussolini Cup.
-  - *Not included:* Venice Classics, the 1989 retrospective (Venezia Risguardi), Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
+  - *Not included:* short films, including those the pages list inside the Orizzonti and out-of-competition tables; Venice Classics, the 1989 retrospective (Venezia Risguardi), Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
   - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury: a committee of journalists named a best film and commended others (`Journalists' Commendation`).
   - 1932, the first edition, had no competition and no jury: its films are under `Official Selection`, and its prizes came from an audience referendum.
   - English Wikipedia lists only the prizes for 1932 and only the French and Italian films for 1946. Those films, four 1972 films missing from the English page, and a few prizes no Wikipedia page has (1980, 1991), come from [`data/venice-additions.csv`](data/venice-additions.csv): each line names its sources, at least two independent ones (Italian and French Wikipedia, the Biennale's own archive, TCM, Unifrance).
