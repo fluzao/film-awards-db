@@ -1068,14 +1068,14 @@ def main():
         for m in csv.DictReader(open(va, encoding='utf-8')):
             if m['ceremony_year'] not in pages:
                 continue
-            if m['wikidata']:
-                LINK_FIXES[(award, int(m['ceremony_year']), m['film'])] = (m['wikidata'], m['film'] if award == 'Venice' else None)  # BAFTA: the item's label
             who = m[names].replace('|', ', ')
             rows.append({'award': award, 'ceremony': pages[m['ceremony_year']], 'ceremony_year': int(m['ceremony_year']),
                          'category': m['category'], 'category_label': m['category'], 'result': m['result'], 'link': '',
                          'title': m['film'], 'section': 'Added from other sources',
                          'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources']}",
-                         'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True})
+                         'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True,
+                         # the item for this row only (a fix keyed on the title would also catch the film's other rows that year)
+                         'add_fix': (m['wikidata'], m['film'] if award == 'Venice' else None) if m['wikidata'] else None})
     log(f'parsed: {len(rows)} rows; missing pages: {missing}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = wikidata({v[1] for v in res.values()}, log, cache)
@@ -1095,7 +1095,7 @@ def main():
         it['people'] |= {pres[p][1] for p in r['people'] if pres.get(p, (0, 0))[1] and pwd.get(pres[p][1], {}).get('person')}
     extra = resolve_unlinked(items, log, cache)
     extra.update(resolve_sisters({k: v for k, v in items.items() if k not in extra}, log, cache))
-    wd.update(wikidata(set(extra.values()) | {v[0] for v in LINK_FIXES.values() if v[0]}, log, cache))
+    wd.update(wikidata(set(extra.values()) | {v[0] for v in LINK_FIXES.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')}, log, cache))
     for q in FILM_ANYWAY:
         if q in wd:
             wd[q]['film'] = True
@@ -1114,7 +1114,7 @@ def main():
             kn = known.get((re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year']))
             if kn:
                 art, q = kn
-        fix = LINK_FIXES.get((r['award'], int(r['ceremony_year']), r['title']))
+        fix = r.get('add_fix') or (None if r.get('manual') else LINK_FIXES.get((r['award'], int(r['ceremony_year']), r['title'])))
         linked_person = None
         if fix:
             pe = pwd.get(q) if q else None

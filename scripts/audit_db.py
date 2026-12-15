@@ -181,6 +181,14 @@ for k, n in seen.items():
     if n > 1 and k[0] in awards:
         add('duplicate', k[0], k[1][:4], k[2], f'"{k[3]}" appears {n} times')
 
+# 7b. the same film twice in one category with the same people, whatever the detail says (an added row that repeats one
+# the page already had under another title)
+TWO_ENTRIES = {('BAFTA', '1997', 'Q7705825')}  # two episodes of Testament: The Bible in Animation (Joseph, Moses), as on BAFTA's page
+twice = collections.Counter((r['award'], r['ceremony_year'], r['category'], r['wikidata'], r['nominee_wikidata'], r['result']) for r in rows if r['wikidata'])
+for k, n in twice.items():
+    if n > 1 and k[0] in awards and k[0] != 'Oscars' and 'Song' not in k[2] and (k[0], k[1], k[3]) not in TWO_ENTRIES:
+        add('same film twice', k[0], k[1], k[2], f'{k[3]} appears {n} times with the same people')
+
 # 8. odd characters in titles
 for r in rows:
     if r['award'] in awards and r['film'] not in REAL_TITLES and re.search(r"[\[\]{}|<>]|''|&amp;|&quot;", r['film']):
