@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,944 |
-| BAFTA | 1st–79th (1949–2026) | 6,656 | 2,948 | 928 | 92.5% | 5,560 |
-| Cannes | 1946–2026 | 4,596 | 3,822 | 761 | 97.4% | 4,484 |
+| Golden Globes | 1st–84th (1944–2027) | 5,364 | 2,607 | 815 | 99.8% | 3,944 |
+| BAFTA | 1st–79th (1949–2026) | 6,660 | 2,949 | 929 | 92.5% | 5,793 |
+| Cannes | 1946–2026 | 4,596 | 3,823 | 761 | 97.4% | 4,484 |
 | Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,830 |
-| Berlin | 1st–76th (1951–2026) | 3,303 | 2,649 | 631 | 95.6% | 3,076 |
-| **Total** | | **24,022** | | | | |
+| Berlin | 1st–76th (1951–2026) | 3,303 | 2,650 | 631 | 95.6% | 3,076 |
+| **Total** | | **24,013** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -82,7 +82,8 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - **BAFTA:**
   - The British Academy Film Awards, every category, nominees and winners, plus special awards where the page names a film.
   - The first two ceremonies were both held in 1949.
-  - The Wikipedia ceremony pages of the 1950s and early 1960s leave out whole categories (newcomers, documentaries, animated and short films, the Robert Flaherty Award, the 1964 British cinematography awards) and many nominees. 155 of these nominations are added from BAFTA's own results pages, each also listed on Wikipedia's page for the category (`data/bafta-additions.csv`; their `detail` names the sources).
+  - The Wikipedia ceremony pages of the 1950s and early 1960s leave out whole categories (newcomers, documentaries, animated and short films, the Robert Flaherty Award, the 1964 British cinematography awards) and many nominees. 156 of these nominations are added from BAFTA's own results pages, each also listed on Wikipedia's page for the category (`data/bafta-additions.csv`; their `detail` names the sources).
+  - Where a ceremony page names no one for a nomination, the people BAFTA's own results pages name are filled in when Wikidata identifies them (`data/bafta-people.csv`, about 230 nominations, mostly short films, animation and crafts).
   - Some short animation, short film and documentary winners and nominees of the 1980s and 1990s were television programmes (for example *Henry's Cat*, *SuperTed*, *This Week*). They are kept, with `work_type` = `tv`.
 - **Venice:**
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
@@ -107,7 +108,8 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | 65 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), TCM, Unifrance, each line naming two or more | Facts only |
-| 155 BAFTA nominations of 1949–1964 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org) and Wikipedia's category pages | Facts only |
+| 156 BAFTA nominations of 1949–1989 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org) and Wikipedia's category pages | Facts only |
+| People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped: TV series shown at the festivals (left out by choice) and the Golden Globes' television awards. BAFTA's television programmes are the exception (see `work_type`). Entries whose link lands on the winner, a novel or a song instead of the film were corrected by hand; a few with no film item in Wikidata are kept without IDs.

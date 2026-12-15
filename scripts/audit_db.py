@@ -209,6 +209,26 @@ for (aw, _), cs in names.items():
     if len(cs) > 1 and (aw, frozenset(cs)) not in NOT_ONE_PRIZE:
         add('one prize, two names', aw, '', ' / '.join(sorted(cs)), 'differ only in case, spelling or punctuation')
 
+# 7f. the same, looser: a name used in a few years only that matches a longer-lived one once the filler words are set
+# aside ("Best Actor - Drama" 1959-1960 / "Best Actor in a Motion Picture – Drama"; "Best Performance by an Actor...";
+# "Promoting International Understanding" / "Best Film Promoting..."). Prompts, not proof: check the page and the award's records.
+FILLER = r'\b(best|film|films|motion picture|picture|performance by|in|by|a|an|the|for|of|award|prize|role|leading|any|feature|music)\b'
+def squash2(c):
+    c = unicodedata.normalize('NFKD', c).encode('ascii', 'ignore').decode().casefold().replace('comedy or musical', 'musical or comedy')
+    return re.sub(r'[^a-z0-9]', '', re.sub(FILLER, ' ', c))
+years_of = collections.defaultdict(set)
+for r in rows:
+    if r['award'] in awards and r['award'] != 'Oscars' and r['result'] != 'selected':
+        years_of[(r['award'], r['category'])].add(r['ceremony_year'])
+loose = collections.defaultdict(set)
+for (aw, c) in years_of:
+    loose[(aw, squash2(c))].add(c)
+for (aw, k), cs in loose.items():
+    if k and len(cs) > 1 and len({squash(c) for c in cs}) > 1 and (aw, frozenset(cs)) not in NOT_ONE_PRIZE:
+        short = min(cs, key=lambda c: len(years_of[(aw, c)]))
+        if len(years_of[(aw, short)]) <= 3:
+            add('one prize, two names?', aw, ', '.join(sorted(years_of[(aw, short)])), ' / '.join(sorted(cs)), 'the same once filler words are set aside')
+
 # 7e. an added row (from data/*-additions.csv) labelled with our category name while the page names the category otherwise
 page_labels = collections.defaultdict(set)
 for r in rows:

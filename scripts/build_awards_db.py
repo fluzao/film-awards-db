@@ -108,6 +108,7 @@ COMMENT = re.compile(r'<!--.*?-->', re.S)
 HEAD = re.compile(r'^(={2,6})\s*(.*?)\s*\1\s*$', re.M)
 LINK = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]*))?\]\]')
 FILM_LINK = re.compile(r"(?<!')(?:''|''''')\s*\[\[([^\]|]+)(?:\|([^\]]*))?\]\]")
+MORE_FILMS = re.compile(r"(?:'')?\s*(?:/|,|\band\b)\s*")  # between two italic film links on one line
 FILM_TEXT = re.compile(r"(?<!')(?:''|''''')([^'\[\]{}\n|](?:[^'\[\]{}\n|]|'(?!'))+?)''")  # a single apostrophe may be part of the title (Daumier's Law)
 
 
@@ -190,11 +191,29 @@ CATEGORY_MOVES = {
     ('Golden Globes', 1961, 'The Trials of Oscar Wilde'): ('Best English-Language Foreign Film', 'Foreign Film – English Language'),
     ('Golden Globes', 1961, 'La Vérité'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
     ('Golden Globes', 1961, 'The Virgin Spring'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
+    # 1940: one "Mussolini Cup" heading for the two cups of 1940-1942, each line naming which (Best Foreign Film: ...)
+    ('Venice', 1940, 'Der Postmeister'): ('Mussolini Cup – Best Foreign Film', 'Mussolini Cup'),
+    ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
+}
+# a result the page leaves unmarked or marks wrongly: (award, year, title as listed) -> result
+RESULT_FIXES = {
+    # 1991 Flaherty Documentary Award: the page marks no winner; BAFTA's records, Wikipedia's article on the television
+    # award and the article on its presenter Alexander Frater give it to The Last African Flying Boat (16 Dec 2026)
+    ('BAFTA', 1991, 'The Last African Flying Boat'): 'won',
 }
 LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
 # Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
 # (award, ceremony year, title as listed) -> (Wikidata film item or '' when no item exists, film title)
 LINK_FIXES = {
+    # 1985 documentary: the page links the whole Up series; the title lookup found Up (1984), a short by Mike Hoover.
+    # BAFTA's records name the winner 28 Up (16 Dec 2026). Two titles misspelt on the page, as BAFTA's records spell them.
+    ('BAFTA', 1985, 'Up'): ('Q30929352', '28 Up'),
+    ('BAFTA', 1985, 'Afghanistan Reports: Allah Against the Sunships'): ('', 'Afghanistan Reports: Allah Against the Gunships'),
+    ('BAFTA', 1985, 'South Bank Show: Allan Bennett'): ('', 'South Bank Show: Alan Bennett'),
+    # the winner lines link the series and then name the programme, which has its own item (BAFTA: "This Week: Death On
+    # The Rock", "First Tuesday: Four Hours In My Lai")
+    ('BAFTA', 1989, 'This Week'): ('Q5247615', 'Death on the Rock'),
+    ('BAFTA', 1990, 'First Tuesday'): ('Q8565076', 'Four Hours in My Lai'),
     ('Golden Globes', 1950, 'Richard Todd'): ('Q1521238', 'The Hasty Heart'),
     ('Golden Globes', 1950, 'Juano Hernandez'): ('Q278127', 'Intruder in the Dust'),
     ('Golden Globes', 1950, 'Mercedes McCambridge'): ('Q817159', "All the King's Men"),
@@ -298,7 +317,7 @@ def first_link_is_film(t):
 # ---------- Oscars / Golden Globes ----------
 EXC_AG = re.compile(r'televis|series|presenter|performer|ceremony|box office|critic|reception|rating|memoriam|^notes?$|'
                     r'reference|see also|external|rule|background|broadcast|controvers|podcast|telecast|viewer|eligib|venue|'
-                    r'host|category change|multiple|gallery|bibliograph|overview|statistic|record|trivia|scientific|technical|'
+                    r'host|category change|multiple|breakdown|gallery|bibliograph|overview|statistic|record|trivia|scientific|technical|'
                     r'sawyer|governors|thalberg|hersholt|humanitarian|demille|cecil|carol burnett|jur(y|ies)|footnote|'
                     r'nomination process|voting|snub|ratings|production|sources|further reading|in memoriam', re.I)
 INC_AG = re.compile(r'winner|nominee|nominat|award|film|honorary|special|best |picture|actor|actress|director', re.I)
@@ -398,6 +417,17 @@ def parse_ag(body, path, award='Oscars'):
         won = winners_only or special or '‡' in line or bold or (d == 1 and nested.get(c, False)) or c in plain_alone
         rows.append({'category': c[0], 'category_label': c[1], 'result': 'won' if won else 'nominated',
                      'link': target, 'title': title, 'detail': plain(line)[:300], 'people': people_in(line)})
+        if award == 'BAFTA':
+            # one person for two or three films on one line (''[[Bugsy Malone]]'' / ''[[Taxi Driver]]''): a row for each film,
+            # as BAFTA's own pages list them ("Bugsy Malone/Taxi Driver")
+            m = FILM_LINK.search(line)
+            while m:
+                sep = MORE_FILMS.match(line, m.end())
+                m = FILM_LINK.match(line, sep.end()) if sep else None
+                if m:
+                    t2 = m.group(1).split('#')[0].strip()
+                    rows.append(dict(rows[-1], link=None if t2 in WRONG_REDIRECTS else t2,
+                                     title=plain(m.group(2) if m.group(2) is not None else m.group(1))))
     return rows
 
 
@@ -1157,7 +1187,16 @@ def main():
     wd = wikidata({v[1] for v in res.values()}, log, cache)
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
-    pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}, log, cache)
+    # data/bafta-people.csv: the people BAFTA's own results pages name on nominations whose ceremony page names nobody,
+    # identified on Wikidata (by the film's credits, a BAFTA statement on the person, or the only person of that name
+    # with a fitting occupation); used only where the row has no people of its own
+    bafta_people = {}
+    bp = os.path.join(here, 'bafta-people.csv')
+    if os.path.exists(bp):
+        for m in csv.DictReader(open(bp, encoding='utf-8')):
+            bafta_people[(int(m['ceremony_year']), m['category'], m['wikidata'] or m['film'])] = [q for q in m['people_wikidata'].split('|') if q]
+    pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}
+                          | {q for qs in bafta_people.values() for q in qs}, log, cache)
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
@@ -1237,8 +1276,14 @@ def main():
         moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
         if moved:
             cat = moved[0]
+        if r['award'] == 'BAFTA' and not pqs:
+            for pq in bafta_people.get((int(r['ceremony_year']), cat, q or r['title']), []):
+                pe = pwd.get(pq)
+                if pe and pe['person'] and pq not in pqs:
+                    names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
-                      'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'], 'result': r['result'],
+                      'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'],
+                      'result': RESULT_FIXES.get((r['award'], int(r['ceremony_year']), r['title']), r['result']),
                       'film': (fix[1] if fix and fix[1] is not None else r['title'] if by_title and not fix else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
