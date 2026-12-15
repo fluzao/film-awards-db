@@ -191,6 +191,19 @@ for r in rows:
     if r['award'] in awards and re.match(r'as [A-Z]', r['film']):
         add('role as title', r['award'], r['ceremony_year'], r['category'], f'film "{r["film"]}" ({r["detail"][:80]})')
 
+# 10. one film honoured by the same award at ceremonies years apart: a wrong item, a remake, or an official list that
+# names the wrong film (BAFTA's 1963 United Nations Award: Reach for the Sky, a 1956 film, for Reach for Glory). Series
+# nominated several years running and films shown again out of competition are expected.
+NOT_COMPETITIVE = re.compile(r'honorary|special|fellowship|lifetime|career|tribute|classic|retrospect|scientific|technical|out of competition', re.I)
+span = collections.defaultdict(lambda: collections.defaultdict(set))
+for r in rows:
+    if r['award'] in awards and r['wikidata'] and r.get('work_type', 'film') != 'tv' and not NOT_COMPETITIVE.search(r['category']):
+        span[(r['award'], r['wikidata'], r['film'])][int(r['ceremony_year'])].add(r['category'])
+for (aw, q, film), ys in span.items():
+    y = sorted(ys)
+    if y[-1] - y[0] > 2:
+        add('years apart', aw, y[0], ' / '.join(sorted({c for v in ys.values() for c in v})), f'"{film}" ({q}) at {", ".join(map(str, y))}')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()

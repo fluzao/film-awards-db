@@ -7,6 +7,7 @@ Columns: award, year, section, prize, result, title, other_title, people, offici
 Golden Globes: film nominations only (television is left out). Cannes: selection and awards.
 Berlin: the programme archive (films and sections; prizes are not on those pages).
 Venice: the Biennale's archive (ASAC): every section of each edition with its films, and the prizes.
+BAFTA: bafta.org's results pages (archived copies): every nomination, winner or nominee, with the names BAFTA gives.
 """
 import csv, glob, html, json, os, re, sys
 
@@ -112,10 +113,35 @@ def venice(cache):
                        'official_ref': f"https://asac.labiennale.org/attivita/cinema/{p['id_opera']}" if p.get('id_opera') else ''}
 
 
+def bafta(cache):
+    """bafta.org results pages (Wayback copies): one tile per nomination, with its category, Winner/Nominee, a heading
+    (the film, or the person in acting categories) and the names under it (the people, or the film)."""
+    d = os.path.join(cache, 'official', 'bafta')
+    if not os.path.isdir(d):
+        return
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith('.html'):
+            continue
+        year = int(fn[:4])
+        t = open(os.path.join(d, fn), encoding='utf-8', errors='replace').read()
+        for m in re.finditer(r'<article class="tile tile--nomination nomination--(winner|nominee)[^"]*" data-nomination-id="(\d+)">(.*?)</article>', t, re.S):
+            body = m.group(3)
+            head = re.search(r'nomination__heading[^>]*>(.*?)</h3>', body, re.S)
+            names = re.search(r'nomination__nominees[^>]*>(.*?)</div>', body, re.S)
+            cat = re.search(r'<div class="visuallyhidden">\s*<span>(.*?)</span>', body, re.S)
+            if not head or not cat:
+                continue
+            lis = re.findall(r'<li>(.*?)</li>', names.group(1), re.S) if names else []
+            ppl = [strip(x) for x in lis] if lis else ([strip(names.group(1))] if names and strip(names.group(1)) else [])
+            yield {'award': 'BAFTA', 'year': year, 'section': '', 'prize': strip(cat.group(1)),
+                   'result': 'won' if m.group(1) == 'winner' else 'nominated', 'title': strip(head.group(1)),
+                   'other_title': ' | '.join(ppl), 'people': '|'.join(ppl), 'official_ref': f'bafta.org nomination {m.group(2)}'}
+
+
 def main():
     cache, out = sys.argv[1], sys.argv[2]
     cols = ['award', 'year', 'section', 'prize', 'result', 'title', 'other_title', 'people', 'official_ref']
-    rows = [r for f in (globes, cannes, berlin, venice) for r in f(cache)]
+    rows = [r for f in (globes, cannes, berlin, venice, bafta) for r in f(cache)]
     w = csv.DictWriter(open(out, 'w', newline='', encoding='utf-8'), cols)
     w.writeheader()
     w.writerows(rows)

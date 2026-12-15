@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Download the awards' own published lists, as raw pages, into CACHE_DIR/official/.
 
-  python3 -I fetch_official.py CACHE_DIR [globes] [cannes] [berlin] [venice]
+  python3 -I fetch_official.py CACHE_DIR [globes] [cannes] [berlin] [venice] [bafta]
 
 Golden Globes: the site's public JSON, one request per ceremony year (1944 on).
 Cannes: the retrospective pages, selection and awards, one pair per year (1946 on).
 Berlin: the programme archive, 40 films per page, per year (1951 on).
 Venice: the Biennale's historical archive (ASAC), one edition per request (1932 on): sections, films, prizes.
+BAFTA: the results pages of bafta.org, one per ceremony year (1949 on), read from the Internet Archive's Wayback
+Machine copies. bafta.org itself refuses automated requests, and it is never asked directly; three seconds between requests.
 One request a second; pages already downloaded are skipped. These lists carry no IMDb or
 Wikidata IDs: they are used to check the Wikipedia-based rows and to find films it misses.
 """
-import json, os, re, sys, time, urllib.error, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = 'film-awards-db/1.0 (open dataset build; python-urllib)'
 
@@ -78,6 +80,20 @@ def main():
             json.dump(hits, open(path, 'w', encoding='utf-8'), ensure_ascii=False)
             time.sleep(1.5)
         print('venice done', flush=True)
+    if 'bafta' in what:
+        os.makedirs(f'{out}/bafta', exist_ok=True)
+        for y in range(1949, this_year + 1):
+            path = f'{out}/bafta/{y}.html'
+            if os.path.exists(path + '.404'):  # some years were archived only under the address with a slash: ask for the snapshot
+                api = 'https://archive.org/wayback/available?url=' + urllib.parse.quote(f'https://www.bafta.org/awards/film/?award-year={y}', safe='')
+                snap = json.load(urllib.request.urlopen(urllib.request.Request(api, headers={'User-Agent': UA}), timeout=60))
+                snap = snap.get('archived_snapshots', {}).get('closest', {})
+                if snap.get('available'):
+                    os.remove(path + '.404')
+                    fetch(snap['url'].replace('http://', 'https://', 1), path, gap=3.0)
+            else:
+                fetch(f'https://web.archive.org/web/{this_year}/https://www.bafta.org/awards/film?award-year={y}', path, gap=3.0)
+        print('bafta done', flush=True)
 
 
 if __name__ == '__main__':

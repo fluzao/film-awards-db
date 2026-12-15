@@ -151,6 +151,8 @@ def category_of(t):
         if mm:
             canon = mm.group(1).strip()
             break
+    # one name for one award across years: BAFTA's pages abbreviate or vary the wording
+    canon = {'UN Award': 'United Nations Award', 'Most Promising Newcomer To Film': 'Most Promising Newcomer to Film'}.get(canon, canon)
     return canon, label
 
 
@@ -202,6 +204,12 @@ LINK_FIXES = {
     ('Venice', 2009, 'Faces of Seoul'): ('', 'Faces of Seoul'),  # Gina Kim
     ('Venice', 2009, 'Haibin Du'): ('', '1428'),
     ('Berlin', 2012, 'Dollhouse'): ('', 'Dollhouse'),  # Kirsten Sheridan
+    # titles misspelt on the ceremony pages, checked against BAFTA's own results pages and the makers' catalogues (15 Dec 2026)
+    ('BAFTA', 1971, 'Espollo'): ('Q123288416', 'Espolio'),  # Sidney Goldsmith, National Film Board of Canada, 1970
+    ('BAFTA', 1965, 'And Glaadly Would He Learn'): ('', 'And Gladly Would He Learn'),
+    ('BAFTA', 2007, 'Kissing, Ticking and Being Bored'): ('', 'Kissing, Tickling and Being Bored'),
+    # Cosgrove Hall's series, nominated after the 1983 film (BAFTA's page: "The Wind In The Willows (Series)", "...: Winter Sports")
+    **{('BAFTA', y, 'The Wind in the Willows'): ('Q7775078', 'The Wind in the Willows') for y in (1985, 1986, 1987, 1988)},
     ('Venice', 1942, 'Noi vivi, Addio Kira!'): ('Q3344956', 'We the Living'),  # the link goes to the novel's section on the film
 }
 VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Selected Films'}
@@ -345,6 +353,12 @@ def parse_ag(body, path, award='Oscars'):
             continue
         if re.fullmatch(r"'''[^']{2,120}'''", s) and not s.startswith("''''"):
             cat = category_of(s)
+            continue
+        if award in ('BAFTA', 'Golden Globes') and re.fullmatch(r"''(\[\[[^\]]+\]\]|[^'\[\]]+)''", re.sub(r'<ref[^>]*/>|<ref.*?</ref>', '', s).strip()):
+            entries.append((cat, 0, s))  # a plain italic title line, neither bold nor bulleted: kept only if alone in its category
+    alone = collections.Counter(c for c, _, _ in entries)
+    plain_alone = {c for c, d, _ in entries if d == 0 and alone[c] == 1}
+    entries = [(c, d or 1, line) for c, d, line in entries if d or alone[c] == 1]
     nested = {}
     for c, d, _ in entries:
         if d >= 2:
@@ -364,7 +378,7 @@ def parse_ag(body, path, award='Oscars'):
         if not title:
             continue
         bold = bool(re.match(r"\s*'''", line))
-        won = winners_only or special or '‡' in line or bold or (d == 1 and nested.get(c, False))
+        won = winners_only or special or '‡' in line or bold or (d == 1 and nested.get(c, False)) or c in plain_alone
         rows.append({'category': c[0], 'category_label': c[1], 'result': 'won' if won else 'nominated',
                      'link': target, 'title': title, 'detail': plain(line)[:300], 'people': people_in(line)})
     return rows
@@ -1042,18 +1056,26 @@ def main():
     # Venice editions the English pages cover thinly (1932: prizes only; 1946: French and Italian films only; 1970: one film
     # missing). data/venice-additions.csv holds the films and prizes confirmed by at least two independent sources
     # (other-language Wikipedias, the Biennale's own archive at asac.labiennale.org, the prizes); the sources are in its last column.
-    va = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'venice-additions.csv')
-    pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == 'Venice'}
-    if os.path.exists(va):
+    # data/bafta-additions.csv: nominations BAFTA's own results pages list (archived copies) that the ceremony pages leave out,
+    # confirmed by Wikipedia's page for the category; its people columns hold the nominees, as BAFTA names them.
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+    for award, fn, names, qids in (('Venice', 'venice-additions.csv', 'directors', 'director_wikidata'),
+                                   ('BAFTA', 'bafta-additions.csv', 'people', 'people_wikidata')):
+        va = os.path.join(here, fn)
+        pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == award}
+        if not os.path.exists(va):
+            continue
         for m in csv.DictReader(open(va, encoding='utf-8')):
             if m['ceremony_year'] not in pages:
                 continue
-            LINK_FIXES[('Venice', int(m['ceremony_year']), m['film'])] = (m['wikidata'], m['film'])
-            rows.append({'award': 'Venice', 'ceremony': pages[m['ceremony_year']], 'ceremony_year': int(m['ceremony_year']),
+            if m['wikidata']:
+                LINK_FIXES[(award, int(m['ceremony_year']), m['film'])] = (m['wikidata'], m['film'] if award == 'Venice' else None)  # BAFTA: the item's label
+            who = m[names].replace('|', ', ')
+            rows.append({'award': award, 'ceremony': pages[m['ceremony_year']], 'ceremony_year': int(m['ceremony_year']),
                          'category': m['category'], 'category_label': m['category'], 'result': m['result'], 'link': '',
                          'title': m['film'], 'section': 'Added from other sources',
-                         'detail': f"{m['film']} ({m['directors'].replace('|', ', ')}); sources: {m['sources']}",
-                         'people': [], 'people_q': [q for q in m['director_wikidata'].split('|') if q], 'manual': True})
+                         'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources']}",
+                         'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True})
     log(f'parsed: {len(rows)} rows; missing pages: {missing}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = wikidata({v[1] for v in res.values()}, log, cache)
@@ -1132,9 +1154,11 @@ def main():
             # 1969-1971 had no competition and no prizes: the Biennale's archive and Italian Wikipedia call the main
             # section "Film invitati" (1969, 1970) and "Film selezionati" (1971)
             cat = VENICE_NO_COMPETITION.get(int(r['ceremony_year']), cat)
+        if r['award'] == 'BAFTA' and cat == 'Best Documentary Film':  # BAFTA 1953 and 1955; the Golden Globes' award keeps this name
+            cat = 'Best Documentary'
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
-                      'category': cat, 'category_label': cat if cat != r['category'] else r['category_label'], 'result': r['result'],
-                      'film': (fix[1] if fix else r['title'] if by_title else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
+                      'category': cat, 'category_label': cat if cat != r['category'] and r['award'] == 'Venice' else r['category_label'], 'result': r['result'],
+                      'film': (fix[1] if fix and fix[1] is not None else r['title'] if by_title and not fix else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
