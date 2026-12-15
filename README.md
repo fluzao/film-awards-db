@@ -20,7 +20,7 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Berlin | 1st–76th (1951–2026) | 3,286 | 2,636 | 616 | 95.5% | 2,686 |
 | **Total** | | **23,755** | | | | |
 
-Built 14 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
+Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
 **Also available on** [Kaggle](https://www.kaggle.com/datasets/piripak/golden-globes-and-cannes-awards-with-imdbtmdb-ids) and [Hugging Face](https://huggingface.co/datasets/piripak/film-awards-db). This repository is the home of the dataset: the code is here, and corrections are welcome as issues.
 
