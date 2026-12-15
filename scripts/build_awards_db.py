@@ -169,6 +169,8 @@ def sections(text):
 
 # Links that Wikipedia redirects to the wrong film (found by checking IDs against IMDb's title file).
 WRONG_REDIRECTS = {'Glory Day'}
+# Wikidata items whose English label is wrong (checked against the article title and the page's own title); the title as listed is used
+LABEL_FIXES = {'Q778772': 'Odd Man Out'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
 SCORE_PAGE = re.compile(r'\((?:\d{4} )?(?:soundtrack|album|score|film score|musical score|original soundtrack)\)$', re.I)
 
 
@@ -924,7 +926,7 @@ def main():
                 pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
-                      'film': (r['title'] if by_title else e.get('label')) or r['title'], 'film_as_listed': r['title'],
+                      'film': (r['title'] if by_title else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'title' if by_title else ('link' if q else ''),
                       'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
