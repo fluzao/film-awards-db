@@ -167,11 +167,17 @@ def sections(text):
     return out
 
 
+# Links that Wikipedia redirects to the wrong film (found by checking IDs against IMDb's title file).
+WRONG_REDIRECTS = {'Glory Day'}
+
+
 def film_in(t):
     """First italic film reference in a line: (link target or None, display title)."""
     m = FILM_LINK.search(t)
     if m:
         target = m.group(1).split('#')[0].strip()
+        if target in WRONG_REDIRECTS:
+            target = None  # the link lands on a different film: look the film up by title instead
         return target, plain(m.group(2) if m.group(2) is not None else m.group(1))
     m = FILM_TEXT.search(templates_to_text(t))
     if m:
@@ -324,7 +330,7 @@ INC_SEL_VB = re.compile(r'competition|main selection|official selection|orizzont
                         r'berlinale special|encounters|perspectives|panorama|gala|opening|closing', re.I)
 EXC_SEL_VB = re.compile(r'short|classic|immersive|virtual|\bvr\b|biennale college|final cut|critic|independent|venice days|giornate|'
                         r'series|generation|forum|homage|retrospect|kino|talents|culinary|native|jur(y|ies)|award|prize|'
-                        r'reference|note|external|see also|controvers|tribute|restored|market|documentar|\btv\b|officina|italian', re.I)
+                        r'reference|note|external|see also|controvers|tribute|restored|market|documentar|\btv\b|officina|italian|risguardi', re.I)
 INC_AW_VB = re.compile(r'award|prize|palmar', re.I)
 EXC_AW_VB = re.compile(r'independent|collateral|parallel|short|jur(y|ies)|honorary|lifetime|career|camera$|classic|immersive|virtual|'
                        r'final cut|series|generation|panorama|forum|teddy|critic|venice days|giornate|reference|note|external', re.I)

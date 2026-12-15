@@ -16,9 +16,9 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Golden Globes | 1st–84th (1944–2027) | 5,333 | 2,595 | 811 | 99.8% | 3,894 |
 | BAFTA | 1st–79th (1949–2026) | 6,356 | 2,761 | 867 | 93.2% | 5,297 |
 | Cannes | 1946–2026 | 4,560 | 3,788 | 756 | 97.4% | 4,181 |
-| Venice | 1932–2026 | 4,220 | 3,530 | 733 | 88.2% | 3,546 |
+| Venice | 1932–2026 | 4,193 | 3,508 | 733 | 88.3% | 3,529 |
 | Berlin | 1st–76th (1951–2026) | 3,286 | 2,636 | 616 | 95.5% | 2,686 |
-| **Total** | | **23,755** | | | | |
+| **Total** | | **23,728** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -81,7 +81,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - **Venice:**
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
   - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future. In the 1930s the top prize was the Mussolini Cup.
-  - *Not included:* Venice Classics, Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
+  - *Not included:* Venice Classics, the 1989 retrospective (Venezia Risguardi), Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
   - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury.
   - No prizes were given in 1969–1979, and no Golden Lion in 1953 or 1956. There are no rows for 1973–1975, 1977 and 1978, years with no regular edition.
 - **Berlin:**
