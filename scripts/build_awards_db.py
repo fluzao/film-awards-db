@@ -170,7 +170,39 @@ def sections(text):
 # Links that Wikipedia redirects to the wrong film (found by checking IDs against IMDb's title file).
 WRONG_REDIRECTS = {'Glory Day'}
 # Wikidata items whose English label is wrong (checked against the article title and the page's own title); the title as listed is used
-LABEL_FIXES = {'Q778772': 'Odd Man Out'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
+LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
+# Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
+# (award, ceremony year, title as listed) -> (Wikidata film item or '' when no item exists, film title)
+LINK_FIXES = {
+    ('Golden Globes', 1950, 'Richard Todd'): ('Q1521238', 'The Hasty Heart'),
+    ('Golden Globes', 1950, 'Juano Hernandez'): ('Q278127', 'Intruder in the Dust'),
+    ('Golden Globes', 1950, 'Mercedes McCambridge'): ('Q817159', "All the King's Men"),
+    ('Golden Globes', 1950, 'Ruth Roman'): ('Q244865', 'Champion'),
+    ('Golden Globes', 1962, 'The Good Soldier Schweik'): ('Q1198423', 'The Good Soldier Schweik'),  # 1960, Axel von Ambesser, West Germany
+    ('BAFTA', 1952, "Mother's Day"): ('Q123287604', "Mother's Day"),  # 1948 short by James Broughton
+    ('BAFTA', 1952, 'The Isle Of Man TT 1950'): ('', 'The Isle Of Man TT 1950'),
+    ('BAFTA', 1953, 'The Pickwick Papers'): ('Q7757045', 'The Pickwick Papers'),  # 1952, Noel Langley
+    ('BAFTA', 1953, 'Le Mans 1952'): ('', 'Le Mans 1952'),
+    ('BAFTA', 2008, 'The Stronger'): ('', 'The Stronger'),  # 2007 short by Lia Williams, from Strindberg's play
+    ('Cannes', 1976, 'Orlando furioso'): ('', 'Orlando furioso'),  # Luca Ronconi; cinema version of his RAI series, no Wikidata item
+    ('Cannes', 2002, 'Ten Minutes Older'): ('Q3983379', 'Ten Minutes Older: The Trumpet'),  # Lee, Kaurismäki, Chen Kaige, Jarmusch...
+    ('Venice', 2002, 'Ten Minutes Older'): ('Q10859095', 'Ten Minutes Older: The Cello'),  # Figgis, Bertolucci, Menzel, Szabó, Denis...
+    ('Cannes', 2006, 'Ángel Tavira'): ('Q1768103', 'The Violin'),
+    ('Venice', 1937, 'Kōjō no Tsuki'): ('Q15402097', 'Kōjō no Tsuki'),  # 1937 film by Keisuke Sasaki
+    ('Venice', 1980, 'Al-ayyam al-tawila'): ('Q4831878', 'The Long Days'),
+    ('Venice', 1993, 'Fermière à Montfaucon'): ('Q16028447', 'Fermière à Montfaucon'),  # Éric Rohmer, 1967
+    ('Venice', 1993, 'The Hollow Men'): ('', 'The Hollow Men'),
+    ('Venice', 1997, 'Wesley Snipes'): ('Q1616030', 'One Night Stand'),
+    ('Venice', 1997, 'Robin Tunney'): ('Q962680', 'Niagara, Niagara'),
+    ('Venice', 2000, 'Claudio Fava'): ('Q165183', 'One Hundred Steps'),
+    ('Venice', 2001, 'Tuesday'): ('', 'Tuesday'),  # Geoff Dunbar's animated short, not David Wiesner's book
+    ('Venice', 2009, "The Man's Woman and Other Stories"): ('', "The Man's Woman and Other Stories"),  # Amit Dutta
+    ('Venice', 2009, 'Faces of Seoul'): ('', 'Faces of Seoul'),  # Gina Kim
+    ('Venice', 2009, 'Haibin Du'): ('', '1428'),
+    ('Berlin', 2012, 'Dollhouse'): ('', 'Dollhouse'),  # Kirsten Sheridan
+}
+# Films that Wikidata files under another class (unfinished film project, television series, film duology): shown as films, kept
+FILM_ANYWAY = {'Q473579', 'Q2257521', 'Q3035888', 'Q828806', 'Q7024871', 'Q29401253', 'Q7714459', 'Q137393022'}
 SCORE_PAGE = re.compile(r'\((?:\d{4} )?(?:soundtrack|album|score|film score|musical score|original soundtrack)\)$', re.I)
 
 
@@ -885,7 +917,8 @@ def main():
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = wikidata({v[1] for v in res.values()}, log, cache)
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
-    pwd = wikidata_people({v[1] for v in pres.values() if v[1]}, log, cache)
+    fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
+    pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people, log, cache)
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
@@ -899,7 +932,10 @@ def main():
         it['people'] |= {pres[p][1] for p in r['people'] if pres.get(p, (0, 0))[1] and pwd.get(pres[p][1], {}).get('person')}
     extra = resolve_unlinked(items, log, cache)
     extra.update(resolve_sisters({k: v for k, v in items.items() if k not in extra}, log, cache))
-    wd.update(wikidata(set(extra.values()), log, cache))
+    wd.update(wikidata(set(extra.values()) | {v[0] for v in LINK_FIXES.values() if v[0]}, log, cache))
+    for q in FILM_ANYWAY:
+        if q in wd:
+            wd[q]['film'] = True
     # a film the same year's ceremonies link properly elsewhere (A Majority of One has a film link at the Oscars)
     known = {}
     for r in rows:
@@ -915,6 +951,13 @@ def main():
             kn = known.get((re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year']))
             if kn:
                 art, q = kn
+        fix = LINK_FIXES.get((r['award'], int(r['ceremony_year']), r['title']))
+        linked_person = None
+        if fix:
+            pe = pwd.get(q) if q else None
+            if pe and pe.get('person'):  # the link was the winner: keep them as the nominee
+                linked_person = (pe['label'] or r['title'], pe['imdb'] or '?', pe['tmdb'] or '?', q)
+            art, q, by_title = None, fix[0] or None, False
         e = wd.get(q, {}) if q else {}
         tv_kept = r['award'] == 'BAFTA' and bool(q) and not e.get('film') and e.get('tv')  # BAFTA honoured TV programmes in its film-section categories: kept and marked
         if r['link'] and q and not e.get('film') and not tv_kept:
@@ -931,10 +974,12 @@ def main():
                 nms.append(pe['imdb'] or '?')
                 tms.append(pe['tmdb'] or '?')
                 pqs.append(pq)
+        if linked_person and linked_person[3] not in pqs:
+            names.append(linked_person[0]); nms.append(linked_person[1]); tms.append(linked_person[2]); pqs.append(linked_person[3])
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
-                      'film': (r['title'] if by_title else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
-                      'matched_by': 'title' if by_title else ('link' if q else ''),
+                      'film': (fix[1] if fix else r['title'] if by_title else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
+                      'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
                       'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),

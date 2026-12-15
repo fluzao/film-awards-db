@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,368 | 2,605 | 820 | 99.8% | 3,927 |
-| BAFTA | 1st–79th (1949–2026) | 6,427 | 2,788 | 883 | 93.2% | 5,359 |
-| Cannes | 1946–2026 | 4,560 | 3,788 | 758 | 97.4% | 4,181 |
-| Venice | 1932–2026 | 4,219 | 3,528 | 741 | 88.5% | 3,552 |
-| Berlin | 1st–76th (1951–2026) | 3,295 | 2,641 | 616 | 95.6% | 2,694 |
-| **Total** | | **23,869** | | | | |
+| Golden Globes | 1st–84th (1944–2027) | 5,374 | 2,606 | 821 | 99.8% | 3,931 |
+| BAFTA | 1st–79th (1949–2026) | 6,432 | 2,793 | 883 | 93.2% | 5,362 |
+| Cannes | 1946–2026 | 4,570 | 3,796 | 760 | 97.4% | 4,191 |
+| Venice | 1932–2026 | 4,230 | 3,535 | 746 | 88.4% | 3,561 |
+| Berlin | 1st–76th (1951–2026) | 3,297 | 2,643 | 616 | 95.6% | 2,696 |
+| **Total** | | **23,903** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -103,7 +103,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | 20 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
-Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 120: TV series shown at the festivals, which are left out by choice, and links that land on a novel, a person or an event; these are being checked one by one). BAFTA's television programmes are the exception (see `work_type`).
+Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped: TV series shown at the festivals (left out by choice) and the Golden Globes' television awards. BAFTA's television programmes are the exception (see `work_type`). Entries whose link lands on the winner, a novel or a song instead of the film were corrected by hand; a few with no film item in Wikidata are kept without IDs.
 
 A film without an English Wikipedia article is looked up on Wikidata directly, by its English or original title in any language, and accepted only when the year fits and the director or another person credited on the entry agrees; the same ceremony's page on French, Italian and German Wikipedia is tried last. These rows say `(film matched by title)` in `source` (about 1,000 rows). When a prize line names a film without linking it, the row takes the IDs of the same film's other row that year. Rows still without an ID are mostly short films and films that Wikidata does not have.
 
