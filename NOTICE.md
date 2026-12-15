@@ -2,7 +2,7 @@
 
 `data/awards-db.csv` contains material from the sources below.
 
-## 20 Cannes competition rows — gt package (MIT)
+## 6 Cannes competition rows — gt package (MIT)
 
 Rows with `source = gt package films dataset (Posit)` come from `data-raw/films.csv` in [rstudio/gt](https://github.com/rstudio/gt). Its notice is reproduced as its licence requires.
 

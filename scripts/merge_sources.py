@@ -273,6 +273,17 @@ for r in rows:
 print('rows with a note:', sum(1 for r in rows if r['note']))
 
 order = {a: i for i, a in enumerate(('Oscars', 'Golden Globes', 'BAFTA', 'Cannes', 'Venice', 'Berlin'))}
+# --- the same entry listed twice on one page (e.g. Berlin 2020 Panorama, If It Were Love): keep one
+seen, kept = set(), []
+for r in rows:
+    k = (r['award'], r['ceremony'], r['category'], r['result'], r['film'], r['imdb'], r['nominees'],
+         re.sub(r'[\s|–-]+', ' ', r['detail']).strip().casefold())
+    if k not in seen:
+        seen.add(k)
+        kept.append(r)
+print('exact duplicates dropped:', len(rows) - len(kept))
+rows = kept
+
 rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))
 with open(args.out, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=COLS)

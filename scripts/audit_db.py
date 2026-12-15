@@ -155,10 +155,15 @@ for aw in awards:
                 add('people without IDs', aw, y, cat, f'{len(rs)} rows name people but none has an IMDb ID')
 
 # 6. a "film" that is really a person, or has a person as a prefix
+# titles checked and found to be the film's real title (15 Dec 2026)
+REAL_TITLES = {"Guillermo del Toro's Pinocchio", "Tim Burton's Corpse Bride", 'Roger Waters: Us + Them', 'Asta Nielsen',
+               'Ryuichi Sakamoto | Opus'}
 for r in rows:
     if r['award'] not in awards or not r['nominees']:
         continue
     film = r['film']
+    if film in REAL_TITLES:
+        continue
     ppl = [p.strip() for p in r['nominees'].split('|') if p.strip() and p.strip() != '?']
     for p in ppl:
         if film.casefold() == p.casefold():
@@ -167,14 +172,14 @@ for r in rows:
             add('person in title', r['award'], r['ceremony_year'], r['category'], f'film "{film}" starts with credited person "{p}"')
 
 # 7. duplicates
-seen = collections.Counter((r['award'], r['ceremony'], r['category'], r['film'], r['nominees'], r['result']) for r in rows)
+seen = collections.Counter((r['award'], r['ceremony'], r['category'], r['film'], r['nominees'], r['result'], r['detail']) for r in rows)  # two songs from one film are two entries
 for k, n in seen.items():
     if n > 1 and k[0] in awards:
         add('duplicate', k[0], k[1][:4], k[2], f'"{k[3]}" appears {n} times')
 
 # 8. odd characters in titles
 for r in rows:
-    if r['award'] in awards and re.search(r"[\[\]{}|<>]|''|&amp;|&quot;", r['film']):
+    if r['award'] in awards and r['film'] not in REAL_TITLES and re.search(r"[\[\]{}|<>]|''|&amp;|&quot;", r['film']):
         add('markup in title', r['award'], r['ceremony_year'], r['category'], r['film'])
 
 with open(a.out, 'w', newline='', encoding='utf-8') as f:

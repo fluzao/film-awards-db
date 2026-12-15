@@ -362,7 +362,8 @@ def parse_ag(body, path, award='Oscars'):
 
 
 # ---------- Cannes ----------
-INC_SEL = re.compile(r'competition|un certain regard|official selection|premiere|special screening|midnight|feature|gala|opening|closing|cinema for the climate', re.I)
+INC_SEL = re.compile(r'competition|un certain regard|official selection|premiere|special screening|midnight|feature|gala|opening|closing|cinema for the climate|'
+                     r'faithful|newcomers|omnibus film|documentary films|comedy films|animated films', re.I)  # the last six: the 2020 "Cannes 2020" label selection, which had no competition
 EXC_SEL = re.compile(r'short|classic|cin[ée]fondation|plage|beach|immersive|critic|fortnight|quinzaine|acid|jur(y|ies)|award|prize|palme|'
                      r'cam[ée]ra|parallel|tribute|homage|hommage|restored|retrospect|junior|ecumenical|fipresci|queer|[œo]e?il|'
                      r'march[ée]|market|poster|controvers|ukraine|reference|note|external|independent|see also|ocic|program', re.I)
