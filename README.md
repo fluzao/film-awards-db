@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,368 | 2,605 | 820 | 99.8% | 3,927 |
 | BAFTA | 1st–79th (1949–2026) | 6,409 | 2,776 | 876 | 93.2% | 5,349 |
-| Cannes | 1946–2026 | 4,563 | 3,789 | 758 | 97.4% | 4,184 |
+| Cannes | 1946–2026 | 4,560 | 3,788 | 758 | 97.4% | 4,181 |
 | Venice | 1932–2026 | 4,219 | 3,528 | 741 | 88.5% | 3,552 |
 | Berlin | 1st–76th (1951–2026) | 3,295 | 2,641 | 616 | 95.6% | 2,694 |
-| **Total** | | **23,854** | | | | |
+| **Total** | | **23,851** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -62,7 +62,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
-- The 25 Cannes rows from gt have the director's name only, without IDs.
+- The 20 Cannes rows from gt have the director's name only, without IDs.
 
 ## What counts
 
@@ -98,7 +98,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Rows | Source | Licence |
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
-| 25 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
+| 20 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped (about 270, mostly newsreels and TV productions).
@@ -158,6 +158,6 @@ The data is free to use without asking. If it helps your project, a mention with
 ## Licence
 
 - **Code** (`scripts/`): MIT, see [LICENSE](LICENSE).
-- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 25 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
+- **Data** (`data/`): dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), except the 20 rows from gt (MIT, notice in [NOTICE.md](NOTICE.md)).
 
 Award names are trademarks of their owners. This project is not affiliated with the Golden Globes, BAFTA, the Festival de Cannes, La Biennale di Venezia or the Berlinale.

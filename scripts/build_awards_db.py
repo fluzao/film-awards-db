@@ -901,7 +901,7 @@ def main():
     for r in rows:
         if r['link'] and res.get(r['link'], (None, None))[1] and wd.get(res[r['link']][1], {}).get('film'):
             known.setdefault((re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year']), res[r['link']])
-    final, dropped = [], {}
+    final, dropped, dropped_rows = [], {}, []
     for r in rows:
         art, q = res.get(r['link'], (None, None)) if r['link'] else (None, None)
         by_title = False
@@ -914,6 +914,8 @@ def main():
         e = wd.get(q, {}) if q else {}
         if r['link'] and q and not e.get('film'):
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
+            dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
+                                 'title': r['title'], 'link': r['link'], 'wikidata': q, 'wikidata_label': e.get('label', ''), 'detail': r['detail']})
             continue
         names, nms, tms, pqs = [], [], [], []
         for p in r['people']:
@@ -945,6 +947,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(dedup[0].keys()))
         w.writeheader()
         w.writerows(dedup)
+    with open(out_csv.replace('.csv', '-dropped.csv'), 'w', newline='') as f:  # rows left out because the link is not a film, for review
+        w = csv.DictWriter(f, fieldnames=['award', 'ceremony_year', 'category', 'result', 'title', 'link', 'wikidata', 'wikidata_label', 'detail'])
+        w.writeheader()
+        w.writerows(dropped_rows)
     top = sorted(dropped.items(), key=lambda x: -x[1])[:40]
     log(f'wrote {len(dedup)} rows to {out_csv}; dropped non-film links: {sum(dropped.values())} e.g. {top}')
 
