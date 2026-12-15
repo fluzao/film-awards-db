@@ -204,6 +204,7 @@ LINK_FIXES = {
     ('Berlin', 2012, 'Dollhouse'): ('', 'Dollhouse'),  # Kirsten Sheridan
     ('Venice', 1942, 'Noi vivi, Addio Kira!'): ('Q3344956', 'We the Living'),  # the link goes to the novel's section on the film
 }
+VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Selected Films'}
 # a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
 SERIES_MARK = re.compile(r'\((?:[^()]*\bseries|\d+ episodes|episodes? [\d–\-, and]+)\)', re.I)
 # Films that Wikidata files under another class (unfinished film project, television series, film duology): shown as films, kept
@@ -693,6 +694,53 @@ def wikidata_people(qids, log, cache):
     return out
 
 
+def add_unlinked_directors(final, log, cache):
+    """Festival rows that name the director in plain text (no link): take the director from the film's Wikidata item
+    when one of that person's names, in any language, is written on the line. A prize row needs the name after "by",
+    so an acting prize ("Best Actress: X for Film by Director") never gets the director. Cached in CACHE_DIR/directors.json."""
+    todo = [r for r in final if r['award'] in ('Cannes', 'Venice', 'Berlin') and r['wikidata'] and not r['nominees']]
+    fn = os.path.join(cache, 'directors.json')
+    known = json.load(open(fn)) if os.path.exists(fn) else {}
+    qids = sorted({r['wikidata'] for r in todo} - set(known))
+    for i in range(0, len(qids), 100):
+        batch = qids[i:i + 100]
+        q = ('SELECT ?film ?d ?n WHERE { VALUES ?film {' + ' '.join('wd:' + x for x in batch) + '} '
+             '?film wdt:P57 ?d . ?d wdt:P31 wd:Q5 . ?d rdfs:label|skos:altLabel ?n }')
+        for x in batch:
+            known[x] = {}
+        for b in sparql(q):
+            known[b['film']['value'].rsplit('/', 1)[1]].setdefault(b['d']['value'].rsplit('/', 1)[1], []).append(b['n']['value'])
+        log(f'directors {i + len(batch)}/{len(qids)}')
+    json.dump(known, open(fn, 'w'))
+    hits, seen_as = {}, {}
+    for r in todo:
+        text = r['detail'] if r['result'] != 'won' else (r['detail'].rsplit(' by ', 1)[1] if ' by ' in r['detail'] else '')
+        t = norm_title(text)
+        for d, names in known.get(r['wikidata'], {}).items():
+            full = [n for n in names if len(n.split()) >= 2] or names  # a bare surname alias ("Zucker") is not enough; a one-name director is
+            m = [n for n in full if len(norm_title(n)) >= 6 and norm_title(n) in t]
+            if m:
+                hits.setdefault(id(r), []).append(d)
+                seen_as[d] = max(m, key=len)
+        if id(r) in hits:  # "Paolo and Vittorio Taviani": a co-director whose given name and surname are both on the line
+            for d, names in known.get(r['wikidata'], {}).items():
+                if d not in hits[id(r)] and any(len(n.split()) >= 2 and len(norm_title(n.split()[0])) >= 3 and norm_title(n.split()[0]) in t
+                                                and norm_title(n.split()[-1]) in t for n in names):
+                    hits[id(r)].append(d)
+                    seen_as.setdefault(d, d)
+    pwd = wikidata_people({d for ds in hits.values() for d in ds}, log, cache)
+    n = 0
+    for r in todo:
+        ds = [d for d in hits.get(id(r), []) if pwd.get(d, {}).get('person')]
+        if ds:
+            r['nominees'] = '|'.join(pwd[d]['label'] or seen_as.get(d) or d for d in ds)  # no English label: the name as written
+            r['nominee_imdb'] = '|'.join(pwd[d]['imdb'] or '?' for d in ds)
+            r['nominee_tmdb'] = '|'.join(pwd[d]['tmdb'] or '?' for d in ds)
+            r['nominee_wikidata'] = '|'.join(ds)
+            n += 1
+    log(f'directors named without a link: {n} of {len(todo)} festival rows given their director from Wikidata')
+
+
 LANGS = ('en fr it de es pt nl sv da nb fi pl cs hu ro tr ru el he ar fa ja zh ko hi sr hr bg uk ca').split()
 
 
@@ -710,6 +758,13 @@ def alt_titles(title, detail):
                 out.append(cells[i + 1])
                 break
     return [t for t in dict.fromkeys(out) if len(norm_title(t)) > 1]
+
+
+ARTICLES = re.compile(r"^(?:the|a|an|el|la|los|las|le|les|l'|il|lo|gli|i|der|die|das|o|os|as|un|una|uno|une|ein|eine)\s*(?<=['\s])", re.I)
+
+
+def strip_article(t):
+    return ARTICLES.sub('', (t or '').strip())
 
 
 def sparql(query, gap=1.5):
@@ -737,14 +792,19 @@ def resolve_unlinked(items, log, cache):
              'OPTIONAL { ?film wdt:P577 ?d } }')
         for b in sparql(q):
             f = by_person.setdefault(b['p']['value'].rsplit('/', 1)[1], {}).setdefault(
-                b['film']['value'].rsplit('/', 1)[1], {'labels': set(), 'years': set()})
+                b['film']['value'].rsplit('/', 1)[1], {'labels': set(), 'years': set(), 'raw': set()})
             f['labels'].add(norm_title(b['l']['value']))
+            f['raw'].add(b['l']['value'])
             if b.get('d') and b['d']['value'][:4].isdigit():
                 f['years'].add(int(b['d']['value'][:4]))
         log(f'unlinked: films of linked people {i + len(batch)}/{len(people)}')
     for k, v in todo.items():
         want = {norm_title(t) for t in v['titles']}
         c = {f for p in v['people'] for f, e in by_person.get(p, {}).items() if want & e['labels'] and year_ok(e['years'], v['year'])}
+        if not c:  # the same title with or without a leading article ("El color escondido" / "Color escondido"), same person
+            want = {norm_title(strip_article(t)) for t in v['titles']}
+            c = {f for p in v['people'] for f, e in by_person.get(p, {}).items()
+                 if want & {norm_title(strip_article(x)) for x in e['raw']} and year_ok(e['years'], v['year'])}
         if len(c) == 1:
             found[k] = c.pop()
     log(f'unlinked: {len(found)} matched through a linked person')
@@ -1012,14 +1072,20 @@ def main():
                 names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         if linked_person and linked_person[3] not in pqs:
             names.append(linked_person[0]); nms.append(linked_person[1]); tms.append(linked_person[2]); pqs.append(linked_person[3])
+        cat = r['category']
+        if r['award'] == 'Venice' and cat == 'In Competition':
+            # 1969-1971 had no competition and no prizes: the Biennale's archive and Italian Wikipedia call the main
+            # section "Film invitati" (1969, 1970) and "Film selezionati" (1971)
+            cat = VENICE_NO_COMPETITION.get(int(r['ceremony_year']), cat)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
-                      'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
+                      'category': cat, 'category_label': cat if cat != r['category'] else r['category_label'], 'result': r['result'],
                       'film': (fix[1] if fix else r['title'] if by_title else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
                       'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
                       'nominee_wikidata': '|'.join(pqs)})
+    add_unlinked_directors(final, log, cache)
     seen, dedup = set(), []
     for r in final:
         key = (r['award'], r['ceremony'], r['category'], r['wikidata'] or r['film_as_listed'], r['result'], r['detail'])

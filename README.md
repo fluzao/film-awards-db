@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,377 | 2,607 | 821 | 99.8% | 3,932 |
 | BAFTA | 1st–79th (1949–2026) | 6,498 | 2,845 | 906 | 92.7% | 5,393 |
-| Cannes | 1946–2026 | 4,598 | 3,823 | 760 | 97.3% | 4,212 |
-| Venice | 1932–2026 | 4,307 | 3,587 | 768 | 88.6% | 3,637 |
-| Berlin | 1st–76th (1951–2026) | 3,294 | 2,640 | 617 | 95.7% | 2,693 |
-| **Total** | | **24,074** | | | | |
+| Cannes | 1946–2026 | 4,598 | 3,823 | 760 | 97.3% | 4,482 |
+| Venice | 1932–2026 | 4,311 | 3,591 | 768 | 88.6% | 3,923 |
+| Berlin | 1st–76th (1951–2026) | 3,294 | 2,640 | 617 | 95.7% | 3,069 |
+| **Total** | | **24,078** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -59,7 +59,7 @@ Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – D
 
 The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a festival selection, the winner for a prize. Nearly all have an IMDb ID, and about 98% a TMDB person ID.
 
-- A name written as plain text, without a link, is not picked up; it remains in `detail`.
+- A name written as plain text, without a link, is not picked up; it remains in `detail`. One exception: in the festival selections and the festival prizes for a film, a director named without a link is taken from the film's Wikidata item when that person's full name is written on the line (for prizes, after "by").
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
@@ -88,7 +88,8 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - *Not included:* Venice Classics, the 1989 retrospective (Venezia Risguardi), Venice Immersive, Biennale College, shorts sections, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
   - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury: a committee of journalists named a best film and commended others (`Journalists' Commendation`).
   - 1932, the first edition, had no competition and no jury: its films are under `Official Selection`, and its prizes came from an audience referendum.
-  - English Wikipedia lists only the prizes for 1932 and only the French and Italian films for 1946. Those films, and a few prizes no Wikipedia page has (1980, 1991), come from [`data/venice-additions.csv`](data/venice-additions.csv): each line names its sources, at least two independent ones (Italian and French Wikipedia, the Biennale's own archive, TCM, Unifrance).
+  - English Wikipedia lists only the prizes for 1932 and only the French and Italian films for 1946. Those films, four 1972 films missing from the English page, and a few prizes no Wikipedia page has (1980, 1991), come from [`data/venice-additions.csv`](data/venice-additions.csv): each line names its sources, at least two independent ones (Italian and French Wikipedia, the Biennale's own archive, TCM, Unifrance).
+  - 1969–1971 had no competition: the films are under the Festival's own section names, `Invited Films` (1969, 1970) and `Selected Films` (1971).
   - No prizes were given in 1969–1979, and no Golden Lion in 1953 or 1956. There are no rows for 1973–1975, 1977 and 1978, years with no regular edition.
 - **Berlin:**
   - *Selected:* the competition, out of competition, Berlinale Special, Encounters, Perspectives and Panorama.
