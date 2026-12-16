@@ -17,8 +17,8 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 918 | 92.4% | 5,813 |
 | Cannes | 1946–2026 | 4,868 | 4,050 | 1,015 | 95.4% | 4,691 |
 | Venice | 1932–2026 | 4,221 | 3,515 | 900 | 90.0% | 3,853 |
-| Berlin | 1st–76th (1951–2026) | 3,615 | 2,883 | 924 | 91.6% | 3,255 |
-| **Total** | | **24,913** | | | | |
+| Berlin | 1st–76th (1951–2026) | 3,614 | 2,882 | 923 | 91.6% | 3,255 |
+| **Total** | | **24,912** | | | | |
 
 Built 16 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -112,7 +112,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | 27 Cannes prizes of 1946–2020 missing from English Wikipedia (`data/cannes-additions.csv`) | The Festival de Cannes' own list, Variety (1946, 1949), Film (Warsaw, 1949), l'Unità, La Libre Belgique, Screen International, Netribution, Cineuropa, Loredana Latil's history of the festival, Valérie Pozner's study of the Soviet delegation of 1946 (*1895*, 2017), French and Russian Wikipedia | Facts only |
 | 178 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), Bianco e nero, l'Unità, TCM, Unifrance, each line naming two or more; the short-film prizes from the Biennale's archive | Facts only |
-| 212 Berlin prizes of 1951–2026 missing from English Wikipedia (`data/berlin-additions.csv`) | The Berlinale's own awards archive (berlinale.de, Archive > Awards & Juries) | Facts only |
+| 211 Berlin prizes of 1951–2026 missing from English Wikipedia (`data/berlin-additions.csv`) | The Berlinale's own awards archive (berlinale.de, Archive > Awards & Juries) | Facts only |
 | 124 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 192 BAFTA nominations and awards of 1949–2005 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly, Variety and Canadian Film Weekly (archive.org), newspaper reports | Facts only |
 | People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
@@ -135,7 +135,7 @@ Two checks, both reproducible with the scripts.
 | Golden Globes | 98.7% | 99.0% |
 | BAFTA (film categories; not honours to people or short films) | 97.6% | 95.2% |
 | Cannes (same sections) | 95.5% | 90.3% |
-| Berlin (prizes of the covered juries; line-ups not compared, see below) | — | 97.5% |
+| Berlin (prizes of the covered juries; line-ups not compared, see below) | — | 97.4% |
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes' special awards name a person where this dataset lists films. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
