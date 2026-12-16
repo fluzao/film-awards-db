@@ -26,9 +26,15 @@ VENICE_SKIP = re.compile(r'documentar|cortometragg|\bcort[io]\b|ragazzi|sull.art
                          r'premio|tribute|meticcia|leone|autori|fuoriprogramma|fuori programma|interpreti|spettacolo', re.I)
 
 
+# letters NFKD does not split into a base letter and an accent (Człowiek z żelaza is CZLOWIEK Z ZELAZA on Cannes's list)
+FOLD = str.maketrans({'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'đ': 'd', 'Đ': 'D', 'ß': 'ss', 'æ': 'ae', 'Æ': 'AE',
+                      'œ': 'oe', 'Œ': 'OE', 'ı': 'i', 'þ': 'th', 'ð': 'd'})
+
+
 def norm(t):
     t = ART.sub('', re.sub(r'\s*\((19|20)\d\d\)\s*$', '', (t or '').strip())).replace('&', ' and ')  # Tom & Viv / Tom And Viv
-    return ''.join(ch for ch in unicodedata.normalize('NFKD', t).casefold() if ch.isalnum())
+    t = t.translate(FOLD)
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', t).casefold() if ch.isalnum() and not unicodedata.combining(ch))
 
 
 def variants(t):

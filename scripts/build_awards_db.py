@@ -203,6 +203,9 @@ ROW_DROPS = {
     # 2004: the closing film, listed both in the competition and out of it on the English page; the Berlinale's own programme
     # ("Competition", not "out of competition"), German and French Wikipedia have it in competition
     ('Berlin', 2004, '25 Degrees in Winter', 'Out of Competition'): 'in competition (closing film)',
+    # l'Unità's daily programme (29 August 1996) and review (30 August), and Variety's review (23 September 1996: "Reviewed
+    # at Venice Film Festival (Window on Images)"): the English page also lists it in the competition
+    ('Venice', 1996, 'Chronicle of a Disappearance', 'In Competition'): 'Window on Images, not the competition',
 }
 
 CATEGORY_MOVES = {
@@ -524,6 +527,9 @@ EXC_AW = re.compile(r'short|cin[ée]fondation|independent|fipresci|ecumenical|oc
                     r'see also|youth|junior|golden eye|cannes classics|jur(y|ies)|other|honorary|commission', re.I)
 
 
+CANNES_JURY_ELSEWHERE = re.compile(r'^(Gary Cooper Award|Best Evocation of a World-Shattering Epic|Prix du jeune cinéma)$')
+
+
 # Venice and Berlin: the same page layout as Cannes, with their own section names
 INC_SEL_VB = re.compile(r'competition|main selection|official selection|orizzonti|horizons|special screening|venezia|'
                         r'berlinale special|encounters|perspectives|panorama|gala|opening|closing', re.I)
@@ -789,6 +795,14 @@ def parse_page(award, text):
                 for r in parse_cannes_awards(sec['body'], path, grouped=True):
                     r['section'] = joined
                     rows.append(r)
+            elif re.search(r'other awards|young cinema award', path[-1], re.I):
+                # prizes the competition jury gave that the pages file among the independent awards: the festival's own
+                # list has them, and so do the trade papers (Jet and the Pittsburgh Post-Gazette, 1961; Variety, 1963) and
+                # TF1's broadcast of the 1979 prize list read for Françoise Sagan's jury (INA)
+                for r in parse_cannes_awards(sec['body'], path, grouped=True):
+                    if CANNES_JURY_ELSEWHERE.match(r['category']):
+                        r['section'] = joined
+                        rows.append(r)
             elif INC_SEL.search(path[-1]) and not any(EXC_SEL.search(p) for p in path):
                 for r in parse_cannes_selection(sec['body'], path):
                     r['section'] = joined
@@ -1288,10 +1302,13 @@ def main():
     # without the film (or leave out); the film from the Globes' own records, confirmed by the film's cast on Wikidata.
     # data/bafta-additions.csv: nominations BAFTA's own results pages list (archived copies) that the ceremony pages leave out,
     # confirmed by Wikipedia's page for the category; its people columns hold the nominees, as BAFTA names them.
+    # data/cannes-additions.csv: prizes the festival's own list gives that the English pages leave out, confirmed by the
+    # period's press (1949: music and set design).
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     for award, fn, names, qids in (('Venice', 'venice-additions.csv', 'directors', 'director_wikidata'),
                                    ('BAFTA', 'bafta-additions.csv', 'people', 'people_wikidata'),
-                                   ('Golden Globes', 'golden-globes-additions.csv', 'people', 'people_wikidata')):
+                                   ('Golden Globes', 'golden-globes-additions.csv', 'people', 'people_wikidata'),
+                                   ('Cannes', 'cannes-additions.csv', 'people', 'people_wikidata')):
         va = os.path.join(here, fn)
         pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == award}
         if not os.path.exists(va):
