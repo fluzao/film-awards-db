@@ -257,6 +257,9 @@ CATEGORY_MOVES = {
 # (award, ceremony year, title as listed, category) -> people's Wikidata items, added to the row's people: for a page that
 # misspells or romanises a name differently from Wikidata, or names a person without a link (checked by hand, 16 Dec 2026)
 PEOPLE_FIXES = {
+    # the page links the screenwriting duo Swift and Shannon; BAFTA's nominee is Mark Swift the film's producer (bafta.org,
+    # IMDb's credits; English Wikipedia's "Mark Swift"). Wikidata's film item gives the screenwriter as producer.
+    ('BAFTA', 2023, 'Puss in Boots: The Last Wish', 'Best Animated Film'): ['Q72937954'],
     # the Festival's site, and from it the Wikipedia page, write "Marcello Balbi"; the director is Marcello Baldi (Italian
     # Wikipedia, Wikidata, his obituaries in ADN Kronos and montagna.tv)
     ('Cannes', 1955, 'Italia K2', 'Out of Competition'): ['Q535202'],
@@ -1632,9 +1635,10 @@ def main():
             wd[q]['film'] = True
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
-    # data/bafta-people.csv: the people BAFTA's own results pages name on nominations whose ceremony page names nobody,
-    # identified on Wikidata (by the film's credits, a BAFTA statement on the person, or the only person of that name
-    # with a fitting occupation); used only where the row has no people of its own
+    # data/bafta-people.csv: the people BAFTA's own results pages name that the ceremony page does not, identified on
+    # Wikidata (by the film's credits, an award statement on the person for the film, or the only person of that name
+    # with a fitting occupation, the newer ones confirmed by their English Wikipedia article or IMDb); added to the row
+    # beside the page's own people (16 Dec 2026; before, only to rows that named nobody)
     bafta_people = {}
     bp = os.path.join(here, 'bafta-people.csv')
     if os.path.exists(bp):
@@ -1780,7 +1784,7 @@ def main():
         moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title'], cat)) or CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
         if moved:
             cat = moved[0]
-        if r['award'] == 'BAFTA' and not set(pqs) - from_group:  # nobody, or only a duo's members: BAFTA's own list
+        if r['award'] == 'BAFTA':  # the people BAFTA's own list names that the page does not
             for pq in bafta_people.get((int(r['ceremony_year']), cat, q or r['title']), []):
                 pe = pwd.get(pq)
                 if pe and pe['person'] and pq not in pqs:

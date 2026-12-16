@@ -378,6 +378,37 @@ for r in rows:
     if r['award'] in awards and re.search(r'(^|\|)Q\d+(\||$)', r['nominees']):
         add('name is an ID', r['award'], r['ceremony_year'], r['category'], f'{r["film"]}: {r["nominees"][:80]}')
 
+# 15. data/bafta-people.csv: two rows for one nomination (the second overwrites the first), or a row whose film is not the
+# film of the BAFTA nomination it cites (1999 Sound: Hilary and Jackie's team filed under Little Voice, 16 Dec 2026).
+# Needs private/official.csv for the second test. Titles BAFTA gives differently (Untouchable, Kajaki) are listed in
+# BAFTA_TITLE_OK once checked; a wrong title on BAFTA's own page goes there too, with the case number.
+BAFTA_TITLE_OK = {'340872', '350755', '352528',  # Closely Observed Trains, Untouchable, Kajaki: the same films
+                  '360076'}  # BAFTA's page says CODA; the nomination is Dune (CONFLICTS 39)
+bp_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'bafta-people.csv')
+if 'BAFTA' in awards and os.path.exists(bp_fn):
+    bp = list(csv.DictReader(open(bp_fn, encoding='utf-8')))
+    for k, n in collections.Counter((b['ceremony_year'], b['category'], b['wikidata'] or b['film']) for b in bp).items():
+        if n > 1:
+            add('bafta-people key twice', 'BAFTA', k[0], k[1], f'{k[2]}: {n} rows')
+    if os.path.exists(off_fn):
+        def nt2(s):
+            s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
+            return re.sub(r'^(the|a|an) ', '', re.sub(r'[^a-z0-9 ]', '', s.replace('&', ' and '))).replace(' ', '')
+        bref = {o['official_ref'].replace('bafta.org nomination ', ''): o for o in csv.DictReader(open(off_fn, encoding='utf-8')) if o['award'] == 'BAFTA'}
+        ours = collections.defaultdict(set)
+        for r in rows:
+            if r['award'] == 'BAFTA':
+                ours[r['wikidata'] or r['film']] |= {nt2(r['film']), nt2(r['original_title'])} - {''}
+        for b in bp:
+            for ref in re.findall(r'\d{6}', b['sources'].split('(archived')[0]):
+                o = bref.get(ref)
+                if not o or ref in BAFTA_TITLE_OK:
+                    continue
+                theirs = {nt2(t) for t in (o['title'], o['other_title'])} - {''}
+                mine = ours.get(b['wikidata'] or b['film'], set()) | {nt2(b['film'])}
+                if not theirs & mine and not any(len(x) >= 6 and len(y) >= 6 and (x in y or y in x) for x in theirs for y in mine):
+                    add('bafta-people film not the nomination\'s', 'BAFTA', b['ceremony_year'], b['category'], f'{b["film"]} vs "{o["title"]}" ({ref})')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()
