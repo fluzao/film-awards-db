@@ -547,7 +547,7 @@ def selection_category(name):
     """A stable name for a selection section: "In Competition (Venezia 80)" -> "In Competition"."""
     n = re.sub(r'\s*\([^)]*\)', '', name).strip()
     low = n.lower()
-    if re.fullmatch(r'(main |official )?(competition|selection)s?|in[- ]competition( films?)?|films? in competition|main (film )?competition', low):
+    if re.fullmatch(r'(main |official )?(competition|selection)s?|in[- ]competition( films?)?|films? in competition|main (film )?competition|international competition|feature films? competition', low):
         return 'In Competition'
     if re.fullmatch(r'(films? )?out of competition( films?)?', low):
         return 'Out of Competition'
@@ -648,6 +648,21 @@ def split_colon(content):
     return None, content
 
 
+def more_films(t):
+    """The films after the first on a prize line, joined to it by "and", "/" or a comma: one prize for two films
+    (Isabelle Adjani for ''Quartet'' and ''Possession'', Cannes 1981)."""
+    out = []
+    m = FILM_LINK.search(t)
+    while m:
+        sep = MORE_FILMS.match(t, m.end())
+        m = FILM_LINK.match(t, sep.end()) if sep else None
+        if m:
+            target = m.group(1).split('#')[0].strip()
+            out.append((None if target in WRONG_REDIRECTS or SCORE_PAGE.search(target) else target,
+                        plain(m.group(2) if m.group(2) is not None else m.group(1))))
+    return out
+
+
 def parse_cannes_awards(body, path, grouped=False):
     """grouped: a bullet naming a prize with no film ("* Volpi Cup") heads the nested bullets below it."""
     rows = []
@@ -659,6 +674,9 @@ def parse_cannes_awards(body, path, grouped=False):
         if not m:
             continue
         d, content = len(m.group(1)), m.group(2)
+        # a linked title wrapped only in a language template, without italics: {{lang|fr|[[La Haine]]}} (Cannes 1995 Best
+        # Director, 1999 Caméra d'Or)
+        content = re.sub(r"(?<!')\{\{lang\|[^|{}]+\|(\[\[[^\]{}]+\]\])\}\}(?!')", r"''\1''", content)
         head, rest = split_colon(content)
         if head is not None and head.rstrip().endswith("''") and not head.lstrip().startswith("''"):
             rest = "''" + rest.lstrip()  # misplaced italics: [[Prize]]'': [[Film]]''
@@ -671,6 +689,8 @@ def parse_cannes_awards(body, path, grouped=False):
             if title:
                 rows.append({'category': prize, 'category_label': prize, 'result': 'won', 'link': target, 'title': title,
                              'detail': plain(content)[:300], 'people': people_in(content)})
+                for t2, title2 in more_films(rest):
+                    rows.append(dict(rows[-1], link=t2, title=title2))
             continue
         if d >= 2 and prize:
             target, title = film_in(content)
@@ -684,7 +704,7 @@ def parse_cannes_awards(body, path, grouped=False):
             if title and grouped:
                 pre = re.split(r"''", templates_to_text(clean(content)), maxsplit=1)[0]
                 label = plain(pre)
-                ok = '[[' not in pre and 2 < len(label) < 50 and label.lower() != prize.lower() and not re.search(r'\b(for|by|in|to)$', label)
+                ok = '[[' not in pre and 2 < len(label) < 50 and label.lower() != prize.lower() and not re.search(r'\b(for|by|in|to|of)$', label)
                 cat = f'{prize} – {label}' if ok else prize
                 rows.append({'category': cat, 'category_label': cat, 'result': 'won', 'link': target, 'title': title,
                              'detail': plain(content)[:300], 'people': people_in(content)})
@@ -766,7 +786,7 @@ def parse_page(award, text):
         else:
             joined = ' > '.join(path)
             if INC_AW.search(joined) and not EXC_AW.search(joined) and not re.search(r'^jur', path[0], re.I):
-                for r in parse_cannes_awards(sec['body'], path):
+                for r in parse_cannes_awards(sec['body'], path, grouped=True):
                     r['section'] = joined
                     rows.append(r)
             elif INC_SEL.search(path[-1]) and not any(EXC_SEL.search(p) for p in path):

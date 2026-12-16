@@ -44,6 +44,8 @@ def globes(cache):
 def cannes(cache):
     for fn in sorted(glob.glob(os.path.join(cache, 'official', 'cannes-*-*.html'))):
         year, kind = re.search(r'cannes-(\d{4})-(\w+)\.html$', fn).groups()
+        if year in ('1948', '1950'):
+            continue  # no festival those years: the site answers with the current edition's page
         t = open(fn, encoding='utf-8', errors='replace').read()
         sec = sub = ''
         for m in re.finditer(r'<h2[^>]*>(.*?)</h2>|<h3[^>]*>(.*?)</h3>|<div class="list_item .*?<!-- \.list_item -->', t, re.S):

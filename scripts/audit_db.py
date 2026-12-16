@@ -266,6 +266,20 @@ for (aw, y, f), cs in secs.items():
     if len(cs) > 1:
         add('two sections', aw, y, ' / '.join(sorted(cs)), f)
 
+# 8d. a main-competition prize won by a film selected that year only in another section: a sidebar's own prize filed under
+# the competition's name (Cannes 2019, 2025, 2026: Un Certain Regard's "Best Director", "Jury Prize" listed bare) (16 Dec 2026)
+MAIN_PRIZE = re.compile(r"^(palme d'or|golden lion|golden bear|grand prix|grand jury prize|jury prize|special jury prize|best director|"
+                        r"best actor|best actress|best screenplay|volpi cup.*|silver bear.*|silver lion.*)$", re.I)
+sel = collections.defaultdict(set)
+for r in rows:
+    if r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'selected':
+        sel[(r['award'], r['ceremony_year'], r['wikidata'] or r['film'])].add(r['category'])
+for r in rows:
+    if r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'won' and MAIN_PRIZE.match(r['category']):
+        s = sel.get((r['award'], r['ceremony_year'], r['wikidata'] or r['film']), set())
+        if s and 'In Competition' not in s:
+            add('prize outside its section', r['award'], r['ceremony_year'], r['category'], f'"{r["film"]}" selected in {" / ".join(sorted(s))}')
+
 # 9. a role read as the film ("as Mrs. Mingott"): the page misplaced the italics around the film
 for r in rows:
     if r['award'] in awards and re.match(r'as [A-Z]', r['film']):

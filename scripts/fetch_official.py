@@ -39,6 +39,10 @@ def fetch(url, path, gap=1.0):
     return ''
 
 
+# no festival in 1948 or 1950 (money); the site answers those years with the current edition
+CANNES_NO_FESTIVAL = {1948, 1950}
+
+
 def main():
     cache = sys.argv[1]
     what = sys.argv[2:] or ['globes', 'cannes', 'berlin', 'venice']
@@ -51,6 +55,8 @@ def main():
         print('globes done', flush=True)
     if 'cannes' in what:
         for y in range(1946, this_year + 1):
+            if y in CANNES_NO_FESTIVAL:
+                continue
             for kind in ('selection', 'awards'):
                 fetch(f'https://www.festival-cannes.com/en/retrospective/{y}/{kind}/', f'{out}/cannes-{y}-{kind}.html')
         print('cannes done', flush=True)
