@@ -187,6 +187,10 @@ WRONG_REDIRECTS = {'Glory Day'}
 # a row the page files under the wrong prize: (award, year, title as listed[, category, when only that row moves]) -> (category, the award's own name for it)
 # Rows left out although the page lists them, each confirmed by two independent sources: (award, year, title as listed[, category]) -> reason
 ROW_DROPS = {
+    # 1985: the page writes 'Volpi Cup for Best Actress: NOT ASSIGNED' and names the two actresses the jury preferred; the
+    # Biennale's archive has no actress prize that year and the New York Times (7 Sep 1985) reports it was not given
+    ('Venice', 1985, 'Vagabond', 'Volpi Cup for Best Actress'): 'prize not assigned',
+    ('Venice', 1985, 'Dust', 'Volpi Cup for Best Actress'): 'prize not assigned',
     # 1965: the Biennale's archive files Modiga mindre män under the 17th children's film festival (Film per la fanciullezza),
     # and Bianco e nero (October-November 1965) gives its Special Jury Prize to that festival's jury; the main jury's prize
     # went ex aequo to Simón del desierto and Mne dvadtsat let only, and the eleven films in competition do not include it
@@ -248,6 +252,8 @@ PEOPLE_FIXES = {
     # the film but the line names otherwise; each also on the Festival de Cannes' own list of the year's prizes, which names
     # every winner (16 Dec 2026). Lost Boundaries: Wikidata gives only the author of the source as writer; Variety (21
     # September 1949) credits Virginia Shaler and Eugene Ling's scenario
+    # Cannes 1946 documentary prize: the festival names Raizman and Yelizaveta Svilova, the page only Raizman
+    ('Cannes', 1946, 'Fall of Berlin – 1945', 'Best Documentary'): ['Q4410713'],
     ('Cannes', 1949, 'Lost Boundaries', 'Best Screenplay'): ['Q22938088', 'Q95701641'],
     ('Cannes', 1963, 'Codine', 'Best Screenplay'): ['Q116253', 'Q18543813', 'Q3573720'],
     ('Cannes', 1984, 'Voyage to Cythera', 'Best Screenplay'): ['Q3562411'],
@@ -261,10 +267,11 @@ PEOPLE_FIXES = {
     # person. Avatar's "I See You": the Globes' own pages for Horner, Franglen and Harrell and Wikipedia's list of Avatar's
     # accolades; the category article names the singer, Leona Lewis, for Franglen.
     ('Golden Globes', 2010, 'Avatar', 'Best Original Song'): ['Q106221', 'Q16195065', 'Q1653721'],
-    # Globes 2011 songs: the category article and the Globes' own person pages agree. Country Strong: the Globes also name
-    # Bob DiPiero, whom the article leaves out (one source; not added). The two Burlesque songs share one key and are left.
+    # Globes 2011 songs: the category article and the Globes' own person pages agree. Country Strong: Bob DiPiero, whom the
+    # article leaves out, from the Globes' page for him and BMI's report of the nominations (Dec 2010, Wayback copy).
+    # The two Burlesque songs share one key and are left.
     ('Golden Globes', 2011, 'The Chronicles of Narnia: The Voyage of the Dawn Treader', 'Best Original Song'): ['Q215546', 'Q362886', 'Q5762568'],
-    ('Golden Globes', 2011, 'Country Strong', 'Best Original Song'): ['Q7815636', 'Q7847023', 'Q5762568'],
+    ('Golden Globes', 2011, 'Country Strong', 'Best Original Song'): ['Q4932283', 'Q7815636', 'Q7847023', 'Q5762568'],
     ('Golden Globes', 2011, 'Tangled', 'Best Original Song'): ['Q317272', 'Q3427403'],
     ('Golden Globes', 2010, 'Crazy Heart', 'Best Original Song'): ['Q1339448', 'Q1225141'],
     ('Golden Globes', 2010, "Everybody's Fine", 'Best Original Song'): ['Q2599'],
@@ -281,6 +288,11 @@ RESULT_FIXES = {
 LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
 # Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
 # (award, ceremony year, title as listed) -> (Wikidata film item or '' when no item exists, film title)
+# Wikidata items of films that Wikidata files under another class, so the film check would drop them
+FILMS_WIKIDATA_MISFILES = {
+    'Q3352070',  # Omnibus, Sam Karmann's 1992 short (Short Film Palme d'Or 1992, Oscar 1993): 'television series' on Wikidata
+}
+
 LINK_FIXES = {
     # Venice, misspelt on the English pages; the Biennale's archive and Italian Wikipedia's pages for the 70th and 78th editions
     ('Venice', 2013, 'The Voice of Berliguer'): ('', 'The Voice of Berlinguer'),
@@ -330,6 +342,7 @@ LINK_FIXES = {
     ('Venice', 1942, 'Noi vivi, Addio Kira!'): ('Q3344956', 'We the Living'),  # the link goes to the novel's section on the film
     # the 1956 short, linked to the 1950 film's article; BAFTA's records: "Gerald McBoing Boing On Planet Moo" (16 Dec 2026)
     ('BAFTA', 1957, 'Gerald McBoing! Boing! on Planet Moo'): ('Q1509949', 'Gerald McBoing! Boing! on Planet Moo'),
+    ('Cannes', 2011, 'Cross-Country'): ('', 'Cross-Country'),  # the link redirects to Maryna Vroda's article; no item for the film
 }
 VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Selected Films'}
 # a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
@@ -571,7 +584,7 @@ EXC_SEL = re.compile(r'short|classic|cin[ée]fondation|plage|beach|immersive|cri
                      r'cam[ée]ra|parallel|tribute|homage|hommage|restored|retrospect|junior|ecumenical|fipresci|queer|[œo]e?il|'
                      r'march[ée]|market|poster|controvers|ukraine|reference|note|external|independent|see also|ocic|program', re.I)
 INC_AW = re.compile(r'award|prize|palmar', re.I)
-EXC_AW = re.compile(r'short|cin[ée]fondation|independent|fipresci|ecumenical|ocic|queer|critic|fortnight|quinzaine|acid|[œo]e?il|'
+EXC_AW = re.compile(r'cin[ée]fondation|independent|fipresci|ecumenical|ocic|queer|critic|fortnight|quinzaine|acid|[œo]e?il|'
                     r'immersive|chalais|soundtrack|palm dog|chopard|cst|vulcain|technical|special mention|reference|note|external|'
                     r'see also|youth|junior|golden eye|cannes classics|jur(y|ies)|other|honorary|commission', re.I)
 
@@ -586,10 +599,10 @@ EXC_SEL_VB = re.compile(r'short|classic|immersive|virtual|\bvr\b|biennale colleg
                         r'series|generation|forum|homage|retrospect|kino|talents|culinary|native|jur(y|ies)|award|prize|'
                         r'reference|note|external|see also|controvers|tribute|restored|market|documentar|\btv\b|officina|italian|risguardi', re.I)
 INC_AW_VB = re.compile(r'award|prize|palmar', re.I)
-EXC_AW_VB = re.compile(r'independent|collateral|parallel|short|jur(y|ies)|honorary|lifetime|career|camera$|classic|immersive|virtual|'
+EXC_AW_VB = re.compile(r'independent|collateral|parallel|jur(y|ies)|honorary|lifetime|career|camera$|classic|immersive|virtual|'
                        r'final cut|series|generation|panorama|forum|teddy|critic|venice days|giornate|reference|note|external', re.I)
 OK_AW_VB = re.compile(r'main competition|in competition|competition$|venezia|official|orizzonti|horizons|lion of the future|'
-                      r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$', re.I)
+                      r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$|short', re.I)
 
 
 EXC_SUBSECTION = re.compile(r"short|classic|restor|about cinema|on cinema|\bseries\b|immersive|virtual|\bvr\b|sic@sic|women.s tales|"
@@ -724,7 +737,15 @@ def parse_cannes_awards(body, path, grouped=False):
     prize = None
     unlabelled = False  # the last top bullet was a film with no prize label (the section is the prize)
     mention = None  # (category, label, depth) of a mention whose films are on the deeper bullets below it
+    lines = []
     for ln in clean(body).split('\n'):
+        # two films with their directors on one line: "'''Jury Prize''': ''A'' by X & ''B'' by Y" (Cannes 1963, 1980)
+        m2 = re.match(r"^(\s*\*+\s*(?:'''[^']+'''\s*:\s*)?)(.*?''[^']+''.*?\bby\b.*?)\s+(?:&|and)\s+(''[^']+''.*?\bby\b.*)$", ln)
+        if m2 and not re.search(r"''\s*(?:&|and)\s*''", ln):
+            lines += [m2.group(1) + m2.group(2), m2.group(1) + m2.group(3)]
+        else:
+            lines.append(ln)
+    for ln in lines:
         if re.match(r'^\[\[[^\]|]+(?:\|[^\]]*)?\]\]\s*:', ln) and not re.match(r'^\[\[(?:File|Image|Category):', ln, re.I):
             ln = '* ' + ln  # a prize line that lost its bullet (Venice 1989: [[Volpi Cup for Best Actress]]: ...)
         m = re.match(r'^\s*(\*+)\s*(.*)$', ln)
@@ -734,7 +755,11 @@ def parse_cannes_awards(body, path, grouped=False):
         # a linked title wrapped only in a language template, without italics: {{lang|fr|[[La Haine]]}} (Cannes 1995 Best
         # Director, 1999 Caméra d'Or)
         content = re.sub(r"(?<!')\{\{lang\|[^|{}]+\|(\[\[[^\]{}]+\]\])\}\}(?!')", r"''\1''", content)
+        # and an unlinked one before "by" its director: {{lang|hu|Szél}} by Marcell Iványi (Cannes 1996, 1997, 1999 shorts)
+        content = re.sub(r"(^|:\s*)\{\{lang\|[^|{}]+\|([^{}\[\]|']+)\}\}(?=\s+by\b)", r"\1''\2''", content)
         head, rest = split_colon(content)
+        if head is not None and re.fullmatch(r"\s*'''[^']+'''''\s*", head) and not rest.lstrip().startswith("''"):
+            head, rest = head.rstrip()[:-2], "''" + rest.lstrip()  # '''Special Mention''''': Film'' (Cannes 2022 shorts)
         if head is not None and head.rstrip().endswith("''") and not head.lstrip().startswith("''"):
             rest = "''" + rest.lstrip()  # misplaced italics: [[Prize]]'': [[Film]]''
         if head is not None and d == 1:
@@ -750,7 +775,7 @@ def parse_cannes_awards(body, path, grouped=False):
                 for t2, title2 in more_films(rest):
                     rows.append(dict(rows[-1], link=t2, title=title2))
             continue
-        if d >= 2 and not prize and unlabelled and head is not None and re.fullmatch(r"\s*'''[^']*mention[^']*'''\s*", head, re.I):
+        if d >= 2 and not prize and unlabelled and head is not None and re.fullmatch(r"\s*'''[^']+'''\s*", head):
             # ** '''Special Mention''' under a winner line with no prize label: the section's jury mention
             # (Caméra d'Or 1990-2024, Un Certain Regard 2000)
             target, title = film_in(content)
@@ -759,10 +784,10 @@ def parse_cannes_awards(body, path, grouped=False):
             if title:
                 rows.append({'category': cat, 'category_label': plain(head).strip(), 'result': 'won', 'link': target,
                              'title': title, 'detail': plain(content)[:300], 'people': people_in(content)})
-            else:  # the mentioned films on the bullets below it (Caméra d'Or 1989, 1991, 2004)
+            else:  # the mentioned films on the bullets below it (Caméra d'Or 1989, 1991, 2004; Short Film Palme 1989)
                 mention = (cat, plain(head).strip(), d)
             continue
-        if mention and d > mention[2]:
+        if mention and d > mention[2] and head is None:
             target, title = film_in(content)
             if title:
                 rows.append({'category': mention[0], 'category_label': mention[1], 'result': 'won', 'link': target,
@@ -777,6 +802,11 @@ def parse_cannes_awards(body, path, grouped=False):
                 cat = cat[:1].upper() + cat[1:]
                 rows.append({'category': cat, 'category_label': plain(head).strip(), 'result': 'won', 'link': target, 'title': title,
                              'detail': plain(content)[:300], 'people': people_in(content)})
+                continue
+            if not title and head is not None and not plain(rest) and re.fullmatch(r"\s*'''[^']*mention[^']*'''\s*", head, re.I):
+                # ** '''Special Mention''': alone, its films on the next bullets of the same depth (Cannes 2014 shorts)
+                cat = re.sub(r'\bmention\b', 'Mention', plain(head).strip())
+                mention = (cat[:1].upper() + cat[1:], plain(head).strip(), d - 1)
                 continue
             if title and grouped:
                 pre = re.split(r"''", templates_to_text(clean(content)), maxsplit=1)[0]
@@ -849,13 +879,6 @@ def parse_page(award, text):
                 for r in parse_cannes_awards(sec['body'], path, grouped=True):
                     r['section'] = joined
                     rows.append(r)
-            elif award == 'Berlin' and INC_AW_VB.search(path[0]) and re.search(r'documentary and short', path[-1], re.I):
-                # 1956-1964: documentaries and shorts competed in one section; its documentary prizes went to feature-length
-                # films (Perri, White Wilderness) and are kept, the short-film prizes are out of scope
-                for r in parse_cannes_awards(sec['body'], path, grouped=True):
-                    if re.search(r'documentar', r['category'], re.I) and not re.search(r'short', r['category'], re.I):
-                        r['section'] = joined
-                        rows.append(r)
             elif ((INC_SEL_VB.search(path[-1]) or (award == 'Venice' and re.search(r'official selections?$', path[0], re.I)))
                   and not any(EXC_SEL_VB.search(p) for p in path)):
                 for r in parse_cannes_selection(sec['body'], path):
@@ -879,7 +902,39 @@ def parse_page(award, text):
                 for r in parse_cannes_selection(sec['body'], path):
                     r['section'] = joined
                     rows.append(r)
+    if award in ('Cannes', 'Venice', 'Berlin'):
+        for r in rows:
+            if award == 'Cannes' and r['category'] == 'Official awards' and r['title'] in CANNES_1946:
+                r['category'], r['category_label'] = CANNES_1946[r['title']]
+            r['category'] = short_category(r)
     return rows
+
+
+# Cannes 1946: the page lists the short-film and documentary winners without their prizes; the prize names are the
+# festival's own (festival-cannes.com, retrospective 1946, palmarès), Berlin a feature-length documentary (Pozner 2017)
+CANNES_1946 = {
+    'Vánoční sen': ('Short Film Grand Prix (Fiction)', 'Grand Prix International du film à scénario - court métrage'),
+    'Zvírátka a petrovstí': ('Best Animation Design', 'Grand Prix International du dessin animé'),
+    'Molodost nashey strany': ('Short Film Grand Prix (Newsreel)', "Grand Prix International du film d'actualité - court métrage"),
+    'Les mines de sel de Wieliczka': ('Short Film Grand Prix (Educational Film)', 'Grand Prix International du film pédagogique - court métrage'),
+    'La cité des abeilles': ('Short Film Grand Prix (Scientific Film)', 'Grand Prix International du film scientifique - court métrage'),
+    'Épaves': ('International Committee for the Diffusion of Arts and Letters Prize', 'Prix du Comité International pour la diffusion des Arts et des Lettres'),
+    'Fall of Berlin – 1945': ('Best Documentary', 'Grand Prix International du documentaire'),
+}
+
+
+def short_category(r):
+    """Short-film prizes are in scope (since 16 Dec 2026). A short-film section names its prizes as the features' are named
+    ("Jury Prize", "Special Mention", "Golden Bear"): such a name takes "Short Film" in front, so the two stay apart.
+    Berlin's documentary and short-film section of 1956-1964 keeps its documentary prizes as they are."""
+    cat = r['category']
+    if (r.get('result') == 'won' and re.search(r'short', r.get('section', ''), re.I) and not re.search(r'short', cat, re.I)
+            and not (re.search(r'documentar', cat, re.I) and re.search(r'documentar', r.get('section', ''), re.I))):
+        return 'Short Film ' + cat
+    m = re.fullmatch(r'(.*?)\s*\((?:short film|short)\)', cat, re.I)  # "Silver Bear Extraordinary Jury Prize (Short film)"
+    if m:
+        return 'Short Film ' + m.group(1)
+    return cat
 
 
 def resolve(links, log, cache):
@@ -1394,13 +1449,14 @@ def main():
             log(f'{k} pages, {len(rows)} rows ({page})')
     # Venice editions the English pages cover thinly (1932: prizes only; 1946: French and Italian films only; 1970: one film
     # missing). data/venice-additions.csv holds the films and prizes confirmed by at least two independent sources
-    # (other-language Wikipedias, the Biennale's own archive at asac.labiennale.org, the prizes); the sources are in its last column.
+    # (other-language Wikipedias, the Biennale's own archive at asac.labiennale.org, the prizes), and the short-film prizes the
+    # pages leave out, from the Biennale's archive; the sources are in its `sources` column.
     # data/golden-globes-additions.csv: New Star of the Year nominations of 1959-1967, which the ceremony pages give
     # without the film (or leave out); the film from the Globes' own records, confirmed by the film's cast on Wikidata.
     # data/bafta-additions.csv: nominations BAFTA's own results pages list (archived copies) that the ceremony pages leave out,
     # confirmed by Wikipedia's page for the category; its people columns hold the nominees, as BAFTA names them.
-    # data/cannes-additions.csv: prizes the festival's own list gives that the English pages leave out, confirmed by the
-    # period's press (1949: music and set design).
+    # data/cannes-additions.csv: prizes the festival's own list gives that the English pages leave out (with the period's
+    # press where it was found: 1949 music and set design, 1946 Peace Prize).
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     for award, fn, names, qids in (('Venice', 'venice-additions.csv', 'directors', 'director_wikidata'),
                                    ('BAFTA', 'bafta-additions.csv', 'people', 'people_wikidata'),
@@ -1445,6 +1501,9 @@ def main():
     log(f'category names taken from the current article title: {len(current)}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     wd = unqualified(wikidata({v[1] for v in res.values()}, log, cache))
+    for q in FILMS_WIKIDATA_MISFILES:
+        if q in wd:
+            wd[q]['film'] = True
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
     # data/bafta-people.csv: the people BAFTA's own results pages name on nominations whose ceremony page names nobody,
@@ -1541,7 +1600,10 @@ def main():
             cat = VENICE_NO_COMPETITION.get(int(r['ceremony_year']), cat)
         if r['award'] == 'BAFTA' and cat == 'Best Documentary Film':  # BAFTA 1953 and 1955; the Golden Globes' award keeps this name
             cat = 'Best Documentary'
-        cat = category_name(r['award'], cat, r.get('section', ''), int(r['ceremony_year']), r['category_label'])
+        # a short-film prize named like a feature prize matches on its prefixed name only, or the label ("Prix spécial du
+        # Jury") would make it the feature prize again
+        shortened = cat.startswith('Short Film ') and not re.search(r'short', r['category_label'], re.I)
+        cat = category_name(r['award'], cat, r.get('section', ''), int(r['ceremony_year']), '' if shortened else r['category_label'])
         cat = CATEGORY_CURRENT.get((r['award'], cat), cat)  # a spelling fixed by the table may name a renamed article
         moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title'], cat)) or CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
         if moved:

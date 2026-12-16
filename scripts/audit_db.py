@@ -339,6 +339,37 @@ for r in rows:
             and l[len(f)] not in ('and', 'or', 'in', 'with', 'from', 'at', 'to')):
         add('longer title on the line', r['award'], r['ceremony_year'], r['category'], f'"{r["film"]}" ({r["wikidata"]}): the line says "{line[:80]}"')
 
+# 13. a winner whose line says the prize was not given (Venice 1985: "Volpi Cup for Best Actress: NOT ASSIGNED", with the
+# two actresses the jury preferred named after it). Lines of added rows ("…; sources: …") quote their sources and are skipped.
+for r in rows:
+    if r['award'] in awards and r['result'] == 'won' and 'sources:' not in r['detail'] and re.search(
+            r'(?i)\bnot (?:assigned|awarded|given)\b|\bno award\b|\bnon assegnat|\bwithheld\b', r['detail']):
+        add('prize not given', r['award'], r['ceremony_year'], r['category'], f'"{r["film"]}": {r["detail"][:100]}')
+
+# 14. a short-film prize the festival's own list gives that no winner row matches, by title or by a director's surname
+# (Cannes 2011 Cross-Country, lost to a link that redirects to its director; 2014 mentions read as Palmes). Needs
+# private/official.csv (the awards' own lists, parsed); skipped when it is not there.
+off_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'private', 'official.csv')
+if os.path.exists(off_fn):
+    def nt(s):
+        s = unicodedata.normalize('NFKD', (s or '').replace('ł', 'l').replace('Ł', 'L')).encode('ascii', 'ignore').decode().lower()
+        return re.sub(r'[^a-z0-9]', '', s)
+    def surnames(s):
+        return {nt(p.split()[-1]) for p in re.split(r'[|,]', s or '') if p.strip() and len(nt(p.split()[-1])) > 2}
+    won = collections.defaultdict(list)
+    for r in rows:
+        if r['result'] == 'won':
+            won[(r['award'], r['ceremony_year'])].append(r)
+    for o in csv.DictReader(open(off_fn, encoding='utf-8')):
+        if o['result'] != 'won' or o['award'] not in awards or not re.search(r'(?i)short|court|corto|cortometr', o['section'] + ' ' + o['prize']):
+            continue
+        if re.search(r'(?i)lungo o cort|controcampo', o['prize']):
+            continue  # left out by choice (features; a section not covered)
+        t = {nt(o['title']), nt(o['other_title'])} - {''}
+        if not any((t & {nt(r['film']), nt(r['original_title'])}) or (surnames(o['people']) & (surnames(r['nominees']) | surnames(r['detail'][:120])))
+                   for r in won[(o['award'], o['year'])]):
+            add('short prize not in file', o['award'], o['year'], o['prize'][:60], f'"{o["title"]}" ({o["people"][:40]})')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()
