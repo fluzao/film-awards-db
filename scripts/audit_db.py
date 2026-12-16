@@ -347,7 +347,8 @@ for r in rows:
         add('prize not given', r['award'], r['ceremony_year'], r['category'], f'"{r["film"]}": {r["detail"][:100]}')
 
 # 14. a short-film prize the festival's own list gives that no winner row matches, by title or by a director's surname
-# (Cannes 2011 Cross-Country, lost to a link that redirects to its director; 2014 mentions read as Palmes). Needs
+# (Cannes 2011 Cross-Country, lost to a link that redirects to its director; 2014 mentions read as Palmes; Berlin's short-film
+# prizes of 1965-2002, which the pages leave out). Needs
 # private/official.csv (the awards' own lists, parsed); skipped when it is not there.
 off_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'private', 'official.csv')
 if os.path.exists(off_fn):
@@ -365,6 +366,8 @@ if os.path.exists(off_fn):
             continue
         if re.search(r'(?i)lungo o cort|controcampo', o['prize']):
             continue  # left out by choice (features; a section not covered)
+        if o['award'] == 'Berlin' and not re.match(r'International (Short Film |Documentary and Short Film )?Jury$|Audience vote$', o['section']):
+            continue  # the Generation, children's and youth juries' short-film prizes are not covered
         t = {nt(o['title']), nt(o['other_title'])} - {''}
         if not any((t & {nt(r['film']), nt(r['original_title'])}) or (surnames(o['people']) & (surnames(r['nominees']) | surnames(r['detail'][:120])))
                    for r in won[(o['award'], o['year'])]):

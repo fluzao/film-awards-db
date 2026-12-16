@@ -187,6 +187,9 @@ WRONG_REDIRECTS = {'Glory Day'}
 # a row the page files under the wrong prize: (award, year, title as listed[, category, when only that row moves]) -> (category, the award's own name for it)
 # Rows left out although the page lists them, each confirmed by two independent sources: (award, year, title as listed[, category]) -> reason
 ROW_DROPS = {
+    # the FIPRESCI critics' prize, an independent jury's, listed inside the pages' list of the festival's own prizes
+    ('Berlin', 1990, 'Karaul', 'FIPRESCI Award'): 'independent jury',
+    ('Berlin', 2007, 'I Served the King of England', 'FIPRESCI Award'): 'independent jury',
     # 1985: the page writes 'Volpi Cup for Best Actress: NOT ASSIGNED' and names the two actresses the jury preferred; the
     # Biennale's archive has no actress prize that year and the New York Times (7 Sep 1985) reports it was not given
     ('Venice', 1985, 'Vagabond', 'Volpi Cup for Best Actress'): 'prize not assigned',
@@ -236,6 +239,19 @@ CATEGORY_MOVES = {
     # 1940: one "Mussolini Cup" heading for the two cups of 1940-1942, each line naming which (Best Foreign Film: ...)
     ('Venice', 1940, 'Der Postmeister'): ('Mussolini Cup – Best Foreign Film', 'Mussolini Cup'),
     ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
+    # Berlin short-film prizes as the Berlinale's own awards archive gives them (berlinale.de, Archive > Awards & Juries):
+    # 1958, the jury's extraordinary prize, which the page calls the Silver Bear for Best Short Film
+    ('Berlin', 1958, 'Glass'): ('Short Film Silver Bear Extraordinary Jury Prize', 'Silver Bear Extraordinary Jury Prize (Short Film)'),
+    ('Berlin', 1958, 'Königin im Frauenreich'): ('Short Film Silver Bear Extraordinary Jury Prize', 'Silver Bear Extraordinary Jury Prize (Short Film)'),
+    # 1960, honourable mentions the page nests under the extraordinary prize
+    ('Berlin', 1960, 'Austria Gloriosa'): ('Short Film Honorable Mention', 'Honourable Mention (Short Film)'),
+    ('Berlin', 1960, 'Hafenrhythmus'): ('Short Film Honorable Mention', 'Honourable Mention (Short Film)'),
+    # 2003 and 2005, the jury prize (ex aequo), which the page gives as the Golden Bear; the Golden Bears went to (A)Torzija
+    # and Milk (data/berlin-additions.csv)
+    ('Berlin', 2003, 'In Absentia'): ('Short Film Silver Bear Jury Prize', 'Jury Prize Silver Bear (Short Film)'),
+    ('Berlin', 2003, 'The Tram #9 Was Going'): ('Short Film Silver Bear Jury Prize', 'Jury Prize Silver Bear (Short Film)'),
+    ('Berlin', 2005, 'The Intervention'): ('Short Film Silver Bear Jury Prize', 'The Jury Prize - Silver Bear'),
+    ('Berlin', 2005, 'Jam Session'): ('Short Film Silver Bear Jury Prize', 'The Jury Prize - Silver Bear'),
 }
 # a result the page leaves unmarked or marks wrongly: (award, year, title as listed) -> result
 # (award, ceremony year, title as listed, category) -> people's Wikidata items, added to the row's people: for a page that
@@ -602,7 +618,7 @@ INC_AW_VB = re.compile(r'award|prize|palmar', re.I)
 EXC_AW_VB = re.compile(r'independent|collateral|parallel|jur(y|ies)|honorary|lifetime|career|camera$|classic|immersive|virtual|'
                        r'final cut|series|generation|panorama|forum|teddy|critic|venice days|giornate|reference|note|external', re.I)
 OK_AW_VB = re.compile(r'main competition|in competition|competition$|venezia|official|orizzonti|horizons|lion of the future|'
-                      r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$|short', re.I)
+                      r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$|short|blue angel', re.I)
 
 
 EXC_SUBSECTION = re.compile(r"short|classic|restor|about cinema|on cinema|\bseries\b|immersive|virtual|\bvr\b|sic@sic|women.s tales|"
@@ -875,7 +891,10 @@ def parse_page(award, text):
                 rows.append(r)
         elif award in ('Venice', 'Berlin'):
             joined = ' > '.join(path)
-            if INC_AW_VB.search(joined) and not EXC_AW_VB.search(joined) and (len(path) == 1 or OK_AW_VB.search(path[-1])):
+            # the Blue Angel Award (1993-2005) was the International Jury's (the Berlinale's awards archive); the pages of
+            # 1997-2002 list it under Independent Awards
+            blue = award == 'Berlin' and re.search(r'blue angel', path[-1], re.I)
+            if INC_AW_VB.search(joined) and (blue or not EXC_AW_VB.search(joined)) and (len(path) == 1 or OK_AW_VB.search(path[-1])):
                 for r in parse_cannes_awards(sec['body'], path, grouped=True):
                     r['section'] = joined
                     rows.append(r)
@@ -1457,11 +1476,15 @@ def main():
     # confirmed by Wikipedia's page for the category; its people columns hold the nominees, as BAFTA names them.
     # data/cannes-additions.csv: prizes the festival's own list gives that the English pages leave out (with the period's
     # press where it was found: 1949 music and set design, 1946 Peace Prize).
+    # data/berlin-additions.csv: prizes the Berlinale's own awards archive gives that the English pages leave out (mostly the
+    # short-film prizes of 1965-2002, the first-feature and documentary awards before the pages list them, the Blue Angel
+    # Award of 2003-2005, the audience prizes of 1951 and 1956).
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     for award, fn, names, qids in (('Venice', 'venice-additions.csv', 'directors', 'director_wikidata'),
                                    ('BAFTA', 'bafta-additions.csv', 'people', 'people_wikidata'),
                                    ('Golden Globes', 'golden-globes-additions.csv', 'people', 'people_wikidata'),
-                                   ('Cannes', 'cannes-additions.csv', 'people', 'people_wikidata')):
+                                   ('Cannes', 'cannes-additions.csv', 'people', 'people_wikidata'),
+                                   ('Berlin', 'berlin-additions.csv', 'people', 'people_wikidata')):
         va = os.path.join(here, fn)
         pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == award}
         if not os.path.exists(va):

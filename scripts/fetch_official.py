@@ -5,7 +5,7 @@
 
 Golden Globes: the site's public JSON, one request per ceremony year (1944 on).
 Cannes: the retrospective pages, selection and awards, one pair per year (1946 on).
-Berlin: the programme archive, 40 films per page, per year (1951 on).
+Berlin: the programme archive, 40 films per page, per year (1951 on), and the awards archive, per year.
 Venice: the Biennale's historical archive (ASAC), one edition per request (1932 on): sections, films, prizes.
 BAFTA: the results pages of bafta.org, one per ceremony year (1949 on), read from the Internet Archive's Wayback
 Machine copies. bafta.org itself refuses automated requests, and it is never asked directly; three seconds between requests.
@@ -66,6 +66,14 @@ def main():
             while p <= last:
                 t = fetch(f'https://www.berlinale.de/en/archive/programme/programme-archive.html/y={y}/o=asc/p={p}/rp=40',
                           f'{out}/berlin-{y}-{p}.html')
+                m = re.search(r'"last":\s*([\d.]+)', t)
+                last = int(float(m.group(1))) if m else last
+                p += 1
+            # the awards archive: every jury's prizes, one page per year (a second page in the busiest years)
+            p, last = 1, 1
+            while p <= last:
+                t = fetch(f'https://www.berlinale.de/en/archive/awards-juries/awards.html/y={y}' + (f'/p={p}' if p > 1 else ''),
+                          f'{out}/berlin-awards-{y}-{p}.html')
                 m = re.search(r'"last":\s*([\d.]+)', t)
                 last = int(float(m.group(1))) if m else last
                 p += 1

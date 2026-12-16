@@ -5,7 +5,7 @@
 
 Columns: award, year, section, prize, result, title, other_title, people, official_ref.
 Golden Globes: film nominations only (television is left out). Cannes: selection and awards.
-Berlin: the programme archive (films and sections; prizes are not on those pages).
+Berlin: the programme archive (films and sections) and the awards archive (each jury's prizes).
 Venice: the Biennale's archive (ASAC): every section of each edition with its films, and the prizes.
 BAFTA: bafta.org's results pages (archived copies): every nomination, winner or nominee, with the names BAFTA gives.
 """
@@ -74,6 +74,8 @@ def cannes(cache):
 def berlin(cache):
     seen = set()
     for fn in sorted(glob.glob(os.path.join(cache, 'official', 'berlin-*-*.html'))):
+        if 'berlin-awards-' in fn:
+            continue
         t = open(fn, encoding='utf-8', errors='replace').read()
         i = t.find('initial_result:')
         if i < 0:
@@ -95,6 +97,43 @@ def berlin(cache):
                    'result': 'selected', 'title': strip(it.get('titleOriginal')), 'other_title': other,
                    'people': re.sub(r'^by ', '', staff), 'official_ref': it.get('targetPath', '')}
 
+
+
+def berlin_awards(cache):
+    """The awards archive: per year, each jury's heading, then its prizes; a prize names the film (linked to the
+    programme), the director ("by …") and, for a personal prize, the person before the film ("X in:", "X for")."""
+    seen = set()
+    for fn in sorted(glob.glob(os.path.join(cache, 'official', 'berlin-awards-*-*.html'))):
+        year = int(re.search(r'berlin-awards-(\d{4})', fn).group(1))
+        t = open(fn, encoding='utf-8', errors='replace').read()
+        i = t.find('initial_result:')
+        if i < 0:
+            continue
+        try:
+            items = json.loads(t[i + 15:t.find('\n', i)].strip().rstrip(','))['items']
+        except (ValueError, KeyError):
+            continue
+        jury = ''
+        for m in re.finditer(r'<h2[^>]*award-list__headline[^>]*>(.*?)</h2>|<div class="award-list__item">(.*?)<!-- award details -->(.*?)</p>', items, re.S):
+            if m.group(1) is not None:
+                jury = re.sub(r'\s*\d{4}$', '', strip(m.group(1)))
+                continue
+            prize = strip(re.search(r'award-list__type">(.*?)</strong>', m.group(2), re.S).group(1)) if 'award-list__type' in m.group(2) else ''
+            if jury.startswith('All Awards') or prize == 'Please note':
+                continue  # a link to the year's PDF; a note on 1970
+            d = re.sub(r'.*?<p>', '', m.group(3), count=1, flags=re.S)
+            films = [(strip(a), h) for h, a in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', d, re.S)]
+            head = strip(re.split(r'<a ', d, maxsplit=1)[0])
+            person = re.sub(r'\s*(?:in|for):?$', '', head).strip()
+            person = re.sub(r'(?i)^\(?ex[- ]aequo\)?:?\s*|\s*\(?ex[- ]aequo\)?$', '', person).strip()
+            by = '|'.join(strip(x) for x in re.findall(r'<br\s*/?>\s*by ([^<]*)', d))
+            for title, href in films or [('', '')]:
+                k = (year, jury, prize, title, person)
+                if k in seen:
+                    continue
+                seen.add(k)
+                yield {'award': 'Berlin', 'year': year, 'section': jury, 'prize': prize, 'result': 'won', 'title': title,
+                       'other_title': '', 'people': person or by, 'official_ref': href}
 
 def venice(cache):
     for fn in sorted(glob.glob(os.path.join(cache, 'official', 'venice', '*.json'))):
@@ -143,7 +182,7 @@ def bafta(cache):
 def main():
     cache, out = sys.argv[1], sys.argv[2]
     cols = ['award', 'year', 'section', 'prize', 'result', 'title', 'other_title', 'people', 'official_ref']
-    rows = [r for f in (globes, cannes, berlin, venice, bafta) for r in f(cache)]
+    rows = [r for f in (globes, cannes, berlin, berlin_awards, venice, bafta) for r in f(cache)]
     w = csv.DictWriter(open(out, 'w', newline='', encoding='utf-8'), cols)
     w.writeheader()
     w.writerows(rows)
