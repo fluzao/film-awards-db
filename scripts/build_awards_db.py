@@ -375,6 +375,28 @@ def people_in(t):
     return out
 
 
+def link_once(rows, text):
+    """A page links a person at the first mention only: a second nomination that year ("Meryl Streep – It's Complicated",
+    after "[[Meryl Streep]] – Julie & Julia") names them in plain text. A row with no people whose line begins with the
+    exact name a person link on the same page shows takes that person; "A and B – Film" each part."""
+    known = {r2 for r in rows for r2 in r['people']}
+    shown = {}
+    for m in LINK.finditer(clean(text)):
+        target = m.group(1).split('#')[0].strip()
+        if target in known:
+            shown.setdefault(plain(m.group(2) if m.group(2) is not None else m.group(1)), set()).add(target)
+    for r in rows:
+        if r['people'] or ' – ' not in r['detail']:
+            continue
+        head = r['detail'].split(' – ', 1)[0]
+        if norm_title(head) in (norm_title(r['title']), norm_title(r.get('link', ''))):  # "Tootsie – Dorothy Pearl, ...": the film first
+            continue
+        parts = [p.strip() for p in re.split(r',\s*(?:and\s+)?|\s+and\s+|\s+&\s+', head) if p.strip()]
+        hits = [shown[p] for p in parts if p in shown]
+        if parts and len(hits) == len(parts) and all(len(h) == 1 for h in hits):
+            r['people'] = [next(iter(h)) for h in hits]
+
+
 def first_link_is_film(t):
     t = templates_to_text(clean(t))
     fl = FILM_LINK.search(t)
@@ -957,7 +979,14 @@ def festival_craft(r):
     return None
 
 
+ACTING = re.compile(r'\bact(?:or|ress)\b|new star|newcomer|performance', re.I)
+FESTIVAL_ACTING = re.compile(r'\bact(?:or|ress)\b|performance|interpretation|volpi', re.I)  # not Cannes 2020's "The Newcomers" (directors)
+
+
 def craft_prop(r):
+    festival = r['award'] in ('Cannes', 'Venice', 'Berlin')
+    if not r['nominees'] and (FESTIVAL_ACTING.search(r['category']) and r['result'] == 'won' if festival else ACTING.search(r['category'])):
+        return 'P161'  # an acting prize naming its actor without a link: the film's cast
     if r['award'] in ('Cannes', 'Venice', 'Berlin'):
         return festival_craft(r) or 'P57'
     if r['award'] in ('BAFTA', 'Golden Globes') and not re.search(r'song|television|series|musical or comedy|film\b.*music', r['category'], re.I):
@@ -973,10 +1002,15 @@ def add_unlinked_directors(final, log, cache):
     Globes and BAFTA craft categories: the matching role (editor, production designer, make-up artist, cinematographer,
     composer, costume designer, writer, director). A festival prize row needs the name after "by", so an acting prize
     ("Best Actress: X for Film by Director") never gets the director. Cached in CACHE_DIR/directors.json."""
-    todo = [(r, craft_prop(r)) for r in final if r['wikidata'] and not r['nominees']]
-    todo = [(r, prop) for r, prop in todo if prop]
+    def more_named(r):  # "Oliver Stone and Zachary Sklar – JFK" with Oliver Stone linked: more names than people
+        line = re.split(r'\bas\b', r['detail'])[0]
+        return len(re.findall(r',\s|\sand\s|\s&\s', line)) >= len(r['nominees'].split('|'))
+    had = {id(r) for r in final if r['nominees']}
+    todo = [(r, craft_prop(r)) for r in final if r['wikidata'] and (not r['nominees'] or more_named(r))]
+    todo = [(r, prop) for r, prop in todo if prop and (id(r) not in had or prop not in ('P161', 'P57') or
+                                                         (prop == 'P57' and r['award'] in ('Golden Globes', 'BAFTA')))]
     # a festival craft prize whose person Wikidata does not credit in that role: the director rule as before
-    todo += [(r, 'P57') for r, prop in todo if prop != 'P57' and r['award'] in ('Cannes', 'Venice', 'Berlin')]
+    todo += [(r, 'P57') for r, prop in todo if prop not in ('P57', 'P161') and r['award'] in ('Cannes', 'Venice', 'Berlin') and id(r) not in had]
     fn = os.path.join(cache, 'directors.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
     ck = lambda q, prop: q if prop == 'P57' else f'{q}|{prop}'  # director entries keep their old keys
@@ -995,7 +1029,10 @@ def add_unlinked_directors(final, log, cache):
     hits, seen_as = {}, {}
     for r, prop in todo:
         festival_prize = r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'won'
-        if festival_prize and prop == festival_craft(r):  # a craft or director prize: the whole line after the prize's name
+        if prop == 'P161':  # an actor: the names before the film ("Emmanuel Schotté for Humanité", "Kirk Calloway – Cinderella Liberty")
+            text = r['detail'].split(':', 1)[1] if festival_prize and ':' in r['detail'] else r['detail']
+            text = re.split(r'\sfor\s' if festival_prize else r'\s[–-]\s', text)[0]
+        elif festival_prize and prop == festival_craft(r):  # a craft or director prize: the whole line after the prize's name
             text = r['detail'].split(':', 1)[1] if ':' in r['detail'] else r['detail']
         else:
             text = r['detail'] if not festival_prize else (r['detail'].rsplit(' by ', 1)[1] if ' by ' in r['detail'] else '')
@@ -1015,10 +1052,14 @@ def add_unlinked_directors(final, log, cache):
                     seen_as.setdefault(((id(r), prop), d), d)
     pwd = unqualified(wikidata_people({d for ds in hits.values() for d in ds}, log, cache))
     n = collections.Counter()
+    added = set()
     for r, prop in todo:
-        if r['nominees']:  # found through the craft role already
+        if r['nominees'] and (id(r) not in had or id(r) in added):  # found through the craft role already
             continue
         ds = [d for d in hits.get((id(r), prop), []) if pwd.get(d, {}).get('person')]
+        if id(r) in had:  # people the line names besides those linked: added after them, never a name the row has
+            have = {norm_title(x) for x in r['nominees'].split('|')}
+            ds = [d for d in ds if d not in r['nominee_wikidata'].split('|') and norm_title(pwd[d]['label'] or '') not in have]
         # the name as written must share a word with the person's own name: an alias such as a band name ("Son Lux"
         # for Ryan Lott) or a pen name credits someone else, or more than the person
         words = lambda x: {norm_title(w) for w in re.split(r'[\s.\-]+', x or '') if len(norm_title(w)) >= 3}
@@ -1026,11 +1067,13 @@ def add_unlinked_directors(final, log, cache):
                                or difflib.SequenceMatcher(None, norm_title(w.split()[-1]), norm_title(lab.split()[-1])).ratio() >= 0.75)  # Belikov / Bielikov
         ds = [d for d in ds if not pwd[d]['label'] or seen_as.get(((id(r), prop), d)) == d or same(seen_as.get(((id(r), prop), d)), pwd[d]['label'])]
         if ds:
-            r['nominees'] = '|'.join(pwd[d]['label'] or seen_as.get(((id(r), prop), d)) or d for d in ds)  # no English label: the name as written
-            r['nominee_imdb'] = '|'.join(pwd[d]['imdb'] or '?' for d in ds)
-            r['nominee_tmdb'] = '|'.join(pwd[d]['tmdb'] or '?' for d in ds)
-            r['nominee_wikidata'] = '|'.join(ds)
-            n[r['award']] += 1
+            join = lambda old, new: '|'.join(([old] if old else []) + new)
+            r['nominees'] = join(r['nominees'], [pwd[d]['label'] or seen_as.get(((id(r), prop), d)) or d for d in ds])  # no English label: the name as written
+            r['nominee_imdb'] = join(r['nominee_imdb'], [pwd[d]['imdb'] or '?' for d in ds])
+            r['nominee_tmdb'] = join(r['nominee_tmdb'], [pwd[d]['tmdb'] or '?' for d in ds])
+            r['nominee_wikidata'] = join(r['nominee_wikidata'], ds)
+            added.add(id(r))
+            n[r['award'] + (' (more people)' if id(r) in had else '')] += 1
     log(f'people named without a link, taken from Wikidata: {dict(n)} of {len(todo)} rows without people')
 
 
@@ -1287,6 +1330,8 @@ def main():
             continue
         n_sub = len(SKIPPED_SUB)
         page_rows = parse_page(award, text)
+        if award in ('Oscars', 'Golden Globes', 'BAFTA'):
+            link_once(page_rows, text)
         for i in range(n_sub, len(SKIPPED_SUB)):
             sp, head, t, det = SKIPPED_SUB[i]
             sub_dropped.append({'award': award, 'ceremony_year': year, 'category': ' > '.join(sp), 'result': 'selected', 'title': t,
