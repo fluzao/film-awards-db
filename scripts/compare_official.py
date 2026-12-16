@@ -16,7 +16,8 @@ import argparse, collections, csv, json, re, unicodedata
 ART = re.compile(r"^(the|a|an|le|la|les|l'|il|lo|i|gli|el|los|las|der|die|das|un|une|uno|una|o|os|as)\s+", re.I)
 SKIP = re.compile(r'short|classic|cin[ée]fondation|cinef|plage|retrospective|tribute|restored|junior|perspectives cin|'
                   r'cin[ée]mas en france|forum|generation|kplus|14plus|homage|kinderfilm|series|talents|lola|expanded|'
-                  r'culinary|native|berlinale goes|special gala', re.I)
+                  r'culinary|native|berlinale goes|special gala|'
+                  r'fellowship|outstanding british contribution|scholarship|rising star|60 seconds of fame|special award for craft', re.I)  # BAFTA: honours to people
 # Venice (the Biennale archive, in Italian): parallel events and side programmes the database does not cover
 VENICE_SKIP = re.compile(r'documentar|cortometragg|\bcort[io]\b|ragazzi|sull.arte|retrospettiv|personale|omaggio|ricordo|classici|'
                          r'college|settimana|giornate|animazion|video|underground|resistenza|rassegna|immersive|cinegiornale|'
@@ -26,7 +27,7 @@ VENICE_SKIP = re.compile(r'documentar|cortometragg|\bcort[io]\b|ragazzi|sull.art
 
 
 def norm(t):
-    t = ART.sub('', re.sub(r'\s*\((19|20)\d\d\)\s*$', '', (t or '').strip()))
+    t = ART.sub('', re.sub(r'\s*\((19|20)\d\d\)\s*$', '', (t or '').strip())).replace('&', ' and ')  # Tom & Viv / Tom And Viv
     return ''.join(ch for ch in unicodedata.normalize('NFKD', t).casefold() if ch.isalnum())
 
 

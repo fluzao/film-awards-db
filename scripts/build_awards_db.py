@@ -215,6 +215,9 @@ RESULT_FIXES = {
     # 1991 Flaherty Documentary Award: the page marks no winner; BAFTA's records, Wikipedia's article on the television
     # award and the article on its presenter Alexander Frater give it to The Last African Flying Boat (16 Dec 2026)
     ('BAFTA', 1991, 'The Last African Flying Boat'): 'won',
+    # 1961 Samuel Goldwyn Award: the page bolds the three foreign-film winners (moved to their own prizes, CATEGORY_MOVES) and
+    # lists the Goldwyn winner, Never on Sunday, as a plain line; the Globes' records and Variety (22 March 1961) give it the award
+    ('Golden Globes', 1961, 'Pote tin Kyriaki'): 'won',
 }
 LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
 # Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
@@ -419,6 +422,30 @@ def parse_ag(body, path, award='Oscars'):
         bolds = {bool(re.match(r"\s*'''", line)) for _, _, line in entries}
         if len(bolds) == 2 or len({d for _, d, _ in entries}) > 1:
             winners_only = False
+    if award == 'BAFTA':
+        # one winner for two or three films, written as lines joined by <br/> inside one bold line
+        # ('''[[Dustin Hoffman]] – ''[[John and Mary]]''<br/>[[Dustin Hoffman]] – ''[[Midnight Cowboy]]''''', 1965-1971):
+        # or as ''' and ''''' before the second film alone ('''[[Katharine Hepburn]] – ''[[Guess Who's Coming to Dinner]]'' as
+        # Christina Drayton''' and '''''[[The Lion in Winter]]'' as Eleanor''', 1969): a line for each film, each keeping the
+        # bold and the person; only when the first part starts with a person, every other part starts with the same person
+        # or with the film, and every part names a film
+        split = []
+        for c, d, line in entries:
+            parts = re.split(r"<br\s*/?>|'''\s+and\s+(?=''''')", line)
+            head = re.match(r"\s*'*\s*(\[\[([^\]|]+)[^\]]*\]\])", parts[0])
+            if (len(parts) > 1 and head and not FILM_LINK.match(parts[0].strip()) and all(FILM_LINK.search(p) for p in parts)
+                    and all(re.match(r"\s*'*\s*\[\[" + re.escape(head.group(2)) + r"[\]|]", p) or FILM_LINK.match(p.strip()) for p in parts[1:])):
+                bold = "'''" if line.lstrip().startswith("'''") else ''
+                for i, p in enumerate(parts):
+                    p = p.strip()
+                    if i and FILM_LINK.match(p):
+                        p = head.group(1) + ' – ' + re.sub(r"^'''(?=''\s*\[\[)", '', p)
+                    split.append((c, d, (bold if i else '') + p))
+            else:
+                split.append((c, d, line))
+        entries = split
+    bold_cats = {c for c, _, line in entries if re.match(r"\s*'''", line)}
+    bold_cats &= {c for c, _, line in entries if not re.match(r"\s*'''", line)}  # a bold winner above plain entries
     rows = []
     for c, d, line in entries:
         if award == 'BAFTA' and PERSON_CATEGORY.search(c[0]):
@@ -432,7 +459,9 @@ def parse_ag(body, path, award='Oscars'):
         if not title:
             continue
         bold = bool(re.match(r"\s*'''", line))
-        won = winners_only or special or '‡' in line or bold or (d == 1 and nested.get(c, False)) or c in plain_alone
+        # under a "Special" or "Honorary" heading every entry is a winner, unless the page marks its winner in bold above
+        # the others (BAFTA's Special Award of 1953-1957: one winner, the rest nominees, as BAFTA's records give them)
+        won = winners_only or (special and c not in bold_cats) or '‡' in line or bold or (d == 1 and nested.get(c, False)) or c in plain_alone
         rows.append({'category': c[0], 'category_label': c[1], 'result': 'won' if won else 'nominated',
                      'link': target, 'title': title, 'detail': plain(line)[:300], 'people': people_in(line)})
         if award == 'BAFTA':
