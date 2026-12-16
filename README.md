@@ -3,7 +3,7 @@
 A dataset in one CSV file covering five major film awards from their first edition to today:
 
 - **Golden Globes** (film categories) and **BAFTA Film Awards**: every nominee and winner.
-- **Cannes, Venice and Berlin film festivals**: every film in the official selection, and the winners of the official prizes (Palme d'Or, Golden Lion, Golden Bear and the rest).
+- **Cannes, Venice and Berlin film festivals**: every film in the official selection, and the winners of the official prizes (Palme d'Or, Golden Lion, Golden Bear and the rest, short-film prizes included).
 
 Each row carries the film's **IMDb, TMDB and Wikidata IDs** and the same three IDs for the **people** (actors, directors, writers), so it can be joined to other film data.
 
@@ -20,7 +20,7 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Berlin | 1st–76th (1951–2026) | 3,395 | 2,734 | 722 | 94.1% | 3,132 |
 | **Total** | | **24,693** | | | | |
 
-Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
+Built 16 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
 **Also available on** [Kaggle](https://www.kaggle.com/datasets/piripak/golden-globes-and-cannes-awards-with-imdbtmdb-ids) and [Hugging Face](https://huggingface.co/datasets/piripak/film-awards-db). This repository is the home of the dataset: the code is here, and corrections are welcome as issues.
 
