@@ -894,7 +894,11 @@ def parse_page(award, text):
             # the Blue Angel Award (1993-2005) was the International Jury's (the Berlinale's awards archive); the pages of
             # 1997-2002 list it under Independent Awards
             blue = award == 'Berlin' and re.search(r'blue angel', path[-1], re.I)
-            if INC_AW_VB.search(joined) and (blue or not EXC_AW_VB.search(joined)) and (len(path) == 1 or OK_AW_VB.search(path[-1])):
+            # Venice 1948-1952: the International Awards, the main jury's second prizes ("i tre secondi Premi Internazionali a
+            # pari merito", the jury's verdict in Bianco e nero, 1952; the Biennale's archive), which the pages put under
+            # Independent Awards; the ANICA, Cinecittà and ENIC cups beside them are trade bodies' and stay out
+            blue = blue or (award == 'Venice' and re.fullmatch(r'International Awards?', path[-1].strip()))
+            if INC_AW_VB.search(joined) and (blue or not EXC_AW_VB.search(joined)) and (len(path) == 1 or blue or OK_AW_VB.search(path[-1])):
                 for r in parse_cannes_awards(sec['body'], path, grouped=True):
                     r['section'] = joined
                     rows.append(r)
