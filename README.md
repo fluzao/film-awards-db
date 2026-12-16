@@ -15,10 +15,10 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,500 | 2,674 | 859 | 99.8% | 4,035 |
 | BAFTA | 1st–79th (1949–2026) | 6,706 | 2,972 | 917 | 92.4% | 5,813 |
-| Cannes | 1946–2026 | 4,618 | 3,823 | 776 | 97.4% | 4,511 |
+| Cannes | 1946–2026 | 4,623 | 3,823 | 781 | 97.4% | 4,516 |
 | Venice | 1932–2026 | 4,092 | 3,388 | 770 | 92.5% | 3,839 |
 | Berlin | 1st–76th (1951–2026) | 3,303 | 2,649 | 632 | 95.6% | 3,085 |
-| **Total** | | **24,219** | | | | |
+| **Total** | | **24,224** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -79,7 +79,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - *Selected:* the official selection — competition, out of competition, Un Certain Regard, Cannes Premiere, and special and midnight screenings.
   - *Won:* the official prizes — the main competition, Un Certain Regard and the Caméra d'Or.
   - *Not included:* shorts, Cannes Classics, and the parallel sections (Critics' Week, Directors' Fortnight, ACID), unless a film from them won the Caméra d'Or.
-  - A few prizes the competition jury gave that English Wikipedia files among the independent awards are included, because the festival lists them as its own and the press of the time confirms them: the Gary Cooper Award (1961, 1963), the 1963 prize for the best evocation of a revolutionary epic and the 1979 Young Cinema Award. The 1949 music and set-design prizes, which the English page leaves out, come from [`data/cannes-additions.csv`](data/cannes-additions.csv) (the festival's list and the Polish monthly Film's report).
+  - A few prizes the competition jury gave that English Wikipedia files among the independent awards are included, because the festival lists them as its own and the press of the time confirms them: the Gary Cooper Award (1961, 1963), the 1963 prize for the best evocation of a revolutionary epic and the 1979 Young Cinema Award. Jury prizes the English pages leave out or credit to another body come from [`data/cannes-additions.csv`](data/cannes-additions.csv), each line naming its sources: the 1949 music and set-design prizes (the festival's list and the Polish monthly Film's report), the 1981 contemporary cinema prize (the festival's list and l'Unità), the 2001 technical prize to the sound engineer Tu Duu-chih, which English Wikipedia files under the technical commission's prize although that was not given in 2001 (the festival's list, La Libre Belgique, Screen International), and Alain Resnais's exceptional jury prize of 2009.
   - There was no festival in 1948 or 1950. In 2020 there was only the "Cannes 2020" label selection, with no competition and no prizes: its 56 films are listed under the Festival's own groups (The Faithful, The Newcomers, The First Features, Omnibus Film, Documentary Films, Comedy Films, Animated Films).
 - **BAFTA:**
   - The British Academy Film Awards, every category, nominees and winners, plus special awards where the page names a film.
@@ -109,7 +109,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
-| 2 Cannes prizes of 1949 missing from English Wikipedia (`data/cannes-additions.csv`) | The Festival de Cannes' own list, Film (Warsaw, 1949) | Facts only |
+| 7 Cannes jury prizes of 1949–2009 missing from English Wikipedia (`data/cannes-additions.csv`) | The Festival de Cannes' own list, Film (Warsaw, 1949), l'Unità, La Libre Belgique, Screen International, French Wikipedia | Facts only |
 | 70 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), Bianco e nero, l'Unità, TCM, Unifrance, each line naming two or more | Facts only |
 | 121 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 192 BAFTA nominations and awards of 1949–2005 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly, Variety and Canadian Film Weekly (archive.org), newspaper reports | Facts only |
@@ -132,7 +132,7 @@ Two checks, both reproducible with the scripts.
 |---|--:|--:|
 | Golden Globes | 98.7% | 99.0% |
 | BAFTA (film categories; not honours to people or short films) | 97.6% | 95.2% |
-| Cannes (same sections) | 94.8% | 85.8% |
+| Cannes (same sections) | 94.8% | 86.3% |
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes' special awards name a person where this dataset lists films. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
