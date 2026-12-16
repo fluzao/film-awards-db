@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,499 | 2,673 | 859 | 99.8% | 4,035 |
+| Golden Globes | 1st–84th (1944–2027) | 5,500 | 2,674 | 859 | 99.8% | 4,035 |
 | BAFTA | 1st–79th (1949–2026) | 6,660 | 2,949 | 929 | 92.5% | 5,793 |
-| Cannes | 1946–2026 | 4,596 | 3,823 | 761 | 97.4% | 4,484 |
-| Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,830 |
-| Berlin | 1st–76th (1951–2026) | 3,303 | 2,650 | 631 | 95.6% | 3,076 |
-| **Total** | | **24,148** | | | | |
+| Cannes | 1946–2026 | 4,596 | 3,823 | 761 | 97.4% | 4,491 |
+| Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,838 |
+| Berlin | 1st–76th (1951–2026) | 3,303 | 2,650 | 631 | 95.6% | 3,085 |
+| **Total** | | **24,149** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -60,7 +60,7 @@ Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – D
 
 The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a festival selection, the winner for a prize. Nearly all have an IMDb ID, and about 98% a TMDB person ID.
 
-- A name written as plain text, without a link, is not picked up; it remains in `detail`. One exception: when a row has no people, a name written on the line is taken from the film's Wikidata item if that item credits the person in the matching role: the director for festival selections and festival prizes for a film (for prizes, the name must follow "by"); the editor, production designer, cinematographer, composer, costume designer, make-up artist, writer or director for the Golden Globes' and BAFTA's craft categories. The full name must be written, and a band name or a pen name does not count.
+- A name written as plain text, without a link, is not picked up; it remains in `detail`. One exception: when a row has no people, a name written on the line is taken from the film's Wikidata item if that item credits the person in the matching role: the director for festival selections and festival prizes for a film (for prizes, the name must follow "by"); the editor, production designer, cinematographer, composer, costume designer, make-up artist, writer or director for the Golden Globes' and BAFTA's craft categories. A festival prize for a craft or for direction ("Best Cinematography: Ossos for Emmanuel Machuel") takes the person in that role the same way. The full name must be written, and a band name or a pen name does not count.
 - Best-film categories often have no people, because the ceremony pages list the film alone.
 - The character played and the author of the source material ("based on the novel by ...") are left out.
 - Tested on the Oscars pages against DLu/oscar_data: 96.9% of the person IDs found this way are official nominees for that film. Most of the rest are genuine credits that are not formally the nominee (the director of a foreign-language film, studio-era producers).
@@ -73,7 +73,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database also lists only winners for those years (the Wikipedia page for 1955 notes one award as "exceptionally preceded by nominations"); no source found explains why. Nominees are present for 1950–1953 and from 1957 on.
   - From 1955 to 1960 the Golden Globes gave the foreign-language film award to every film they listed, so several films win in one category; Variety's report of the 1960 ceremony (16 March 1960) lists all five of that year's films as recipients, although Wikipedia's page for that ceremony marks no winner. From 1961 one film wins. These rows carry a `note`.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
-  - The Wikipedia ceremony pages of the 1950s and 1960s leave out much of the foreign film, Samuel Goldwyn and New Star of the Year awards, and the original score nominees of 1962–1966 were misread. 120 nominations are added from the Golden Globes' own records (`data/golden-globes-additions.csv`), each checked against Wikipedia's ceremony or category pages, the trade papers of the time (Variety, Boxoffice, Motion Picture Exhibitor) or, for a newcomer, the film's cast on Wikidata; the row's `detail` names the sources. Where these sources disagree (the 1963 Goldwyn award, the 1964 English-language foreign film award) the row keeps the Globes' own result and carries a `note`.
+  - The Wikipedia ceremony pages of the 1950s and 1960s leave out much of the foreign film, Samuel Goldwyn and New Star of the Year awards, and the original score nominees of 1962–1966 were misread. 121 nominations are added from the Golden Globes' own records (`data/golden-globes-additions.csv`), each checked against Wikipedia's ceremony or category pages, the trade papers of the time (Variety, Boxoffice, Motion Picture Exhibitor) or, for a newcomer, the film's cast on Wikidata; the row's `detail` names the sources. Where these sources disagree (the 1963 Goldwyn award, the 1964 English-language foreign film award) the row keeps the Globes' own result and carries a `note`.
   - Category names are unified where Wikipedia links them to a category article, following renamed articles to their current title; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
   - *Selected:* the official selection — competition, out of competition, Un Certain Regard, Cannes Premiere, and special and midnight screenings.
@@ -109,7 +109,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | 65 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), TCM, Unifrance, each line naming two or more | Facts only |
-| 120 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
+| 121 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 156 BAFTA nominations of 1949–1989 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org) and Wikipedia's category pages | Facts only |
 | People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |

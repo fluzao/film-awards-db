@@ -188,6 +188,7 @@ WRONG_REDIRECTS = {'Glory Day'}
 CATEGORY_MOVES = {
     # 1961: the page lists the three foreign-film winners under the Samuel Goldwyn Award, which went to Never on Sunday
     # (the Golden Globes' records; Variety, 22 March 1961, p. 21)
+    ('Golden Globes', 1963, 'Girls! Girls! Girls!'): ('Best Motion Picture – Musical or Comedy', 'Best Film - Musical'),  # added row; the page names the musical group so
     ('Golden Globes', 1961, 'The Trials of Oscar Wilde'): ('Best English-Language Foreign Film', 'Foreign Film – English Language'),
     ('Golden Globes', 1961, 'La Vérité'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
     ('Golden Globes', 1961, 'The Virgin Spring'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
@@ -196,6 +197,17 @@ CATEGORY_MOVES = {
     ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
 }
 # a result the page leaves unmarked or marks wrongly: (award, year, title as listed) -> result
+# (award, ceremony year, title as listed, category) -> people's Wikidata items, for a row with no people whose page misspells
+# or romanises the name differently from Wikidata (checked by hand, 16 Dec 2026)
+PEOPLE_FIXES = {
+    # the Festival's site, and from it the Wikipedia page, write "Marcello Balbi"; the director is Marcello Baldi (Italian
+    # Wikipedia, Wikidata, his obituaries in ADN Kronos and montagna.tv)
+    ('Cannes', 1955, 'Italia K2', 'Out of Competition'): ['Q535202'],
+    # "Alisher Khamidhodjaev and Maxim Drozdov": Wikidata credits Alisher Khamidkhodzhaev and Maksim Drozdov as the film's cinematographers
+    ('Venice', 2008, 'Paper Soldier', 'Golden Osella for Best Cinematography'): ['Q4495278', 'Q80809541'],
+    # "Kim Soo-hyun": the director Wikidata credits, as "Soo-Hyun Kim"
+    ('Berlin', 2011, 'Ashamed', 'Panorama'): ['Q114080331'],
+}
 RESULT_FIXES = {
     # 1991 Flaherty Documentary Award: the page marks no winner; BAFTA's records, Wikipedia's article on the television
     # award and the article on its presenter Alexander Frater give it to The Last African Flying Boat (16 Dec 2026)
@@ -795,15 +807,34 @@ def wikidata_people(qids, log, cache):
     return out
 
 
-# Wikidata property for the people a craft category credits (Golden Globes and BAFTA); festivals use the director
+# Wikidata property for the people a craft category credits (Golden Globes and BAFTA); festivals use the director,
+# or for a craft prize the role FESTIVAL_CRAFT names
 CRAFT_PROPS = [(r'\bedit', 'P1040'), (r'production design|art direction', 'P2554'), (r'make-?up|hair', 'P4805'),
                (r'cinematograph', 'P344'), (r'\bscore\b|\bmusic\b|soundtrack', 'P86'), (r'costume', 'P2515'),
                (r'screenplay|writ', 'P58'), (r'\bdirect', 'P57')]
 
 
+FESTIVAL_CRAFT = [(r'\bedit', 'P1040'), (r'production design|art direction|set design|scenograph', 'P2554'), (r'make-?up|hair', 'P4805'),
+                  (r'cinematograph|photograph|camera', 'P344'), (r'\bscore\b|\bmusic\b|soundtrack|compos', 'P86'), (r'costume', 'P2515'),
+                  (r'screenplay|script|writ', 'P58')]
+
+
+def festival_craft(r):
+    """A festival prize for a craft ("Best Cinematography: Ossos for Emmanuel Machuel") or for direction: the matching Wikidata role."""
+    if r['award'] not in ('Cannes', 'Venice', 'Berlin') or r['result'] != 'won':
+        return None
+    head = r['detail'].split(':', 1)[0] if ':' in r['detail'] else ''
+    for pat, prop in FESTIVAL_CRAFT:
+        if re.search(pat, head, re.I) or re.search(pat, r['category'], re.I):
+            return prop
+    if re.search(r'\bdirector\b', head, re.I) or re.search(r'\bdirector\b', r['category'], re.I):
+        return 'P57'  # "Best Director: Joel Coen for Barton Fink": no "by" on the line
+    return None
+
+
 def craft_prop(r):
     if r['award'] in ('Cannes', 'Venice', 'Berlin'):
-        return 'P57'
+        return festival_craft(r) or 'P57'
     if r['award'] in ('BAFTA', 'Golden Globes') and not re.search(r'song|television|series|musical or comedy|film\b.*music', r['category'], re.I):
         for pat, prop in CRAFT_PROPS:
             if re.search(pat, r['category'], re.I):
@@ -819,6 +850,8 @@ def add_unlinked_directors(final, log, cache):
     ("Best Actress: X for Film by Director") never gets the director. Cached in CACHE_DIR/directors.json."""
     todo = [(r, craft_prop(r)) for r in final if r['wikidata'] and not r['nominees']]
     todo = [(r, prop) for r, prop in todo if prop]
+    # a festival craft prize whose person Wikidata does not credit in that role: the director rule as before
+    todo += [(r, 'P57') for r, prop in todo if prop != 'P57' and r['award'] in ('Cannes', 'Venice', 'Berlin')]
     fn = os.path.join(cache, 'directors.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
     ck = lambda q, prop: q if prop == 'P57' else f'{q}|{prop}'  # director entries keep their old keys
@@ -837,33 +870,38 @@ def add_unlinked_directors(final, log, cache):
     hits, seen_as = {}, {}
     for r, prop in todo:
         festival_prize = r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'won'
-        text = r['detail'] if not festival_prize else (r['detail'].rsplit(' by ', 1)[1] if ' by ' in r['detail'] else '')
+        if festival_prize and prop == festival_craft(r):  # a craft or director prize: the whole line after the prize's name
+            text = r['detail'].split(':', 1)[1] if ':' in r['detail'] else r['detail']
+        else:
+            text = r['detail'] if not festival_prize else (r['detail'].rsplit(' by ', 1)[1] if ' by ' in r['detail'] else '')
         t = norm_title(text)
         cands = known.get(ck(r['wikidata'], prop), {})
         for d, names in cands.items():
             full = [n for n in names if len(n.split()) >= 2] or names  # a bare surname alias ("Zucker") is not enough; a one-name person is
             m = [n for n in full if len(norm_title(n)) >= 6 and norm_title(n) in t]
             if m:
-                hits.setdefault(id(r), []).append(d)
-                seen_as[(id(r), d)] = max(m, key=len)
-        if id(r) in hits:  # "Paolo and Vittorio Taviani": a co-credit whose given name and surname are both on the line
+                hits.setdefault((id(r), prop), []).append(d)
+                seen_as[((id(r), prop), d)] = max(m, key=len)
+        if (id(r), prop) in hits:  # "Paolo and Vittorio Taviani": a co-credit whose given name and surname are both on the line
             for d, names in cands.items():
-                if d not in hits[id(r)] and any(len(n.split()) >= 2 and len(norm_title(n.split()[0])) >= 3 and norm_title(n.split()[0]) in t
+                if d not in hits[(id(r), prop)] and any(len(n.split()) >= 2 and len(norm_title(n.split()[0])) >= 3 and norm_title(n.split()[0]) in t
                                                 and norm_title(n.split()[-1]) in t for n in names):
-                    hits[id(r)].append(d)
-                    seen_as.setdefault((id(r), d), d)
+                    hits[(id(r), prop)].append(d)
+                    seen_as.setdefault(((id(r), prop), d), d)
     pwd = wikidata_people({d for ds in hits.values() for d in ds}, log, cache)
     n = collections.Counter()
     for r, prop in todo:
-        ds = [d for d in hits.get(id(r), []) if pwd.get(d, {}).get('person')]
+        if r['nominees']:  # found through the craft role already
+            continue
+        ds = [d for d in hits.get((id(r), prop), []) if pwd.get(d, {}).get('person')]
         # the name as written must share a word with the person's own name: an alias such as a band name ("Son Lux"
         # for Ryan Lott) or a pen name credits someone else, or more than the person
         words = lambda x: {norm_title(w) for w in re.split(r'[\s.\-]+', x or '') if len(norm_title(w)) >= 3}
         same = lambda w, lab: (norm_title(w) == norm_title(lab) or bool(words(w) & words(lab))
                                or difflib.SequenceMatcher(None, norm_title(w.split()[-1]), norm_title(lab.split()[-1])).ratio() >= 0.75)  # Belikov / Bielikov
-        ds = [d for d in ds if not pwd[d]['label'] or seen_as.get((id(r), d)) == d or same(seen_as.get((id(r), d)), pwd[d]['label'])]
+        ds = [d for d in ds if not pwd[d]['label'] or seen_as.get(((id(r), prop), d)) == d or same(seen_as.get(((id(r), prop), d)), pwd[d]['label'])]
         if ds:
-            r['nominees'] = '|'.join(pwd[d]['label'] or seen_as.get((id(r), d)) or d for d in ds)  # no English label: the name as written
+            r['nominees'] = '|'.join(pwd[d]['label'] or seen_as.get(((id(r), prop), d)) or d for d in ds)  # no English label: the name as written
             r['nominee_imdb'] = '|'.join(pwd[d]['imdb'] or '?' for d in ds)
             r['nominee_tmdb'] = '|'.join(pwd[d]['tmdb'] or '?' for d in ds)
             r['nominee_wikidata'] = '|'.join(ds)
@@ -908,7 +946,11 @@ def resolve_unlinked(items, log, cache):
     Cached in CACHE_DIR/unlinked.json ('' = looked up, nothing safe found)."""
     fn = os.path.join(cache, 'unlinked.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
-    todo = {k: v for k, v in items.items() if k not in known}
+    # films of the last two years often get a Wikidata item after the festival: look those up again when none was found
+    newest = {}
+    for k, v in items.items():  # keys are "award|year|title"
+        newest[k.split('|')[0]] = max(newest.get(k.split('|')[0], 0), int(v['year']))
+    todo = {k: v for k, v in items.items() if k not in known or (known[k] == '' and int(v['year']) >= newest[k.split('|')[0]] - 1)}
     log(f'unlinked films: {len(items) - len(todo)} cached, {len(todo)} to look up')
     year_ok = lambda years, y: not years or any(y - 3 <= x <= y + 1 for x in years)
     found = {}
@@ -1201,7 +1243,7 @@ def main():
         for m in csv.DictReader(open(bp, encoding='utf-8')):
             bafta_people[(int(m['ceremony_year']), m['category'], m['wikidata'] or m['film'])] = [q for q in m['people_wikidata'].split('|') if q]
     pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}
-                          | {q for qs in bafta_people.values() for q in qs}, log, cache)
+                          | {q for qs in bafta_people.values() for q in qs} | {q for qs in PEOPLE_FIXES.values() for q in qs}, log, cache)
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
@@ -1286,8 +1328,13 @@ def main():
                 pe = pwd.get(pq)
                 if pe and pe['person'] and pq not in pqs:
                     names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
+        if not pqs:
+            for pq in PEOPLE_FIXES.get((r['award'], int(r['ceremony_year']), r['title'], cat), []):
+                pe = pwd.get(pq)
+                if pe and pe['person']:
+                    names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
-                      'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'],
+                      'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'].rstrip('.'),  # a stray full stop on a heading (1973 Globes song)
                       'result': RESULT_FIXES.get((r['award'], int(r['ceremony_year']), r['title']), r['result']),
                       'film': (fix[1] if fix and fix[1] is not None else r['title'] if by_title and not fix else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),

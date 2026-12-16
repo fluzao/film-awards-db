@@ -263,6 +263,32 @@ for (aw, q, film), ys in span.items():
     if y[-1] - y[0] > 2:
         add('years apart', aw, y[0], ' / '.join(sorted({c for v in ys.values() for c in v})), f'"{film}" ({q}) at {", ".join(map(str, y))}')
 
+# 11. a row with no people whose line names someone close to, but not exactly, a person Wikidata credits on the film
+# (Cannes 1955 "Marcello Balbi" for Marcello Baldi; romanisations such as Khamidhodjaev / Khamidkhodzhaev). Uses the
+# credits the build cached (CACHE/directors.json: film -> credited people -> their names), when present.
+import difflib, json, os
+credits_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cache', 'directors.json')
+credits = json.load(open(credits_fn)) if os.path.exists(credits_fn) else {}
+by_film = collections.defaultdict(dict)
+for k, people in credits.items():
+    by_film[k.split('|')[0]].update(people)
+for r in rows:
+    if r['award'] not in awards or r['nominees'] or not r['wikidata'] or r['wikidata'] not in by_film:
+        continue
+    words = re.findall(r"[\w'’-]+", r['detail'])
+    low = r['detail'].casefold()
+    for person, names in by_film[r['wikidata']].items():
+        full = [n for n in names if len(n.split()) >= 2]
+        if any(n.casefold() in low for n in full):
+            continue
+        near = [(n, w2) for n in full for w1, w2 in zip(words, words[1:])
+                if w1.casefold() == n.split()[0].casefold() and w2.casefold() != n.split()[-1].casefold()
+                and difflib.SequenceMatcher(None, w2.casefold(), n.split()[-1].casefold()).ratio() >= 0.75]
+        if near:
+            add('name near a credit', r['award'], r['ceremony_year'], r['category'],
+                f'"{r["film"]}": the line has "{near[0][0].split()[0]} {near[0][1]}", Wikidata credits {near[0][0]} ({person})')
+            break
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()
