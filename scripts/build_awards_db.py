@@ -257,8 +257,10 @@ PEOPLE_FIXES = {
     ('Cannes', 1981, 'Mephisto', 'Best Screenplay'): ['Q906990'],
     ('Cannes', 1967, 'We Still Kill the Old Way', 'Best Screenplay'): ['Q33801'],  # the festival and the film's credits on Wikidata
     # Globes 2010 songs: the page names the songs only, the Globes' records too; writers from Wikipedia's category article and the
-    # Recording Academy's report of the nominations (December 2009). Avatar's "I See You" is left: the two do not agree;
-    # Brothers is U2's, a band, which the row cannot name as a person.
+    # Recording Academy's report of the nominations (December 2009); Brothers is U2's, a band, which the row cannot name as a
+    # person. Avatar's "I See You": the Globes' own pages for Horner, Franglen and Harrell and Wikipedia's list of Avatar's
+    # accolades; the category article names the singer, Leona Lewis, for Franglen.
+    ('Golden Globes', 2010, 'Avatar', 'Best Original Song'): ['Q106221', 'Q16195065', 'Q1653721'],
     ('Golden Globes', 2010, 'Crazy Heart', 'Best Original Song'): ['Q1339448', 'Q1225141'],
     ('Golden Globes', 2010, "Everybody's Fine", 'Best Original Song'): ['Q2599'],
     ('Golden Globes', 2010, 'Nine', 'Best Original Song'): ['Q203977'],
