@@ -256,6 +256,12 @@ PEOPLE_FIXES = {
     # names the page leaves out: the festival's list and French Wikipedia (Mephisto: "István Szabó et Peter Dobai")
     ('Cannes', 1981, 'Mephisto', 'Best Screenplay'): ['Q906990'],
     ('Cannes', 1967, 'We Still Kill the Old Way', 'Best Screenplay'): ['Q33801'],  # the festival and the film's credits on Wikidata
+    # Globes 2010 songs: the page names the songs only, the Globes' records too; writers from Wikipedia's category article and the
+    # Recording Academy's report of the nominations (December 2009). Avatar's "I See You" is left: the two do not agree;
+    # Brothers is U2's, a band, which the row cannot name as a person.
+    ('Golden Globes', 2010, 'Crazy Heart', 'Best Original Song'): ['Q1339448', 'Q1225141'],
+    ('Golden Globes', 2010, "Everybody's Fine", 'Best Original Song'): ['Q2599'],
+    ('Golden Globes', 2010, 'Nine', 'Best Original Song'): ['Q203977'],
 }
 RESULT_FIXES = {
     # 1991 Flaherty Documentary Award: the page marks no winner; BAFTA's records, Wikipedia's article on the television
