@@ -292,6 +292,66 @@ PEOPLE_FIXES = {
     ('Golden Globes', 2010, 'Crazy Heart', 'Best Original Song'): ['Q1339448', 'Q1225141'],
     ('Golden Globes', 2010, "Everybody's Fine", 'Best Original Song'): ['Q2599'],
     ('Golden Globes', 2010, 'Nine', 'Best Original Song'): ['Q203977'],
+    # Venice 1947: the page names the films only; the Biennale's archive names the winners (photography: Gabriel Figueroa;
+    # music: E. F. Burian; original story: Grigori Aleksandrov); Dutch reports of September 1947 confirm the first two
+    ('Venice', 1947, 'The Pearl', 'Best Cinematography'): ['Q1489209'],
+    ('Venice', 1947, 'The Strike', 'Best Score'): ['Q457687'],
+    ('Venice', 1947, 'Spring', 'Best Screenplay'): ['Q561459'],
+}
+# rows whose link to a duo (data/people-groups.csv) is not to be read as its members: (award, year, title as listed, category)
+GROUP_LINK_SKIP = {
+    # "Roderick Jaynes", the Coens' pseudonym as editors: BAFTA's records name Jaynes (the 2008 line says "Joel Coen and Ethan Coen")
+    ('BAFTA', 1997, 'Fargo', 'Best Editing'),
+    ('BAFTA', 2008, 'No Country for Old Men', 'Best Editing'),
+    ('BAFTA', 2006, "Antonio's Breakfast", 'Best Short Film'),  # BAFTA names Amber Templemore-Finlayson, one of Bert and Bertie
+    # the page links Mark Swift the screenwriter (of Swift and Shannon); the nominee is Mark Swift the film's producer
+    ('BAFTA', 2023, 'Puss in Boots: The Last Wish', 'Best Animated Film'),
+}
+# Golden Globe songs whose writers the page leaves unlinked or names as a duo or band: (award, ceremony year, title as
+# listed, song title as the row's detail opens) -> people. The writers are those the Globes' own film pages credit
+# (goldenglobes.com/film/..., read 16 Dec 2026), checked against Wikipedia's article on the category and, where the song
+# was nominated there too, the Academy's credits. Songs the Globes credit to a band by its name are left without people:
+# The Association 1970, U2 1994, 2003 and 2010.
+SONG_PEOPLE = {
+    # 1965-1967: the Globes' film pages give some writers by their birth names (Edward Babcock and Samuel Cohen for Jimmy
+    # Van Heusen and Sammy Cahn, Bernard Nierow for Peter Nero, Walden Cassotto for Bobby Darin); the category article and,
+    # for the songs also nominated there, the Academy name the same people
+    ('Golden Globes', 1965, 'Circus World', 'Circus World'): ['Q317033', 'Q1973924'],
+    ('Golden Globes', 1965, 'Dear Heart', 'Dear Heart'): ['Q185928', 'Q947044', 'Q526861'],
+    ('Golden Globes', 1965, 'From Russia with Love', 'From Russia with Love'): ['Q111074', 'Q326299'],
+    ('Golden Globes', 1965, 'Sunday in New York', 'Sunday in New York'): ['Q7176071', 'Q5046527'],
+    ('Golden Globes', 1965, 'Where Love Has Gone', 'Where Love Has Gone'): ['Q33124', 'Q470040'],
+    ('Golden Globes', 1966, 'Cat Ballou', 'Ballad of Cat Ballou'): ['Q369033', 'Q506859'],
+    ('Golden Globes', 1966, 'That Funny Feeling', 'That Funny Feeling'): ['Q311267'],
+    ('Golden Globes', 1966, 'The Great Race', 'The Sweetheart Tree'): ['Q185928', 'Q363698'],
+    ('Golden Globes', 1966, 'The Sandpiper', 'The Shadow of Your Smile'): ['Q975609', 'Q1620897'],
+    ('Golden Globes', 1966, 'The Yellow Rolls-Royce', 'Forget Domani'): ['Q288217', 'Q712478'],
+    ('Golden Globes', 1967, 'A Man Could Get Killed', 'Strangers in the Night'): ['Q506360', 'Q5082533', 'Q1282980'],
+    ('Golden Globes', 1967, 'A Man and a Woman', 'Un Homme et une Femme (A Man and a Woman)'): ['Q223408', 'Q31481'],
+    ('Golden Globes', 1967, 'Alfie', 'Alfie'): ['Q212762', 'Q449030'],
+    ('Golden Globes', 1967, 'Born Free', 'Born Free'): ['Q111074', 'Q1238931'],
+    ('Golden Globes', 1967, 'Georgy Girl', 'Georgy Girl'): ['Q6186001', 'Q1689081'],
+    ('Golden Globes', 1992, 'An American Tail: Fievel Goes West', 'Dreams to Dream'): ['Q106221', 'Q706490'],
+    ('Golden Globes', 1992, 'Robin Hood: Prince of Thieves', '(Everything I Do) I Do It for You'): ['Q156300', 'Q482907', 'Q547660'],
+    ('Golden Globes', 1993, 'The Mambo Kings', 'Beautiful Maria of My Soul'): ['Q7346461', 'Q4794564'],
+    # Janet Jackson, Jimmy Jam (James Harris III) and Terry Lewis: the Globes and the Academy (the category article
+    # gives this song's line to Al Kasha and Joel Hirschhorn, who wrote another song called "Again")
+    ('Golden Globes', 1994, 'Poetic Justice', 'Again'): ['Q131324', 'Q20202184', 'Q20202280'],
+    ('Golden Globes', 1994, "Beethoven's 2nd", 'The Day I Fall in Love'): ['Q435789', 'Q292399', 'Q16728098'],
+    ('Golden Globes', 1994, 'In the Name of the Father', 'You Made Me the Thief of Your Heart'): ['Q834621', 'Q707268', 'Q6793464'],
+    ('Golden Globes', 1995, 'Color of Night', 'The Color of the Night'): ['Q1094097', 'Q22111264', 'Q1237569'],
+    ('Golden Globes', 1995, 'The Swan Princess', 'Far Longer than Forever'): ['Q6537614', 'Q3703386'],
+    ('Golden Globes', 1997, 'One Fine Day', 'For the First Time'): ['Q213869', 'Q22111264', 'Q22111340'],
+    ('Golden Globes', 1997, 'That Thing You Do!', 'That Thing You Do!'): ['Q2824007'],
+    # the five the Globes name (the Academy's nomination adds two of the band's touring members to the music)
+    ('Golden Globes', 2005, 'Shrek 2', 'Accidentally in Love'): ['Q349204', 'Q5214531', 'Q5235343', 'Q1817562', 'Q10467145'],
+    ('Golden Globes', 2011, 'Burlesque', 'Bound to You'): ['Q181484', 'Q41594', 'Q7411273'],
+    ('Golden Globes', 2011, 'Burlesque', "You Haven't Seen the Last of Me"): ['Q237354'],  # Cher sings it; the Globes credit Diane Warren
+    ('Golden Globes', 2014, 'The Hunger Games: Catching Fire', 'Atlas'): ['Q712860', 'Q601617', 'Q822029', 'Q822036'],
+    ('Golden Globes', 2024, 'Barbie', "I'm Just Ken"): ['Q425821', 'Q4758985'],
+    ('Golden Globes', 2025, 'Emilia Pérez', 'Mi camino'): ['Q15266140', 'Q242914'],
+    ('Golden Globes', 2026, 'Wicked: For Good', 'No Place Like Home'): ['Q542484'],
+    ('Golden Globes', 2027, 'Behemoth!', 'Your God is Sleeping'): ['Q141669054'],
 }
 RESULT_FIXES = {
     # 1991 Flaherty Documentary Award: the page marks no winner; BAFTA's records, Wikipedia's article on the television
@@ -302,6 +362,15 @@ RESULT_FIXES = {
     ('Golden Globes', 1961, 'Pote tin Kyriaki'): 'won',
 }
 LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
+# People whose English label on Wikidata is misspelt, where the English Wikipedia title, IMDb and the award's listing agree (16 Dec 2026)
+PERSON_LABEL_FIXES = {
+    'Q29564107': 'Billie Eilish',            # label "Billie Eillish"
+    'Q75718299': 'Ellen Hovde',              # label "Ellen Horde"
+    'Q1389642': 'Lau Lauritzen Jr.',         # label "Lau Laritzen Jr."
+    'Q1333793': 'Harris Savides',            # label "Haris Savides"
+    'Q10327534': 'Maurice Capovilla',        # label "Maurice Capovila"
+    'Q126009058': 'Halfdan Ullmann Tøndel',  # label "Halfdan Ullman Tøndel"
+}
 # Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
 # (award, ceremony year, title as listed) -> (Wikidata film item or '' when no item exists, film title)
 # Wikidata items of films that Wikidata files under another class, so the film check would drop them
@@ -999,6 +1068,18 @@ def unqualified(cache_entries):
     return cache_entries
 
 
+# Films that Wikidata gives two IMDb IDs: the entry for the film the awards saw (checked 16 Dec 2026). The build logs any
+# other film with several IMDb IDs, so that it can be checked and added here.
+IMDB_PREFERRED = {
+    'Q941279': 'tt0026564',    # La Kermesse héroïque (Venice 1936); tt0026577 is the German-language version, Die klugen Frauen
+    'Q2144746': 'tt0037981',   # La perla, the Spanish-language version (Mexico, 12 Sep 1947; Venice 1947); tt5115690 is the English one of 1948
+    'Q18162289': 'tt0216086',  # Play Safe (1978 short); tt0272780 is a duplicate entry without credits
+    'Q647130': 'tt2007993',    # Warriors of the Rainbow: Seediq Bale; tt4164468 is its second part
+    'Q114874089': 'tt21378968',  # Trenque Lauquen; IMDb's search finds no title for tt21378970
+    'Q131840192': 'tt35499036',  # Timestamp; IMDb's search finds no title for tt35500333
+}
+
+
 def wikidata(qids, log, cache):
     fn = os.path.join(cache, 'wikidata.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
@@ -1019,6 +1100,8 @@ def wikidata(qids, log, cache):
             q = b['item']['value'].rsplit('/', 1)[1]
             e = out.setdefault(q, {'imdb': '', 'tmdb': '', 'label': '', 'film': False, 'tv': False})
             v = b.get('imdb', {}).get('value', '')
+            if v.startswith('tt') and e['imdb'] and v != e['imdb'] and q not in IMDB_PREFERRED:
+                log(f'wikidata: {q} has several IMDb IDs ({e["imdb"]}, {v}): check which one the award saw, add it to IMDB_PREFERRED')
             if v.startswith('tt') and not e['imdb']:
                 e['imdb'] = v
             if b.get('tmdb') and not e['tmdb']:
@@ -1032,6 +1115,9 @@ def wikidata(qids, log, cache):
         log(f'wikidata {i + len(batch)}/{len(qids)}')
     known.update(out)
     json.dump(known, open(fn, 'w'))
+    for q, tt in IMDB_PREFERRED.items():
+        if q in out:
+            out[q] = dict(out[q], imdb=tt)
     return out
 
 
@@ -1039,20 +1125,23 @@ def wikidata_people(qids, log, cache):
     """Wikidata QID -> {'imdb': nm ID, 'tmdb': TMDB person ID, 'label': name, 'person': bool}. Cached in CACHE_DIR/people.json."""
     fn = os.path.join(cache, 'people.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
-    known = {q: e for q, e in known.items() if 'tmdb' in e}
+    # a person cached without a name is looked up again: Wikidata now keeps many names only as the "mul" label (the
+    # same in every language), which the first lookups did not read
+    known = {q: e for q, e in known.items() if 'tmdb' in e and (e['label'] or not e['person'] or e.get('mul'))}
     out = {q: known[q] for q in qids if q in known}
     qids = sorted(q for q in qids if q and q not in known)
     log(f'people: {len(out)} cached, {len(qids)} to look up')
     for i in range(0, len(qids), 250):
         batch = qids[i:i + 250]
-        query = ('SELECT ?item ?imdb ?tmdb ?label ?isHuman WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
+        query = ('SELECT ?item ?imdb ?tmdb ?label ?mul ?isHuman WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
                  'OPTIONAL { ?item wdt:P345 ?imdb } OPTIONAL { ?item wdt:P4985 ?tmdb } '
                  'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } '
+                 'OPTIONAL { ?item rdfs:label ?mul FILTER(LANG(?mul) = "mul") } '
                  'BIND(EXISTS { ?item wdt:P31 wd:Q5 } AS ?isHuman) }')
         r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
                 accept='application/sparql-results+json', gap=1.5)
         for q in batch:
-            out[q] = {'imdb': '', 'tmdb': '', 'label': '', 'person': False}
+            out[q] = {'imdb': '', 'tmdb': '', 'label': '', 'person': False, 'mul': True}
         for b in r['results']['bindings']:
             e = out[b['item']['value'].rsplit('/', 1)[1]]
             v = b.get('imdb', {}).get('value', '')
@@ -1062,11 +1151,21 @@ def wikidata_people(qids, log, cache):
                 e['tmdb'] = b['tmdb']['value']
             if b.get('label') and not e['label']:
                 e['label'] = b['label']['value']
+            if b.get('mul') and not e.get('mul_label'):
+                e['mul_label'] = b['mul']['value']
             if b.get('isHuman', {}).get('value') == 'true':
                 e['person'] = True
+        for q in batch:
+            e = out[q]
+            if not e['label'] and e.get('mul_label'):
+                e['label'] = e['mul_label']
+            e.pop('mul_label', None)
         log(f'people {i + len(batch)}/{len(qids)}')
         known.update(out)
         json.dump(known, open(fn, 'w'))
+    for q, label in PERSON_LABEL_FIXES.items():
+        if q in out:
+            out[q] = dict(out[q], label=label)
     return out
 
 
@@ -1541,8 +1640,33 @@ def main():
     if os.path.exists(bp):
         for m in csv.DictReader(open(bp, encoding='utf-8')):
             bafta_people[(int(m['ceremony_year']), m['category'], m['wikidata'] or m['film'])] = [q for q in m['people_wikidata'].split('|') if q]
+    # data/people-groups.csv: duos and trios a page links as one name (Coen brothers, Kander and Ebb, Pasek and Paul) and
+    # their members on Wikidata; a link to one of them stands for its members. Bands are not in it: a band is credited
+    # as a whole on the page, while the award names some of its members (checked one by one)
+    groups = {}
+    gp = os.path.join(here, 'people-groups.csv')
+    if os.path.exists(gp):
+        for m in csv.DictReader(open(gp, encoding='utf-8')):
+            groups[m['group_wikidata']] = [q for q in m['members_wikidata'].split('|') if q]
     pwd = unqualified(wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}
-                          | {q for qs in bafta_people.values() for q in qs} | {q for qs in PEOPLE_FIXES.values() for q in qs}, log, cache))
+                          | {q for qs in bafta_people.values() for q in qs} | {q for qs in PEOPLE_FIXES.values() for q in qs} | {q for qs in SONG_PEOPLE.values() for q in qs}
+                          | {q for qs in groups.values() for q in qs}, log, cache))
+    unlisted = sorted({(pres[p][1], pwd[pres[p][1]]['label']) for r in rows for p in r['people'] if pres.get(p, (0, 0))[1] in pwd
+                       and not pwd[pres[p][1]]['person'] and pres[p][1] not in groups
+                       and re.search(r' and | & |brothers|sisters', pwd[pres[p][1]]['label'] or '', re.I)})
+    if unlisted:
+        log('people links to a group not in people-groups.csv (check: a duo goes in; a band is checked row by row): '
+            + '; '.join(f'{q} {l}' for q, l in unlisted))
+    # a member item that another person item of the same name may duplicate (Severin Fiala, 16 Dec 2026: the duo's item
+    # pointed to an empty copy, not the one the films credit)
+    by_label = collections.defaultdict(set)
+    for q, e in pwd.items():
+        if e['person'] and e['label']:
+            by_label[e['label']].add(q)
+    twins = sorted((mq, pwd[mq]['label']) for ms in groups.values() for mq in ms if mq in pwd and len(by_label[pwd[mq]['label']]) > 1)
+    if twins:
+        log('people-groups.csv members whose name another person item has (check for a duplicate item): '
+            + '; '.join(f'{q} {l} (also {", ".join(sorted(by_label[l] - {q}))})' for q, l in twins))
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
@@ -1603,6 +1727,7 @@ def main():
                                  'title': r['title'], 'link': r['link'], 'wikidata': q, 'wikidata_label': e.get('label', ''), 'detail': r['detail']})
             continue
         names, nms, tms, pqs = [], [], [], []
+        from_group = set()
         for p in r['people']:
             pq = pres.get(p, (None, None))[1]
             pe = pwd.get(pq) if pq else None
@@ -1611,6 +1736,26 @@ def main():
                 nms.append(pe['imdb'] or '?')
                 tms.append(pe['tmdb'] or '?')
                 pqs.append(pq)
+            elif pe and not pe['person'] and pq in groups and (r['award'], int(r['ceremony_year']), r['title'], r['category']) not in GROUP_LINK_SKIP:
+                # a duo linked as one name: the members the line names ("Joel Coen – Fargo" is Joel alone), or all of
+                # them when it names none ("The Pang Brothers", or a song line naming only the song)
+                # A member is named by its first name or a short form of it ("Ben" for Benny, "Daniel" for Dan), by a
+                # surname no other member has, or by a shared surname when the line gives none of those members' first
+                # names ("Zucker-Abrahams-Zucker")
+                members = [mq for mq in groups[pq] if pwd.get(mq, {}).get('person') and pwd[mq]['label']]
+                words = re.findall(r"[^\W\d_][\w'’]*", r['detail'] or '')
+                first = {mq: pwd[mq]['label'].split()[0] for mq in members}
+                surname = {mq: pwd[mq]['label'].split()[-1] for mq in members}
+                by_first = {mq for mq in members if any(w == first[mq] or (min(len(w), len(first[mq])) >= 3 and
+                            (w.startswith(first[mq]) or first[mq].startswith(w))) for w in words)}
+                named = [mq for mq in members if mq in by_first or (surname[mq] in words and (
+                         list(surname.values()).count(surname[mq]) == 1 or
+                         not any(o in by_first for o in members if surname[o] == surname[mq])))]
+                for mq in named or members:
+                    me = pwd[mq]
+                    if mq not in pqs:
+                        names.append(me['label']); nms.append(me['imdb'] or '?'); tms.append(me['tmdb'] or '?'); pqs.append(mq)
+                        from_group.add(mq)
         for pq in r.get('people_q', []):
             pe = pwd.get(pq)
             if pe and pe['person'] and pq not in pqs:
@@ -1635,13 +1780,15 @@ def main():
         moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title'], cat)) or CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
         if moved:
             cat = moved[0]
-        if r['award'] == 'BAFTA' and not pqs:
+        if r['award'] == 'BAFTA' and not set(pqs) - from_group:  # nobody, or only a duo's members: BAFTA's own list
             for pq in bafta_people.get((int(r['ceremony_year']), cat, q or r['title']), []):
                 pe = pwd.get(pq)
                 if pe and pe['person'] and pq not in pqs:
                     names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         if True:  # a row with no people, or one whose page names only some of them
-            for pq in PEOPLE_FIXES.get((r['award'], int(r['ceremony_year']), r['title'], cat), []):
+            song = re.match(r'\s*"([^"]+)"', r['detail'] or '')
+            for pq in PEOPLE_FIXES.get((r['award'], int(r['ceremony_year']), r['title'], cat), []) + \
+                    (SONG_PEOPLE.get((r['award'], int(r['ceremony_year']), r['title'], song.group(1)), []) if song else []):
                 pe = pwd.get(pq)
                 if pe and pe['person'] and pq not in pqs:
                     names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)

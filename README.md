@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,048 |
+| Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,088 |
 | BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 918 | 92.4% | 5,813 |
-| Cannes | 1946–2026 | 4,868 | 4,050 | 1,015 | 95.4% | 4,691 |
-| Venice | 1932–2026 | 4,253 | 3,517 | 928 | 90.1% | 3,885 |
-| Berlin | 1st–76th (1951–2026) | 3,614 | 2,882 | 923 | 91.6% | 3,255 |
-| **Total** | | **24,944** | | | | |
+| Cannes | 1946–2026 | 4,868 | 4,050 | 1,015 | 95.4% | 4,693 |
+| Venice | 1932–2026 | 4,272 | 3,519 | 944 | 90.1% | 3,911 |
+| Berlin | 1st–76th (1951–2026) | 3,614 | 2,882 | 923 | 91.6% | 3,256 |
+| **Total** | | **24,963** | | | | |
 
 Built 16 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -58,7 +58,7 @@ Golden Globes,2026,83rd Golden Globe Awards,Best Actor in a Motion Picture – D
 
 ## People
 
-The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a festival selection, the winner for a prize. Nearly all have an IMDb ID, and about 98% a TMDB person ID.
+The people are the ones *linked* on the Wikipedia line for that entry: the nominee for a personal award, the director for a film in a festival selection, the winner for a prize. Nearly all have an IMDb ID, and about 98% a TMDB person ID. Where the line links a duo's article (the Coen brothers, Kander and Ebb, Pasek and Paul), the row names the members the line names, or all of them when it names none ([`data/people-groups.csv`](data/people-groups.csv)). The writers of Golden Globe songs whose lines name only the song or a duo come from the Golden Globes' own film pages. Songs the Globes credit to a band by its name (U2, The Association) name no people.
 
 - A name written as plain text, without a link, is not picked up; it remains in `detail`. One exception: when a row has no people, a name written on the line is taken from the film's Wikidata item if that item credits the person in the matching role: the director for festival selections and festival prizes for a film (for prizes, the name must follow "by"); the editor, production designer, cinematographer, composer, costume designer, make-up artist, writer or director for the Golden Globes' and BAFTA's craft categories. A festival prize for a craft or for direction ("Best Cinematography: Ossos for Emmanuel Machuel") takes the person in that role the same way. The full name must be written, and a band name or a pen name does not count.
 - Best-film categories often have no people, because the ceremony pages list the film alone.
@@ -89,7 +89,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - Some short animation, short film and documentary winners and nominees of the 1980s and 1990s were television programmes (for example *Henry's Cat*, *SuperTed*, *This Week*). They are kept, with `work_type` = `tv`.
 - **Venice:**
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
-  - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future, with the jury's lesser awards the Biennale lists (the International Awards of 1948–1952, the second prizes after the Golden Lion; the 1955 medals to new directors; special Lions and mentions). In the 1930s the top prize was the Mussolini Cup.
+  - *Won:* the official prizes of the main competition and Orizzonti, and the Lion of the Future, with the jury's lesser awards the Biennale lists (the International Awards of 1948–1952, the second prizes after the Golden Lion; the 1955 medals to new directors; special Lions and mentions). For 1947 the Biennale's own prizes, given beside the international jury's to films and actors of the competition, are included from its list. In the 1930s the top prize was the Mussolini Cup.
   - Short-film prizes are included (Orizzonti's short-film award, the Lion for the best short film (Silver Lion, Corto Cortissimo Lion), the UIP award for the best European short (2002–2008), and the early years' prizes for shorts).
   - *Not included:* the line-ups of short films, including those the pages list inside the Orizzonti and out-of-competition tables; Venice Classics, the 1989 retrospective (Venezia Risguardi), Venice Immersive, Biennale College, the independent sections (Critics' Week, Giornate degli Autori) and the collateral awards.
   - Includes the wartime editions of 1940–1942, which the Biennale later declared void, and the 1946 edition, which had no jury: a committee of journalists named a best film and commended others (`Journalists' Commendation`).
@@ -111,11 +111,12 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | 27 Cannes prizes of 1946–2020 missing from English Wikipedia (`data/cannes-additions.csv`) | The Festival de Cannes' own list, Variety (1946, 1949), Film (Warsaw, 1949), l'Unità, La Libre Belgique, Screen International, Netribution, Cineuropa, Loredana Latil's history of the festival, Valérie Pozner's study of the Soviet delegation of 1946 (*1895*, 2017), French and Russian Wikipedia | Facts only |
-| 195 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), Bianco e nero (the juries' verdicts), l'Unità, American Cinema Papers, TCM, Unifrance, each line naming two or more; the short-film prizes from the Biennale's archive | Facts only |
+| 214 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), Bianco e nero (the juries' verdicts), l'Unità, American Cinema Papers, Dutch newspapers on Delpher, TCM, Unifrance, each line naming two or more; the short-film prizes from the Biennale's archive | Facts only |
 | 211 Berlin prizes of 1951–2026 missing from English Wikipedia (`data/berlin-additions.csv`) | The Berlinale's own awards archive (berlinale.de, Archive > Awards & Juries) | Facts only |
 | 124 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 192 BAFTA nominations and awards of 1949–2005 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly, Variety and Canadian Film Weekly (archive.org), newspaper reports | Facts only |
 | People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
+| 60 duos and trios a page links as one name, and their members (`data/people-groups.csv`) | Wikidata ("has part") | CC0 |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
 Films are identified through the Wikipedia article each entry links to, and the IDs come from that article's Wikidata item. Links whose Wikidata item is not a film are dropped: TV series shown at the festivals (left out by choice) and the Golden Globes' television awards. BAFTA's television programmes are the exception (see `work_type`). Entries whose link lands on the winner, a novel or a song instead of the film were corrected by hand; a few with no film item in Wikidata are kept without IDs.

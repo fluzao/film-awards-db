@@ -373,6 +373,11 @@ if os.path.exists(off_fn):
                    for r in won[(o['award'], o['year'])]):
             add('short prize not in file', o['award'], o['year'], o['prize'][:60], f'"{o["title"]}" ({o["people"][:40]})')
 
+# a person shown by a bare Wikidata ID: an item with no English (or "mul") label (Mark Ronson, 16 Dec 2026)
+for r in rows:
+    if r['award'] in awards and re.search(r'(^|\|)Q\d+(\||$)', r['nominees']):
+        add('name is an ID', r['award'], r['ceremony_year'], r['category'], f'{r["film"]}: {r["nominees"][:80]}')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()
