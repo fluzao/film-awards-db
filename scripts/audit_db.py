@@ -245,6 +245,27 @@ for r in rows:
     if r['award'] in awards and r['film'] not in REAL_TITLES and re.search(r"[\[\]{}|<>]|''|&amp;|&quot;", r['film']):
         add('markup in title', r['award'], r['ceremony_year'], r['category'], r['film'])
 
+# 8b. a Wikipedia article's qualifier left on a title or a name ("Faust (2011 film)", "SZA (singer)"): some Wikidata
+# English labels carry it, and an unpiped link gives it as the name (16 Dec 2026)
+QUALIFIER = re.compile(r'\((?:\d{4} )?(?:[a-z]+ )?(?:film|film series|movie|miniseries|tv series|documentary|singer|producer|actor|'
+                       r'actress|director|filmmaker|screenwriter|composer|cinematographer|musician|editor|writer|band)\)\s*$', re.I)
+for r in rows:
+    if r['award'] in awards:
+        for t in [r['film']] + r['nominees'].split('|'):
+            if QUALIFIER.search(t):
+                add('qualifier in name', r['award'], r['ceremony_year'], r['category'], t)
+
+# 8c. one film selected in two sections of the same festival edition (In Competition and Out of Competition, or Un Certain
+# Regard): the pages sometimes list a film twice (Venice 1958 At Midnight, 1986 My Case); one of the two is wrong (16 Dec 2026)
+SELECTION = re.compile(r'^(in competition|out of competition|un certain regard|orizzonti|official selection|panorama|forum)$', re.I)
+secs = collections.defaultdict(set)
+for r in rows:
+    if r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'selected' and SELECTION.match(r['category']):
+        secs[(r['award'], r['ceremony_year'], r['wikidata'] or r['film'])].add(r['category'])
+for (aw, y, f), cs in secs.items():
+    if len(cs) > 1:
+        add('two sections', aw, y, ' / '.join(sorted(cs)), f)
+
 # 9. a role read as the film ("as Mrs. Mingott"): the page misplaced the italics around the film
 for r in rows:
     if r['award'] in awards and re.match(r'as [A-Z]', r['film']):

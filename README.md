@@ -14,11 +14,11 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,500 | 2,674 | 859 | 99.8% | 4,035 |
-| BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 917 | 92.4% | 5,813 |
+| BAFTA | 1st–79th (1949–2026) | 6,706 | 2,972 | 917 | 92.4% | 5,813 |
 | Cannes | 1946–2026 | 4,596 | 3,823 | 761 | 97.4% | 4,491 |
-| Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,838 |
-| Berlin | 1st–76th (1951–2026) | 3,303 | 2,650 | 631 | 95.6% | 3,085 |
-| **Total** | | **24,195** | | | | |
+| Venice | 1932–2026 | 4,090 | 3,387 | 768 | 92.5% | 3,838 |
+| Berlin | 1st–76th (1951–2026) | 3,302 | 2,649 | 631 | 95.6% | 3,084 |
+| **Total** | | **24,194** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -108,7 +108,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
-| 65 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), TCM, Unifrance, each line naming two or more | Facts only |
+| 70 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), Bianco e nero, l'Unità, TCM, Unifrance, each line naming two or more | Facts only |
 | 121 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 192 BAFTA nominations and awards of 1949–2005 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly, Variety and Canadian Film Weekly (archive.org), newspaper reports | Facts only |
 | People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
@@ -134,7 +134,7 @@ Two checks, both reproducible with the scripts.
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes' special awards name a person where this dataset lists films. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
-For Venice the archive also lists the documentary, children's and art-film festivals and the newsreels of earlier decades inside the same country sections, so a share of films found says little; it was used instead to check the prizes and the thin years, which found and fixed missing prizes in 1942, 1980, 1989 and 1991 and the film lists of 1932, 1946 and 1970.
+For Venice the archive also lists the documentary, children's and art-film festivals and the newsreels of earlier decades inside the same country sections, so a share of films found says little; it was used instead to check the prizes and the thin years, which found and fixed missing prizes in 1942, 1980, 1989 and 1991 and the film lists of 1932, 1946 and 1970. From 1958, when the archive's sections become comparable, each year's competition was compared with it and every difference checked in contemporary print (Bianco e nero, l'Unità's festival schedules, Variety): this moved four 1980 films out of the competition, took out four films the English pages list in it by mistake (1956, 1958, 1965, 1986), added five they leave out (1965, 1986, 1992, 1996), and filed the 2020 Orizzonti competition under Orizzonti. Where the archive itself is wrong (films it lists in competition that were never shown), Wikipedia's lists were kept.
 
 This comparison found and fixed two errors in the first release: the Golden Globes winners of 1992–1999 were missing, and in 1967 and 1980 every nominee was marked as a winner. Against BAFTA's pages it found the British and foreign acting awards and the colour and black-and-white craft awards of 1965–1966 merged into one category each, acting winners of 1965–1971 honoured for two or three films listed with only one, the Special Award nominees of 1953–1957 marked as winners, and the Orange Film of the Year missing; all fixed. Corrections are welcome as issues or pull requests.
 

@@ -184,7 +184,27 @@ def sections(text):
 # Links that Wikipedia redirects to the wrong film (found by checking IDs against IMDb's title file).
 WRONG_REDIRECTS = {'Glory Day'}
 # Wikidata items whose English label is wrong (checked against the article title and the page's own title); the title as listed is used
-# a row the page files under the wrong prize: (award, year, title as listed) -> (category, the award's own name for it)
+# a row the page files under the wrong prize: (award, year, title as listed[, category, when only that row moves]) -> (category, the award's own name for it)
+# Rows left out although the page lists them, each confirmed by two independent sources: (award, year, title as listed[, category]) -> reason
+ROW_DROPS = {
+    # 1965: the Biennale's archive files Modiga mindre män under the 17th children's film festival (Film per la fanciullezza),
+    # and Bianco e nero (October-November 1965) gives its Special Jury Prize to that festival's jury; the main jury's prize
+    # went ex aequo to Simón del desierto and Mne dvadtsat let only, and the eleven films in competition do not include it
+    ('Venice', 1965, 'Modiga mindre män'): "children's film festival, not the main competition",
+    # 1958: the English page lists At Midnight both in the competition and in the Informativa; the Biennale's archive and Bianco
+    # e nero (October-November 1958, which reviews fourteen films in competition) have it in the Informativa only
+    ('Venice', 1958, 'At Midnight'): 'Informativa, not the competition',
+    # 1986: the English page lists My Case both in and out of competition; the Biennale's archive and l'Unità's festival
+    # schedule (30 August 1986, p. 15: "Mon cas ... fuori concorso") have it out of competition only
+    ('Venice', 1986, 'My Case', 'In Competition'): 'out of competition, not in it',
+    # 1956: listed both in and out of competition on the English page; the Biennale's archive ("Fuori Concorso") and Variety
+    # (29 August 1956: "20th-Fox out of competition - 'Bus Stop'") have it out of competition only
+    ('Venice', 1956, 'Bus Stop', 'In Competition'): 'out of competition, not in it',
+    # 2004: the closing film, listed both in the competition and out of it on the English page; the Berlinale's own programme
+    # ("Competition", not "out of competition"), German and French Wikipedia have it in competition
+    ('Berlin', 2004, '25 Degrees in Winter', 'Out of Competition'): 'in competition (closing film)',
+}
+
 CATEGORY_MOVES = {
     # 1961: the page lists the three foreign-film winners under the Samuel Goldwyn Award, which went to Never on Sunday
     # (the Golden Globes' records; Variety, 22 March 1961, p. 21)
@@ -195,6 +215,17 @@ CATEGORY_MOVES = {
     # 1st awards: Wikipedia's page lists The World Is Rich under Special Award; BAFTA's records and Canadian Film Weekly's
     # year books ("The Best Documentary Picture: 1947 — The World Is Rich") give it the documentary award
     ('BAFTA', 1949, 'The World Is Rich'): ('Best Documentary', 'Documentary'),
+    # 12th awards: Wikipedia's page swaps two actresses; BAFTA's records and Kinematograph Weekly (15 January and 26 March 1959)
+    # name Karuna Banerjee among the British actresses and Elizabeth Taylor among the foreign ones
+    ('BAFTA', 1959, 'Aparajito', 'Best Foreign Actress'): ('Best British Actress', 'Best British Actress'),
+    ('BAFTA', 1959, 'Cat on a Hot Tin Roof', 'Best British Actress'): ('Best Foreign Actress', 'Best Foreign Actress'),
+    # 1980: the English page lists 14 films in the main competition; the Biennale's archive has ten in "Cinema 80" and these
+    # four in "Cinema 80 - Fuori Concorso", as Italian Wikipedia; l'Unità (28 August 1980, p. 9) counts ten films competing in
+    # the section and its schedule marks Phobia, Voltati Eugenio and The Human Factor "sezione cinema 80 (fuori concorso)"
+    ('Venice', 1980, 'Phobia'): ('Out of Competition', 'Out of Competition'),
+    ('Venice', 1980, 'The Human Factor'): ('Out of Competition', 'Out of Competition'),
+    ('Venice', 1980, 'Eugenio'): ('Out of Competition', 'Out of Competition'),
+    ('Venice', 1980, 'Al-ayyam al-tawila'): ('Out of Competition', 'Out of Competition'),
     # 1940: one "Mussolini Cup" heading for the two cups of 1940-1942, each line naming which (Best Foreign Film: ...)
     ('Venice', 1940, 'Der Postmeister'): ('Mussolini Cup – Best Foreign Film', 'Mussolini Cup'),
     ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
@@ -223,6 +254,9 @@ LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label rea
 # Entries whose link lands on a person, a novel, a song, a race or a list. Each was checked by hand (15 Dec 2026):
 # (award, ceremony year, title as listed) -> (Wikidata film item or '' when no item exists, film title)
 LINK_FIXES = {
+    # Venice, misspelt on the English pages; the Biennale's archive and Italian Wikipedia's pages for the 70th and 78th editions
+    ('Venice', 2013, 'The Voice of Berliguer'): ('', 'The Voice of Berlinguer'),
+    ('Venice', 2021, 'Deandré#Deandré Storio di un Impiegato'): ('', 'DeAndré#DeAndré – Storia di un impiegato'),
     # 1985 documentary: the page links the whole Up series; the title lookup found Up (1984), a short by Mike Hoover.
     # BAFTA's records name the winner 28 Up (16 Dec 2026). Two titles misspelt on the page, as BAFTA's records spell them.
     ('BAFTA', 1985, 'Up'): ('Q30929352', '28 Up'),
@@ -769,6 +803,18 @@ def resolve(links, log, cache):
     return out
 
 
+# some Wikidata English labels keep the Wikipedia article's qualifier: "Faust (2011 film)", "War and Peace (film series)", "SZA (singer)"
+LABEL_QUALIFIER = re.compile(r'\s+\((?:\d{4} )?(?:[a-z]+ )?(?:film|film series|movie|miniseries|documentary|singer|producer|actor|actress|director|'
+                             r'filmmaker|screenwriter|composer|cinematographer|musician|editor|writer)\)$')
+
+
+def unqualified(cache_entries):
+    for e in cache_entries.values():
+        if e.get('label'):
+            e['label'] = LABEL_QUALIFIER.sub('', e['label'])
+    return cache_entries
+
+
 def wikidata(qids, log, cache):
     fn = os.path.join(cache, 'wikidata.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
@@ -921,7 +967,7 @@ def add_unlinked_directors(final, log, cache):
                                                 and norm_title(n.split()[-1]) in t for n in names):
                     hits[(id(r), prop)].append(d)
                     seen_as.setdefault(((id(r), prop), d), d)
-    pwd = wikidata_people({d for ds in hits.values() for d in ds}, log, cache)
+    pwd = unqualified(wikidata_people({d for ds in hits.values() for d in ds}, log, cache))
     n = collections.Counter()
     for r, prop in todo:
         if r['nominees']:  # found through the craft role already
@@ -1264,7 +1310,7 @@ def main():
         r['category'] = current.get((r['award'], r['category']), r['category'])
     log(f'category names taken from the current article title: {len(current)}')
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
-    wd = wikidata({v[1] for v in res.values()}, log, cache)
+    wd = unqualified(wikidata({v[1] for v in res.values()}, log, cache))
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
     # data/bafta-people.csv: the people BAFTA's own results pages name on nominations whose ceremony page names nobody,
@@ -1275,8 +1321,8 @@ def main():
     if os.path.exists(bp):
         for m in csv.DictReader(open(bp, encoding='utf-8')):
             bafta_people[(int(m['ceremony_year']), m['category'], m['wikidata'] or m['film'])] = [q for q in m['people_wikidata'].split('|') if q]
-    pwd = wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}
-                          | {q for qs in bafta_people.values() for q in qs} | {q for qs in PEOPLE_FIXES.values() for q in qs}, log, cache)
+    pwd = unqualified(wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}
+                          | {q for qs in bafta_people.values() for q in qs} | {q for qs in PEOPLE_FIXES.values() for q in qs}, log, cache))
     key = lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}"
     items = {}
     for r in rows:
@@ -1290,7 +1336,7 @@ def main():
         it['people'] |= {pres[p][1] for p in r['people'] if pres.get(p, (0, 0))[1] and pwd.get(pres[p][1], {}).get('person')}
     extra = resolve_unlinked(items, log, cache)
     extra.update(resolve_sisters({k: v for k, v in items.items() if k not in extra}, log, cache))
-    wd.update(wikidata(set(extra.values()) | {v[0] for v in LINK_FIXES.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')}, log, cache))
+    wd.update(unqualified(wikidata(set(extra.values()) | {v[0] for v in LINK_FIXES.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')}, log, cache)))
     for q in FILM_ANYWAY:
         if q in wd:
             wd[q]['film'] = True
@@ -1323,6 +1369,13 @@ def main():
             dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
                                  'title': r['title'], 'link': r['link'], 'wikidata': q or '', 'wikidata_label': 'series (listing)', 'detail': r['detail']})
             continue
+        drop = ROW_DROPS.get((r['award'], int(r['ceremony_year']), r['title'], r['category'])) or ROW_DROPS.get((r['award'], int(r['ceremony_year']), r['title']))
+        if drop:
+            dropped[r['title']] = dropped.get(r['title'], 0) + 1
+            dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
+                                 'title': r['title'], 'link': r['link'], 'wikidata': q or '',
+                                 'wikidata_label': drop, 'detail': r['detail']})
+            continue
         tv_kept = r['award'] == 'BAFTA' and bool(q) and not e.get('film') and e.get('tv')  # BAFTA honoured TV programmes in its film-section categories: kept and marked
         if r['link'] and q and not e.get('film') and not tv_kept:
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
@@ -1344,6 +1397,9 @@ def main():
                 names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         if linked_person and linked_person[3] not in pqs:
             names.append(linked_person[0]); nms.append(linked_person[1]); tms.append(linked_person[2]); pqs.append(linked_person[3])
+        if r['award'] == 'Venice' and r['category'] == 'In Competition' and re.search(r'Orizzonti|Horizons', r['section']):
+            # 2020: the page puts an "In Competition" heading inside the Orizzonti section (the Biennale's archive: "Orizzonti - Concorso")
+            r['category'] = r['category_label'] = 'Orizzonti'
         cat = r['category']
         if r['award'] == 'Venice' and cat == 'In Competition':
             # 1969-1971 had no competition and no prizes: the Biennale's archive and Italian Wikipedia call the main
@@ -1353,7 +1409,7 @@ def main():
             cat = 'Best Documentary'
         cat = category_name(r['award'], cat, r.get('section', ''), int(r['ceremony_year']), r['category_label'])
         cat = CATEGORY_CURRENT.get((r['award'], cat), cat)  # a spelling fixed by the table may name a renamed article
-        moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
+        moved = CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title'], cat)) or CATEGORY_MOVES.get((r['award'], int(r['ceremony_year']), r['title']))
         if moved:
             cat = moved[0]
         if r['award'] == 'BAFTA' and not pqs:
@@ -1373,7 +1429,7 @@ def main():
                       'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
                       'work_type': 'tv' if tv_kept else 'film', 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
-                      'nominees': '|'.join(names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
+                      'nominees': '|'.join(LABEL_QUALIFIER.sub('', n) for n in names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
                       'nominee_wikidata': '|'.join(pqs)})
     add_unlinked_directors(final, log, cache)
     seen, dedup = set(), []
