@@ -13,12 +13,12 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,364 | 2,607 | 815 | 99.8% | 3,944 |
+| Golden Globes | 1st–84th (1944–2027) | 5,499 | 2,673 | 859 | 99.8% | 4,035 |
 | BAFTA | 1st–79th (1949–2026) | 6,660 | 2,949 | 929 | 92.5% | 5,793 |
 | Cannes | 1946–2026 | 4,596 | 3,823 | 761 | 97.4% | 4,484 |
 | Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,830 |
 | Berlin | 1st–76th (1951–2026) | 3,303 | 2,650 | 631 | 95.6% | 3,076 |
-| **Total** | | **24,013** | | | | |
+| **Total** | | **24,148** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -73,6 +73,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - The ceremonies of 1944–1949 and 1955–1956 have winners only, and 1954 has just two nominees. The Golden Globes' own database also lists only winners for those years (the Wikipedia page for 1955 notes one award as "exceptionally preceded by nominations"); no source found explains why. Nominees are present for 1950–1953 and from 1957 on.
   - From 1955 to 1960 the Golden Globes gave the foreign-language film award to every film they listed, so several films win in one category; Variety's report of the 1960 ceremony (16 March 1960) lists all five of that year's films as recipients, although Wikipedia's page for that ceremony marks no winner. From 1961 one film wins. These rows carry a `note`.
   - Also the special awards of the early years where the ceremony page names a film (Samuel Goldwyn Award, Special Achievement Award, New Star of the Year and similar).
+  - The Wikipedia ceremony pages of the 1950s and 1960s leave out much of the foreign film, Samuel Goldwyn and New Star of the Year awards, and the original score nominees of 1962–1966 were misread. 120 nominations are added from the Golden Globes' own records (`data/golden-globes-additions.csv`), each checked against Wikipedia's ceremony or category pages, the trade papers of the time (Variety, Boxoffice, Motion Picture Exhibitor) or, for a newcomer, the film's cast on Wikidata; the row's `detail` names the sources. Where these sources disagree (the 1963 Goldwyn award, the 1964 English-language foreign film award) the row keeps the Globes' own result and carries a `note`.
   - Category names are unified where Wikipedia links them to a category article, following renamed articles to their current title; a few early-year headings (e.g. `Drama`, `Film`) are kept as written.
 - **Cannes:**
   - *Selected:* the official selection — competition, out of competition, Un Certain Regard, Cannes Premiere, and special and midnight screenings.
@@ -108,6 +109,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | 65 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), TCM, Unifrance, each line naming two or more | Facts only |
+| 120 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 156 BAFTA nominations of 1949–1989 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org) and Wikipedia's category pages | Facts only |
 | People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
@@ -126,10 +128,10 @@ Two checks, both reproducible with the scripts.
 
 | Award | Official films found here | Official winners marked as winners here |
 |---|--:|--:|
-| Golden Globes | 96.3% | 93.8% |
-| Cannes (same sections) | 90.8% | 82.1% |
+| Golden Globes | 98.1% | 98.8% |
+| Cannes (same sections) | 92.0% | 82.1% |
 
-These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes attach a film to "New Star" awards where Wikipedia names only the person. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
+These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes' special awards name a person where this dataset lists films. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
 For Venice the archive also lists the documentary, children's and art-film festivals and the newsreels of earlier decades inside the same country sections, so a share of films found says little; it was used instead to check the prizes and the thin years, which found and fixed missing prizes in 1942, 1980, 1989 and 1991 and the film lists of 1932, 1946 and 1970.
 

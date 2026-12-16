@@ -409,6 +409,8 @@ def parse_ag(body, path, award='Oscars'):
             line = italic_person_to_film(line)
         if film_first and not first_link_is_film(line):
             continue
+        if award == 'Golden Globes' and re.search(r'score', c[0], re.I) and not FILM_LINK.search(line):
+            line = re.sub(r'"\s*(\[\[[^\]]+\]\])\s*"', r"''\1''", line, count=1)  # 1960s score lines: "[[El Cid (film)|El Cid]]" – [[Miklós Rózsa]]
         line = re.sub(r"^(\s*'*\s*)\{\{lang\|[^|{}]+\|([^{}|]+)\}\}", r"\1''\2''", line)  # a title written as {{lang|es|Adiós}} without italics
         target, title = film_in(line)
         if not title:
@@ -1141,11 +1143,14 @@ def main():
     # Venice editions the English pages cover thinly (1932: prizes only; 1946: French and Italian films only; 1970: one film
     # missing). data/venice-additions.csv holds the films and prizes confirmed by at least two independent sources
     # (other-language Wikipedias, the Biennale's own archive at asac.labiennale.org, the prizes); the sources are in its last column.
+    # data/golden-globes-additions.csv: New Star of the Year nominations of 1959-1967, which the ceremony pages give
+    # without the film (or leave out); the film from the Globes' own records, confirmed by the film's cast on Wikidata.
     # data/bafta-additions.csv: nominations BAFTA's own results pages list (archived copies) that the ceremony pages leave out,
     # confirmed by Wikipedia's page for the category; its people columns hold the nominees, as BAFTA names them.
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     for award, fn, names, qids in (('Venice', 'venice-additions.csv', 'directors', 'director_wikidata'),
-                                   ('BAFTA', 'bafta-additions.csv', 'people', 'people_wikidata')):
+                                   ('BAFTA', 'bafta-additions.csv', 'people', 'people_wikidata'),
+                                   ('Golden Globes', 'golden-globes-additions.csv', 'people', 'people_wikidata')):
         va = os.path.join(here, fn)
         pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == award}
         if not os.path.exists(va):
