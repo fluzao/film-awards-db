@@ -315,6 +315,8 @@ LINK_FIXES = {
     # Cosgrove Hall's series, nominated after the 1983 film (BAFTA's page: "The Wind In The Willows (Series)", "...: Winter Sports")
     **{('BAFTA', y, 'The Wind in the Willows'): ('Q7775078', 'The Wind in the Willows') for y in (1985, 1986, 1987, 1988)},
     ('Venice', 1942, 'Noi vivi, Addio Kira!'): ('Q3344956', 'We the Living'),  # the link goes to the novel's section on the film
+    # the 1956 short, linked to the 1950 film's article; BAFTA's records: "Gerald McBoing Boing On Planet Moo" (16 Dec 2026)
+    ('BAFTA', 1957, 'Gerald McBoing! Boing! on Planet Moo'): ('Q1509949', 'Gerald McBoing! Boing! on Planet Moo'),
 }
 VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Selected Films'}
 # a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
@@ -707,6 +709,8 @@ def parse_cannes_awards(body, path, grouped=False):
     """grouped: a bullet naming a prize with no film ("* Volpi Cup") heads the nested bullets below it."""
     rows = []
     prize = None
+    unlabelled = False  # the last top bullet was a film with no prize label (the section is the prize)
+    mention = None  # (category, label, depth) of a mention whose films are on the deeper bullets below it
     for ln in clean(body).split('\n'):
         if re.match(r'^\[\[[^\]|]+(?:\|[^\]]*)?\]\]\s*:', ln) and not re.match(r'^\[\[(?:File|Image|Category):', ln, re.I):
             ln = '* ' + ln  # a prize line that lost its bullet (Venice 1989: [[Volpi Cup for Best Actress]]: ...)
@@ -721,6 +725,7 @@ def parse_cannes_awards(body, path, grouped=False):
         if head is not None and head.rstrip().endswith("''") and not head.lstrip().startswith("''"):
             rest = "''" + rest.lstrip()  # misplaced italics: [[Prize]]'': [[Film]]''
         if head is not None and d == 1:
+            unlabelled = False
             prize = plain(head)
             target, title = film_in(rest)
             m2 = None if title else re.match(r"\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\s+by\s", rest)
@@ -732,6 +737,25 @@ def parse_cannes_awards(body, path, grouped=False):
                 for t2, title2 in more_films(rest):
                     rows.append(dict(rows[-1], link=t2, title=title2))
             continue
+        if d >= 2 and not prize and unlabelled and head is not None and re.fullmatch(r"\s*'''[^']*mention[^']*'''\s*", head, re.I):
+            # ** '''Special Mention''' under a winner line with no prize label: the section's jury mention
+            # (Caméra d'Or 1990-2024, Un Certain Regard 2000)
+            target, title = film_in(content)
+            cat = re.sub(r'\bmention\b', 'Mention', plain(head).strip())
+            cat = cat[:1].upper() + cat[1:]
+            if title:
+                rows.append({'category': cat, 'category_label': plain(head).strip(), 'result': 'won', 'link': target,
+                             'title': title, 'detail': plain(content)[:300], 'people': people_in(content)})
+            else:  # the mentioned films on the bullets below it (Caméra d'Or 1989, 1991, 2004)
+                mention = (cat, plain(head).strip(), d)
+            continue
+        if mention and d > mention[2]:
+            target, title = film_in(content)
+            if title:
+                rows.append({'category': mention[0], 'category_label': mention[1], 'result': 'won', 'link': target,
+                             'title': title, 'detail': plain(content)[:300], 'people': people_in(content)})
+            continue
+        mention = None
         if d >= 2 and prize:
             target, title = film_in(content)
             if title and head is not None and re.fullmatch(r"\s*'''[^']*mention[^']*'''\s*", head, re.I):
@@ -755,6 +779,7 @@ def parse_cannes_awards(body, path, grouped=False):
         if d == 1:
             prize = None
             target, title = film_in(content)
+            unlabelled = bool(title and head is None)
             if grouped and not title and 2 < len(plain(content)) < 60:
                 prize = plain(content)
                 continue
@@ -988,6 +1013,8 @@ def craft_prop(r):
     if not r['nominees'] and (FESTIVAL_ACTING.search(r['category']) and r['result'] == 'won' if festival else ACTING.search(r['category'])):
         return 'P161'  # an acting prize naming its actor without a link: the film's cast
     if r['award'] in ('Cannes', 'Venice', 'Berlin'):
+        if re.search(r"ensemble des acteurs|entire .*cast|collective|whole cast", r.get('category_label', '') + ' ' + r['detail'], re.I):
+            return None  # a prize to the whole cast names no one (Cannes 1955 A Big Family, 2000 The Wedding)
         return festival_craft(r) or 'P57'
     if r['award'] in ('BAFTA', 'Golden Globes') and not re.search(r'song|television|series|musical or comedy|film\b.*music', r['category'], re.I):
         for pat, prop in CRAFT_PROPS:

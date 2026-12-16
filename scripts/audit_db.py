@@ -324,6 +324,21 @@ for r in rows:
                 f'"{r["film"]}": the line has "{near[0][0].split()[0]} {near[0][1]}", Wikidata credits {near[0][0]} ({person})')
             break
 
+# 12. the line names a longer title that begins with the film's: the link may go to the parent work, the first film of
+# a series or another part (BAFTA 1957 "Gerald McBoing! Boing! on Planet Moo" linked to Gerald McBoing-Boing, 1950;
+# Up for 28 Up). Song titles in quotes and "Film (Country)" lines are left out.
+def words_of(t):
+    return re.findall(r'[a-z0-9]+', ''.join(c for c in unicodedata.normalize('NFKD', t.casefold()) if not unicodedata.combining(c)))
+import unicodedata
+for r in rows:
+    if r['award'] not in awards or not r['wikidata'] or r['detail'].lstrip('* ').startswith(('"', '“')):
+        continue
+    line = re.split(r'\s[–—−•-]\s|\s?&ndash;\s?|\s—\s?|\s−\s?|-\s|\sby\s|:\s|;\s|\s\(|,\s|\sas\s|\sfor\s|\s/\s', r['detail'].lstrip('* '))[0]
+    f, l = words_of(r['film']), words_of(line)
+    if (len(l) - len(f) >= 2 and l[:len(f)] == f and words_of(r['original_title']) != l
+            and l[len(f)] not in ('and', 'or', 'in', 'with', 'from', 'at', 'to')):
+        add('longer title on the line', r['award'], r['ceremony_year'], r['category'], f'"{r["film"]}" ({r["wikidata"]}): the line says "{line[:80]}"')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()

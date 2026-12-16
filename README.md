@@ -14,11 +14,11 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,041 |
-| BAFTA | 1st–79th (1949–2026) | 6,706 | 2,972 | 917 | 92.4% | 5,813 |
-| Cannes | 1946–2026 | 4,623 | 3,823 | 781 | 97.4% | 4,522 |
-| Venice | 1932–2026 | 4,092 | 3,388 | 770 | 92.5% | 3,842 |
-| Berlin | 1st–76th (1951–2026) | 3,303 | 2,649 | 632 | 95.6% | 3,087 |
-| **Total** | | **24,227** | | | | |
+| BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 918 | 92.4% | 5,813 |
+| Cannes | 1946–2026 | 4,647 | 3,837 | 802 | 97.4% | 4,544 |
+| Venice | 1932–2026 | 4,094 | 3,389 | 772 | 92.6% | 3,844 |
+| Berlin | 1st–76th (1951–2026) | 3,311 | 2,652 | 639 | 95.5% | 3,092 |
+| **Total** | | **24,261** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -79,7 +79,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - *Selected:* the official selection — competition, out of competition, Un Certain Regard, Cannes Premiere, and special and midnight screenings.
   - *Won:* the official prizes — the main competition, Un Certain Regard and the Caméra d'Or.
   - *Not included:* shorts, Cannes Classics, and the parallel sections (Critics' Week, Directors' Fortnight, ACID), unless a film from them won the Caméra d'Or.
-  - A few prizes the competition jury gave that English Wikipedia files among the independent awards are included, because the festival lists them as its own and the press of the time confirms them: the Gary Cooper Award (1961, 1963), the 1963 prize for the best evocation of a revolutionary epic and the 1979 Young Cinema Award. Jury prizes the English pages leave out or credit to another body come from [`data/cannes-additions.csv`](data/cannes-additions.csv), each line naming its sources: the 1949 music and set-design prizes (the festival's list and the Polish monthly Film's report), the 1981 contemporary cinema prize (the festival's list and l'Unità), the 2001 technical prize to the sound engineer Tu Duu-chih, which English Wikipedia files under the technical commission's prize although that was not given in 2001 (the festival's list, La Libre Belgique, Screen International), and Alain Resnais's exceptional jury prize of 2009.
+  - A few prizes the competition jury gave that English Wikipedia files among the independent awards are included, because the festival lists them as its own and the press of the time confirms them: the Gary Cooper Award (1961, 1963), the 1963 prize for the best evocation of a revolutionary epic and the 1979 Young Cinema Award. Jury prizes the English pages leave out or credit to another body come from [`data/cannes-additions.csv`](data/cannes-additions.csv), each line naming its sources: the 1949 music and set-design prizes (the festival's list and the Polish monthly Film's report), the 1981 contemporary cinema prize (the festival's list and l'Unità), the 2001 technical prize to the sound engineer Tu Duu-chih, which English Wikipedia files under the technical commission's prize although that was not given in 2001 (the festival's list, La Libre Belgique, Screen International), Alain Resnais's exceptional jury prize of 2009, the 2000 special mention for the cast of *The Wedding* (the festival's list and Netribution's report), and three 1946 prizes given at the festival by professional bodies: the SACEM's for the score (Georges Auric, *La Symphonie pastorale*), the SACD's for the screenplay (Boris Chirskov, *The Turning Point*), both confirmed by Variety's report from Cannes, and the Association des Auteurs de Films' (Mikhail Romm, *Girl No. 217*). The 1946 Peace Prize to *The Last Chance* is on the festival's list but is left out until a second source confirms it. The Caméra d'Or's special mentions (1989–2025) are included; each is on the festival's list.
   - There was no festival in 1948 or 1950. In 2020 there was only the "Cannes 2020" label selection, with no competition and no prizes: its 56 films are listed under the Festival's own groups (The Faithful, The Newcomers, The First Features, Omnibus Film, Documentary Films, Comedy Films, Animated Films).
 - **BAFTA:**
   - The British Academy Film Awards, every category, nominees and winners, plus special awards where the page names a film.
@@ -109,7 +109,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 |---|---|---|
 | Golden Globes, BAFTA, and the festivals' selections and prizes | English Wikipedia ceremony and festival articles | Facts only; article text is CC BY-SA |
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
-| 7 Cannes jury prizes of 1949–2009 missing from English Wikipedia (`data/cannes-additions.csv`) | The Festival de Cannes' own list, Film (Warsaw, 1949), l'Unità, La Libre Belgique, Screen International, French Wikipedia | Facts only |
+| 11 Cannes prizes of 1946–2009 missing from English Wikipedia (`data/cannes-additions.csv`) | The Festival de Cannes' own list, Variety (1946, 1949), Film (Warsaw, 1949), l'Unità, La Libre Belgique, Screen International, Netribution, Loredana Latil's history of the festival, French and Russian Wikipedia | Facts only |
 | 70 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), Bianco e nero, l'Unità, TCM, Unifrance, each line naming two or more | Facts only |
 | 124 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 192 BAFTA nominations and awards of 1949–2005 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly, Variety and Canadian Film Weekly (archive.org), newspaper reports | Facts only |
@@ -132,7 +132,7 @@ Two checks, both reproducible with the scripts.
 |---|--:|--:|
 | Golden Globes | 98.7% | 99.0% |
 | BAFTA (film categories; not honours to people or short films) | 97.6% | 95.2% |
-| Cannes (same sections) | 94.8% | 86.3% |
+| Cannes (same sections) | 95.1% | 88.5% |
 
 These are lower bounds, because titles often differ: the festivals list original or transliterated titles, and the Golden Globes' special awards name a person where this dataset lists films. The Berlinale's archive agrees with this dataset's competition line-up almost film for film from 2010 on; for 1982–2007 it also counts short films, and before 1982 it holds mostly the prize winners, so it is not used as a completeness check there.
 
