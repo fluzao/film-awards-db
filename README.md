@@ -15,7 +15,7 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,500 | 2,674 | 859 | 99.8% | 4,035 |
 | BAFTA | 1st–79th (1949–2026) | 6,706 | 2,972 | 917 | 92.4% | 5,813 |
-| Cannes | 1946–2026 | 4,623 | 3,823 | 781 | 97.4% | 4,516 |
+| Cannes | 1946–2026 | 4,623 | 3,823 | 781 | 97.4% | 4,519 |
 | Venice | 1932–2026 | 4,092 | 3,388 | 770 | 92.5% | 3,839 |
 | Berlin | 1st–76th (1951–2026) | 3,303 | 2,649 | 632 | 95.6% | 3,085 |
 | **Total** | | **24,224** | | | | |
@@ -138,7 +138,7 @@ These are lower bounds, because titles often differ: the festivals list original
 
 For Venice the archive also lists the documentary, children's and art-film festivals and the newsreels of earlier decades inside the same country sections, so a share of films found says little; it was used instead to check the prizes and the thin years, which found and fixed missing prizes in 1942, 1980, 1989 and 1991 and the film lists of 1932, 1946 and 1970. From 1958, when the archive's sections become comparable, each year's competition was compared with it and every difference checked in contemporary print (Bianco e nero, l'Unità's festival schedules, Variety): this moved four 1980 films out of the competition, took out five films the English pages list in it by mistake (1956, 1958, 1965, 1986, 1996), added five they leave out (1965, 1986, 1992, 1996), and filed the 2020 Orizzonti competition under Orizzonti. Where the archive itself is wrong (films it lists in competition that were never shown), Wikipedia's lists were kept.
 
-This comparison found and fixed two errors in the first release: the Golden Globes winners of 1992–1999 were missing, and in 1967 and 1980 every nominee was marked as a winner. Against BAFTA's pages it found the British and foreign acting awards and the colour and black-and-white craft awards of 1965–1966 merged into one category each, acting winners of 1965–1971 honoured for two or three films listed with only one, the Special Award nominees of 1953–1957 marked as winners, and the Orange Film of the Year missing; all fixed. Against the Festival de Cannes' list it found prizes the English pages give but this dataset had not read (a second film on one line, as Isabelle Adjani's 1981 award for Quartet and Possession; the 1952 Grand Prix and the 1954 International Prize, listed under the prize; La Haine's 1995 Best Director) and Un Certain Regard prizes of 2019, 2025 and 2026 filed as competition prizes; all fixed. The Venice first-work prize of 1980–1982 was a Golden Lion (the Biennale's archive and l'Unità's reports), not the Silver Lion the English pages give for 1981–1982. Corrections are welcome as issues or pull requests.
+This comparison found and fixed two errors in the first release: the Golden Globes winners of 1992–1999 were missing, and in 1967 and 1980 every nominee was marked as a winner. Against BAFTA's pages it found the British and foreign acting awards and the colour and black-and-white craft awards of 1965–1966 merged into one category each, acting winners of 1965–1971 honoured for two or three films listed with only one, the Special Award nominees of 1953–1957 marked as winners, and the Orange Film of the Year missing; all fixed. Comparing the people the Festival de Cannes names on its acting, directing and writing prizes with ours found screenwriters and actors the English pages name without an article, and so this dataset had left out (Lost Boundaries 1949, Codine 1963, Mephisto 1981, Voyage to Cythera 1984, Humanité 1999, Nurse Betty 2000); added. Against the Festival de Cannes' list it found prizes the English pages give but this dataset had not read (a second film on one line, as Isabelle Adjani's 1981 award for Quartet and Possession; the 1952 Grand Prix and the 1954 International Prize, listed under the prize; La Haine's 1995 Best Director) and Un Certain Regard prizes of 2019, 2025 and 2026 filed as competition prizes; all fixed. The Venice first-work prize of 1980–1982 was a Golden Lion (the Biennale's archive and l'Unità's reports), not the Silver Lion the English pages give for 1981–1982. Corrections are welcome as issues or pull requests.
 
 ## Adding the Oscars
 
@@ -161,7 +161,7 @@ python3 -I scripts/make_tables.py data/awards-db.csv --table data/by-year.md
 python3 -I scripts/fetch_official.py cache/
 python3 -I scripts/parse_official.py cache/ official.csv
 python3 -I scripts/fetch_titles.py data/awards-db.csv titles.json     # the festival films' titles in every language, from Wikidata
-python3 -I scripts/compare_official.py data/awards-db.csv official.csv --titles titles.json --years-out by-year-check.csv
+python3 -I scripts/compare_official.py data/awards-db.csv official.csv --titles titles.json --years-out by-year-check.csv --people-out people-check.csv
 ```
 
 The first step reads about 500 Wikipedia pages, including the Oscars pages used for the accuracy check, and resolves about 30,000 links to films and people. It works in batches of 50 with polite delays, so it takes roughly 40 minutes. The cache keeps pages and IDs; delete a page's cache file to fetch it again after a ceremony.

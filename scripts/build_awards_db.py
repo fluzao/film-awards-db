@@ -234,8 +234,8 @@ CATEGORY_MOVES = {
     ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
 }
 # a result the page leaves unmarked or marks wrongly: (award, year, title as listed) -> result
-# (award, ceremony year, title as listed, category) -> people's Wikidata items, for a row with no people whose page misspells
-# or romanises the name differently from Wikidata (checked by hand, 16 Dec 2026)
+# (award, ceremony year, title as listed, category) -> people's Wikidata items, added to the row's people: for a page that
+# misspells or romanises a name differently from Wikidata, or names a person without a link (checked by hand, 16 Dec 2026)
 PEOPLE_FIXES = {
     # the Festival's site, and from it the Wikipedia page, write "Marcello Balbi"; the director is Marcello Baldi (Italian
     # Wikipedia, Wikidata, his obituaries in ADN Kronos and montagna.tv)
@@ -244,6 +244,18 @@ PEOPLE_FIXES = {
     ('Venice', 2008, 'Paper Soldier', 'Golden Osella for Best Cinematography'): ['Q4495278', 'Q80809541'],
     # "Kim Soo-hyun": the director Wikidata credits, as "Soo-Hyun Kim"
     ('Berlin', 2011, 'Ashamed', 'Panorama'): ['Q114080331'],
+    # people the page names without a link (no English article) whom Wikidata does not credit on the film, or credits on
+    # the film but the line names otherwise; each also on the Festival de Cannes' own list of the year's prizes, which names
+    # every winner (16 Dec 2026). Lost Boundaries: Wikidata gives only the author of the source as writer; Variety (21
+    # September 1949) credits Virginia Shaler and Eugene Ling's scenario
+    ('Cannes', 1949, 'Lost Boundaries', 'Best Screenplay'): ['Q22938088', 'Q95701641'],
+    ('Cannes', 1963, 'Codine', 'Best Screenplay'): ['Q116253', 'Q18543813', 'Q3573720'],
+    ('Cannes', 1984, 'Voyage to Cythera', 'Best Screenplay'): ['Q3562411'],
+    ('Cannes', 1999, 'Humanité', 'Best Actor'): ['Q1338398'],
+    ('Cannes', 2000, 'Nurse Betty', 'Best Screenplay'): ['Q139987040', 'Q112478110'],  # both items carry the Cannes award
+    # names the page leaves out: the festival's list and French Wikipedia (Mephisto: "István Szabó et Peter Dobai")
+    ('Cannes', 1981, 'Mephisto', 'Best Screenplay'): ['Q906990'],
+    ('Cannes', 1967, 'We Still Kill the Old Way', 'Best Screenplay'): ['Q33801'],  # the festival and the film's credits on Wikidata
 }
 RESULT_FIXES = {
     # 1991 Flaherty Documentary Award: the page marks no winner; BAFTA's records, Wikipedia's article on the television
@@ -1454,10 +1466,10 @@ def main():
                 pe = pwd.get(pq)
                 if pe and pe['person'] and pq not in pqs:
                     names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
-        if not pqs:
+        if True:  # a row with no people, or one whose page names only some of them
             for pq in PEOPLE_FIXES.get((r['award'], int(r['ceremony_year']), r['title'], cat), []):
                 pe = pwd.get(pq)
-                if pe and pe['person']:
+                if pe and pe['person'] and pq not in pqs:
                     names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'].rstrip('.'),  # a stray full stop on a heading (1973 Globes song)

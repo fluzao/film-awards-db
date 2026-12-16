@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the database with the awards' own lists (from parse_official.py), year by year.
 
-  python3 -I compare_official.py DB_CSV OFFICIAL_CSV [--years-out FILE.csv] [--titles TITLES.json]
+  python3 -I compare_official.py DB_CSV OFFICIAL_CSV [--years-out FILE.csv] [--titles TITLES.json] [--people-out FILE.csv]
 
 --titles: a JSON of Wikidata item -> its titles in other languages (the Biennale lists films under their
 original or Italian title), added to our titles. Titles also match when one contains the other (6+ letters).
@@ -10,6 +10,10 @@ An official film counts as found when, in the same award and year, one of our ti
 original or as listed) matches it ignoring case, accents, punctuation, a leading article and a
 year in brackets, or, failing that, when its director is credited on exactly one of our films.
 Only the sections the database covers are compared (no shorts, classics, student films).
+
+--people-out: the Festival de Cannes' acting, directing and writing prizes whose winner, as the festival names them, shares no
+name with anyone on our winning rows of that year. Mostly other romanisations (Vassiliev / Vasilyev); the rest are
+people our rows leave out, or a festival naming the director for a writing prize. Each line is a prompt to check.
 """
 import argparse, collections, csv, json, re, unicodedata
 
@@ -48,7 +52,7 @@ def variants(t):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('db'); ap.add_argument('official'); ap.add_argument('--years-out'); ap.add_argument('--titles')
+    ap.add_argument('db'); ap.add_argument('official'); ap.add_argument('--years-out'); ap.add_argument('--titles'); ap.add_argument('--people-out')
     a = ap.parse_args()
     more = json.load(open(a.titles, encoding='utf-8')) if a.titles else {}
     ours = collections.defaultdict(dict)  # (award, year) -> film key -> {'t': titles, 'won': bool, 'p': people}
@@ -100,6 +104,26 @@ def main():
     for aw, t in tot.items():
         print(f"{aw}: official films {t[0]}, found {t[1]} ({100 * t[1] / max(t[0], 1):.1f}%); official winners {t[2]}, "
               f"found as winners {t[3]} ({100 * t[3] / max(t[2], 1):.1f}%); ours not on the official list {t[4]}")
+    if a.people_out:
+        words = lambda p: {w for w in re.split(r'[^a-z]+', ''.join(ch for ch in unicodedata.normalize('NFKD', p.translate(FOLD)).casefold()
+                                                                    if not unicodedata.combining(ch))) if len(w) >= 3}
+        named = collections.defaultdict(set)
+        for r in csv.DictReader(open(a.db, encoding='utf-8')):
+            if r['result'] == 'won':
+                for p in (r.get('nominees') or '').split('|'):
+                    named[(r['award'], r['ceremony_year'])] |= words(p)
+        PERSON = re.compile(r'actor|actress|interpr|director|mise en sc|screenplay|sc[ée]nario|second r|r[ôo]le', re.I)
+        rows = []
+        for r in csv.DictReader(open(a.official, encoding='utf-8')):
+            # Cannes only: its list names the winner; the Biennale's archive names the film's director on every prize
+            if r['award'] == 'Cannes' and r['result'] == 'won' and PERSON.search(r['prize']) \
+                    and not SKIP.search(r['section'] + ' ' + r['prize']) and not re.search(r'un certain', r['section'], re.I):
+                for p in re.split(r'\||,| and | et | e ', r['people']):
+                    if words(p) and not words(p) & named[(r['award'], r['year'])]:
+                        rows.append({'award': r['award'], 'year': r['year'], 'prize': r['prize'], 'person': p.strip(), 'film': r['title']})
+        w = csv.DictWriter(open(a.people_out, 'w', newline='', encoding='utf-8'), ['award', 'year', 'prize', 'person', 'film'])
+        w.writeheader(); w.writerows(rows)
+        print(f'festival winners named on the official list and on none of our winning rows: {len(rows)} (in {a.people_out})')
     if a.years_out:
         w = csv.DictWriter(open(a.years_out, 'w', newline='', encoding='utf-8'), list(out[0]))
         w.writeheader(); w.writerows(out)
