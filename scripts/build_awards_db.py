@@ -188,10 +188,13 @@ WRONG_REDIRECTS = {'Glory Day'}
 CATEGORY_MOVES = {
     # 1961: the page lists the three foreign-film winners under the Samuel Goldwyn Award, which went to Never on Sunday
     # (the Golden Globes' records; Variety, 22 March 1961, p. 21)
-    ('Golden Globes', 1963, 'Girls! Girls! Girls!'): ('Best Motion Picture – Musical or Comedy', 'Best Film - Musical'),  # added row; the page names the musical group so
     ('Golden Globes', 1961, 'The Trials of Oscar Wilde'): ('Best English-Language Foreign Film', 'Foreign Film – English Language'),
     ('Golden Globes', 1961, 'La Vérité'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
     ('Golden Globes', 1961, 'The Virgin Spring'): ('Best Motion Picture – Non-English Language', 'Foreign Film – Foreign Language'),
+    ('Golden Globes', 1963, 'Girls! Girls! Girls!'): ('Best Motion Picture – Musical or Comedy', 'Best Film - Musical'),  # added row; the page names the musical group so
+    # 1st awards: Wikipedia's page lists The World Is Rich under Special Award; BAFTA's records and Canadian Film Weekly's
+    # year books ("The Best Documentary Picture: 1947 — The World Is Rich") give it the documentary award
+    ('BAFTA', 1949, 'The World Is Rich'): ('Best Documentary', 'Documentary'),
     # 1940: one "Mussolini Cup" heading for the two cups of 1940-1942, each line naming which (Best Foreign Film: ...)
     ('Venice', 1940, 'Der Postmeister'): ('Mussolini Cup – Best Foreign Film', 'Mussolini Cup'),
     ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
@@ -255,6 +258,7 @@ LINK_FIXES = {
     # titles misspelt on the ceremony pages, checked against BAFTA's own results pages and the makers' catalogues (15 Dec 2026)
     ('BAFTA', 1971, 'Espollo'): ('Q123288416', 'Espolio'),  # Sidney Goldsmith, National Film Board of Canada, 1970
     ('BAFTA', 1965, 'And Glaadly Would He Learn'): ('', 'And Gladly Would He Learn'),
+    ('BAFTA', 1951, 'The True Fact of Japan - This Modern Age'): ('', 'The True Face of Japan - This Modern Age'),  # BAFTA's pages; Canadian Film Weekly Year Book
     ('BAFTA', 2007, 'Kissing, Ticking and Being Bored'): ('', 'Kissing, Tickling and Being Bored'),
     # Cosgrove Hall's series, nominated after the 1983 film (BAFTA's page: "The Wind In The Willows (Series)", "...: Winter Sports")
     **{('BAFTA', y, 'The Wind in the Willows'): ('Q7775078', 'The Wind in the Willows') for y in (1985, 1986, 1987, 1988)},

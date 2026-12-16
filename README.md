@@ -14,11 +14,11 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
 | Golden Globes | 1st–84th (1944–2027) | 5,500 | 2,674 | 859 | 99.8% | 4,035 |
-| BAFTA | 1st–79th (1949–2026) | 6,660 | 2,949 | 929 | 92.5% | 5,793 |
+| BAFTA | 1st–79th (1949–2026) | 6,684 | 2,966 | 935 | 92.4% | 5,801 |
 | Cannes | 1946–2026 | 4,596 | 3,823 | 761 | 97.4% | 4,491 |
 | Venice | 1932–2026 | 4,090 | 3,384 | 769 | 92.5% | 3,838 |
 | Berlin | 1st–76th (1951–2026) | 3,303 | 2,650 | 631 | 95.6% | 3,085 |
-| **Total** | | **24,149** | | | | |
+| **Total** | | **24,173** | | | | |
 
 Built 15 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
@@ -83,7 +83,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 - **BAFTA:**
   - The British Academy Film Awards, every category, nominees and winners, plus special awards where the page names a film.
   - The first two ceremonies were both held in 1949.
-  - The Wikipedia ceremony pages of the 1950s and early 1960s leave out whole categories (newcomers, documentaries, animated and short films, the Robert Flaherty Award, the 1964 British cinematography awards) and many nominees. 156 of these nominations are added from BAFTA's own results pages, each also listed on Wikipedia's page for the category (`data/bafta-additions.csv`; their `detail` names the sources).
+  - The Wikipedia ceremony pages of the 1950s and early 1960s leave out whole categories (newcomers, documentaries, animated, short and specialised films, the United Nations Award of 1958-1961, the Robert Flaherty Award, the 1964 British cinematography awards) and many nominees. 180 of these nominations are added from BAFTA's own results pages, each confirmed by a second source: Wikipedia's page for the category, or the trade weekly Kinematograph Weekly and Canadian Film Weekly's year books, read on archive.org (`data/bafta-additions.csv`; their `detail` names the sources).
   - Where a ceremony page names no one for a nomination, the people BAFTA's own results pages name are filled in when Wikidata identifies them (`data/bafta-people.csv`, about 230 nominations, mostly short films, animation and crafts).
   - Some short animation, short film and documentary winners and nominees of the 1980s and 1990s were television programmes (for example *Henry's Cat*, *SuperTed*, *This Week*). They are kept, with `work_type` = `tv`.
 - **Venice:**
@@ -110,7 +110,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | 5 Cannes competition films missing from Wikipedia's lists | [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` | MIT |
 | 65 Venice films and prizes missing from English Wikipedia (`data/venice-additions.csv`) | Italian and French Wikipedia, the Biennale's archive ([ASAC](https://asac.labiennale.org/)), TCM, Unifrance, each line naming two or more | Facts only |
 | 121 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
-| 156 BAFTA nominations of 1949–1989 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org) and Wikipedia's category pages | Facts only |
+| 180 BAFTA nominations of 1949–1989 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly and Canadian Film Weekly (archive.org) | Facts only |
 | People on about 230 BAFTA nominations the ceremony pages leave unnamed (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
