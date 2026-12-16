@@ -13,7 +13,7 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,045 |
+| Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,048 |
 | BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 918 | 92.4% | 5,813 |
 | Cannes | 1946–2026 | 4,647 | 3,837 | 802 | 97.4% | 4,544 |
 | Venice | 1932–2026 | 4,094 | 3,389 | 772 | 92.6% | 3,844 |

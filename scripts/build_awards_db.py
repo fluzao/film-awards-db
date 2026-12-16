@@ -261,6 +261,11 @@ PEOPLE_FIXES = {
     # person. Avatar's "I See You": the Globes' own pages for Horner, Franglen and Harrell and Wikipedia's list of Avatar's
     # accolades; the category article names the singer, Leona Lewis, for Franglen.
     ('Golden Globes', 2010, 'Avatar', 'Best Original Song'): ['Q106221', 'Q16195065', 'Q1653721'],
+    # Globes 2011 songs: the category article and the Globes' own person pages agree. Country Strong: the Globes also name
+    # Bob DiPiero, whom the article leaves out (one source; not added). The two Burlesque songs share one key and are left.
+    ('Golden Globes', 2011, 'The Chronicles of Narnia: The Voyage of the Dawn Treader', 'Best Original Song'): ['Q215546', 'Q362886', 'Q5762568'],
+    ('Golden Globes', 2011, 'Country Strong', 'Best Original Song'): ['Q7815636', 'Q7847023', 'Q5762568'],
+    ('Golden Globes', 2011, 'Tangled', 'Best Original Song'): ['Q317272', 'Q3427403'],
     ('Golden Globes', 2010, 'Crazy Heart', 'Best Original Song'): ['Q1339448', 'Q1225141'],
     ('Golden Globes', 2010, "Everybody's Fine", 'Best Original Song'): ['Q2599'],
     ('Golden Globes', 2010, 'Nine', 'Best Original Song'): ['Q203977'],
