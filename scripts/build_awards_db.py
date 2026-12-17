@@ -260,6 +260,15 @@ PEOPLE_FIXES = {
     # the page links the screenwriting duo Swift and Shannon; BAFTA's nominee is Mark Swift the film's producer (bafta.org,
     # IMDb's credits; English Wikipedia's "Mark Swift"). Wikidata's film item gives the screenwriter as producer.
     ('BAFTA', 2023, 'Puss in Boots: The Last Wish', 'Best Animated Film'): ['Q72937954'],
+    # Golden Globe co-nominees the page names without a link (17 Dec 2026). Each on the wire list of nominations of the
+    # time (AP via the Deseret News 28 Dec 1991 and 24 Dec 1993; digitalhit's 1986 list) or the Globes' own nomination
+    # line (JFK, Madame Sousatzka), and tied to the film by TMDB's credits (Barhydt: the only Frank Barhydt, screenwriter
+    # in the German National Library's record). The Globes' database gives only the first writer for some of them.
+    ('Golden Globes', 1992, 'JFK', 'Best Screenplay'): ['Q22110456'],
+    ('Golden Globes', 1986, "Prizzi's Honor", 'Best Screenplay'): ['Q22106131'],
+    ('Golden Globes', 1992, 'Grand Canyon', 'Best Screenplay'): ['Q1916956'],
+    ('Golden Globes', 1994, 'Short Cuts', 'Best Screenplay'): ['Q131773514'],
+    ('Golden Globes', 1989, 'Madame Sousatzka', 'Best Original Score'): ['Q107125817'],
     # the Festival's site, and from it the Wikipedia page, write "Marcello Balbi"; the director is Marcello Baldi (Italian
     # Wikipedia, Wikidata, his obituaries in ADN Kronos and montagna.tv)
     ('Cannes', 1955, 'Italia K2', 'Out of Competition'): ['Q535202'],
@@ -1636,7 +1645,8 @@ def main():
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
     # data/bafta-people.csv: the people BAFTA's own results pages name that the ceremony page does not, identified on
-    # Wikidata (by the film's credits, an award statement on the person for the film, or the only person of that name
+    # Wikidata (by the film's credits, an award statement on the person for the film, the person's credits for the film
+    # on TMDB or in ACMI's catalogue (17 Dec 2026), or the only person of that name
     # with a fitting occupation, confirmed by a further source: their English Wikipedia article, IMDb, TMDB, ACMI or
     # ČSFD, as the sources column says); added to the row beside the page's own people (16 Dec 2026; before, only to
     # rows that named nobody)

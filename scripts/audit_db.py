@@ -409,6 +409,27 @@ if 'BAFTA' in awards and os.path.exists(bp_fn):
                 if not theirs & mine and not any(len(x) >= 6 and len(y) >= 6 and (x in y or y in x) for x in theirs for y in mine):
                     add('bafta-people film not the nomination\'s', 'BAFTA', b['ceremony_year'], b['category'], f'{b["film"]} vs "{o["title"]}" ({ref})')
 
+# 16. a Golden Globe line "Film – A, B and C" naming someone the row's people leave out: a co-writer or co-composer
+# written without a link (JFK's Zachary Sklar, Madame Sousatzka's Gerald Gouriet, 17 Dec 2026). Matched by surname, so
+# spellings (Franz F. Planer, Bronislau Kaper) pass; so does a co-nominee who shares the surname (Meg Kasdan). Names checked and found to have no Wikidata item are in NO_ITEM
+# (CONFLICTS 40). BAFTA is left out: its lines copy BAFTA's own list, whose ~1,100 names without an item are tracked by
+# the bafta-people tools.
+NO_ITEM = {'Kristin Wilkinson', 'Larry Paxton', 'Andrea Remanda'}
+def nn(s):
+    return re.sub(r'[^a-z]', '', unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower())
+for r in rows:
+    if r['award'] != 'Golden Globes' or r['award'] not in awards or ' – ' not in r['detail']:
+        continue
+    film, _, ppl = r['detail'].partition(' – ')
+    if nn(film) not in (nn(r['film']), nn(r['original_title'])):
+        continue
+    ppl = re.sub(r'\(.*?\)|[;:].*', '', ppl)
+    last = lambda x: nn(re.sub(r',? (Jr\.?|Sr\.?|II|III)$', '', x.strip()).split()[-1])
+    surnames = {nn(w) for x in r['nominees'].split('|') for w in x.split()}  # any word: "Naomi Foner Gyllenhaal"
+    for x in (y.strip() for y in re.split(r',| and | & ', ppl)):
+        if len(x.split()) >= 2 and x not in NO_ITEM and not re.search(r'"|\d', x) and last(x) not in surnames:
+            add('named, not in people', r['award'], r['ceremony_year'], r['category'], f'{r["film"]}: {x}')
+
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
     w.writeheader()

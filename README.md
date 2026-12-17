@@ -13,14 +13,14 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,088 |
-| BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 918 | 92.4% | 5,813 |
+| Golden Globes | 1st–84th (1944–2027) | 5,503 | 2,676 | 860 | 99.8% | 4,089 |
+| BAFTA | 1st–79th (1949–2026) | 6,706 | 2,973 | 918 | 92.4% | 5,833 |
 | Cannes | 1946–2026 | 4,868 | 4,050 | 1,015 | 95.4% | 4,693 |
 | Venice | 1932–2026 | 4,272 | 3,519 | 944 | 90.1% | 3,911 |
 | Berlin | 1st–76th (1951–2026) | 3,614 | 2,882 | 923 | 91.6% | 3,256 |
 | **Total** | | **24,963** | | | | |
 
-Built 16 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
+Built 17 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
 **Also available on** [Kaggle](https://www.kaggle.com/datasets/piripak/golden-globes-and-cannes-awards-with-imdbtmdb-ids) and [Hugging Face](https://huggingface.co/datasets/piripak/film-awards-db). This repository is the home of the dataset: the code is here, and corrections are welcome as issues.
 
@@ -85,7 +85,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
   - The British Academy Film Awards, every category, nominees and winners, plus special awards where the page names a film.
   - The first two ceremonies were both held in 1949.
   - The Wikipedia ceremony pages of the 1950s and early 1960s leave out whole categories (newcomers, documentaries, animated, short and specialised films, the United Nations Award of 1958-1961, the Robert Flaherty Award, the 1964 British cinematography awards, the Certificates of Merit of 1954) and many nominees, and no page lists the publicly voted Orange Film of the Year of 1998–2005. 192 of these nominations and awards are added from BAFTA's own results pages, each confirmed by a second source: Wikipedia's page for the category, the trade papers of the time (Kinematograph Weekly, Variety, Canadian Film Weekly's year books, read on archive.org), or newspaper reports for the Orange Film of the Year (`data/bafta-additions.csv`; their `detail` names the sources).
-  - The people BAFTA's own results pages name and the ceremony page leaves out (producers, sound, effects and make-up teams, the makers of short films) are added when Wikidata identifies them: by the film's credits, by an award statement on the person for that film, or as the only person of that name with a fitting occupation, confirmed by a further source (the person's Wikipedia article, IMDb, TMDB, or the film catalogues of ACMI and ČSFD) (`data/bafta-people.csv`, about 520 nominations; the `sources` column says which way each was identified). About 1,100 names BAFTA gives have no Wikidata item that can be tied to the film, and are not in the file.
+  - The people BAFTA's own results pages name and the ceremony page leaves out (producers, sound, effects and make-up teams, the makers of short films) are added when Wikidata identifies them: by the film's credits, by an award statement on the person for that film, by the person's credits for the film on TMDB or in the catalogue of ACMI (Australia's museum of the moving image) as Wikidata links them, or as the only person of that name with a fitting occupation, confirmed by a further source (the person's Wikipedia article, IMDb, TMDB, or the film catalogues of ACMI and ČSFD) (`data/bafta-people.csv`, about 640 nominations; the `sources` column says which way each was identified). About 980 names BAFTA gives have no Wikidata item that can be tied to the film, and are not in the file.
   - Some short animation, short film and documentary winners and nominees of the 1980s and 1990s were television programmes (for example *Henry's Cat*, *SuperTed*, *This Week*). They are kept, with `work_type` = `tv`.
 - **Venice:**
   - *Selected:* the competition, out of competition, Orizzonti (Horizons) and Orizzonti Extra, special screenings, and the official sections of earlier decades as the pages name them.
@@ -115,7 +115,7 @@ The people are the ones *linked* on the Wikipedia line for that entry: the nomin
 | 211 Berlin prizes of 1951–2026 missing from English Wikipedia (`data/berlin-additions.csv`) | The Berlinale's own awards archive (berlinale.de, Archive > Awards & Juries) | Facts only |
 | 124 Golden Globes nominations of 1949–1967 missing from the ceremony pages (`data/golden-globes-additions.csv`) | The Golden Globes' records (goldenglobes.com), Wikipedia, Variety, Boxoffice and Motion Picture Exhibitor (archive.org), Wikidata | Facts only |
 | 192 BAFTA nominations and awards of 1949–2005 missing from the ceremony pages (`data/bafta-additions.csv`) | BAFTA's results pages (archived copies at web.archive.org), Wikipedia's category pages, Kinematograph Weekly, Variety and Canadian Film Weekly (archive.org), newspaper reports | Facts only |
-| People on about 520 BAFTA nominations that the ceremony pages leave out (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
+| People on about 640 BAFTA nominations that the ceremony pages leave out (`data/bafta-people.csv`) | BAFTA's results pages (archived copies), identified on Wikidata | Facts only |
 | 60 duos and trios a page links as one name, and their members (`data/people-groups.csv`) | Wikidata ("has part") | CC0 |
 | IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) | CC0 |
 
