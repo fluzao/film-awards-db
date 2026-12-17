@@ -5,7 +5,9 @@
                                 [--scope main]
 
 --scope: the rows of the database that are compared: one scope, a comma-separated list, or 'all'. The default is main,
-the rows the sections kept from the official lists (SKIP, VENICE_SKIP) correspond to.
+the rows the sections kept from the official lists (SKIP, VENICE_SKIP) correspond to. The Golden Globes' television and
+podcast nominations (sections "Television" and "Podcasting" of the official file) are compared only when their scope
+is asked for: --scope television, --scope podcast.
 
 --titles: a JSON of Wikidata item -> its titles in other languages (the Biennale lists films under their
 original or Italian title), added to our titles. Titles also match when one contains the other (6+ letters).
@@ -73,7 +75,20 @@ def main():
         f['won'] |= r['result'] == 'won'
         f['p'] |= {norm(p) for p in (r.get('nominees') or '').split('|') if p}
     off = collections.defaultdict(dict)
+    # the scope an official row belongs to, where the official file says so
+    off_scope = lambda r: {'Television': 'television', 'Podcasting': 'podcast'}.get(r['section'], 'main') if r['award'] == 'Golden Globes' else None
     for r in csv.DictReader(open(a.official, encoding='utf-8')):
+        sc = off_scope(r)
+        if scopes is not None and (sc not in scopes if sc else 'main' not in scopes and a.scope != 'all'):
+            continue
+        if sc in ('television', 'podcast'):
+            if not norm(r['title']):
+                continue
+            k = (r['award'], int(r['year']))
+            f = off[k].setdefault(norm(r['title']), {'t': set(), 'won': False, 'p': set(), 'name': r['title']})
+            f['t'] |= {norm(t) for t in variants(r['title']) if norm(t)}
+            f['won'] |= r['result'] == 'won'
+            continue
         if SKIP.search(r['section'] + ' ' + r['prize']) or not norm(r['title']) or \
                 (r['award'] == 'Venice' and r['result'] != 'won' and VENICE_SKIP.search(r['section'])):
             continue

@@ -4,7 +4,9 @@
   python3 -I parse_official.py CACHE_DIR OUT_CSV
 
 Columns: award, year, section, prize, result, title, other_title, people, official_ref.
-Golden Globes: film nominations only (television is left out). Cannes: selection and awards.
+Golden Globes: the film nominations with an empty section, as before; the television nominations under the section
+"Television" and the podcast ones under "Podcasting" (compare_official.py reads those only for their own scope).
+Cannes: selection and awards.
 Berlin: the programme archive (films and sections) and the awards archive (each jury's prizes).
 Venice: the Biennale's archive (ASAC): every section of each edition with its films, and the prizes.
 BAFTA: bafta.org's results pages (archived copies): every nomination, winner or nominee, with the names BAFTA gives.
@@ -32,6 +34,22 @@ def globes(cache):
                 show = n.get('show') or {}
                 film = show if show.get('title') else next((x for x in noms if x.get('type') == 'film'), {})
                 link = film.get('link', '')
+                # Television and podcast records, under a section of their own. A record is one of them by the
+                # award's name or the record's own type, not by where its link points: some film nominations link a
+                # /tv-show/ page (The Miracle Worker, 1963) and some television ones a /film/ page (Death of a
+                # Salesman, 1986). The rows with an empty section below are exactly what they were before these
+                # were read (a television record that used to come out among them still does, and is listed here
+                # as well), so the comparison of the film categories does not change.
+                kind = ('Podcasting' if n.get('nominee_type') == 'podcast' or re.search(r'podcast', aw.get('award') or '', re.I) else
+                        'Television' if n.get('nominee_type') == 'tv-show' or re.search(r'telev|\bTV\b|series|stand-up', aw.get('award') or '', re.I) else '')
+                if kind:
+                    work = show if show.get('title') else next((x for x in noms if x.get('type') in ('tv-show', 'podcast', 'film')
+                                                                or re.search(r'/(tv-show|podcast|film)/', x.get('link') or '')), {})
+                    yield {'award': 'Golden Globes', 'year': year, 'section': kind, 'prize': strip(aw.get('award')),
+                           'result': 'won' if n.get('winner') else 'nominated',
+                           'title': article_first(strip(work.get('title'))), 'other_title': '',
+                           'people': '|'.join(strip(x.get('title')) for x in noms if x is not work and x.get('type') == 'person'),
+                           'official_ref': work.get('link') or (noms[0].get('link', '') if noms else '')}
                 if '/tv-show/' in link or (not film and any(x.get('type') == 'tv-show' for x in noms)):
                     continue
                 yield {'award': 'Golden Globes', 'year': year, 'section': '', 'prize': strip(aw.get('award')),

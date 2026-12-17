@@ -164,6 +164,9 @@ for x in dlu:
                      'scope': 'main', 'section': '', 'tmdb_tv': ''})
 
 # --- Golden Globes and Cannes from the Wikipedia build
+# an honour to a person or a body (scope person) is not read from a Wikipedia page: it is a line of the reviewed list
+# data/people-awards.csv, whose sources column names what each line rests on; a line with one source says so here
+PEOPLE_SOURCE = "The award's own list and other sources, reviewed (data/people-awards.csv) + Wikidata"
 wiki = list(csv.DictReader(open(args.wikipedia))) if args.wikipedia else []
 for r in wiki:
     if r['award'] == 'Oscars':
@@ -172,8 +175,12 @@ for r in wiki:
                  'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
                  'film': r['film'], 'work_type': r.get('work_type', 'film'), 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
                  'wikipedia': r['wikipedia'], 'nominees': r.get('nominees', ''), 'nominee_imdb': r.get('nominee_imdb', ''),
-                 'nominee_tmdb': r.get('nominee_tmdb', ''), 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
-                 'source': 'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else ''),
+                 'nominee_tmdb': r.get('nominee_tmdb', ''), 'nominee_wikidata': r.get('nominee_wikidata', ''),
+                 # the detail of a reviewed honour is a sentence, not a line of a page: nothing to clean out of it
+                 'detail': r['detail'] if r.get('matched_by', '').startswith('people-awards') else clean_detail(r['detail']),
+                 'source': PEOPLE_SOURCE + (' (single source)' if 'single source' in r['matched_by'] else '')
+                           if r.get('matched_by', '').startswith('people-awards') else
+                           'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else ''),
                  # the build's own `section` is the page's heading path and is not published; scope_section is
                  'scope': r.get('scope') or 'main', 'section': r.get('scope_section', ''), 'tmdb_tv': r.get('tmdb_tv', '')})
 
@@ -187,6 +194,9 @@ for r in wiki:
 is_main = lambda r: r['scope'] == 'main'
 BORROWING_SCOPES = ('sidebar', 'parallel', 'independent')
 borrows = lambda r: r['scope'] in BORROWING_SCOPES and r.get('work_type', 'film') == 'film'
+# an outside jury's prize borrows from its own award and year only (the film was in one of the festival's sections
+# that year): never from the same title at another award or in a neighbouring year
+borrows_near = lambda r: borrows(r) and r['scope'] != 'independent'
 
 # --- Cannes competition films only gt has
 gt = list(csv.DictReader(open(args.gt))) if args.gt else []
@@ -263,7 +273,7 @@ for r in rows:
             near_own.setdefault((r['scope'], y, norm(r['film'])), {})[r['imdb']] = r
 filled = 0
 for r in rows:
-    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and borrows(r):
+    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and borrows_near(r):
         c = dict(near.get((r['ceremony_year'], norm(r['film'])), {}))
         c.update(near_own.get((r['scope'], r['ceremony_year'], norm(r['film'])), {}))
         if len(c) == 1:
@@ -316,7 +326,9 @@ for r in rows:
 
 # --- footnotes: data/notes.csv (award, years, category_contains, film, note); several matching notes are joined with " | "
 # An optional scope column says which rows a note is for; without it, or empty, the main rows (every note written
-# before the column, so a "*" note on a Golden Globes year stays off that year's television rows)
+# before the column, so a "*" note on a Golden Globes year stays off that year's television rows). An optional person
+# column keeps a note to the rows that name that person among the nominees, spelled as the nominees column spells
+# them (a row of scope person has no film to pick it by)
 notes_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'notes.csv')
 notes = list(csv.DictReader(open(notes_file, encoding='utf-8'))) if os.path.exists(notes_file) else []
 
@@ -331,11 +343,17 @@ def note_applies(n, r):
     # the rows now filed under the award's current name)
     if n['category_contains'] not in ('', '*') and not any(x.lower() in (r['category'] + ' || ' + r['category_label']).lower() for x in n['category_contains'].split('|')):
         return False
+    if n.get('person') and n['person'] not in r['nominees'].split('|'):
+        return False
     return not n['film'] or n['film'].lower() == r['film'].lower()
 
 
 for r in rows:
     r['note'] = ' | '.join(n['note'] for n in notes if note_applies(n, r))
+unused = [n for n in notes if (n.get('scope') or 'main') != 'main' and any(r['scope'] == n['scope'] for r in rows)
+          and not any(note_applies(n, r) for r in rows)]
+for n in unused:  # (main notes are left alone: a --base file of one award leaves most of them without a row)
+    print(f"a note of scope {n['scope']} found no row: {n['award']} {n['years']} {n['category_contains']} {n.get('person', '')}")
 print('rows with a note:', sum(1 for r in rows if r['note']))
 
 order = {a: i for i, a in enumerate(('Oscars', 'Golden Globes', 'BAFTA', 'Cannes', 'Venice', 'Berlin'))}

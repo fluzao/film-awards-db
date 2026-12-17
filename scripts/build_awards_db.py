@@ -30,7 +30,12 @@ The cache keeps each page's wikitext; delete a page's file to fetch it again
 
 --scopes: which parts of each award to build: main (the default: the film categories, official selections and
 prizes described above), all, or a comma-separated list of main, television, podcast, shorts, sidebar, classics,
-parallel, independent, person. Every row carries its scope; only main is built so far.
+parallel, independent, person. Every row carries its scope; built so far: main, independent (the prizes of
+outside juries and sponsors at Cannes, Venice and Berlin, from the sections data/sections.csv maps to that scope)
+person (honours to a person or a body with no film named, from the reviewed list data/people-awards.csv),
+television (the Golden Globes' television categories, and the series the festivals show: Venezia TV, Berlinale
+Series, the "Series" strands and a series inside one of a festival's own sections; work_type tv, tmdb_tv filled
+from Wikidata's TMDB TV series ID) and podcast (the Golden Globes' podcast award).
 The main rows are built first and on their own, exactly as before the column existed; the rows of the other scopes
 are built in a second pass that reads the first and cannot change it (see the note above main()).
 --offline: build from the cache alone. Any request to Wikipedia or Wikidata raises instead of being sent. What an
@@ -38,7 +43,9 @@ earlier build looked up and did not find (a link with no article, a recent film 
 found instead of being asked again, and is counted in the log.
 --sections-only: read the pages, write OUT-skipped-sections.csv and stop. That file is written by every build: one
 line per section, in-table sub-section or "(short)" mark the main rules leave out, with what data/sections.csv makes
-of it (a scope and section, "not data", or unmapped). Nothing in it becomes a row yet.
+of it (a scope and section, "not data", or unmapped) and how many rows a built scope read from it.
+OUT-held-back.csv, also written by every build: the entries of those sections that name a person or a body and no
+film; they wait for the rows of scope person and are never written with an empty film.
 """
 import collections, copy, csv, difflib, hashlib, json, os, re, sys, time, types, unicodedata, urllib.error, urllib.parse, urllib.request
 
@@ -180,6 +187,9 @@ def category_of(t):
     label = plain(t)
     canon = label
     for target, _ in LINK.findall(t):
+        if target.startswith('='):  # [[=Name|label]]: a name the television reader worked out (globes_tv_body); no page writes such a link
+            canon = target[1:].strip()
+            break
         mm = re.match(r'(?:Academy Award|Golden Globe Award|Golden Globe|BAFTA Award)s? for (.+)$', target.strip())
         if mm:
             canon = mm.group(1).strip()
@@ -247,10 +257,42 @@ ROW_DROPS = {
 # Rows a page lists inside a main section that belong to another scope (an independent jury's prize in the list of
 # the festival's own, a film of a side section listed in the competition):
 # (award, year, title as listed[, category]) -> (scope, section, category). The main pass leaves such a row out, as it
-# did before (most are in ROW_DROPS too, which keeps the reason); when its scope is built, the second pass takes the
-# row up again with the scope, section and category given here. Empty until the first scope is enabled.
+# did before; when its scope is built, the second pass takes the row up again with the scope, section and category
+# given here. An entry here can never change main: every key must be a key of ROW_DROPS as well (checked when the
+# build starts, check_scope_moves), so the row is left out of main by ROW_DROPS whether or not its scope is built,
+# and SCOPE_MOVES only says where the copy goes.
 SCOPE_MOVES = {
+    # the two FIPRESCI prizes the Berlin pages list among the festival's own (ROW_DROPS, above)
+    ('Berlin', 1990, 'Karaul', 'FIPRESCI Award'): ('independent', 'FIPRESCI Prize', 'FIPRESCI Prize'),
+    ('Berlin', 2007, 'I Served the King of England', 'FIPRESCI Award'): ('independent', 'FIPRESCI Prize', 'FIPRESCI Prize'),
 }
+
+
+# Rows outside main that are left out, by (scope, award, year, title as listed, category): the twin of ROW_DROPS for
+# the second pass, which reads none of the main tables. The reason goes to the dropped file.
+OUTSIDE_DROPS = {
+    # Golden Globes 1959: the English page lists five programmes under "Best TV Show"; the Globes' own list and Variety
+    # (11 March 1959) name six people as the year's television winners and no programme (private/CONFLICTS.md, case 59).
+    # The six are rows of scope person (data/people-awards.csv); the programmes are not added beside them.
+    **{('television', 'Golden Globes', 1959, t, 'Best TV Show'): "the Globes' own list and Variety name people, not programmes (the rows of scope person)"
+       for t in ('The Ann Sothern Show', 'Letter to Loretta', 'The Red Skelton Show', 'Toast of the Town', 'Tonight!')},
+    # Cannes 2001: Tu Duu-chih's technical prize is a main row for each of the two films ("Technical Prize",
+    # data/cannes-additions.csv, from the festival's own list); the page files it under Independent Awards >
+    # Commission Supérieure Technique, and read from there it was the same prize a second time (17 Dec 2026)
+    ('independent', 'Cannes', 2001, 'What Time Is It There?', 'CST Prize – Technical Grand Prize'): 'in main as Technical Prize (the festival\'s own list)',
+    ('independent', 'Cannes', 2001, 'Millennium Mambo', 'CST Prize – Technical Grand Prize'): 'in main as Technical Prize (the festival\'s own list)',
+}
+
+
+def check_scope_moves():
+    """SCOPE_MOVES may only say where a row that main already leaves out goes: a key that is not in ROW_DROPS would
+    take a row out of main, and one with an unknown scope or no section and category would write a broken row."""
+    for k, v in SCOPE_MOVES.items():
+        if k not in ROW_DROPS:
+            sys.exit(f'SCOPE_MOVES {k}: not a key of ROW_DROPS. A row main keeps cannot be moved to another scope here; '
+                     'taking it out of main is a change to main, made in ROW_DROPS with its two sources')
+        if len(v) != 3 or v[0] not in SCOPES or v[0] == 'main' or not v[1] or not v[2]:
+            sys.exit(f'SCOPE_MOVES {k}: needs (scope other than main, section, category), got {v}')
 
 CATEGORY_MOVES = {
     # 1961: the page lists the three foreign-film winners under the Samuel Goldwyn Award, which went to Never on Sunday
@@ -482,6 +524,40 @@ VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Se
 # a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
 SERIES_MARK = re.compile(r'\((?:[^()]*\bseries|\d+ episodes|episodes? [\d–\-, and]+)\)', re.I)
 # Films that Wikidata files under another class (unfinished film project, television series, film duology): shown as films, kept
+# Television works Wikidata files under a class the television test does not reach (looked up one by one from the
+# dropped file of the television rows): kept as television rows
+TV_ANYWAY = {'Q131324617'}  # MobLand (Golden Globes 2026, 2027): the item has no class statement; it carries an IMDb and a TMDB TV-series number
+# A season of an anthology series nominated under its own title ("American Horror Story: Coven"): Wikidata classes the
+# item as a season, which is not a programme, and most seasons have no IMDb or TMDB number of their own. The row keeps
+# the title the page gives and takes the IDs of the series the season is part of: season item -> series item, each
+# read from the season's "part of the series" statement on Wikidata (17 Dec 2026), none typed from memory.
+TV_SEASONS = {
+    'Q129397': 'Q53922',  # American Horror Story: Asylum -> American Horror Story
+    'Q7478205': 'Q53922',  # American Horror Story: Coven -> American Horror Story
+    'Q16004491': 'Q53922',  # American Horror Story: Freak Show -> American Horror Story
+    'Q19361457': 'Q53922',  # American Horror Story: Hotel -> American Horror Story
+    'Q106188426': 'Q130325444',  # Dahmer – Monster: The Jeffrey Dahmer Story -> Monster
+    'Q123694195': 'Q25207414',  # Feud: Capote Vs. The Swans -> Feud
+    'Q86661226': 'Q18209262',  # Impeachment: American Crime Story -> American Crime Story
+    'Q131459650': 'Q130325444',  # Monster: The Ed Gein Story -> Monster
+    'Q118132027': 'Q130325444',  # Monsters: The Lyle and Erik Menendez Story -> Monster
+    'Q3933846': 'Q629439',  # Return to Cranford -> Cranford
+    'Q43201310': 'Q18209262',  # The Assassination of Gianni Versace: American Crime Story -> American Crime Story
+    'Q23057840': 'Q18209262',  # The People v. O. J. Simpson: American Crime Story -> American Crime Story
+    'Q112155447': 'Q7847400',  # True Detective, season 4 -> True Detective
+}
+# Links on television rows that land on something that is not the programme: the novel or play it was made from, the
+# person or the band it is about, a list of episodes, an album of the same name, an everyday term. The row is kept
+# under the title the page gives, without IDs (never matched by title); found in the dropped file, 17 Dec 2026.
+TV_UNLINK = {
+    'Bob Hope television specials', 'Frank Sinatra: A Man and His Music', 'My Name is Barbra', 'List of The Waltons episodes',
+    'Wheels (novel)', 'The Shadow Box', 'Samuel Mudd', 'Right to Die', 'Echoes in the Darkness', 'Sarah, Plain and Tall',
+    'List of Columbo episodes', 'Breathing Lessons', 'The Return of the Native', 'Buffalo Girls', 'The Tempest', 'The Temptations',
+    'Sleeper Cell', 'List of Prime Suspect (UK TV series) episodes',
+    'Heimat (film series)', 'Heimat_(film_series)',  # Venice 2004 showed Heimat 3; the link is the article on all three series, whose IMDb number is the first one's (1984)
+}
+# People links on rows outside main that Wikipedia redirects to another person's article: left out of the row's people
+WRONG_PERSON_LINKS = {'Karin Brandauer'}  # redirects to Klaus Maria Brandauer, her husband (Venice 1986, Erdsegen)
 FILM_ANYWAY = {'Q473579', 'Q2257521', 'Q3035888', 'Q828806', 'Q7024871', 'Q29401253', 'Q7714459', 'Q137393022'}
 SCORE_PAGE = re.compile(r'\((?:\d{4} )?(?:soundtrack|album|score|film score|musical score|original soundtrack)\)$', re.I)
 
@@ -537,11 +613,11 @@ def people_in(t):
     return out
 
 
-def link_once(rows, text):
+def link_once(rows, text, more=()):
     """A page links a person at the first mention only: a second nomination that year ("Meryl Streep – It's Complicated",
     after "[[Meryl Streep]] – Julie & Julia") names them in plain text. A row with no people whose line begins with the
     exact name a person link on the same page shows takes that person; "A and B – Film" each part."""
-    known = {r2 for r in rows for r2 in r['people']}
+    known = {r2 for r in rows for r2 in r['people']} | set(more)  # more: people the page links in rows of another list (read, not changed)
     shown = {}
     for m in LINK.finditer(clean(text)):
         target = m.group(1).split('#')[0].strip()
@@ -711,8 +787,131 @@ def parse_ag(body, path, award='Oscars'):
     return rows
 
 
+# The Golden Globes' television categories (scope television, 17 Dec 2026). The pages name them in a dozen ways: a
+# link to the category's article under a short label ("Actor", "Drama"), the label alone under a group header
+# ("Best Performance in a Television Series – Drama" over "Actor" and "Actress", 1983-1985), a spelled-out label with
+# no link (1992-2000), and in 1982 the links of the film categories copied over the television table. The reader
+# below writes each header cell of a television table as a link to the category's article, worked out from the
+# cell's own label and the group header above it, so that every year takes its category name from the same article
+# as the years that link it (as the film categories do), and no television row can take a film category's name.
+# The cell's own label and its group decide, not the link it carries: the 1993 page links "Comedy or Musical Series"
+# in the actress column to the drama article.
+# Before 1970 the Globes had one award for a series and one each for an actor and an actress, with no drama and
+# comedy halves (the Globes' own list: "Television Series", "Actor In A Television Series", 1962-1969); the pages
+# link those years to the drama articles, or in 1964 to the comedy ones. They keep a name without the half.
+GLOBES_TV_ARTICLE = {  # (what, half) -> the article as the pages link it
+    ('series', 'drama'): 'Best Television Series – Drama', ('series', 'comedy'): 'Best Television Series – Musical or Comedy',
+    ('actor', 'drama'): 'Best Actor – Television Series Drama', ('actor', 'comedy'): 'Best Actor – Television Series Musical or Comedy',
+    ('actress', 'drama'): 'Best Actress – Television Series Drama', ('actress', 'comedy'): 'Best Actress – Television Series Musical or Comedy',
+    ('film', ''): 'Best Miniseries or Television Film', ('actor film', ''): 'Best Actor – Miniseries or Television Film',
+    ('actress film', ''): 'Best Actress – Miniseries or Television Film',
+    ('supporting actor', ''): 'Best Supporting Actor – Series, Miniseries or Television Film',
+    ('supporting actress', ''): 'Best Supporting Actress – Series, Miniseries or Television Film',
+}
+GLOBES_TV_PLAIN = {'series': 'Best Television Series', 'actor': 'Best Actor – Television Series', 'actress': 'Best Actress – Television Series'}
+GLOBES_TV_NOT_A_CATEGORY = re.compile(r'^(title|nominations?|wins?|network|series|film|program(me)?s?|awards?|)$', re.I)  # the tables that count nominations
+GLOBES_TV_LONGFORM = r'mini-?series|limited|television (?:film|movie)|tv (?:film|movie)|made for television'
+
+
+def globes_tv_kind(label, group=''):
+    """(what, half) of a television category header, from its label and the group header above it; what is '' for a
+    category outside the regular set (Best Variety Series, Best TV Producer/Director, stand-up comedy)."""
+    own, grp = label.lower(), group.lower()
+    if re.search(r'stand-?up|variety|producer|special\b|news', own + ' | ' + grp):
+        return '', ''
+
+    def half(t):
+        d, c = bool(re.search(r'drama', t)), bool(re.search(r'musical|comedy', t))
+        return 'drama' if d and not c else 'comedy' if c and not d else ''
+    person = 'actress' if re.search(r'actress|female', own) else 'actor' if re.search(r'actor|\bmale\b', own) else ''
+    if not person and re.search(r'lead (actor|actress)', grp):  # "Drama Series" under "Best Lead Actor in a Television Series" (1993, 1996)
+        person = 'actress' if 'actress' in grp else 'actor'
+    if not person and not re.search(r'series|show|program|drama|comedy|musical|' + GLOBES_TV_LONGFORM, own):
+        return '', ''  # a label that names neither a performer nor a programme
+    if person:
+        if re.search(r'supporting', own) or (re.search(r'supporting', grp) and not re.search(r'series|' + GLOBES_TV_LONGFORM, own)):
+            return 'supporting ' + person, ''
+        if re.search(GLOBES_TV_LONGFORM, own) or (re.search(GLOBES_TV_LONGFORM, grp) and not re.search(r'series', own)):
+            return person + ' film', ''
+        return person, half(own) or half(grp)
+    if re.search(GLOBES_TV_LONGFORM, own):
+        return 'film', ''
+    return 'series', half(own) or half(grp)
+
+
+def globes_unlink_networks(body):
+    """The network or service in brackets after a programme ("(PBS)", "(HBO Max)") without its link: it is neither the
+    work nor one of the people, and a line that links it would not be given the person it names in plain text."""
+    body = clean(body).replace('&ndash;', '–').replace('&mdash;', '—').replace('&nbsp;', ' ').replace('&amp;', '&')
+    return re.sub(r"\(\s*\[\[(?:[^\]|]+\|)?([^\]|]+)\]\]\s*\)", r'(\1)', body)
+
+
+def globes_tv_body(body, year, notes=None):
+    """The television section of a Golden Globes page, ready for the award-grid reader: every category header of a
+    table as a link to its category's article (see above); a winner typed as a header cell (1963) as a cell; the
+    "Only winners announced" line taken out. notes, when given, receives (label, group, link, written as) for the
+    cells whose link was replaced or that had none."""
+    out, group = [], ''
+    # the italics inside the link instead of around it ([[The Rat Pack (film)|''The Rat Pack'']], 1999): around it
+    body = re.sub(r"\[\[([^\]|]+)\|''([^'\]|]+)''\]\]", r"''[[\1|\2]]''", globes_unlink_networks(body))
+    lines = body.split('\n')
+    for i, ln in enumerate(lines):
+        x = ln.strip()
+        if re.fullmatch(r"''Only winners announced\.?''", x, re.I):
+            continue
+        if x.startswith('{|'):
+            group = ''
+        if x.startswith('!') and x[1:].lstrip().startswith("'''") and FILM_LINK.search(x):
+            out.append('|' + x[1:])  # a winner typed as a header cell ("! [[Rod Serling]] - [[The Twilight Zone]]" in bold, 1963)
+            continue
+        if not x.startswith('!'):
+            out.append(ln)
+            continue
+        nxt = next((l.strip() for l in lines[i + 1:] if l.strip() and not l.strip().startswith('|-')), '')
+        cells = []
+        for cell in re.split(r'!!', x[1:]):
+            head = cell.split('|', 1)[0]
+            attrs, content = cell.split('|', 1) if ('|' in cell and '[[' not in head and '{{' not in head) else ('', cell)
+            put = lambda c: (attrs + '|' if attrs else '') + c
+            label = plain(content)
+            if 'colspan' in attrs and nxt.startswith('!') and not LINK.search(content):
+                group = label  # a header over the headers of the next row
+                cells.append(cell)
+                continue
+            linked = next((m.group(1).strip() for t, _ in LINK.findall(content) for m in [re.match(r'Golden Globe Awards? for (.+)$', t.strip())] if m), '')
+            what, half = globes_tv_kind(label, group)
+            if year < 1970:  # no drama and comedy halves for the performers; for a series only where the label itself says so (1963, 1964)
+                half = globes_tv_kind(label)[1] if what == 'series' else '' if what in ('actor', 'actress') else half
+            written = None
+            if GLOBES_TV_NOT_A_CATEGORY.match(label) or not what:
+                if linked and not re.search(r'televis|stand-?up|series', linked, re.I):
+                    cells.append(put(label))  # a film category's link on a television header outside the regular set
+                    written = label
+                else:
+                    cells.append(cell)
+            elif year < 1970 and what in GLOBES_TV_PLAIN and not half:
+                written = GLOBES_TV_PLAIN[what]
+                cells.append(put(f'[[={written}|{label}]]'))
+            else:
+                art = GLOBES_TV_ARTICLE.get((what, half))
+                if art is None and linked and re.search(r'televis|series', linked, re.I):
+                    cells.append(cell)  # 1970 on, a label and group that say neither drama nor comedy ("Actor"): the television link decides
+                elif art is None:
+                    written = GLOBES_TV_PLAIN[what]
+                    cells.append(put(f'[[={written}|{label}]]'))
+                else:
+                    if what == 'film' and re.search(r'Limited or Anthology', linked):
+                        art = linked  # the article's later name, linked from 2020 on
+                    written = art
+                    cells.append(put(f'[[Golden Globe Award for {art}|{label}]]'))
+            if notes is not None and written is not None and linked != written:
+                notes.append((label, group, linked, written))
+        out.append('!' + '!!'.join(cells))
+    return '\n'.join(out)
+
+
 # ---------- Cannes ----------
-INC_SEL = re.compile(r'competition|un certain regard|official selection|premiere|special screening|midnight|feature|gala|opening|closing|cinema for the climate|'
+INC_SEL =re.compile(r'competition|un certain regard|official selection|premiere|special screening|midnight|feature|gala|opening|closing|cinema for the climate|'
                      r'faithful|newcomers|omnibus film|documentary films|comedy films|animated films', re.I)  # the last six: the 2020 "Cannes 2020" label selection, which had no competition
 EXC_SEL = re.compile(r'short|classic|cin[ée]fondation|plage|beach|immersive|critic|fortnight|quinzaine|acid|jur(y|ies)|award|prize|palme|'
                      r'cam[ée]ra|parallel|tribute|homage|hommage|restored|retrospect|junior|ecumenical|fipresci|queer|[œo]e?il|'
@@ -744,6 +943,9 @@ EXC_SUBSECTION = re.compile(r"short|classic|restor|about cinema|on cinema|\bseri
 # not tributes: a tribute inside the selection can hold an official special screening (Max Rose, Cannes 2013)
 SKIPPED_SUB = []  # (sub-section header, title) of rows left out by an in-table header, written to the dropped file
 SKIPPED_SHORT = []  # (path, title) of rows left out because the page marks them "(short)"; counted in the skipped-sections file
+# the same rows as SKIPPED_SUB, read as rows: (path, sub-section header, row). parse_page takes those of a sub-section
+# that data/sections.csv gives to a scope that is built (the "Series" header inside an Out of Competition table)
+SKIPPED_SUB_ROWS = []
 
 
 def selection_category(name):
@@ -799,6 +1001,12 @@ def parse_cannes_selection(body, path):
             t = film_in(ch)[1] or first_cell_title(ch)[1]
             if t:
                 SKIPPED_SUB.append((path, skip, t, plain(ch)[:200]))
+                target, title = film_in(ch)
+                people_src = ch
+                if not title:
+                    target, title, people_src = first_cell_title(ch)
+                SKIPPED_SUB_ROWS.append((path, skip, {'category': cat, 'category_label': cat, 'result': 'selected', 'link': target, 'title': title,
+                                                      'detail': plain(ch)[:300], 'people': people_in(people_src)}))
             continue
         if re.search(r'\((?:short|short film)\)', ch, re.I):
             SKIPPED_SHORT.append((path, film_in(ch)[1] or first_cell_title(ch)[1] or ''))
@@ -968,6 +1176,238 @@ def parse_cannes_awards(body, path, grouped=False):
     return rows
 
 
+def labelled_blocks(body):
+    """The prizes a section holds under labels of their own, where its heading does not name one prize: (label, the
+    lines that belong to it). A label is a line that is bold and nothing else ("'''[[FIPRESCI|FIPRESCI Prize]]'''",
+    Cannes 1946), with the lines up to the next such line, or the bold label that opens a top-level bullet
+    ("* '''C.I.C.A.E. Jury Prize''': ...", Berlin 2013), with the deeper bullets below it."""
+    out, cur = [], None
+    for ln in clean(body).split('\n'):
+        m = re.fullmatch(r"\s*'''([^']+)'''\s*:?\s*", ln)
+        if m and plain(m.group(1)):
+            cur = [plain(m.group(1)), [], 'line']
+            out.append(cur)
+            continue
+        # the label may be bold in pieces: '''Tagesspiegel''' '''Readers'''' (Berlin 2026)
+        m = re.match(r"\s*\*(?!\*)\s*((?:'''[^']*''''?\s*)+):", ln)
+        if m and plain(m.group(1)):
+            cur = [plain(m.group(1)), [ln], 'bullet']
+            out.append(cur)
+            continue
+        if cur is None:
+            continue
+        if cur[2] == 'line' or ln.lstrip().startswith('**'):
+            cur[1].append(ln)  # under a bold line: everything up to the next label; under a bullet: its deeper bullets
+        elif ln.strip():
+            cur = None  # a top-level line without a label ends the labelled bullet
+    return [(label, '\n'.join(lines)) for label, lines, _ in out if any(x.strip() for x in lines)]
+
+
+IMMERSIVE_LABEL = re.compile(r'\b(?:VR|XR)\b|virtual reality|immersive', re.I)
+COLON_IN_TITLE = '\ua789'  # stands for a colon inside an unlinked italic title while the prize reader splits label and film
+
+
+def split_top(t, sep):
+    """t parted at sep where it is not inside a link or a template."""
+    out, depth, cur, i = [], 0, '', 0
+    while i < len(t):
+        two = t[i:i + 2]
+        if two in ('[[', '{{'):
+            depth += 1; cur += two; i += 2; continue
+        if two in (']]', '}}'):
+            depth -= 1; cur += two; i += 2; continue
+        if t[i] == sep and depth == 0:
+            out.append(cur); cur = ''
+        else:
+            cur += t[i]
+        i += 1
+    return out + [cur]
+
+
+def outside_prize_lines(body):
+    """The lines of a prize section outside main, with the ways such sections are written that the prize reader does
+    not expect made regular. The reader itself is left as it is, since the main rows depend on it. Each case is on
+    the pages (17 Dec 2026):
+    - a title inside a link-to-another-language template: ''{{ill|Four Minus Three|de|Vier minus drei}}'' (Berlin 2026)
+    - italics that open after the label's colon was typed: '''Competition''''': [[Tótem]]'' (Berlin 2023, Venice 2014)
+    - the colon inside the bold: '''Honorable Mention:''' (Venice 1992)
+    - film and director joined by a colon: ''[[Head-On]]'': [[Fatih Akın]] (Berlin 2004)
+    - a title, linked or not, without italics before "by": [[Miral]] by [[Julian Schnabel]] (Venice 2010)
+    - a colon inside an unlinked title: ''El Pepe: Una Vida Suprema'' (Venice 2018); put back by the caller
+    - a label alone on a bullet with its films on the next bullets of the same depth (Cannes 2011, Venice 1958):
+      those bullets go one level deeper, as everywhere else
+    - the shown name of such a template: {{ill|Malou (1981 film)|de|3=Malou (Film)|lt=Malou}} is Malou (Cannes 1981)
+    - a label that is a link and then bold: [[Männer (magazine)|Männer Magazine]] '''Readers' Jury Award''' (Berlin
+      2016), which the reader took for misplaced italics
+    - an unlinked title in a language template and no italics, before "by": {{lang|fr|Les aveux de l'innocent}} by
+      (Cannes 1996; the reader's own rule for this stops at an apostrophe)
+    - several films of one prize on one line, each with its director, parted by semicolons (Berlin 1999, the Teddy
+      jury's award to five films): one line each, so that each film keeps its own people
+    - two or more titles of one prize joined by "&", "and", "/" or a comma, linked or not: ''The Mail'' & ''The
+      Ferry'' by ... (Cannes 1996), ... for ''[[The Hand of God]]'' and ''[[The King of Laughter]]'' on a deeper
+      bullet (Venice 2021), where the reader takes the first only: one line each, with the words before and after."""
+    out, deepen = [], None
+    lines = []
+    for ln in clean(body).split('\n'):
+        m = re.match(r'(\s*\*+\s*)(.*)$', ln)
+        if not m:
+            lines.append(ln)
+            continue
+        t = m.group(2).replace("{{'}}", "'")
+        t = re.sub(r"\{\{\s*(?:ill|interlanguage link(?: multi)?)\s*\|([^|{}]+)((?:\|[^{}]*)?)\}\}",
+                   lambda x: (re.search(r'\|\s*lt\s*=\s*([^|{}]+)', x.group(2)) or x).group(1).strip(), t, flags=re.I)
+        t = re.sub(r"(?<!')\{\{\s*lang\s*\|[^|{}]+\|([^{}\[\]|]+)\}\}(?=\s+by\b)", r"''\1''", t, flags=re.I)
+        head, rest = split_colon(t)
+        if head is not None and re.fullmatch(r"\s*(?:\[\[[^\]]*\]\]\s*)+'''.+'''\s*", head):
+            t = "'''" + plain(head) + "''':" + rest
+            head, rest = split_colon(t)
+        label, said = (head + ':', rest) if head is not None and "''" not in head.replace("'''", '') else ('', t)
+        pieces = [p for p in split_top(said, ';') if p.strip()]
+        if len(pieces) > 1 and all(film_in(p)[1] for p in pieces):
+            lines += [m.group(1) + label + ' ' + p.strip() for p in pieces]
+            continue
+        item = r"(?<!')''(?!')(?:\[\[[^\]]+\]\]|(?:[^'\[\]{}]|'(?!'))+)''(?!')"
+        m2 = re.search(rf"{item}(?:\s*(?:,\s*and\b|,|/|&|\band\b)\s*{item})+", said)
+        if m2:
+            lines += [m.group(1) + label + ' ' + said[:m2.start()].lstrip() + x + said[m2.end():] for x in re.findall(item, m2.group(0))]
+            continue
+        lines.append(m.group(1) + t)
+    for ln in lines:
+        m = re.match(r'(\s*)(\*+)(\s*)(.*)$', ln)
+        if not m:
+            # films named in a sentence instead of a list: Shared by ''[[Little Vera]]'' and ''[[High Hopes]]'' (Venice 1988)
+            films = [] if re.match(r'\s*(\[\[(?:File|Image):|\{\||\||!)', ln, re.I) else [x.group(0) for x in FILM_LINK.finditer(ln)]
+            out += [f'* {f}\'\'' for f in films] or [ln]
+            continue
+        stars, t = m.group(2), m.group(4)
+        t = re.sub(r"^((?:'''[^']+''')\s*)''\s*:\s*(?!'')", r"\1: ''", t)
+        t = re.sub(r"^'''([^']+?)\s*:\s*'''", r"'''\1''':", t)
+        t = re.sub(r"^(''\[\[[^\]]+\]\]'')\s*:\s*", r'\1 by ', t)
+        head, rest = split_colon(t)
+        label, said = (head + ':', rest) if head is not None and re.fullmatch(r"\s*(?:'''[^']*'''\s*|\[\[[^\]]*\]\]\s*)+", head) else ('', t)
+        if "''" not in said.replace("'''", ''):
+            # no italics after the label: "[[Title]] by ..." or "Title by ..." names the film first
+            said = re.sub(r"^(\s*)(\[\[[^\]]+\]\]|[^\[\]{}:]{2,80}?)(\s+by\s)", r"\1''\2''\3", said, count=1)
+        # (a single apostrophe may be part of the title: ''Voyage of Time: Life's Journey'', Venice 2016)
+        said = re.sub(r"(?<!')''(?!')((?:[^'\[\]{}\n|:]|'(?!'))*?):((?:[^'\[\]{}\n|]|'(?!'))*?)''(?!')",
+                      lambda x: "''" + x.group(1) + COLON_IN_TITLE + x.group(2).replace(':', COLON_IN_TITLE) + "''", said)
+        t = label + said
+        d = len(stars)
+        label_only = bool(re.fullmatch(r"\s*'''[^']+'''\s*:?\s*", t))
+        if deepen is not None and d == deepen and not label_only and split_colon(t)[0] is None:
+            stars += '*'
+        elif deepen is not None:
+            deepen = None  # a deeper bullet, a shallower one or another label: the label has its films where they belong
+        if label_only and t.rstrip().endswith(':'):
+            deepen = d
+        out.append(m.group(1) + stars + m.group(3) + t)
+    return '\n'.join(out)
+
+
+# a mention or a special award, as a label ("Special Mention", "Honorable Mention", "Special award", "Special Prize",
+# "Commendation") and inside a heading ("Cinema for UNICEF mention", "Special Pasinetti Award")
+QUALIFIER = re.compile(r'(?i)(?:(?:special|honou?rable)\s+(?:mentions?|award|prize|commendation)|mentions?|commendation)\b')
+QUALIFIER_IN_HEADING = re.compile(r'(?i)\b(?:((?:special|honou?rable)\s+)?(mentions?|commendation)|special)\b')
+
+
+def independent_category(section, label, heading, detail='', title=''):
+    """The category of a prize outside main: never a bare name main may use ("Special Mention", "Best Film", "In
+    Competition"), always the section's one name across years, alone when the line gives no label of its own (the
+    heading is the prize), else followed by what the page adds, in this order: what the heading says beyond the
+    prize's name ("Panorama Audience Award – Documentaries"), the label the reader gave the row, and a label that
+    opens the line itself where the reader kept the one above it ("1st Place: ..."): "FIPRESCI Prize", "FIPRESCI
+    Prize – Special Mention", "Teddy Award – Best Feature Film", "Panorama Audience Award – Documentaries – 2nd
+    Place". The page's wording stays in category_label; data/category-names.csv (lines with the scope) joins the
+    spellings of one prize."""
+    bare = lambda t: re.sub(r'\W+', '', t).casefold()
+
+    def tidy(t):
+        t = re.sub(r'\bmentions?\b', 'Mention', t.strip(), flags=re.I).replace('’', "'").replace('Honourable', 'Honorable')
+        # one casing: "1st place", "Best Italian film", "Special award" as the other years write them
+        return re.sub(r"(?<![\w'])(?!(?:a|an|and|as|at|by|for|from|in|is|of|on|or|the|to|with|de|del|della|des|di|du|e|en|et|il|la|le|non|è)\b)([a-z])(?=[a-z]+\b)",
+                      lambda m: m.group(1).upper(), t)
+
+    def beyond(t):
+        # a label without the prize's own name: nothing when it is that name, or the start or the end of it
+        # ("Tagesspiegel Readers'", "Audience Award" of the Panorama Audience Award)
+        t = tidy(t)
+        if t.casefold().startswith(section.casefold() + ' '):
+            t = t[len(section):].strip(' :–-')  # "NETPAC Award Best Asian Film", "Panorama Audience Award – Documentaries"
+        if not bare(t) or bare(t) == bare(section) or (len(bare(t)) >= 8 and (bare(section).startswith(bare(t)) or bare(section).endswith(bare(t)))):
+            return ''
+        return t
+    parts = []  # (text, where it was read: 'heading', 'label' or 'line')
+
+    def add(t, src, others=()):
+        t = beyond(t)
+        if t and all(bare(t) not in bare(x) for x, _ in parts) and all(bare(x) not in bare(t) for x in others):
+            parts.append((t, src))
+    # the heading adds something after a dash: "Panorama Audience Award – Documentaries", not "Youth Film Award
+    # (Jugendfilmpreis)" or "Lanterna Magica (CGS) Award"
+    m = re.match(re.escape(section) + r'\s*[–—-]\s*(.+)$', heading, re.I)
+    if m:
+        add(m.group(1), 'heading')
+    # ... or when it says the prize is a mention or a special award of that jury, however the jury is spelled there
+    # ("OCIC Award - Honorable Mention", "Special Pasinetti Award", "Francesco Pasinetti Special Prize", "Cinema for
+    # UNICEF Commendation", Venice 1995-2016): without it the mention was written as the prize itself
+    m = QUALIFIER_IN_HEADING.search(heading)
+    if m and not QUALIFIER_IN_HEADING.search(section):
+        q = m.group(0) if m.group(2) else 'Special Prize' if re.search(r'\bprize\b', heading, re.I) else 'Special Award'
+        add(re.sub(r'(?i)mentions\b', 'Mention', q), 'heading')
+    if bare(label) != bare(heading):
+        for t in re.split(r'\s+[–—]\s+', label):
+            add(t, 'label')
+    m = re.match(r'([^:]{2,40}):\s', detail)
+    if m and not title.startswith(m.group(1)) and not re.search(r'\b(by|for)\b', m.group(1)):
+        add(m.group(1), 'line', [label])
+    # A mention or a special award is a prize of the jury, not of the prize it is listed under. The label a line
+    # opens with (a "Special award" bullet under the "Best Actress" bullet, Venice 2009; under "French Film", Cannes
+    # 2000, for a Spanish film) replaces the label above it, as the prize reader does for "Special Mention"; and a
+    # mention read from a label replaces one read from the heading ("Honorable Mention" under the heading "OCIC
+    # Special Award", Venice 1996). What a heading adds after its dash ("Documentaries") stays.
+    is_q = lambda t: bool(QUALIFIER.match(t))
+    if parts and is_q(parts[-1][0]) and parts[-1][1] != 'heading':
+        last = parts[-1]
+        parts = [p for p in parts[:-1] if not (is_q(p[0]) or (last[1] == 'line' and p[1] == 'label'))] + [last]
+    return ' – '.join([section] + [t for t, _ in parts])
+
+
+def unread_entries(body, read=(), titles=()):
+    """The entries of a prize section that the prize reader made no row of: (kind, the line). 'person': the line
+    links someone or something and no film (a prize to a person or a body: held back for the rows of scope person,
+    never written with an empty film); 'film not read': the line names a film in italics and the reader made no
+    row of it (a way of writing the line it does not know: to be looked at); 'no film read': anything else with
+    text (a name or a title in plain text). read, titles: the detail and the title of every row the reader made
+    of the section; a line is read when a row has its text, or part of it (a line the reader parts in two), and
+    every title the line has in italics is a row's. A bullet that only heads the bullets below it is not an entry."""
+    out = []
+    lines = [ln for ln in clean(body).split('\n') if re.match(r'\s*\*', ln)]
+    depth = lambda ln: len(re.match(r'\s*(\*+)', ln).group(1))
+    for i, ln in enumerate(lines):
+        content = re.match(r'\s*\*+\s*(.*)$', ln).group(1)
+        text = plain(content)[:300]
+        # the titles the line has in italics: after its label, and not an original title in brackets, a name after
+        # "by" or a second italic run after the title
+        said0 = templates_to_text(split_colon(content)[1]).replace("'''", '')
+        italic = [plain(x.group(1)) for x in re.finditer(r"(?<!')''(?!')((?:[^'\n]|'(?!'))+)''(?!')", said0)
+                  if not re.search(r"(?:\(|\bby|'')\s*$", said0[:x.start()])]
+        if (text in read or any(len(d) > 5 and d in text for d in read)) and all(any(t in x for t in titles) for x in italic):
+            continue
+        head, rest = split_colon(content)
+        said = plain(rest if head is not None else content)
+        heads_others = i + 1 < len(lines) and depth(lines[i + 1]) > depth(ln)
+        if not said or (heads_others and (head is None or not said)):
+            continue
+        if re.fullmatch(r'(?i)(not awarded|no award|none|n/a|not assigned)\W*', said):
+            continue
+        named = film_in(content)[1] or re.search(r"\{\{lang\|[^|{}]+\|", content)
+        if named and heads_others:
+            continue  # (a film that heads deeper bullets and gave no row: the reader's label line, "* ''Prize''")
+        out.append(('film not read' if named else 'person' if people_in(rest if head is not None else content) else 'no film read',
+                    plain(content)[:300]))
+    return out
+
+
 # ---------- the sections the readers above leave out ----------
 # data/sections.csv says what each heading the main rules reject is: a scope and the section's one name across years,
 # or "not data" (presenters, jurors, statistics, references, market events), so that nothing is left out unseen.
@@ -1035,7 +1475,8 @@ def entries_estimate(body):
 
 def write_skipped_sections(fn, skipped, log):
     """<OUT>-skipped-sections.csv: every section, in-table sub-section and "(short)" row the main rules left out, with
-    what data/sections.csv makes of it. Nothing in it becomes a row yet (17 Dec 2026: the classifier only counts)."""
+    what data/sections.csv makes of it, and in rows_read the rows a built scope read from it (independent, since
+    17 Dec 2026; for every other scope the classifier only counts)."""
     out = []
     for s in skipped:
         scope, section, m = scope_of(s['award'], s['year'], s['path'])
@@ -1044,9 +1485,10 @@ def write_skipped_sections(fn, skipped, log):
         if m:
             reason += f"; data/sections.csv line {m['line']}: {m['pattern']}"
         out.append({'award': s['award'], 'year': s['year'], 'page': s['page'], 'heading_path': ' > '.join(s['path']), 'entries': s['entries'],
-                    'classification': kind, 'scope': scope if kind == 'scope' else '', 'section': section, 'reason': reason})
+                    'classification': kind, 'scope': scope if kind == 'scope' else '', 'section': section, 'reason': reason,
+                    'rows_read': s.get('rows', 0)})
     with open(fn, 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=['award', 'year', 'page', 'heading_path', 'entries', 'classification', 'scope', 'section', 'reason'])
+        w = csv.DictWriter(f, fieldnames=['award', 'year', 'page', 'heading_path', 'entries', 'classification', 'scope', 'section', 'reason', 'rows_read'])
         w.writeheader()
         w.writerows(out)
     for award in sorted({r['award'] for r in out}):
@@ -1093,22 +1535,43 @@ def jobs(max_oscars, max_globes, max_cannes, max_bafta=0, max_venice=0, max_berl
         yield 'Berlin', f'{ordinal(n)} Berlin International Film Festival', 1950 + n
 
 
-def parse_page(award, text, skipped=None):
-    """The main rows of a page. skipped, when given, receives every section, in-table sub-section and "(short)" row
-    the rules below leave out (path, the rule that left it out, an estimate of its entries); the Oscars' are not kept."""
+def parse_page(award, text, skipped=None, year=None, held=None):
+    """The rows of a page: the main rows, and the rows of the other scopes that are built (ENABLED) from the sections
+    the main rules leave out. skipped, when given, receives every section, in-table sub-section and "(short)" row
+    those rules leave out (path, the rule that left it out, an estimate of its entries, the rows read from it for
+    another scope); the Oscars' are not kept. year: the year held, which data/sections.csv needs to say what a
+    section is (without it nothing outside main is read). held, when given, receives the entries of a section read
+    for another scope that did not become a row (an award to a person with no film, a line no film was read from)."""
     rows = []
+    series = []  # rows of scope television read from under a "Series" header inside a main table, added at the end
     done = [0]
 
-    def left_out(path, by, body=None, entries=None):
+    def left_out(path, by, body=None, entries=None, also=True):
+        rec = {'path': list(path), 'by': by, 'entries': entries_estimate(body) if entries is None else entries, 'rows': 0}
         if skipped is not None and award != 'Oscars':
-            skipped.append({'path': list(path), 'by': by, 'entries': entries_estimate(body) if entries is None else entries})
+            skipped.append(rec)
+        if also and body is not None:
+            independent(path, body, rec)
+            globes_other(path, body, rec)
+            festival_series(path, body, rec)
+        return rec
 
     def selection(body, path):
         # parse_cannes_selection, and a count of what it left out inside the section: by an in-table header, or marked "(short)"
-        n_sub, n_short = len(SKIPPED_SUB), len(SKIPPED_SHORT)
+        n_sub, n_short, n_rows = len(SKIPPED_SUB), len(SKIPPED_SHORT), len(SKIPPED_SUB_ROWS)
         out = parse_cannes_selection(body, path)
         for head, n in collections.Counter(x[1] for x in SKIPPED_SUB[n_sub:]).items():
-            left_out(list(path) + [head], 'EXC_SUBSECTION (a header inside the table)', entries=n)
+            rec = left_out(list(path) + [head], 'EXC_SUBSECTION (a header inside the table)', entries=n)
+            # a "Series" header inside the table of one of the festival's own sections: the series under it are rows
+            # of scope television when data/sections.csv says so and that scope is built. The main rows of the table
+            # are what they were: these rows were left out of them before and still are.
+            sc, section, _ = scope_of(award, year, list(path) + [head]) if year is not None else ('', '', None)
+            if sc == 'television' and sc in ENABLED:
+                for p, h, r in SKIPPED_SUB_ROWS[n_rows:]:
+                    if h == head:
+                        series.append(dict(r, section=' > '.join(list(p) + [h]), scope=sc, scope_section=section,
+                                           category=section, category_label=h))
+                        rec['rows'] += 1
         if len(SKIPPED_SHORT) > n_short:
             left_out(list(path) + ['(short)'], 'the "(short)" mark on the row', entries=len(SKIPPED_SHORT) - n_short)
         return out
@@ -1124,6 +1587,163 @@ def parse_page(award, text, skipped=None):
             r['scope'] = PARSING[0]
             r.setdefault('scope_section', '')
         done[0] = len(rows)
+
+    def globes_other(path, body, rec):
+        # Scopes television and podcast at the Golden Globes (17 Dec 2026): the sections data/sections.csv gives to
+        # them, read with the reader of the film categories. PARSING says so while they are read, which keeps their
+        # category links out of the table that names the film categories.
+        if award != 'Golden Globes' or year is None:
+            return
+        sc, section, _ = scope_of(award, year, path)
+        if sc not in ('television', 'podcast') or sc not in ENABLED:
+            return
+        stamp()
+        PARSING[0] = sc
+        b = globes_tv_body(body, year) if sc == 'television' else globes_unlink_networks(body)
+        got = parse_ag(b, path, award)
+        # A page links a programme at its first mention and writes it in plain italics after that (The Sopranos in the
+        # series category, then unlinked in the acting ones; most pages of 2003-2011). An unlinked title takes the link
+        # the same section of the same page gives to exactly that title, when it gives one only. This is the page's own
+        # way of writing, read as such; it is not a match by title: nothing is taken from the film rows, from another
+        # page or another year.
+        linked = {}
+        for r in got:
+            if r['link']:
+                linked.setdefault(r['title'], set()).add(r['link'])
+        for r in got:
+            if not r['link'] and len(linked.get(r['title'], ())) == 1:
+                r['link'] = next(iter(linked[r['title']]))
+        for r in got:
+            r['section'] = ' > '.join(path)
+            r['scope'] = sc
+            r['scope_section'] = section
+            rows.append(r)
+        stamp()
+        PARSING[0] = 'main'
+        rec['rows'] += len(got)
+        if held is not None:
+            # an entry of a television category that names a person and no programme (Best TV Star: Bob Newhart, 1962)
+            # is no row here, since a row of this scope names a work: it waits in the held-back file
+            for ln in clean(b).split('\n'):
+                m = re.match(r"^\s*\*+\s*('*\s*\[\[.*)$", ln)
+                if m and not film_in(m.group(1))[1]:
+                    held.append({'path': list(path), 'scope': sc, 'section': section, 'kind': 'person', 'entry': plain(m.group(1))})
+
+    def festival_series(path, body, rec):
+        # Scope television at the festivals: a strand of the festival's own for series or television films (Venezia
+        # TV, 1984-1986; Berlinale Series), line-up and prize, from the sections data/sections.csv gives to that scope.
+        # A line-up row takes the section's name as its category; a prize the heading's, with the label of a prize
+        # nested under it ("Berlinale Series Award – Jury Special Mention").
+        if award not in ('Cannes', 'Venice', 'Berlin') or year is None or 'television' not in ENABLED:
+            return
+        sc, section, _ = scope_of(award, year, path)
+        if sc != 'television':
+            return
+        stamp()
+        PARSING[0] = sc
+        n_sub, n_short, n_rows = len(SKIPPED_SUB), len(SKIPPED_SHORT), len(SKIPPED_SUB_ROWS)
+        prize = bool(re.search(r'award|prize', path[-1], re.I))
+        got = parse_cannes_awards(body, path, grouped=True) if prize else parse_cannes_selection(body, path)
+        del SKIPPED_SUB[n_sub:], SKIPPED_SHORT[n_short:], SKIPPED_SUB_ROWS[n_rows:]  # (those lists are the main sections')
+        for r in got:
+            label = r['category']
+            r['category_label'] = label
+            if prize:
+                r['category'] = path[-1] if norm_title(label) in (norm_title(path[-1]), '') else f'{path[-1]} – {label}'
+            else:
+                r['category'] = section
+            r['section'] = ' > '.join(path)
+            r['scope'] = sc
+            r['scope_section'] = section
+            rows.append(r)
+        stamp()
+        PARSING[0] = 'main'
+        rec['rows'] += len(got)
+
+    def independent(path, body, rec):
+        # Scope independent (17 Dec 2026): the prizes of outside juries and sponsors at the three festivals, read with
+        # the festivals' own prize reader from the sections the main rules leave out. What a section is comes from
+        # data/sections.csv (scope_of), never from the heading alone; a heading no line matches stays unread, unless
+        # it holds several prizes each under its own label (a bold line, or a bullet's bold label), which are then
+        # looked up one by one, heading path + label. The rows are appended after the section's main rows, if it has
+        # any, are stamped; they carry their scope, and PARSING says so while they are read.
+        if 'independent' not in ENABLED or year is None or award not in ('Cannes', 'Venice', 'Berlin'):
+            return
+        sc, section, _ = scope_of(award, year, path)
+        if sc and sc != 'independent':
+            return  # another scope's section, or not data: not read here, and its parts are its own
+        if sc:
+            # a bold line inside the section is either another prize, typed without a heading (Commission Supérieure
+            # Technique inside the FIPRESCI section, Cannes 1969): then it is looked up as a heading beside this one;
+            # or a part of this prize ("Feature film", "Documentary" in the Panorama Audience Award, Berlin 2024):
+            # then it stays, as a label over its bullets
+            own, blocks = [], []
+            cur = own
+            for ln in clean(body).split('\n'):
+                m = re.fullmatch(r"\s*'''([^']+)'''\s*:?\s*", ln)
+                if m and plain(m.group(1)):
+                    sib = list(path[:-1]) + [plain(m.group(1))]
+                    s2, sect2, _ = scope_of(award, year, sib)
+                    if s2:
+                        cur = []
+                        blocks.append((sib, cur, s2, sect2))
+                    else:
+                        cur = own
+                        own.append(f"* '''{plain(m.group(1))}''':")
+                        cur = ('under', own)
+                    continue
+                if isinstance(cur, tuple):
+                    own.append(re.sub(r'^(\s*)(\*+)', r'\1\2*', ln))
+                else:
+                    cur.append(ln)
+            blocks = [(list(path), '\n'.join(own), sc, section)] + [(p, '\n'.join(b), s2, sect2) for p, b, s2, sect2 in blocks]
+        else:
+            blocks = [(list(path) + [label], sub) + scope_of(award, year, list(path) + [label])[:2] for label, sub in labelled_blocks(body)]
+        for p, b, sc, section in blocks:
+            if sc == 'main' and p != list(path):
+                # a labelled part that is in main already, by another route: on a line of its own
+                sub = left_out(p, 'a prize label inside the section', entries=entries_estimate(b), also=False)
+                rec['entries'] = max(rec['entries'] - sub['entries'], 0)
+            if sc != 'independent' or CANNES_JURY_ELSEWHERE.match(p[-1]):
+                continue  # (the competition jury's prizes filed among the independent ones are main rows already)
+            stamp()
+            PARSING[0] = 'independent'
+            b = outside_prize_lines(b)
+            got = parse_cannes_awards(b, p, grouped=True)
+            # the italics on the person instead of the film, or on both: ''[[Harmony Korine]]'' for [[Gummo]],
+            # ''[[Hou Hsiao-hsien]]'' for ''[[A City of Sadness]]'' (Venice 1989, 1997, 1999). Which of the two is the film only Wikidata says: the row keeps the other link, and
+            # the second pass takes it when the italic one turns out to be a person and this one a film
+            swaps = {x.group(1).split('#')[0].strip(): (x.group(2).split('#')[0].strip(), plain(x.group(3) or x.group(2)))
+                     for x in re.finditer(r"''\[\[([^\]|]+)(?:\|[^\]]*)?\]\]''\s+(?:for|by)\s+(?:'')?\[\[([^\]|]+)(?:\|([^\]]*))?\]\]", b)}
+            for r in got:
+                if r['link'] in swaps:
+                    r['swap'] = swaps[r['link']]
+                if IMMERSIVE_LABEL.search(r['category']) or IMMERSIVE_LABEL.search(r['detail'].split(':')[0] if ':' in r['detail'][:40] else ''):
+                    r['work_type'] = 'immersive'  # a prize for a VR or XR work (Fanheart3's "XR Fan Experience", Venice 2019 on)
+                label = r['category']
+                r['category_label'] = label
+                r['category'] = independent_category(section, label, p[-1], r['detail'], r['title'])
+                own = re.match(r'([^:]{2,40}):\s', r['detail'])
+                if own and QUALIFIER.match(own.group(1).strip()) and not QUALIFIER.match(label) and r['category'].endswith(
+                        independent_category(section, own.group(1).strip(), p[-1]).split(' – ')[-1]):
+                    r['category_label'] = own.group(1).strip()  # the line's own label took the place of the one above it
+                r['section'] = ' > '.join(p)
+                r['scope'] = 'independent'
+                r['scope_section'] = section
+                r['title'] = r['title'].replace(COLON_IN_TITLE, ':')
+                r['detail'] = r['detail'].replace(COLON_IN_TITLE, ':')
+                rows.append(r)
+            stamp()
+            PARSING[0] = 'main'
+            sub = rec if p == list(path) else left_out(p, 'a prize label inside the section', entries=entries_estimate(b), also=False)
+            if sub is not rec:
+                rec['entries'] = max(rec['entries'] - sub['entries'], 0)
+            sub['rows'] += len(got)
+            if held is not None:
+                for kind, line in unread_entries(b.replace(COLON_IN_TITLE, ':'), {r['detail'] for r in got},
+                                                  {r['title'] for r in got} | {r['swap'][1] for r in got if r.get('swap')}):
+                    held.append({'path': p, 'scope': 'independent', 'section': section, 'kind': kind, 'entry': line.replace(COLON_IN_TITLE, ':')})
+
     for sec in sections(text):
         stamp()
         # every section read below is a main section; a branch that reads a section of another scope sets PARSING[0]
@@ -1178,7 +1798,8 @@ def parse_page(award, text, skipped=None):
                         kept += 1
                 rest = entries_estimate(sec['body']) - kept
                 if rest > 0:
-                    left_out(path, 'EXC_AW (all but the competition jury\'s prizes filed here)', entries=rest)
+                    rec = left_out(path, 'EXC_AW (all but the competition jury\'s prizes filed here)', entries=rest, also=False)
+                    independent(path, sec['body'], rec)
             elif INC_SEL.search(path[-1]) and not any(EXC_SEL.search(p) for p in path):
                 for r in selection(sec['body'], path):
                     r['section'] = joined
@@ -1188,6 +1809,7 @@ def parse_page(award, text, skipped=None):
                          else 'INC_SEL (no award or selection heading)', sec['body'])
     stamp()
     PARSING[0] = 'main'
+    rows += series  # (stamped already: each carries its scope and is no row of a main section)
     if award in ('Cannes', 'Venice', 'Berlin'):
         for r in rows:
             if r['scope'] != 'main':
@@ -1281,17 +1903,39 @@ IMDB_PREFERRED = {
 }
 
 
-def wikidata(qids, log, cache):
+def wikidata(qids, log, cache, need_tv=()):
+    """Wikidata item -> IMDb ID, TMDB movie ID (P4947), TMDB TV-series ID (P4983, key tmdb_tv), English label and
+    whether it is a film or a television programme. Cached in CACHE_DIR/wikidata.json.
+    need_tv: the items a television row outside main names. An item cached before the tmdb_tv key existed is asked
+    for that one value and nothing else in its entry is replaced, so a lookup made for a television row can never
+    change what a main row reads; every other cached item is left as it is, with or without the key."""
     fn = os.path.join(cache, 'wikidata.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
     fresh = lambda q: q in known and (known[q].get('film') or 'tv' in known[q])  # items cached before the tv flag existed are looked up again unless they are films
+    no_key = sorted(q for q in qids if q and q in need_tv and fresh(q) and 'tmdb_tv' not in known[q])
+    if no_key and OFFLINE[0]:
+        log(f'offline: {len(no_key)} television items cached without a TMDB TV-series number left without one')
+        no_key = []
+    for i in range(0, len(no_key), 250):
+        batch = no_key[i:i + 250]
+        query = ('SELECT ?item ?tmdbtv WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} ?item wdt:P4983 ?tmdbtv }')
+        r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
+                accept='application/sparql-results+json', gap=1.5)
+        for q in batch:
+            known[q]['tmdb_tv'] = ''
+        for b in r['results']['bindings']:
+            q = b['item']['value'].rsplit('/', 1)[1]
+            known[q]['tmdb_tv'] = known[q]['tmdb_tv'] or b['tmdbtv']['value']
+        log(f'wikidata, TMDB TV-series number only {i + len(batch)}/{len(no_key)}')
+    if no_key:
+        json.dump(known, open(fn, 'w'))
     out = {q: known[q] for q in qids if fresh(q)}
     qids = sorted(q for q in qids if q and not fresh(q))
     log(f'wikidata: {len(out)} cached, {len(qids)} to look up')
     for i in range(0, len(qids), 250):
         batch = qids[i:i + 250]
-        query = ('SELECT ?item ?imdb ?tmdb ?label ?isFilm ?isTV WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
-                 'OPTIONAL { ?item wdt:P345 ?imdb } OPTIONAL { ?item wdt:P4947 ?tmdb } '
+        query = ('SELECT ?item ?imdb ?tmdb ?tmdbtv ?label ?isFilm ?isTV WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
+                 'OPTIONAL { ?item wdt:P345 ?imdb } OPTIONAL { ?item wdt:P4947 ?tmdb } OPTIONAL { ?item wdt:P4983 ?tmdbtv } '
                  'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } '
                  'BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:Q11424 } AS ?isFilm) '
                  'BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:Q15416 } AS ?isTV) }')
@@ -1299,7 +1943,7 @@ def wikidata(qids, log, cache):
                 accept='application/sparql-results+json', gap=1.5)
         for b in r['results']['bindings']:
             q = b['item']['value'].rsplit('/', 1)[1]
-            e = out.setdefault(q, {'imdb': '', 'tmdb': '', 'label': '', 'film': False, 'tv': False})
+            e = out.setdefault(q, {'imdb': '', 'tmdb': '', 'label': '', 'film': False, 'tv': False, 'tmdb_tv': ''})
             v = b.get('imdb', {}).get('value', '')
             if v.startswith('tt') and e['imdb'] and v != e['imdb'] and q not in IMDB_PREFERRED:
                 log(f'wikidata: {q} has several IMDb IDs ({e["imdb"]}, {v}): check which one the award saw, add it to IMDB_PREFERRED')
@@ -1307,6 +1951,8 @@ def wikidata(qids, log, cache):
                 e['imdb'] = v
             if b.get('tmdb') and not e['tmdb']:
                 e['tmdb'] = b['tmdb']['value']
+            if b.get('tmdbtv') and not e['tmdb_tv']:
+                e['tmdb_tv'] = b['tmdbtv']['value']
             if b.get('label') and not e['label']:
                 e['label'] = b['label']['value']
             if b.get('isFilm', {}).get('value') == 'true':
@@ -1749,6 +2395,7 @@ def main():
     ENABLED.clear()
     ENABLED.update(wanted | {'main'})  # the other scopes are added to main, never built without it
     selftest = '--selftest-scope' in args  # not in the usage text: see selftest_rows
+    check_scope_moves()
     if selftest:
         ENABLED.update(SCOPES)
     max_o, max_g, max_c = opt('--oscars', 98), opt('--globes', 84), opt('--cannes', 2026)
@@ -1756,7 +2403,7 @@ def main():
     os.makedirs(cache, exist_ok=True)
     log = lambda m: print(time.strftime('%H:%M:%S'), m, flush=True)
     if ENABLED != {'main'}:
-        log(f'scopes asked for: {", ".join(s for s in SCOPES if s in ENABLED)}; only main is built so far')
+        log(f'scopes asked for: {", ".join(s for s in SCOPES if s in ENABLED)}; built so far: main, independent, person, television, podcast')
     if OFFLINE[0]:
         log('offline: building from the cache alone')
     # rows: the main rows, as before the scope column. others: the rows of every other scope, kept in a list of their
@@ -1764,6 +2411,7 @@ def main():
     # category, the years the additions are admitted to) can see one of them.
     rows, others, missing, sub_dropped = [], [], [], []
     skipped = []  # the sections the main rules leave out, for <OUT>-skipped-sections.csv
+    held = []  # entries of sections read for another scope that did not become a row, for <OUT>-held-back.csv
     prefetch([p for _, p, _ in all_jobs], cache, log)
     for k, (award, page, year) in enumerate(all_jobs):
         text = page_text(page, cache)
@@ -1776,7 +2424,10 @@ def main():
             continue
         n_sub = len(SKIPPED_SUB)
         n_skip = len(skipped)
-        page_rows = parse_page(award, text, skipped)
+        n_held = len(held)
+        page_rows = parse_page(award, text, skipped, int(year), held)
+        for h in held[n_held:]:
+            h.update(award=award, year=int(year), page=page)
         for s in skipped[n_skip:]:
             s.update(award=award, year=int(year), page=page)
         if selftest:
@@ -1786,6 +2437,11 @@ def main():
         main_page = [r for r in page_rows if r['scope'] == 'main']
         if award in ('Oscars', 'Golden Globes', 'BAFTA'):
             link_once(main_page, text)
+            # the same for the page's television and podcast rows, among themselves: a list of their own, so the
+            # people a television row links are never lent to a film row
+            # (they may read the people the film rows link: an actor linked once, in the film categories)
+            for sc in ('television', 'podcast'):
+                link_once([r for r in page_rows if r['scope'] == sc], text, more={p for r in main_page for p in r['people']})
         for i in range(n_sub, len(SKIPPED_SUB)):
             sp, head, t, det = SKIPPED_SUB[i]
             sub_dropped.append({'award': award, 'ceremony_year': year, 'category': ' > '.join(sp), 'result': 'selected', 'title': t,
@@ -1806,8 +2462,23 @@ def main():
             (rows if r['scope'] == 'main' else others).append(r)
         if k % 20 == 0:
             log(f'{k} pages, {len(rows)} rows ({page})')
-    # what was left out and what data/sections.csv calls it: written now, a count only, no row comes of it
+    # what was left out, what data/sections.csv calls it and how many rows a built scope read from it
     write_skipped_sections(out_csv.replace('.csv', '-skipped-sections.csv'), skipped, log)
+    # <OUT>-held-back.csv: what a section read for another scope names without a film. A prize to a person goes to
+    # scope person, whose rows come from the reviewed list data/people-awards.csv and not from the pages: the entry
+    # waits here until it is in that list, and is never written as a row with an empty film.
+    # Kinds: person (the line links someone and no film), film not read (a film in italics the reader made no row
+    # of), no film read (plain text). Written here, and again after the second pass with the entries whose italic
+    # link turned out to be a person.
+    def write_held():
+        with open(out_csv.replace('.csv', '-held-back.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=['award', 'year', 'page', 'heading_path', 'scope', 'section', 'kind', 'entry'])
+            w.writeheader()
+            w.writerows({**{k: h[k] for k in ('award', 'year', 'page', 'scope', 'section', 'kind', 'entry')}, 'heading_path': ' > '.join(h['path'])} for h in held)
+        if held:
+            c = collections.Counter((h['award'], h['kind']) for h in held)
+            log(f'held back (no row): {len(held)}: ' + ', '.join(f'{a} {k} {n}' for (a, k), n in sorted(c.items())))
+    write_held()
     if '--sections-only' in args:
         return
     if selftest:
@@ -1870,7 +2541,10 @@ def main():
                          'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True,
                          'scope': sc, 'scope_section': (m.get('section') or '').strip(),
                          # the item for this row only (a fix keyed on the title would also catch the film's other rows that year)
-                         'add_fix': (m['wikidata'], m['film'] if award == 'Venice' else None) if m['wikidata'] else None})
+                         # (a row outside main keeps the title the file gives it, as the Venice rows do)
+                         'add_fix': (m['wikidata'], m['film'] if award == 'Venice' or sc != 'main' else None) if m['wikidata'] else None})
+    if 'person' in ENABLED:
+        others += people_awards_rows(rows, log)
     log(f'parsed: {len(rows) + len(others)} rows; missing pages: {missing}')
     main_rows, other_rows = rows, others
     stray = sorted({str(r['scope']) for r in other_rows if r['scope'] not in ENABLED} | {str(r['scope']) for r in main_rows if r['scope'] != 'main'})
@@ -1889,16 +2563,19 @@ def main():
             if 'selftest_category' in r:
                 r['category'] = r['category_label'] = r.pop('selftest_category')
         log(f'selftest: {len(other_rows)} rows made up at parse time')
-        other_rows += selftest_rows(main_rows, final, log)
+        other_rows += selftest_rows(main_rows, final, log, other_rows)
     other_rows += [r for r in first['moved'] if r['scope'] in ENABLED]
     if other_rows:
         # second pass: it is handed a read-only view of the first pass's table of linked films and nothing else
         log(f'second pass: {len(other_rows)} rows outside main')
-        more, dropped2, dropped_rows2, _ = process(other_rows, log, cache, first=types.MappingProxyType(
-            {'known': types.MappingProxyType(first['known'])}), selftest=selftest)
+        more, dropped2, dropped_rows2, second = process(other_rows, log, cache, first=types.MappingProxyType(
+            {'known_award': types.MappingProxyType(first['known_award'])}), selftest=selftest)
         if len(final) != n_main or fingerprint(final) != frozen:
             sys.exit('the second pass changed main rows: nothing written')
         final = final + more
+        if second['held']:
+            held += second['held']
+            write_held()
         for t, n in dropped2.items():
             dropped[t] = dropped.get(t, 0) + n
         dropped_rows = dropped_rows + dropped_rows2
@@ -1906,6 +2583,12 @@ def main():
         if selftest:
             at_parse = collections.Counter((r['category'], r['scope'], r['work_type']) for r in more if r['category'].startswith('Selftest at parse'))
             log(f'selftest rows made up at parse time, as written: {sorted(at_parse.items())}')
+            for cat, want in SELFTEST_EXPECT.items():
+                got = [r for r in more if r['category'] == cat]
+                if len(got) != 1 or any(got[0][c] != v for c, v in want.items()) or got[0]['matched_by'] != 'link':
+                    sys.exit(f'selftest: {cat}: expected one row with {want}, got '
+                             + str([{c: r[c] for c in list(want) + ['matched_by']} for r in got]))
+                log(f'selftest: {cat}: took {want} from the first pass, with its numbers')
             for r in more:
                 if r['category'].startswith('Selftest at parse'):
                     continue
@@ -1928,6 +2611,101 @@ def main():
     log(f'wrote {len(dedup)} rows to {out_csv}; dropped non-film links: {sum(dropped.values())} e.g. {top}')
 
 
+# Honours to a person or a body with no film named (scope person): the fellowships, career and honorary awards, the
+# sponsors' trophies, and the nominees of the honours that have them (BAFTA's Rising Star, the Globes' World Film
+# Favorites). They come from one reviewed list, data/people-awards.csv (award, ceremony_year, category, section,
+# result, person, person_wikidata, is_body, detail, sources), one line per recipient per honour, made from the
+# award's own list with a second source per line where one was found; the ceremony pages give these honours in too
+# many layouts to read (the Globes' DeMille pages alone have six), so no page is parsed for them. Rising Star comes
+# from the list as well for now, though its table cell is regular enough for a reader.
+# A row of this scope names no film: film and the film's IDs are empty, work_type is no_work, and the recipient is
+# in nominees with the three ID columns ("?" for an ID that is not known), as on every other row. A person takes
+# the name Wikidata gives (the same person is spelled one way in the whole file) and the IMDb and TMDB numbers the
+# people lookup has; a body (is_body = yes: a studio, a school, a company) is written under the name the list gives
+# it, with its item and no IMDb or TMDB number, since those columns hold people's numbers; a name without an item is
+# written as listed. A duo the list gives as one name with the duo's item (data/people-groups.csv) is one row
+# with its members. A line that names a film is not a row of this scope and is not in the list.
+PEOPLE_AWARDS_COLS = ('award', 'ceremony_year', 'category', 'section', 'result', 'person', 'person_wikidata', 'is_body', 'detail', 'sources')
+
+
+def people_awards_rows(main_rows, log):
+    """data/people-awards.csv as rows for the second pass. main_rows is read for the name of each year's page only."""
+    fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'people-awards.csv')
+    if not os.path.exists(fn):
+        return []
+    pages = {}
+    for r in main_rows:
+        pages.setdefault((r['award'], str(r['ceremony_year'])), r['ceremony'])
+    section_rules()
+    sections = set()  # the honours data/sections.csv knows, with or without a heading pattern
+    with open(os.path.join(os.path.dirname(fn), 'sections.csv'), encoding='utf-8', newline='') as f:
+        for m in csv.DictReader(f):
+            if m['section']:
+                sections.add((m['award'], m['section']))
+    out, seen, no_page = [], set(), collections.Counter()
+    with open(fn, encoding='utf-8', newline='') as f:
+        rd = csv.DictReader(f)
+        if tuple(rd.fieldnames) != PEOPLE_AWARDS_COLS:
+            sys.exit(f'data/people-awards.csv: columns {rd.fieldnames}, expected {list(PEOPLE_AWARDS_COLS)}')
+        for n, m in enumerate(rd, 2):
+            where = f"data/people-awards.csv line {n} ({m['award']} {m['ceremony_year']}, {m['category']}, {m['person']})"
+            m = {k: (v or '').strip() for k, v in m.items()}
+            if not (m['award'] and m['ceremony_year'].isdigit() and m['category'] and m['section'] and m['person']):
+                sys.exit(f'{where}: award, year, category, section and person are all needed')
+            if m['result'] not in ('won', 'nominated'):
+                sys.exit(f'{where}: result is won or nominated, not {m["result"]!r}')
+            if m['is_body'] not in ('', 'yes') or not re.fullmatch(r'(Q\d+)?', m['person_wikidata']):
+                sys.exit(f'{where}: is_body is yes or empty, person_wikidata one item or empty')
+            if (m['award'], m['section']) not in sections:
+                sys.exit(f'{where}: the section {m["section"]!r} is not in data/sections.csv for {m["award"]}')
+            k = (m['award'], m['ceremony_year'], m['category'], m['person'])
+            if k in seen:
+                sys.exit(f'{where}: listed twice')
+            seen.add(k)
+            page = pages.get((m['award'], m['ceremony_year']))
+            if page is None:  # a year this build was not asked for (--globes 80), or one with no page
+                no_page[(m['award'], m['ceremony_year'])] += 1
+                continue
+            single = bool(re.search(r'single source', m['sources'], re.I))
+            out.append({'award': m['award'], 'ceremony': page, 'ceremony_year': int(m['ceremony_year']),
+                        'category': m['category'], 'category_label': m['category'], 'result': m['result'], 'link': '', 'title': '',
+                        'section': 'Added from other sources', 'detail': m['detail'], 'people': [], 'people_q': [], 'manual': True,
+                        'scope': 'person', 'scope_section': m['section'],
+                        'honour': (m['person'], m['person_wikidata'], m['is_body'] == 'yes'),
+                        # what the public file's source column says of the row (merge_sources.py)
+                        'listed_in': 'people-awards' + (' single source' if single else '')})
+    if no_page:
+        log(f'people-awards.csv: {sum(no_page.values())} lines of years without a page in this build left out: {sorted(no_page)}')
+    log(f'people-awards.csv: {len(out)} rows of scope person')
+    return out
+
+
+def honoured(r, pwd, groups, log):
+    """The recipient of a row of data/people-awards.csv as (names, IMDb numbers, TMDB numbers, items)."""
+    name, q, body = r['honour']
+    where = f"people-awards.csv, {r['award']} {r['ceremony_year']}, {r['category']}, {name}"
+    if not q:
+        return [name], ['?'], ['?'], ['?']
+    pe = pwd.get(q)
+    if pe is None:
+        sys.exit(f'{where}: {q} was not looked up')
+    if body:
+        if pe['person']:
+            sys.exit(f'{where}: is_body is yes, and {q} is a human on Wikidata')
+        return [name], ['?'], ['?'], [q]
+    if pe['person']:
+        label = LABEL_QUALIFIER.sub('', pe['label'] or name)
+        if label != name:
+            log(f'people-awards.csv: {name} is written {label}, as Wikidata names {q} ({r["award"]} {r["ceremony_year"]})')
+        return [label], [pe['imdb'] or '?'], [pe['tmdb'] or '?'], [q]
+    members = [mq for mq in groups.get(q, [])]
+    if members and all(pwd.get(mq, {}).get('person') and pwd[mq]['label'] for mq in members):
+        log(f'people-awards.csv: {name} ({q}) written as its members ({r["award"]} {r["ceremony_year"]})')
+        return ([LABEL_QUALIFIER.sub('', pwd[mq]['label']) for mq in members], [pwd[mq]['imdb'] or '?' for mq in members],
+                [pwd[mq]['tmdb'] or '?' for mq in members], members)
+    sys.exit(f'{where}: {q} is not a human on Wikidata, is not marked is_body and is not a duo of data/people-groups.csv')
+
+
 def fingerprint(rows):
     """A checksum of rows (or of a table), to show afterwards that nothing touched them."""
     return hashlib.sha1(json.dumps(rows, sort_keys=True, ensure_ascii=False, default=sorted).encode('utf-8')).hexdigest()
@@ -1935,15 +2713,20 @@ def fingerprint(rows):
 
 def split_with_main():
     """(award, category) pairs that main shares with another scope on purpose (the frozen main rows hold a few honours
-    and Informativa films whose siblings are elsewhere). From data/sections.csv, column split_with_main: the category
-    name shared, or "yes" when it is the line's section name. No such file yet: no exceptions."""
+    and Informativa films whose siblings are elsewhere). From data/sections.csv, column split_with_main."""
     fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'sections.csv')
     out = set()
     if os.path.exists(fn):
-        for m in csv.DictReader(open(fn, encoding='utf-8')):
+        for n, m in enumerate(csv.DictReader(open(fn, encoding='utf-8', newline='')), 2):
+            # One convention for the column (17 Dec 2026): empty, or the category name the main rows and this
+            # line's rows share, spelled as the `category` column of the dataset spells it. It is the category and
+            # not the section because the two can differ (section "FIPRESCI Prize", category "FIPRESCI Prize – Forum").
+            # "yes" is not a value here: the other yes/no column of the file, on_own_list, is about something else.
             v = (m.get('split_with_main') or '').strip()
+            if v.lower() in ('yes', 'y', 'no', 'n', 'true', 'false', '1', '0'):
+                sys.exit(f'data/sections.csv line {n}: split_with_main takes the shared category name, not {v!r}')
             if v:
-                out.add((m['award'], m.get('section', '') if v.lower() in ('yes', 'y', 'true', '1') else v))
+                out.add((m['award'], v))
     return out
 
 
@@ -1958,6 +2741,9 @@ def check_rows(rows):
         # a row without a film is an award to a person, and says so twice
         if len({r['film'] == '', r['scope'] == 'person', r['work_type'] == 'no_work'}) != 1:
             bad.append(f'film empty, scope person and work_type no_work must go together ({r["scope"]}, {r["work_type"]}): {where}')
+        if r['scope'] == 'person' and (not r['nominees'] or any(r[c] for c in ('imdb', 'tmdb', 'wikidata', 'wikipedia', 'tmdb_tv'))
+                                       or len({len(r[c].split('|')) for c in ('nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata')}) != 1):
+            bad.append(f'a row of scope person names its recipient, with the three ID columns aligned, and no film ID: {where}')
         if r['tmdb_tv'] and r['work_type'] != 'tv':
             bad.append(f'tmdb_tv on a row that is not tv: {where}')
         cats.setdefault((r['award'], r['category']), set()).add(r['scope'])
@@ -1968,12 +2754,19 @@ def check_rows(rows):
         sys.exit(f'{len(bad)} rows break the rules of the scope columns; nothing written. The first:\n  ' + '\n  '.join(bad[:40]))
 
 
-# Scopes whose films may be looked up by title, year and director when the page does not link them, and take the IDs
-# of the same title linked elsewhere that year. A television programme, a podcast, an immersive work, a film shown
-# again as a classic, a short of a short-film line-up and a person are never matched by title: the same title there
-# is usually another work (17 Dec 2026).
-TITLE_LOOKUP_SCOPES = ('sidebar', 'parallel', 'independent')
+# Scopes whose films may take the IDs of the same title linked elsewhere at the same award that year (KNOWN_SCOPES),
+# and those that may also be looked up on Wikidata by title, year and director when the page does not link them
+# (TITLE_LOOKUP_SCOPES). A television programme, a podcast, an immersive work, a film shown again as a classic, a
+# short of a short-film line-up and a person are never matched by title: the same title there is usually another
+# work (17 Dec 2026). An outside jury's prize takes its film from its own link, or from a row of the same award and
+# year that links the same title (the film was in one of the festival's sections), and is never searched for.
+TITLE_LOOKUP_SCOPES = ('sidebar', 'parallel')
+KNOWN_SCOPES = TITLE_LOOKUP_SCOPES + ('independent',)
 WORK_OF_SCOPE = {'person': 'no_work', 'television': 'tv', 'podcast': 'podcast'}
+
+
+def e_is_work(e):
+    return bool(e.get('film') or e.get('tv'))
 
 
 def work_type_of(r):
@@ -1984,6 +2777,10 @@ def work_type_of(r):
 
 def title_lookup(r):
     return r['scope'] in TITLE_LOOKUP_SCOPES and work_type_of(r) == 'film' and bool(r['title'])
+
+
+def takes_known(r):
+    return r['scope'] in KNOWN_SCOPES and work_type_of(r) == 'film' and bool(r['title'])
 
 
 def selftest_parsed(award, year, page_rows):
@@ -2041,7 +2838,10 @@ def selftest_links(log):
     log(f'selftest: headers read as television left the main category links alone ({sorted(CATEGORY_LINKS_OTHER["television"])})')
 
 
-def selftest_rows(main_rows, final, log):
+SELFTEST_EXPECT = {}  # category of a made-up row -> the columns it must come out with (checked in main())
+
+
+def selftest_rows(main_rows, final, log, other_rows=()):
     """--selftest-scope: made-up rows of every other scope for the second pass, modelled on main rows so that each one
     would change or copy a main row if the passes were not kept apart. Nothing is looked up for them. The output is a
     test file: its main rows must equal a main-only build (check_main.py), and the made-up rows are logged."""
@@ -2062,6 +2862,13 @@ def selftest_rows(main_rows, final, log):
     # other row could lend one to (so only a made-up row could)
     T = pick('unlinked main film matched by title', lambda f, r: f['matched_by'] == 'title' and f['imdb'] and not r['link'])
     L = pick('linked main film', lambda f, r: f['matched_by'] == 'link' and f['imdb'] and r['link'])
+    linked_outside = {o['link'] for o in other_rows if o.get('link')}  # (the rows read from the pages for a built scope)
+    # B: another linked main film of a festival, whose item no row of the second pass links, made up or read: the row modelled on it has only its
+    # title, takes the film from the first pass's table, and must come out with that film's IMDb number and name
+    B = pick('linked main film no row of the second pass links', lambda f, r: f['matched_by'] == 'link' and f['imdb'] and f['tmdb'] and r['link']
+             and f['award'] in ('Cannes', 'Venice', 'Berlin') and f['wikidata'] != L[0]['wikidata'] and f['film'] != L[0]['film']
+             and r['link'] not in linked_outside)
+    SELFTEST_EXPECT['Selftest independent borrower of main'] = {c: B[0][c] for c in ('wikidata', 'imdb', 'tmdb', 'film')}
     M = pick('main film without an ID', lambda f, r: not f['wikidata'] and not f['imdb'] and not r['link'] and len(norm(f['film'])) > 3
              and (int(f['ceremony_year']), norm(f['film'])) not in with_id)
     person = next(q for f in final for q in f['nominee_wikidata'].split('|')[:1] if q.startswith('Q'))
@@ -2078,12 +2885,13 @@ def selftest_rows(main_rows, final, log):
         row(T, 'podcast'),
         row(T, 'person', title='', detail='made-up honour', result='won', people_q=[person], manual=True),  # no film
         row(L, 'independent', manual=True),  # not linked: takes the IDs of the main film linked that year (reads the first pass)
+        row(B, 'independent', ' borrower of main'),  # the same, and nothing else in this pass asks Wikidata for the film
         row(L, 'parallel'),     # not linked: a lookup key of its own scope (logged, not sent), then as the row above
         row(L, 'sidebar', link=L[1]['link']),  # linked: the IDs through its own link
         row(L, 'classics'),     # not linked: no ID, here or in merge_sources.py
         row(L, 'shorts'),
         row(L, 'sidebar', ' immersive', work_type='immersive'),
-        row(T, 'sidebar', ' borrower', manual=True),  # no ID here; merge_sources.py lends it the main film's
+        row(T, 'sidebar', ' borrower', manual=True),  # not linked here or in main: the film main found by its title, read from the first pass
         # the linked film's IDs under the title of the main film without an ID: that main row must stay without one
         row(M, 'sidebar', ' lender', manual=True, add_fix=(L[0]['wikidata'], M[1]['title'])),
     ]
@@ -2097,7 +2905,7 @@ def selftest_rows(main_rows, final, log):
 # the film's row. Instead of guarding each step, the whole of this function runs twice. main() calls it first with
 # the main rows only: no row of another scope exists in that call, and what it returns is checksummed. The second call
 # gets the other rows, builds every table afresh from them, and is handed one thing from the first pass, read-only:
-# the table of films linked that year. Lookups in the second pass use a key that starts with the scope, so they
+# the table of films linked that year at each award. Lookups in the second pass use a key that starts with the scope, so they
 # neither read nor overwrite the main rows' entries in cache/unlinked.json; the hand-made tables are empty there.
 # Afterwards main() checks the checksum of the main rows again and refuses to write if it changed.
 # Before the passes the same holds by construction: main() keeps the rows of the other scopes in a list of their own
@@ -2109,6 +2917,9 @@ def process(rows, log, cache, first=None, selftest=False):
     """Rows as parsed -> finished rows, for the main rows (first is None) or for the rows of the other scopes (first:
     what the main pass lends). Returns the rows, the counts and the list of rows left out, and what it lends."""
     main_pass = first is None
+    # what the first pass lends, under a name of its own (a variable called `first` is reused further down for the
+    # first names of a duo's members, which emptied this table for every row after one, 17 Dec 2026)
+    lent_known = {} if main_pass else first['known_award']
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
     only_main = lambda table: table if main_pass else type(table)()
     row_drops, category_moves, result_fixes, link_fixes = (only_main(t) for t in (ROW_DROPS, CATEGORY_MOVES, RESULT_FIXES, LINK_FIXES))
@@ -2127,14 +2938,55 @@ def process(rows, log, cache, first=None, selftest=False):
             names = {CATEGORY_ARTICLE.match(x).group(1) for x in titles if CATEGORY_ARTICLE.match(x)}
             if len(names) == 1 and names != {canon}:
                 current[(award, canon)] = names.pop()
+    if not main_pass:
+        # the other scopes, each from the articles its own sections link (CATEGORY_LINKS_OTHER): a television
+        # category takes the current title of its article as a film category does, in a table keyed on the scope
+        others_links = {sc: ls for sc, ls in CATEGORY_LINKS_OTHER.items() if sc in {r['scope'] for r in rows}}
+        cres = resolve({l for by in others_links.values() for ls in by.values() for l in ls if CATEGORY_ARTICLE.match(l)}, log, cache)
+        for sc, by in others_links.items():
+            for canon, ls in by.items():
+                titles = {cres[l][0] for l in ls if l.startswith('Golden Globe') and l in cres}
+                names = {CATEGORY_ARTICLE.match(x).group(1) for x in titles if CATEGORY_ARTICLE.match(x)}
+                if len(names) == 1 and names != {canon}:
+                    current[(sc, 'Golden Globes', canon)] = names.pop()
     for r in rows:
-        r['category'] = current.get((r['award'], r['category']), r['category'])
+        r['category'] = current.get((r['award'], r['category']) if main_pass else (r['scope'], r['award'], r['category']), r['category'])
     log(f'category names taken from the current article title: {len(current)}')
+    if not main_pass:
+        for r in rows:
+            if r['link'] in TV_UNLINK and work_type_of(r) == 'tv':
+                r['link'] = None  # the link is not the programme: the row stays, under its title, without IDs
+            if work_type_of(r) == 'tv' and any(p in WRONG_PERSON_LINKS for p in r['people']):
+                r['people'] = [p for p in r['people'] if p not in WRONG_PERSON_LINKS]
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
-    wd = unqualified(wikidata({v[1] for v in res.values()}, log, cache))
+    # the items television rows name: asked for TMDB's TV-series number as well (see wikidata)
+    tv_items = set() if main_pass else {res[r['link']][1] for r in rows if r['link'] and res.get(r['link'], (None, None))[1] and work_type_of(r) == 'tv'} \
+        | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and work_type_of(r) == 'tv'}
+    tv_items |= {TV_SEASONS[q] for q in tv_items if q in TV_SEASONS}
+    wd = unqualified(wikidata({v[1] for v in res.values()} | (tv_items if not main_pass else set()), log, cache, need_tv=tv_items))
+    if main_pass and 'television' in ENABLED:
+        # the television programmes BAFTA honoured in its film categories (main rows, work_type tv): their TV-series
+        # number too, when the television scope is built. Only that one value is added to the cache entry of each.
+        bafta_tv = {v[1] for r in rows if r['award'] == 'BAFTA' and r['link'] for v in [res.get(r['link'], (None, None))]
+                    if v[1] and wd.get(v[1], {}).get('tv') and not wd[v[1]].get('film')}
+        wd.update(unqualified(wikidata(bafta_tv, log, cache, need_tv=bafta_tv)))
     for q in FILMS_WIKIDATA_MISFILES:
         if q in wd:
             wd[q]['film'] = True
+    if not main_pass:
+        # italics on the person instead of the film (see the reader of the independent prizes): where the italic
+        # link is not a film and the plain link after "for" or "by" is one, the row is the film's, and the italic
+        # link goes with its people
+        swap = [r for r in rows if r.get('swap') and res.get(r['link'], (None, None))[1] and not wd.get(res[r['link']][1], {}).get('film')]
+        res2 = resolve({r['swap'][0] for r in swap}, log, cache)
+        wd.update(unqualified(wikidata({v[1] for v in res2.values()}, log, cache)))
+        for r in swap:
+            q2 = res2.get(r['swap'][0], (None, None))[1]
+            if q2 and wd.get(q2, {}).get('film'):
+                log(f"italics on the person, not the film: {r['award']} {r['ceremony_year']} | {r['link']} -> {r['swap'][0]}")
+                r['people'] = [r['link']] + [p for p in r['people'] if p not in (r['link'], r['swap'][0])]
+                r['link'], r['title'] = r['swap']
+                res[r['link']] = res2[r['link']]
     pres = resolve({p for r in rows for p in r['people']}, log, cache)
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in link_fixes and res.get(r['link'], (None, None))[1]}
     # data/bafta-people.csv: the people BAFTA's own results pages name that the ceremony page does not, identified on
@@ -2156,7 +3008,10 @@ def process(rows, log, cache, first=None, selftest=False):
     if os.path.exists(gp):
         for m in csv.DictReader(open(gp, encoding='utf-8')):
             groups[m['group_wikidata']] = [q for q in m['members_wikidata'].split('|') if q]
-    pwd = unqualified(wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | {q for r in rows for q in r.get('people_q', [])}
+    not_films = set() if main_pass else {res[r['link']][1] for r in rows if r['link'] and res.get(r['link'], (None, None))[1]
+                                         and not wd.get(res[r['link']][1], {}).get('film')}  # (a person in italics? asked below)
+    pwd = unqualified(wikidata_people({v[1] for v in pres.values() if v[1]} | fixed_people | not_films | {q for r in rows for q in r.get('people_q', [])}
+                          | {r['honour'][1] for r in rows if r.get('honour') and r['honour'][1]}
                           | {q for qs in bafta_people.values() for q in qs} | {q for qs in people_fixes.values() for q in qs} | {q for qs in song_people.values() for q in qs}
                           | {q for qs in groups.values() for q in qs}, log, cache))
     unlisted = sorted({(pres[p][1], pwd[pres[p][1]]['label']) for r in rows for p in r['people'] if pres.get(p, (0, 0))[1] in pwd
@@ -2197,16 +3052,41 @@ def process(rows, log, cache, first=None, selftest=False):
     else:
         extra = resolve_unlinked(items, log, cache)
         extra.update(resolve_sisters({k: v for k, v in items.items() if k not in extra}, log, cache))
-    wd.update(unqualified(wikidata(set(extra.values()) | {v[0] for v in link_fixes.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')}, log, cache)))
-    for q in FILM_ANYWAY:
+    tkey = lambda r: (re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year'])
+    # the second pass: the films its rows will take from the first pass's table (below) are items this pass's own
+    # links never asked Wikidata for; without them such a row had the item and no IMDb or TMDB number (17 Dec 2026)
+    lent = {lent_known[(r['award'],) + tkey(r)][1] for r in rows if takes_known(r) and (r['award'],) + tkey(r) in lent_known}
+    wd.update(unqualified(wikidata(set(extra.values()) | {v[0] for v in link_fixes.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')} | lent, log, cache, need_tv=tv_items)))
+    for q in FILM_ANYWAY | (set() if main_pass else FILMS_WIKIDATA_MISFILES):
         if q in wd:
             wd[q]['film'] = True
     # a film the same year's ceremonies link properly elsewhere (A Majority of One has a film link at the Oscars)
     known = {}
+    # the same per award: what the second pass may read (a row outside main takes a film from its own award and
+    # year only), and what it builds for its own rows
+    known_award = {}
     for r in rows:
-        if (main_pass or title_lookup(r)) and r['link'] and res.get(r['link'], (None, None))[1] and wd.get(res[r['link']][1], {}).get('film'):
-            known.setdefault((re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year']), res[r['link']])
+        if (main_pass or takes_known(r)) and r['link'] and res.get(r['link'], (None, None))[1] and wd.get(res[r['link']][1], {}).get('film'):
+            known.setdefault(tkey(r), res[r['link']])
+            known_award.setdefault((r['award'],) + tkey(r), res[r['link']])
     final, dropped, dropped_rows = [], {}, []
+    held_back = []
+
+    def series_copy(r):
+        # A series the main pass leaves out of one of the festival's own sections (marked "(series)" or "(6 episodes)"
+        # on the page, or linked to an item Wikidata classes as television and not as a film): the main rows stay
+        # without it, as before, and a copy goes to the second pass as a row of scope television, section "<the
+        # section it was shown in> – Series", category the same. Only a line-up row: a prize row would carry a main
+        # prize's name into another scope, and stays in the dropped file alone.
+        if r['result'] != 'selected' or r.get('manual'):
+            return
+        host = category_name(r['award'], r['category'], r.get('section', ''), int(r['ceremony_year']), r['category_label'], 'main')
+        if r['award'] == 'Venice' and host == 'In Competition':
+            host = VENICE_NO_COMPETITION.get(int(r['ceremony_year']), host)
+        host = re.sub(r'^Out of Competition - ', '', host)  # "Out of Competition - Berlinale Special" (2020) is the Berlinale Special
+        name = host + ' – Series'
+        moved_out.append(dict(copy.deepcopy(r), scope='television', scope_section=name, category=name, category_label=r['category_label']))
+
     for r in rows:
         wt = 'film' if main_pass else work_type_of(r)  # a main row: film, or tv by Wikidata's class (tv_kept below), as before
         art, q = res.get(r['link'], (None, None)) if r['link'] else (None, None)
@@ -2214,9 +3094,11 @@ def process(rows, log, cache, first=None, selftest=False):
         if not (q and wd.get(q, {}).get('film')) and extra.get(key(r)) and wd.get(extra[key(r)], {}).get('film'):
             art, q, by_title = None, extra[key(r)], True
         elif not (q and wd.get(q, {}).get('film')):
-            tk = (re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year'])
-            # outside main: the same title linked in the row's own pass, else in the main rows (read, never written)
-            kn = known.get(tk) if main_pass else (known.get(tk) or first['known'].get(tk)) if title_lookup(r) else None
+            tk = tkey(r)
+            # outside main: the same title linked at the same award that year, in the row's own pass, else in the
+            # main rows (read, never written)
+            ak = (r['award'],) + tk
+            kn = known.get(tk) if main_pass else (known_award.get(ak) or lent_known.get(ak)) if takes_known(r) else None
             if kn:
                 art, q = kn
         fix = r.get('add_fix') or (None if r.get('manual') else link_fixes.get((r['award'], int(r['ceremony_year']), r['title'])))
@@ -2226,21 +3108,31 @@ def process(rows, log, cache, first=None, selftest=False):
             if pe and pe.get('person'):  # the link was the winner: keep them as the nominee
                 linked_person = (pe['label'] or r['title'], pe['imdb'] or '?', pe['tmdb'] or '?', q)
             art, q, by_title = None, fix[0] or None, False
+        if not main_pass and wt == 'podcast' and q and (pwd.get(q, {}).get('person') or e_is_work(wd.get(q, {}))):
+            # a podcast whose link lands on its host's article, or on a film or programme: no ID from it
+            log(f"podcast link that is not the podcast: {r['award']} {r['ceremony_year']} | {r['title']} -> {r['link']} ({q})")
+            art, q = None, None
+        season = not main_pass and wt == 'tv' and q in TV_SEASONS
+        if season:
+            art, q = None, TV_SEASONS[q]  # the series the season is part of gives the IDs; the title stays the season's
         e = wd.get(q, {}) if q else {}
         if not main_pass and wt == 'film' and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']):
             wt = 'tv'  # outside main a series shown at a festival is a row, marked as television
         if main_pass and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']):
             # a series shown at a festival (festival series are left out by choice), even when Wikidata calls it a film or has no item
+            series_copy(r)
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
             dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
                                  'title': r['title'], 'link': r['link'], 'wikidata': q or '', 'wikidata_label': 'series (listing)', 'detail': r['detail'], 'scope': r['scope']})
             continue
         drop = row_drops.get((r['award'], int(r['ceremony_year']), r['title'], r['category'])) or row_drops.get((r['award'], int(r['ceremony_year']), r['title']))
+        if not main_pass:
+            drop = OUTSIDE_DROPS.get((r['scope'], r['award'], int(r['ceremony_year']), r['title'], r['category']))
         mv = main_pass and (SCOPE_MOVES.get((r['award'], int(r['ceremony_year']), r['title'], r['category'])) or SCOPE_MOVES.get((r['award'], int(r['ceremony_year']), r['title'])))
         if mv:
             # a row of another scope listed in a main section: left out here, and a copy kept for the second pass
-            moved_out.append(dict(copy.deepcopy(r), scope=mv[0], scope_section=mv[1], category=mv[2] or r['category']))
-            drop = drop or f'{mv[0]}: {mv[1]}'
+            # (drop is set: check_scope_moves made sure the key is in ROW_DROPS)
+            moved_out.append(dict(copy.deepcopy(r), scope=mv[0], scope_section=mv[1], category=mv[2]))
         if drop:
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
             dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
@@ -2248,7 +3140,24 @@ def process(rows, log, cache, first=None, selftest=False):
                                  'wikidata_label': drop, 'detail': r['detail'], 'scope': r['scope']})
             continue
         tv_kept = main_pass and r['award'] == 'BAFTA' and bool(q) and not e.get('film') and e.get('tv')  # BAFTA honoured TV programmes in its film-section categories: kept and marked
+        if not main_pass and wt == 'tv' and q and not (e.get('film') or e.get('tv') or q in TV_ANYWAY):
+            # a television row whose link is neither a film nor a television programme on Wikidata (a network, a
+            # person, a book, a franchise): no row, and a line in the dropped file to check
+            dropped[r['title']] = dropped.get(r['title'], 0) + 1
+            dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
+                                 'title': r['title'], 'link': r['link'], 'wikidata': q, 'wikidata_label': 'not a television work: ' + e.get('label', ''),
+                                 'detail': r['detail'], 'scope': r['scope']})
+            continue
+        if main_pass and r['award'] in ('Cannes', 'Venice', 'Berlin') and r['link'] and q and not e.get('film') and e.get('tv') and not tv_kept:
+            series_copy(r)  # (dropped just below, as before)
         if r['link'] and q and not e.get('film') and not tv_kept and wt == 'film':  # outside main a row that is tv, a podcast or immersive by rule keeps its link
+            if not main_pass and pwd.get(q, {}).get('person') and not re.search(r'\bby\b', r['detail']):
+                # the line's italic link is a person and it names no film: an award to a person, for the rows of
+                # scope person (Cesare Zavattini, Pietro Bianchi Award, Venice 1979). Not a film linked to the
+                # person it is named after (''[[Placido Rizzotto]]'' by Pasquale Scimeca, Venice 2000): that one
+                # is a wrong link, and stays in the dropped file
+                held_back.append({'award': r['award'], 'year': r['ceremony_year'], 'page': r['ceremony'], 'path': r['section'].split(' > '),
+                                  'scope': r['scope'], 'section': r.get('scope_section', ''), 'kind': 'person', 'entry': r['detail']})
             dropped[r['title']] = dropped.get(r['title'], 0) + 1
             dropped_rows.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'category': r['category'], 'result': r['result'],
                                  'title': r['title'], 'link': r['link'], 'wikidata': q, 'wikidata_label': e.get('label', ''), 'detail': r['detail'], 'scope': r['scope']})
@@ -2289,6 +3198,10 @@ def process(rows, log, cache, first=None, selftest=False):
                 names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         if linked_person and linked_person[3] not in pqs:
             names.append(linked_person[0]); nms.append(linked_person[1]); tms.append(linked_person[2]); pqs.append(linked_person[3])
+        if r.get('honour'):  # a row of data/people-awards.csv: the recipient, a person or a body, and nobody else
+            if main_pass or r['scope'] != 'person' or r['title'] or r['link'] or names:
+                sys.exit(f"a row of data/people-awards.csv with a film or outside the second pass: {r['award']} {r['ceremony_year']} {r['category']}")
+            names, nms, tms, pqs = honoured(r, pwd, groups, log)
         if main_pass and r['award'] == 'Venice' and r['category'] == 'In Competition' and re.search(r'Orizzonti|Horizons', r['section']):
             # 2020: the page puts an "In Competition" heading inside the Orizzonti section (the Biennale's archive: "Orizzonti - Concorso")
             r['category'] = r['category_label'] = 'Orizzonti'
@@ -2303,7 +3216,7 @@ def process(rows, log, cache, first=None, selftest=False):
         # Jury") would make it the feature prize again
         shortened = cat.startswith('Short Film ') and not re.search(r'short', r['category_label'], re.I)
         cat = category_name(r['award'], cat, r.get('section', ''), int(r['ceremony_year']), '' if shortened else r['category_label'], r['scope'])
-        cat = current.get((r['award'], cat), cat)  # a spelling fixed by the table may name a renamed article
+        cat = current.get((r['award'], cat) if main_pass else (r['scope'], r['award'], cat), cat)  # a spelling fixed by the table may name a renamed article
         moved = category_moves.get((r['award'], int(r['ceremony_year']), r['title'], cat)) or category_moves.get((r['award'], int(r['ceremony_year']), r['title']))
         if moved:
             cat = moved[0]
@@ -2322,8 +3235,8 @@ def process(rows, log, cache, first=None, selftest=False):
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if main_pass and r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'].rstrip('.'),  # a stray full stop on a heading (1973 Globes song)
                       'result': result_fixes.get((r['award'], int(r['ceremony_year']), r['title']), r['result']),
-                      'film': (fix[1] if fix and fix[1] is not None else r['title'] if by_title and not fix else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
-                      'matched_by': 'manual' if fix else 'title' if by_title else ('link' if q else ''),
+                      'film': (fix[1] if fix and fix[1] is not None else r['title'] if (by_title and not fix) or season or (not main_pass and wt == 'podcast') else LABEL_FIXES.get(q) or e.get('label')) or r['title'], 'film_as_listed': r['title'],
+                      'matched_by': r.get('listed_in') or ('manual' if fix else 'title' if by_title else ('link' if q else '')),
                       'work_type': 'tv' if tv_kept else wt, 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
                       'section': r['section'], 'detail': r['detail'],
                       'nominees': '|'.join(LABEL_QUALIFIER.sub('', n) for n in names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
@@ -2336,6 +3249,17 @@ def process(rows, log, cache, first=None, selftest=False):
                       'tmdb_tv': e.get('tmdb_tv', '') if (tv_kept or wt == 'tv') else ''})
     if main_pass:
         add_unlinked_directors(final, log, cache)
+        # what the second pass may read, completed: the film of every finished main row, under the title the page
+        # lists it by, also where the main row found it by its title or through a fix (the page links Dry Season to
+        # the season of the year, Venice 2006). Only where the award's main rows of that year agree on one film.
+        films = {}
+        for f in final:
+            if f['wikidata'] and f['work_type'] == 'film' and f['award'] != 'Oscars':
+                k = (f['award'], re.sub(r'\W+', '', f['film_as_listed'].casefold()), f['ceremony_year'])
+                films.setdefault(k, {})[f['wikidata']] = f['wikipedia'] or None
+        for k, found in films.items():
+            if len(found) == 1:
+                known_award.setdefault(k, next((art, q) for q, art in found.items()))
     elif not selftest:  # people named without a link: for the films only (a made-up row asks Wikidata nothing)
         add_unlinked_directors([r for r in final if r['work_type'] == 'film'], log, cache)
     seen, dedup = set(), []
@@ -2348,7 +3272,7 @@ def process(rows, log, cache, first=None, selftest=False):
             continue
         seen.add(key)
         dedup.append(r)
-    return dedup, dropped, dropped_rows, {'known': known, 'moved': moved_out}
+    return dedup, dropped, dropped_rows, {'known_award': known_award, 'moved': moved_out, 'held': held_back}
 
 
 if __name__ == '__main__':
