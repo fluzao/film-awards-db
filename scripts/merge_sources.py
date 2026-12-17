@@ -125,7 +125,10 @@ def original_titles(qids):
 
 
 COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'work_type', 'imdb', 'tmdb', 'wikidata',
-        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source', 'note']
+        'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source', 'note',
+        # scope: the part of the award a row belongs to (main = the coverage before the column existed); section: the
+        # programme, jury or honour inside the scope; tmdb_tv: TMDB's TV-series number (tmdb is the film number only)
+        'scope', 'section', 'tmdb_tv']
 rows = []
 
 if args.base:
@@ -137,6 +140,9 @@ if args.base:
         r['ceremony_year'] = int(r['ceremony_year'])
         r.setdefault('nominee_wikidata', '')
         r.setdefault('nominee_tmdb', '')
+        r.setdefault('scope', 'main')  # a file written before the three columns existed holds main rows only
+        r.setdefault('section', '')
+        r.setdefault('tmdb_tv', '')
         rows.append(r)
 
 # --- Oscars from DLu/oscar_data
@@ -154,7 +160,8 @@ for x in dlu:
                      'imdb': fid if fid.startswith('tt') else '', 'tmdb': '', 'wikidata': '', 'wikipedia': '',
                      'nominees': x['Nominees'] or x['Name'], 'nominee_imdb': x['NomineeIds'], 'nominee_tmdb': '', 'nominee_wikidata': '',
                      'detail': details[k] if len(details) == len(films) else x['Detail'],
-                     'source': 'Academy Awards database via DLu/oscar_data'})
+                     'source': 'Academy Awards database via DLu/oscar_data',
+                     'scope': 'main', 'section': '', 'tmdb_tv': ''})
 
 # --- Golden Globes and Cannes from the Wikipedia build
 wiki = list(csv.DictReader(open(args.wikipedia))) if args.wikipedia else []
@@ -163,14 +170,27 @@ for r in wiki:
         continue  # the Wikipedia Oscars rows serve only to check the reader against the official data
     rows.append({'award': r['award'], 'ceremony_year': int(r['ceremony_year']), 'ceremony': r['ceremony'],
                  'category': r['category'], 'category_label': r['category_label'], 'result': r['result'],
-                 'film': r['film'], 'work_type': r.get('work_type') or 'film', 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
+                 'film': r['film'], 'work_type': r.get('work_type', 'film'), 'imdb': r['imdb'], 'tmdb': r['tmdb'], 'wikidata': r['wikidata'],
                  'wikipedia': r['wikipedia'], 'nominees': r.get('nominees', ''), 'nominee_imdb': r.get('nominee_imdb', ''),
                  'nominee_tmdb': r.get('nominee_tmdb', ''), 'nominee_wikidata': r.get('nominee_wikidata', ''), 'detail': clean_detail(r['detail']),
-                 'source': 'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else '')})
+                 'source': 'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else ''),
+                 # the build's own `section` is the page's heading path and is not published; scope_section is
+                 'scope': r.get('scope') or 'main', 'section': r.get('scope_section', ''), 'tmdb_tv': r.get('tmdb_tv', '')})
+
+# --- main rows and the others (17 Dec 2026). The steps below let one row decide something for another (a gt film is
+# left out when the year has it already; a row without an ID takes the IDs of the same title elsewhere; a repeated row
+# is dropped). The main rows are the file as it was before the scope column and must come out the same whatever else
+# is in it, so each of these steps is done for the main rows among themselves first, exactly as before. Rows of other
+# scopes come after: a film in a side section or with an outside jury's prize may take IDs from a main row or from
+# its own scope, never the other way round, and television, podcast, person, classics and short-film line-up rows
+# neither lend nor borrow (the same title there is usually another work).
+is_main = lambda r: r['scope'] == 'main'
+BORROWING_SCOPES = ('sidebar', 'parallel', 'independent')
+borrows = lambda r: r['scope'] in BORROWING_SCOPES and r.get('work_type', 'film') == 'film'
 
 # --- Cannes competition films only gt has
 gt = list(csv.DictReader(open(args.gt))) if args.gt else []
-have = {(int(r['ceremony_year']), r['imdb']) for r in rows if r['award'] == 'Cannes' and r['imdb']}
+have = {(int(r['ceremony_year']), r['imdb']) for r in rows if r['award'] == 'Cannes' and r['imdb'] and is_main(r)}
 added = 0
 for g in gt:
     m = re.search(r'(tt\d+)', g['imdb_url'])
@@ -183,7 +203,8 @@ for g in gt:
                  'category_label': 'In Competition', 'result': 'selected', 'film': g['title'], 'imdb': m.group(1),
                  'tmdb': '', 'wikidata': '', 'wikipedia': '', 'nominees': g['director'], 'nominee_imdb': '', 'nominee_tmdb': '', 'nominee_wikidata': '',
                  'detail': (g['original_title'] + ' – ' if g['original_title'] else '') + g['director'],
-                 'source': 'gt package films dataset (Posit)'})
+                 'source': 'gt package films dataset (Posit)',
+                 'scope': 'main', 'section': '', 'tmdb_tv': ''})
     added += 1
 if args.gt:
     print('Cannes competition films added from gt:', added)
@@ -192,11 +213,11 @@ if args.gt:
 norm = lambda t: re.sub(r'[^0-9a-z]+', ' ', t.lower()).strip()
 known = {}
 for r in rows:
-    if r['imdb'] and r['award'] != 'Oscars':
+    if r['imdb'] and r['award'] != 'Oscars' and is_main(r):
         known.setdefault((r['award'], r['ceremony_year'], norm(r['film'])), r)
 filled = 0
 for r in rows:
-    if not r['imdb'] and r['film']:
+    if not r['imdb'] and r['film'] and is_main(r):
         k = known.get((r['award'], r['ceremony_year'], norm(r['film'])))
         if k:
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
@@ -204,27 +225,58 @@ for r in rows:
                 r.update({f: k[f] for f in ('nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata')})
             filled += 1
 print('IDs borrowed from the same film in the same year:', filled)
+# the other scopes: from a main row, else from a row of the same scope
+known_own = {}
+for r in rows:
+    if r['imdb'] and r['award'] != 'Oscars' and borrows(r):
+        known_own.setdefault((r['scope'], r['award'], r['ceremony_year'], norm(r['film'])), r)
+filled = 0
+for r in rows:
+    if not r['imdb'] and r['film'] and borrows(r):
+        k = known.get((r['award'], r['ceremony_year'], norm(r['film']))) or known_own.get((r['scope'], r['award'], r['ceremony_year'], norm(r['film'])))
+        if k:
+            r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            filled += 1
+if any(not is_main(r) for r in rows):
+    print('the same, for rows outside main:', filled)
 
 # --- still no ID: the same title at another award within a year either way, if it points to one film only
 near = {}
 for r in rows:
-    if r['imdb'] and r['film']:
+    if r['imdb'] and r['film'] and is_main(r):
         for y in (r['ceremony_year'] - 1, r['ceremony_year'], r['ceremony_year'] + 1):
             near.setdefault((y, norm(r['film'])), {})[r['imdb']] = r
 filled = 0
 for r in rows:
-    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3:
+    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and is_main(r):
         c = near.get((r['ceremony_year'], norm(r['film'])), {})
         if len(c) == 1:
             k = next(iter(c.values()))
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
             filled += 1
 print('IDs borrowed from the same title at another award:', filled)
+# the other scopes: the main rows and the row's own scope together must point to one film only
+near_own = {}
+for r in rows:
+    if r['imdb'] and r['film'] and borrows(r):
+        for y in (r['ceremony_year'] - 1, r['ceremony_year'], r['ceremony_year'] + 1):
+            near_own.setdefault((r['scope'], y, norm(r['film'])), {})[r['imdb']] = r
+filled = 0
+for r in rows:
+    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and borrows(r):
+        c = dict(near.get((r['ceremony_year'], norm(r['film'])), {}))
+        c.update(near_own.get((r['scope'], r['ceremony_year'], norm(r['film'])), {}))
+        if len(c) == 1:
+            k = next(iter(c.values()))
+            r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            filled += 1
+if any(not is_main(r) for r in rows):
+    print('the same, for rows outside main:', filled)
 
 # --- a gt row that repeats a film the Wikipedia reader already has (same award, year and IMDb ID, or a known duplicate IMDb entry) is dropped
 GT_DUPLICATE_IDS = {'tt0243120': 'tt11378936'}
 GT_NOT_SELECTED = {(1975, 'tt0071324')}  # The Valiant Ones: not in the Festival's 1975 list; King Hu's entry that year was A Touch of Zen (Sha-nu)  # IMDb lists Man in the Storm (Cannes 1952) twice; the Festival's own spelling "Arashi no naka no hara" is the duplicate entry
-have_ids = {(r['award'], r['ceremony_year'], r['imdb']) for r in rows if r['imdb'] and not r['source'].startswith('gt package')}
+have_ids = {(r['award'], r['ceremony_year'], r['imdb']) for r in rows if r['imdb'] and not r['source'].startswith('gt package') and is_main(r)}
 n_before = len(rows)
 rows = [r for r in rows if not (r['source'].startswith('gt package') and (r['ceremony_year'], r['imdb']) in GT_NOT_SELECTED)]
 rows = [r for r in rows if not (r['source'].startswith('gt package') and
@@ -253,19 +305,24 @@ for r in rows:
 # --- original-language titles
 for r in rows:
     r.setdefault('original_title', '')
-    r['work_type'] = r.get('work_type') or 'film'
+    # only a missing work_type is a film (Oscars and gt rows, a --base file older than the column); a value that is
+    # there is kept as it is, so a row that says what it is (no_work on a row without a film) never turns into film here
+    if r.get('work_type') is None:
+        r['work_type'] = 'film'
 ot = original_titles({r['wikidata'] for r in rows if r['wikidata'] and not r['original_title']})
 for r in rows:
     if not r['original_title']:
         r['original_title'] = ot.get(r['wikidata'], '')
 
 # --- footnotes: data/notes.csv (award, years, category_contains, film, note); several matching notes are joined with " | "
+# An optional scope column says which rows a note is for; without it, or empty, the main rows (every note written
+# before the column, so a "*" note on a Golden Globes year stays off that year's television rows)
 notes_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'notes.csv')
 notes = list(csv.DictReader(open(notes_file, encoding='utf-8'))) if os.path.exists(notes_file) else []
 
 
 def note_applies(n, r):
-    if n['award'] != r['award']:
+    if n['award'] != r['award'] or (n.get('scope') or 'main') != r['scope']:
         return False
     y0, _, y1 = n['years'].partition('-')
     if not (int(y0) <= r['ceremony_year'] <= int(y1 or y0)):
@@ -286,7 +343,7 @@ order = {a: i for i, a in enumerate(('Oscars', 'Golden Globes', 'BAFTA', 'Cannes
 seen, kept = set(), []
 for r in rows:
     k = (r['award'], r['ceremony'], r['category'], r['result'], r['film'], r['imdb'], r['nominees'],
-         re.sub(r'[\s|–-]+', ' ', r['detail']).strip().casefold())
+         re.sub(r'[\s|–-]+', ' ', r['detail']).strip().casefold(), r['scope'])  # the scope: a row outside main never stands in for a main row
     if k not in seen:
         seen.add(k)
         kept.append(r)

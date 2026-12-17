@@ -6,6 +6,8 @@ category with no winner, a row whose "film" is really a person. Each finding is 
 source page, not a verdict.
 
     python3 scripts/audit_db.py data/awards-db.csv --out audit.csv
+
+The checks read the main rows (scope == 'main') unless --scope names another scope, a comma-separated list or 'all'.
 """
 import unicodedata, argparse
 import collections
@@ -17,9 +19,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument('db')
 ap.add_argument('--out', default='audit.csv')
 ap.add_argument('--awards', default='Golden Globes,BAFTA,Cannes,Venice,Berlin,Oscars')
+ap.add_argument('--scope', default='main')
 a = ap.parse_args()
 
-rows = list(csv.DictReader(open(a.db, encoding='utf-8')))
+# the patterns the checks look for (a category every year, nominees beside winners, one film per section) are those of
+# the main rows; a file without the scope column is all main
+scopes = None if a.scope == 'all' else {x.strip() for x in a.scope.split(',')}
+rows = [r for r in csv.DictReader(open(a.db, encoding='utf-8')) if scopes is None or r.get('scope', 'main') in scopes]
 FUTURE_CUTOFF = max(int(r['ceremony_year']) for r in rows if r['result'] == 'won')  # a ceremony with no winner yet is not a finding
 awards = [x for x in a.awards.split(',') if any(r['award'] == x for r in rows)]
 findings = []

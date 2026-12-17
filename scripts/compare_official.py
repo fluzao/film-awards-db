@@ -2,6 +2,10 @@
 """Compare the database with the awards' own lists (from parse_official.py), year by year.
 
   python3 -I compare_official.py DB_CSV OFFICIAL_CSV [--years-out FILE.csv] [--titles TITLES.json] [--people-out FILE.csv]
+                                [--scope main]
+
+--scope: the rows of the database that are compared: one scope, a comma-separated list, or 'all'. The default is main,
+the rows the sections kept from the official lists (SKIP, VENICE_SKIP) correspond to.
 
 --titles: a JSON of Wikidata item -> its titles in other languages (the Biennale lists films under their
 original or Italian title), added to our titles. Titles also match when one contains the other (6+ letters).
@@ -53,10 +57,15 @@ def variants(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('db'); ap.add_argument('official'); ap.add_argument('--years-out'); ap.add_argument('--titles'); ap.add_argument('--people-out')
+    ap.add_argument('--scope', default='main')
     a = ap.parse_args()
+    scopes = None if a.scope == 'all' else {x.strip() for x in a.scope.split(',')}
+    in_scope = lambda r: scopes is None or r.get('scope', 'main') in scopes  # a file without the scope column is all main
     more = json.load(open(a.titles, encoding='utf-8')) if a.titles else {}
     ours = collections.defaultdict(dict)  # (award, year) -> film key -> {'t': titles, 'won': bool, 'p': people}
     for r in csv.DictReader(open(a.db, encoding='utf-8')):
+        if not in_scope(r):
+            continue
         k = (r['award'], int(r['ceremony_year']))
         f = ours[k].setdefault(r.get('wikidata') or norm(r['film']), {'t': set(), 'won': False, 'p': set(), 'name': r['film']})
         f['t'] |= {norm(r.get(x)) for x in ('film', 'original_title', 'film_as_listed') if norm(r.get(x))}
@@ -109,7 +118,7 @@ def main():
                                                                     if not unicodedata.combining(ch))) if len(w) >= 3}
         named = collections.defaultdict(set)
         for r in csv.DictReader(open(a.db, encoding='utf-8')):
-            if r['result'] == 'won':
+            if r['result'] == 'won' and in_scope(r):
                 for p in (r.get('nominees') or '').split('|'):
                     named[(r['award'], r['ceremony_year'])] |= words(p)
         PERSON = re.compile(r'actor|actress|interpr|director|mise en sc|screenplay|sc[ée]nario|second r|r[ôo]le', re.I)

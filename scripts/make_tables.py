@@ -19,9 +19,13 @@ ap.add_argument('--table', required=True)
 ap.add_argument('--library')
 ap.add_argument('--library-csv')
 ap.add_argument('--db-link', default='awards-db.csv', help='link to the database used in the table header')
+ap.add_argument('--scope', default='main', help="the rows counted: one scope, a comma-separated list, or 'all' (default: main)")
 args = ap.parse_args()
 
-rows = list(csv.DictReader(open(args.db)))
+# the table and the library list count the main rows unless asked otherwise, so both stay what they were before the
+# other scopes were added; a file without the scope column is all main
+scopes = None if args.scope == 'all' else {x.strip() for x in args.scope.split(',')}
+rows = [r for r in csv.DictReader(open(args.db)) if scopes is None or r.get('scope', 'main') in scopes]
 lib = json.load(open(args.library)) if args.library else None
 by_imdb = {f['imdb']: f for f in lib if f.get('imdb')} if lib else {}
 
@@ -56,7 +60,8 @@ out = ['# Films per award per year\n',
        'For each award and year: the number of distinct films nominated or in the official '
        'selection or prize list (festivals), then how many won at least one award'
        + (', then how many are in the library' if lib else '') + '. Years are ceremony years (festivals: the year held). '
-       'Golden Globes count film categories only. A dash means no ceremony that year.\n',
+       'Golden Globes count film categories only. A dash means no ceremony that year.\n'
+       + ('' if args.scope == 'main' else f'Rows counted: scope {args.scope}.\n'),
        '| ' + ' | '.join(head) + ' |', '|---|' + '--:|' * (len(head) - 1)]
 tot = {a: [set(), set(), set()] for a in AWARDS}
 for y in sorted({y for (_, y) in films}, reverse=True):
