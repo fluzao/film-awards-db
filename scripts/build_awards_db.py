@@ -1637,8 +1637,9 @@ def main():
     fixed_people = {res[r['link']][1] for r in rows if r['link'] and (r['award'], int(r['ceremony_year']), r['title']) in LINK_FIXES and res.get(r['link'], (None, None))[1]}
     # data/bafta-people.csv: the people BAFTA's own results pages name that the ceremony page does not, identified on
     # Wikidata (by the film's credits, an award statement on the person for the film, or the only person of that name
-    # with a fitting occupation, the newer ones confirmed by their English Wikipedia article or IMDb); added to the row
-    # beside the page's own people (16 Dec 2026; before, only to rows that named nobody)
+    # with a fitting occupation, confirmed by a further source: their English Wikipedia article, IMDb, TMDB, ACMI or
+    # ČSFD, as the sources column says); added to the row beside the page's own people (16 Dec 2026; before, only to
+    # rows that named nobody)
     bafta_people = {}
     bp = os.path.join(here, 'bafta-people.csv')
     if os.path.exists(bp):
