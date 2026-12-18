@@ -593,6 +593,16 @@ LINK_FIXES_OTHER = {
     # the page links the 1949 film; the nomination (Perry King) is for the 1983 television film, which the Globes' own
     # list names "The Hasty Heart (1983)". Q23900397: television film, 1983, tt0085650 (read from Wikidata, 17 Dec 2026)
     ('television', 'Golden Globes', 1984, 'The Hasty Heart'): ('Q23900397', None),
+    # the page links the 1990-91 series; the nomination (Kyle MacLachlan, limited series) is for the 2017 series, which
+    # the Globes' own list names "Twin Peaks, The Return". Q23971551: tt4093826, TMDB TV 342451 (IMDb and TMDB both
+    # have it as "Twin Peaks", 2017; read 18 Dec 2026)
+    ('television', 'Golden Globes', 2018, 'Twin Peaks'): ('Q23971551', 'Twin Peaks'),
+    # the link is the article on every Jackie Gleason Show since 1952, whose item and IMDb number are the 1952 series';
+    # the 1962-66 programme has an IMDb entry of its own (tt0055682) and no Wikidata item (searched 18 Dec 2026): no IDs
+    ('television', 'Golden Globes', 1964, 'Jackie Gleason: American Scene Magazine'): ('', None),
+    # the third series of The Kingdom, shown in 2022: IMDb keeps it under the 1994 series' number (1994-2022), so the
+    # item stays; only the title is the one listed
+    ('television', 'Venice', 2022, 'The Kingdom Exodus'): ('Q1331994', 'The Kingdom Exodus'),
 }
 # People links on rows outside main that Wikipedia redirects to another person's article: left out of the row's people
 WRONG_PERSON_LINKS = {
@@ -3625,7 +3635,7 @@ def process(rows, log, cache, first=None, selftest=False):
     # the items television rows name: asked for TMDB's TV-series number as well (see wikidata)
     tv_items = set() if main_pass else {res[r['link']][1] for r in rows if r['link'] and res.get(r['link'], (None, None))[1] and work_type_of(r) == 'tv'} \
         | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and work_type_of(r) == 'tv'}
-    other_fixed = set() if main_pass else {v[0] for k, v in LINK_FIXES_OTHER.items() if any(
+    other_fixed = set() if main_pass else {v[0] for k, v in LINK_FIXES_OTHER.items() if v[0] and any(
         (r['scope'], r['award'], int(r['ceremony_year']), r['title']) == k for r in rows)}
     tv_items |= {v[0] for k, v in LINK_FIXES_OTHER.items() if v[0] in other_fixed and k[0] == 'television'}
     tv_items |= {TV_SEASONS[q] for q in tv_items if q in TV_SEASONS}
