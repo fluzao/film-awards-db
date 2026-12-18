@@ -54,7 +54,7 @@ of it (a scope and section, "not data", or unmapped) and how many rows a built s
 OUT-held-back.csv, also written by every build: the entries of those sections that name a person or a body and no
 film; they wait for the rows of scope person and are never written with an empty film.
 """
-import collections, copy, csv, difflib, hashlib, json, os, re, sys, time, types, unicodedata, urllib.error, urllib.parse, urllib.request
+import collections, copy, csv, difflib, hashlib, http.client, json, os, re, sys, time, types, unicodedata, urllib.error, urllib.parse, urllib.request
 
 UA = {'User-Agent': 'film-awards-db/0.1 (https://github.com/fluzao/film-awards-db)'}
 _last = [0.0]
@@ -86,7 +86,7 @@ def get(url, data=None, accept=None, gap=0.8):
                 time.sleep(float(ra) if ra and ra.isdigit() else 6 * (attempt + 1))
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
             time.sleep(6 * (attempt + 1))
     raise RuntimeError('failed: ' + url[:150])
 
