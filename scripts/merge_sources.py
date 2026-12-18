@@ -192,7 +192,10 @@ for r in wiki:
 # its own scope, never the other way round, and television, podcast, person, classics and short-film line-up rows
 # neither lend nor borrow (the same title there is usually another work).
 is_main = lambda r: r['scope'] == 'main'
-BORROWING_SCOPES = ('sidebar', 'parallel', 'independent')
+# (not the sections another body runs: the build gives a parallel film an ID by its title only when the director
+# agrees, and a prize of such a section the ID of its own line-up; the same title at another award is often another
+# film there, e.g. Brother, Venice Critics' Week 2001, against Kitano's Brother of 2000)
+BORROWING_SCOPES = ('sidebar', 'independent')
 borrows = lambda r: r['scope'] in BORROWING_SCOPES and r.get('work_type', 'film') == 'film'
 # an outside jury's prize borrows from its own award and year only (the film was in one of the festival's sections
 # that year): never from the same title at another award or in a neighbouring year

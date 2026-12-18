@@ -36,7 +36,7 @@ Cannes,^Media\b|^External links > Media$,,,not data,,,,,,,links to archive foota
 Cannes,^Jur(y|ies)\b,,,not data,,,,,,,jurors
 Cannes,^(Aftermath|Background|Controversies|Cultural references|The Festival)\b,,,not data,,,,,,,prose about the festival
 Cannes,^1939 Palme d'Or$,2002,2002,not data,,,,,,,"prose: a jury of 2002 gave a Palme d'Or for the cancelled 1939 festival (Union Pacific); told in a paragraph, no list"
-Cannes,^Tous Les Cinemas du Monde( > Lebanon)?$,2007,2007,not data,,,,,,,"prose, no list: the heading itself, and the Lebanon sub-heading (about a film of the Directors' Fortnight). The India sub-heading names eight films screened in the programme and is left unmapped: who ran the programme is not sourced here"
+Cannes,^Tous Les Cinemas du Monde( > Lebanon)?$,2007,2007,not data,,,,,,,"prose, no list: the heading itself, and the Lebanon sub-heading (about a film of the Directors' Fortnight). The India sub-heading names eight films screened in the programme and is left out: who ran the programme is not sourced here"
 Cannes,^TikTok Short Film Competition$,2022,2022,not data,,,,,,,"fringe event with a partner; prose, no films listed"
 Cannes,^March[ée] du Film\b,,,not data,,,,,,,market events: left out
 Cannes,Cannes [ÉE]crans (Juniors|Seniors)$,,,not data,,,,,,,fringe programmes for school and senior audiences: left out
@@ -56,7 +56,7 @@ Cannes,,,,person,Tribute,,,,,Tribute,"for the lookup on award and section: no he
 Cannes,,,,person,Special Prize of the 61st Festival,,,,,,for the lookup on award and section: no heading of its own on the pages; the rows are in data/people-awards.csv
 Cannes,,,,person,50th Anniversary Prize,,,,,,for the lookup on award and section: no heading of its own on the pages; the rows are in data/people-awards.csv
 Cannes,,,,person,70th Anniversary Prize,,,,,,for the lookup on award and section: no heading of its own on the pages; the rows are in data/people-awards.csv
-Cannes,FIPRESCI,,,independent,FIPRESCI Prize,FIPRESCI,,,,,the design gives it as on the festival's own list to 1997; the parsed own list has a FIPRESCI prize in 1982 and 1990 only: left blank until checked
+Cannes,FIPRESCI,,,independent,FIPRESCI Prize,FIPRESCI,,,,,"on the festival's own list in 1982 and 1990; other years not established, so on_own_list is blank"
 Cannes,Ecumenical|OCIC,,,independent,Prize of the Ecumenical Jury,Ecumenical Jury,,,,,"OCIC Award to 1973, Ecumenical Jury from 1974: one name across years"
 Cannes,Commission Sup[ée]rieure Technique|\bCST\b|Vulcan Award,,,independent,CST Prize,CST,,,yes,,"Grand Prix technique, Vulcan Award of the Technical Artist, CST Award for Best Artist-Technician. On the festival's own list 1970-2026; the years 1951-1969 were not found there"
 Cannes,Chalais,,,independent,Prix François Chalais,,,,,,
@@ -68,14 +68,14 @@ Cannes,[ŒO]e?il d'or$,,,independent,L'Œil d'or,,,,,,
 Cannes,Cannes Soundtrack Award$,,,independent,Cannes Soundtrack Award,,,,,,
 Cannes,Prix de la Citoyennet[ée]$,,,independent,Prix de la Citoyenneté,,,,,,
 Cannes,Prix des Cin[ée]mas Art et Essai$,,,independent,Prix des Cinémas Art et Essai,,,,,,
-Cannes,AFCAE Award$,2003,2003,independent,AFCAE Award,,,,,,whether it is the same prize as the Prix des Cinémas Art et Essai of 2022 on is not checked
+Cannes,AFCAE Award$,2003,2003,independent,AFCAE Award,,,,,,whether it is the same prize as the Prix des Cinémas Art et Essai of 2022 on is not established
 Cannes,CICAE Jury Cannes$,2007,2007,independent,CICAE Prize,,,,,,
 Cannes,Cinema Prize of the French National Education System$,2003,2003,independent,Prix de l'Éducation nationale,,,,,,
 Cannes,Prix du Cin[ée]ma Positif$,,,independent,Prix du Cinéma Positif,,,,,,
 Cannes,Kodak Short Film Award$,1964,1964,independent,Kodak Short Film Award,,,,,,single page; who awarded it not sourced here
-Cannes,Critics' Week,,,parallel,Critics' Week,Critics' Week,,,,,line-up 1962 on and the section's own prizes; its short films stay here
-Cannes,Directors' Fortnight,,,parallel,Directors' Fortnight,Directors' Fortnight,,,,,line-up 1969 on and the section's own prizes; its short films stay here
-Cannes,\bACID\b,2015,,parallel,ACID,ACID,,,,,
+Cannes,Critics' Week,,,parallel,Critics' Week,Critics' Week,Syndicat français de la critique de cinéma (French Union of Film Critics),https://www.semainedelacritique.com/en/french-union-of-film-critics,,,line-up 1962 on and the section's own prizes; its short films are not read yet (their prizes are)
+Cannes,Directors' Fortnight,,,parallel,Directors' Fortnight,Directors' Fortnight,Société des réalisatrices et réalisateurs de films (SRF),https://www.quinzaine-cineastes.fr/en/who-we-are,,,line-up 1969 on and the section's own prizes; its short films are not read yet (their prizes are)
+Cannes,\bACID\b,2015,,parallel,ACID,ACID,,,,,"line-up 2015 on (the pages of 2021 and 2022 hold no ACID list); the guest programme ACID Trip (2017, 2019) is listed with it"
 Cannes,^Official selection > Out of Competition > Series$,,,television,Out of Competition – Series,,,,,,a header inside the Out of Competition table
 Cannes,,,,television,Special Screenings – Series,,,,,,"for the lookup on award and section: no heading of its own on the pages. A series the page lists inside this section of the festival (marked ""(series)"" or with its episodes, or linked to a television series): left out of the main rows, written as a row of scope television"
 Cannes,,,,television,Cannes Premiere – Series,,,,,,"for the lookup on award and section: no heading of its own on the pages. A series the page lists inside this section of the festival (marked ""(series)"" or with its episodes, or linked to a television series): left out of the main rows, written as a row of scope television"
@@ -112,7 +112,7 @@ Venice,FIPRESCI,,,independent,FIPRESCI Prize,FIPRESCI,,,,,filed under Independen
 Venice,\bOCIC\b|SIGNIS|SIGNS Award,,,independent,SIGNIS Award,SIGNIS,,,,,"OCIC Award to 2001, SIGNIS from 2002 (2004 page: ""SIGNS""): one name across years. filed under Independent Awards on the pages; who awards it not sourced here"
 Venice,Leoncino d'oro|Little Golden Lion,,,independent,Leoncino d'Oro Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Venice,Label Europa Cinemas,,,independent,Label Europa Cinemas,,,,,,given to a film of the Giornate degli Autori; who awards it not sourced here
-Venice,Fulchignoni,,,independent,CICT-UNESCO Enrico Fulchignoni Award,,,,,,kept apart from the UNESCO Award of 1987-2006: whether they are one prize is not checked. filed under Independent Awards on the pages; who awards it not sourced here
+Venice,Fulchignoni,,,independent,CICT-UNESCO Enrico Fulchignoni Award,,,,,,kept apart from the UNESCO Award of 1987-2006: whether they are one prize is not established. filed under Independent Awards on the pages; who awards it not sourced here
 Venice,Awards > UNESCO Award$,,,independent,UNESCO Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Venice,UNICEF,,,independent,UNICEF Award,,,,,,"also ""Cinema for UNICEF"". filed under Independent Awards on the pages; who awards it not sourced here"
 Venice,Queer Lion$,,,independent,Queer Lion,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
@@ -135,8 +135,10 @@ Venice,Awards > [^>]*Arca CinemaGiovani,,,independent,Arca CinemaGiovani Award,,
 Venice,Awards > [^>]*Lizzani Award$,,,independent,Lizzani Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Venice,Awards > [^>]*Interfilm Award,,,independent,Interfilm Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Venice,Awards > [^>]*Bianchi Award$|Awards > Pietro Bianco Award$,,,independent,Pietro Bianchi Award,,,,,,"filed under Independent Awards on the pages (1997: ""Pietro Bianco Award"", a misspelling; not the Bastone Bianco Award of Filmcritica); given to a person in most years; who awards it not sourced here"
-Venice,"Critics.{1,2} Week|Settimana Internazionale della Critica",,,parallel,Venice International Critics' Week,Critics' Week,,,yes,,"in the Biennale's archive as ""Settimana Internazionale della Critica"" (1984 on), which lists it without saying who runs it; line-up, SIC@SIC shorts and prizes"
-Venice,Giorna(r)?te degli Autori|Venice Days,,,parallel,Giornate degli Autori,Giornate degli Autori,,,yes,,"in the Biennale's archive as ""Giornate degli Autori"" (2004 on), which lists it without saying who runs it; Venice Days on the pages to 2016; line-up and prizes"
+Venice,"(Critics.{1,2} Week|Settimana Internazionale della Critica)[^>]* > ([^>]*Audience Award[^>]*|People's Choice Award|(IWONDERFULL )?Grand Prize|Critics' Week Award|Best Film|Verona Film Club Award[^>]*|Mario Serandrei[^>]*|(Fondazione Fare Cinema )?Best Technical Contribution[^>]*|Luciano Sovena Award[^>]*|Best (Short Film|Director)( Award| SIC@SIC)?|Best Short Film Director SIC@SIC)$",,,parallel,Venice International Critics' Week,Venice International Critics' Week,Sindacato Nazionale Critici Cinematografici Italiani (SNCCI),https://www.labiennale.org/it/news/le-sezioni-autonome-e-parallele,,,"the section's own prizes among those the pages list under its heading, told by the prize's name; the other juries' prizes listed under the heading are not read from it"
+Venice,(Giorna(r)?te degli Autori|Venice Days)[^>]* > (Venice Authors Prize|Venice Days Award|GdA Director's Award|BNL[^>]*Award|People(.s Choice|.s| Choice.s) Award|Cinema\.Doc[^>]*|.Lino Miccichè. First Feature Award)$,,,parallel,Giornate degli Autori,Giornate degli Autori,Associazione Nazionale Autori Cinematografici (ANAC) and 100autori,https://www.labiennale.org/it/news/le-sezioni-autonome-e-parallele,,,"the section's own prizes among those the pages list under its heading, told by the prize's name; the other juries' prizes listed under the heading are not read from it"
+Venice,"Critics.{1,2} Week|Settimana Internazionale della Critica",,,parallel,Venice International Critics' Week,Venice International Critics' Week,Sindacato Nazionale Critici Cinematografici Italiani (SNCCI),https://www.labiennale.org/it/news/le-sezioni-autonome-e-parallele,yes,,"in the Biennale's archive as ""Settimana Internazionale della Critica"" (1984 on); the Biennale's page for the 2017 festival calls it an autonomous and parallel section organised by the SNCCI; line-up and prizes; the SIC@SIC short films are not read yet (their prizes are)"
+Venice,Giorna(r)?te degli Autori|Venice Days,,,parallel,Giornate degli Autori,Giornate degli Autori,Associazione Nazionale Autori Cinematografici (ANAC) and 100autori,https://www.labiennale.org/it/news/le-sezioni-autonome-e-parallele,yes,,"in the Biennale's archive as ""Giornate degli Autori"" (2004 on); the Biennale's page for the 2017 festival says it is promoted by ANAC and 100autori under its own rules (the English Wikipedia page of the 2004 festival names ANAC and API for the first edition); Venice Days on the pages to 2016; line-up and prizes"
 Venice,Out of Competition > Series$,,,television,Out of Competition – Series,,,,yes,,"a header inside the table; in the Biennale's archive as ""Fuori Concorso - Series"""
 Venice,^Official Sections > Venezia TV$,1984,1986,television,Venezia TV,,,,yes,,"in the Biennale's archive as ""Venezia TV"""
 Venice,,,,television,Orizzonti – Series,,,,,,"for the lookup on award and section: no heading of its own on the pages. A series the page lists inside this section of the festival (marked ""(series)"" or with its episodes, or linked to a television series): left out of the main rows, written as a row of scope television"
@@ -149,6 +151,7 @@ Venice,^In Competition > \(short\)$,1939,1946,shorts,In Competition – Short fi
 Venice,Orizzonti > \(short\)$,,,shorts,Orizzonti – Short films,,,,,,"rows the page marks ""(short)"""
 Venice,Venice Classics|Venezia Classici,,,classics,Venice Classics,Venice Classics,,,yes,,"line-up and prizes; in the Biennale's archive as ""Venezia Classici"""
 Venice,Retrospectives?\b|These Phantoms,,,classics,Retrospective,,,,,,"the retrospectives of 1987 and 2004-2011, each with its own title in the detail"
+Venice,New Versions Restored$,2007,2007,classics,New Versions Restored,,,,yes,,"prose only on the page (the restored Intolerance as a pre-opening event); in the Biennale's archive the restorations of 2007 are ""Storia Segreta del Cinema Italiano: Nuovi Restauri"""
 Venice,Venezia Risguardi$,1989,1989,classics,Venezia Risguardi,,,,yes,,"in the Biennale's archive as ""Venezia Risguardi"""
 Venice,«80!»$,2012,2012,classics,80!,,,,,,rare films from the Biennale's archive for the 80th anniversary
 Venice,Immersive|Virtual Reality|VR Expanded,,,sidebar,Venice Immersive,Venice Immersive,,,yes,,"Venice Virtual Reality 2017-2020, VR Expanded 2021: one name across years; line-up and prizes; work_type immersive"
@@ -191,8 +194,8 @@ Berlin,Audience Vote$|^Official Awards > Special Prize of the city of West Berli
 Berlin,Honorary Golden Bear$,,,person,Honorary Golden Bear,,,,yes,,"in the Berlinale's archive as ""Honorary Awards of the Festival"""
 Berlin,Berlinale Camera$,,,person,Berlinale Camera,,,,yes,,"in the Berlinale's archive as ""Honorary Awards of the Festival"""
 Berlin,,,,person,Special Teddy Award,,,,,,for the lookup on award and section: no heading of its own on the pages; the rows are in data/people-awards.csv. Given with the Teddy Award (listed under its heading on the pages); a partial list
-Berlin,Teddy ?30$,2016,2016,classics,Teddy 30,,,,yes,,"films shown again for the 30th Teddy Award; in the Berlinale's archive as ""Teddy 30"""
-Berlin,Teddy ?40$,2026,2026,classics,Teddy 40,,,,yes,,"films shown again for the 40th Teddy Award; in the Berlinale's archive as ""TEDDY 40"""
+Berlin,Teddy ?30\b,2016,2016,classics,Teddy 30,,,,yes,,"films shown again for the 30th Teddy Award; in the Berlinale's archive as ""Teddy 30"""
+Berlin,Teddy ?40\b,2026,2026,classics,Teddy 40,,,,yes,,"films shown again for the 40th Teddy Award; in the Berlinale's archive as ""TEDDY 40"""
 Berlin,AG KINO,,,independent,AG Kino – Gilde – Cinema Vision 14plus,,"AG Kino – Gilde and VISION KINO, with the Generation section",https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,a prize for a film of Generation 14plus; filed under Independent Awards on the pages; the Berlinale's page: an independent jury brought together by the Generation section with AG Kino – Gilde and VISION KINO
 Berlin,FIPR[ES]{2}CI,,,independent,FIPRESCI Prize,FIPRESCI,FIPRESCI (Fédération Internationale de la Presse Cinématographique),https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,under Official Awards on the pages of 2011-2012; filed under Independent Awards on the pages
 Berlin,Ecumenical,,,independent,Prize of the Ecumenical Jury,Ecumenical Jury,INTERFILM and SIGNIS,https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,filed under Independent Awards on the pages
@@ -209,7 +212,7 @@ Berlin,Awards > [^>]*Berliner Morgenpost,,,independent,Berliner Morgenpost Reade
 Berlin,Awards > [^>]*Tagesspiegel,,,independent,Tagesspiegel Readers' Jury Award,,Tagesspiegel,https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,filed under Independent Awards on the pages
 Berlin,Awards > [^>]*Berliner Zeitung,,,independent,Berliner Zeitung Readers' Jury Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Berlin,Awards > [^>]*Siegessäule,,,independent,Siegessäule Readers' Jury Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
-Berlin,Awards > [^>]*Heiner Carow,,,independent,Heiner Carow Prize,,DEFA Foundation,https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,"filed under Independent Awards on the pages; the Berlinale's page: sponsored by the DEFA Foundation, the jury appointed by the festival director and the foundation, so not independent by the page's own definition (a jury whose members the Berlinale does not select): scope to be reviewed"
+Berlin,Awards > [^>]*Heiner Carow,,,independent,Heiner Carow Prize,,DEFA Foundation,https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,"filed under Independent Awards on the pages; the Berlinale's page: sponsored by the DEFA Foundation, the jury appointed by the festival director and the foundation, so not independent by the page's own definition (a jury whose members the Berlinale does not select): listed as independent as the pages file it"
 Berlin,Awards > [^>]*UNICRIT,,,independent,UNICRIT Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Berlin,Awards > [^>]*C\.I\.D\.A\.L\.C\.,,,independent,C.I.D.A.L.C. Award,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
 Berlin,Awards > [^>]*IWG Golden Plaque$,,,independent,IWG Golden Plaque,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
@@ -221,8 +224,8 @@ Berlin,Awards > Readers' Juries > Berliner Morgenpost,2026,,independent,Berliner
 Berlin,Awards > Readers' Juries > Tagesspiegel,2026,,independent,Tagesspiegel Readers' Jury Award,,Tagesspiegel,https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,"a label inside the 2026 heading ""Readers' Juries"""
 Berlin,Awards > Harvey-Manner Readers' Jury Award$,2017,2017,independent,Harvey-Manner Readers' Jury Award,,,,,,"a readers' jury, named as the 2017 page names it; filed under Independent Awards on the page; who awards it not sourced here"
 Berlin,Awards > [^>]*DIALOGUE en Perspective$,,,independent,DIALOGUE en Perspective,,,,,,filed under Independent Awards on the pages; who awards it not sourced here
-Berlin,Youth Film Award,1959,1969,independent,Youth Film Award,,,,,,ownership unsettled (the design: independent until researched)
-Berlin,Panorama,2003,,independent,Panorama Audience Award,,"radioeins, rbb television and the Panorama section",https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,"ownership unsettled (the design: independent until researched); the Berlinale's archive has it in 2022 under Further Prizes. Under Official Awards on some pages; the Berlinale's page (Further Prizes) lists it under Audience Awards, not under Prizes of Independent Juries, and names the Panorama section among those who present it: ownership still unsettled"
+Berlin,Youth Film Award,1959,1969,independent,Youth Film Award,,,,,,who gives it is not established; listed as independent
+Berlin,Panorama,2003,,independent,Panorama Audience Award,,"radioeins, rbb television and the Panorama section",https://www.berlinale.de/en/festival/awards-and-juries/further-prizes.html,,,"who gives it is not established; listed as independent. the Berlinale's archive has it in 2022 under Further Prizes. Under Official Awards on some pages; the Berlinale's page (Further Prizes) lists it under Audience Awards, not under Prizes of Independent Juries, and names the Panorama section among those who present it"
 Berlin,Berlinale Series,,,television,Berlinale Series,Berlinale Series,,,yes,,line-up and the Berlinale Series Award
 Berlin,> Special Series$,,,television,Berlinale Special – Series,,,,yes,,"a header inside the Berlinale Special table; in the Berlinale's archive as ""Berlinale Special Series"""
 Berlin,,,,television,Panorama – Series,,,,,,"for the lookup on award and section: no heading of its own on the pages. A series the page lists inside this section of the festival (marked ""(series)"" or with its episodes, or linked to a television series): left out of the main rows, written as a row of scope television"
@@ -230,10 +233,10 @@ Berlin,Berlinale Shorts|> (Berlinale )?Short Films? Competition$,2003,,shorts,Be
 Berlin,> \(short\)$,2026,2026,shorts,Berlinale Special – Short films,,,,,,"a row the page marks ""(short)"""
 Berlin,Berlinale Classics$|The Classics$,,,classics,Berlinale Classics,,,,yes,,
 Berlin,Homage films$,,,classics,Homage,,,,yes,,
-Berlin,Retrospective,,,classics,Retrospective,,,,yes,,"1977-1982 the heading is ""Retrospective and Homage"""
+Berlin,Retrospective,,,classics,Retrospective,,,,yes,,"1977-1982 the heading is ""Retrospective and Homage""; the pages call four of the programmes homages (1981, 1982, 1986, 1987), which the Berlinale's programme archive files under Retrospective as well. The 15 East German children's films the 1982 page lists here are in the archive under Kinderfilmfest and are not read as a retrospective"
 Berlin,Documentary and Short Films? Competitions?$,1956,1964,sidebar,Documentary and Short Film Competition,,,,,,the line-up; its bears are in main
-Berlin,Forum Expanded$,,,sidebar,Forum Expanded,,,,yes,,who organises it not sourced here; sidebar by the design
-Berlin,^Official Sections? > (Young Filmmakers )?Forum$,,,sidebar,Forum,,,,yes,,who organises it not sourced here; sidebar by the design
+Berlin,Forum Expanded$,,,sidebar,Forum Expanded,,,,yes,,who organises it not sourced here; listed as sidebar
+Berlin,^Official Sections? > (Young Filmmakers )?Forum$,,,sidebar,Forum,,,,yes,,who organises it not sourced here; listed as sidebar
 Berlin,Perspektive,,,sidebar,Perspektive Deutsches Kino,Perspektive Deutsches Kino,,,yes,,"line-up, its award and the Compass-Perspektive-Award"
 Berlin,Awards > Generation – [^>]*Jury$,2026,,sidebar,Generation,Generation,,,yes,,"the 2026 headings ""Generation – Youth Jury"" and ""Generation – International Jury"" each hold the prizes of Kplus and of 14plus: the section is Generation, the competition is in the prize's name"
 Berlin,14plus|Youth Jury,,,sidebar,Generation 14plus,Generation 14plus,,,yes,,"prizes and line-up; in the Berlinale's archive as ""Generation 14plus"""

@@ -297,6 +297,9 @@ for r in rows:
 NOT_COMPETITIVE = re.compile(r'honorary|special|fellowship|lifetime|career|tribute|classic|retrospect|scientific|technical|out of competition', re.I)
 span = collections.defaultdict(lambda: collections.defaultdict(set))
 for r in rows:
+    # (a row of scope classics is an old film shown again, a 1950 film in 2020: never a finding here)
+    if r.get('scope', 'main') == 'classics':
+        continue
     if r['award'] in awards and r['wikidata'] and r.get('work_type', 'film') != 'tv' and not NOT_COMPETITIVE.search(r['category']):
         span[(r['award'], r['wikidata'], r['film'])][int(r['ceremony_year'])].add(r['category'])
 for (aw, q, film), ys in span.items():
@@ -435,6 +438,30 @@ for r in rows:
     for x in (y.strip() for y in re.split(r',| and | & ', ppl)):
         if len(x.split()) >= 2 and x not in NO_ITEM and not re.search(r'"|\d', x) and last(x) not in surnames:
             add('named, not in people', r['award'], r['ceremony_year'], r['category'], f'{r["film"]}: {x}')
+
+# 17. the sections outside main that have a line-up and prizes of their own (scope classics and parallel, read with
+# --scope): a prize whose film is not in the section's line-up of that year, by item or by title. The film may be a
+# short of the section (the short films' line-ups are not in the file), or the page files another section's prize here
+tkey = lambda t: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode().lower())
+shown = collections.defaultdict(set)
+for r in rows:
+    if r.get('scope') in ('classics', 'parallel') and r['result'] == 'selected':
+        shown[(r['award'], r['ceremony_year'], r['section'])] |= {r['wikidata'] or None, tkey(r['film']), tkey(r['original_title']) or None}
+for r in rows:
+    if r.get('scope') in ('classics', 'parallel') and r['result'] == 'won' and r['award'] in awards:
+        have = shown.get((r['award'], r['ceremony_year'], r['section']), set())
+        if not ((r['wikidata'] and r['wikidata'] in have) or tkey(r['film']) in have):
+            add('prize, film not in the line-up', r['award'], r['ceremony_year'], r['category'], f'"{r["film"]}" is not among the {r["section"]} films of the year')
+
+# 18. one film in two line-ups of one festival in one year, at least one of them a classics or parallel section (read
+# with --scope all to see the main sections too): the page may list it twice, or link two films to one item
+lineups = collections.defaultdict(set)
+for r in rows:
+    if r['result'] == 'selected' and r['wikidata'] and r['award'] in awards:
+        lineups[(r['award'], r['ceremony_year'], r['wikidata'])].add((r.get('scope', 'main'), r.get('section') or r['category'], r['film']))
+for (aw, y, q), where in sorted(lineups.items()):
+    if len({(sc, sect) for sc, sect, _ in where}) > 1 and any(sc in ('classics', 'parallel') for sc, _, _ in where):
+        add('film in two line-ups', aw, y, ' / '.join(sorted({sect for _, sect, _ in where})), f'"{sorted(where)[0][2]}" ({q})')
 
 with open(a.out, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=['check', 'award', 'year', 'category', 'detail'])
