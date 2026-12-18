@@ -3260,6 +3260,8 @@ def main():
                          'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources']}",
                          'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True,
                          'scope': sc, 'scope_section': (m.get('section') or '').strip(),
+                         # optional column note: what the row's note says of an added row (its source, how its IDs were found)
+                         'add_note': (m.get('note') or '').strip(),
                          # the item for this row only (a fix keyed on the title would also catch the film's other rows that year)
                          # (a row outside main keeps the title the file gives it, as the Venice rows do)
                          'add_fix': (m['wikidata'], m['film'] if award == 'Venice' or sc != 'main' else None) if m['wikidata'] else None})
@@ -4015,7 +4017,7 @@ def process(rows, log, cache, first=None, selftest=False):
                        'was shown, the series it belongs to or a namesake was not settled, so the row keeps the title the page gives and '
                        'takes no IDs from the link.') if tv_unsure else ''
         length_note = ''
-        if own_section and q and not tv_unsure and not r.get('short_note'):
+        if own_section and q and not tv_unsure and not r.get('short_note') and not r.get('add_note'):
             ln = lengths.get(q, {})
             mins = ln.get('minutes') or []
             if ln.get('short') or (mins and max(mins) < 60):
@@ -4131,7 +4133,7 @@ def process(rows, log, cache, first=None, selftest=False):
                       'scope': r['scope'], 'scope_section': r.get('scope_section', ''),
                       'tmdb_tv': e.get('tmdb_tv', '') if (tv_kept or wt == 'tv' or tv_made) else '',
                       # what the build itself knows that a reader of the row should be told (joined with data/notes.csv in the merge)
-                      'auto_note': ' '.join(x for x in (tv_made_note(r, q, e) if tv_made else '', unsure_note, r.get('short_note', ''), length_note) if x)})
+                      'auto_note': ' '.join(x for x in (r.get('add_note', ''), tv_made_note(r, q, e) if tv_made else '', unsure_note, r.get('short_note', ''), length_note) if x)})
     if main_pass:
         add_unlinked_directors(final, log, cache)
         # what the second pass may read, completed: the film of every finished main row, under the title the page
