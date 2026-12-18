@@ -143,6 +143,7 @@ if args.base:
         r.setdefault('scope', 'main')  # a file written before the three columns existed holds main rows only
         r.setdefault('section', '')
         r.setdefault('tmdb_tv', '')
+        r['kept_note'] = r.get('note', '')  # part of a note is written by the build or by this script's first run and cannot be worked out again from here
         rows.append(r)
 
 # --- Oscars from DLu/oscar_data
@@ -182,7 +183,9 @@ for r in wiki:
                            if r.get('matched_by', '').startswith('people-awards') else
                            'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else ''),
                  # the build's own `section` is the page's heading path and is not published; scope_section is
-                 'scope': r.get('scope') or 'main', 'section': r.get('scope_section', ''), 'tmdb_tv': r.get('tmdb_tv', '')})
+                 'scope': r.get('scope') or 'main', 'section': r.get('scope_section', ''), 'tmdb_tv': r.get('tmdb_tv', ''),
+                 # what the build knows that the reader of the row should be told; joined with data/notes.csv below
+                 'auto_note': r.get('auto_note', '')})
 
 # --- main rows and the others (17 Dec 2026). The steps below let one row decide something for another (a gt film is
 # left out when the year has it already; a row without an ID takes the IDs of the same title elsewhere; a repeated row
@@ -223,6 +226,32 @@ if args.gt:
     print('Cannes competition films added from gt:', added)
 
 # --- a prize line often names a film without linking it: borrow the IDs of the same title in the same year
+# Every ID copied this way was checked by the film's own search on 18 Dec 2026 (IMDb's search by number and by title,
+# Wikidata). Three were another film of the same title: those rows are named here and never copy; where the search
+# found the right film, its own IDs are given. A new copy is printed by the build and is to be checked the same way.
+COPY_FIXES = {
+    # the 2021 British short by Jo Prichard, not Roman Polanski's feature of 2023 (Venice 2023): no entry found for it
+    ('BAFTA', 2022, 'The Palace'): {},
+    # Myriam U. Birara's Rwandan film (IMDb: The Bride, 2023), not Sérgio Tréfaut's A Noiva (Venice 2022, Orizzonti)
+    ('Berlin', 2023, 'The Bride'): {'imdb': 'tt26343116'},
+    # Fidel Devkota's Nepali feature (the row's own Wikidata item), not the Oscar-nominated short of 2022
+    ('Venice', 2023, 'The Red Suitcase'): {'imdb': 'tt28495418'},
+}
+# (award, year, film, IMDb number) of the copies the same check confirmed: title, year and kind of film agree on IMDb
+CONFIRMED_COPIES = {
+    ('Cannes', 1955, 'Samba Fantástico', 'tt0778830'), ('Cannes', 1998, 'La vendedora de rosas', 'tt0157154'),
+    ('Berlin', 2023, 'Samsara', 'tt21909682'), ('Venice', 2018, 'El Pepe: Una Vida Suprema', 'tt8900434'),
+    ('BAFTA', 1955, 'The Great Adventure', 'tt0046373'), ('Venice', 1952, 'A Phantasy', 'tt0045028'),
+    ('BAFTA', 1960, 'The Violinist', 'tt0053425'), ('BAFTA', 1999, 'The Canterbury Tales', 'tt0188478'),
+    ('Cannes', 1964, "Help! My Snowman's Burning Down", 'tt0058189'), ('Venice', 1953, 'Rooty Toot Toot', 'tt0043980'),
+    ('Venice', 1953, 'Madeline', 'tt0044865'), ('Venice', 1965, 'Time Piece', 'tt0059807'),
+}
+for r in rows:
+    fx = COPY_FIXES.get((r['award'], r['ceremony_year'], r['film'])) if is_main(r) and not r['imdb'] else None
+    if fx is not None:
+        r['no_copy'] = True
+        r.update(fx)
+copied = []
 norm = lambda t: re.sub(r'[^0-9a-z]+', ' ', t.lower()).strip()
 known = {}
 for r in rows:
@@ -230,12 +259,13 @@ for r in rows:
         known.setdefault((r['award'], r['ceremony_year'], norm(r['film'])), r)
 filled = 0
 for r in rows:
-    if not r['imdb'] and r['film'] and is_main(r):
+    if not r['imdb'] and r['film'] and is_main(r) and not r.get('no_copy'):
         k = known.get((r['award'], r['ceremony_year'], norm(r['film'])))
         if k:
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
             if not r['nominees'] and r['category'] == k['category']:
                 r.update({f: k[f] for f in ('nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata')})
+            copied.append((r, k))
             filled += 1
 print('IDs borrowed from the same film in the same year:', filled)
 # the other scopes: from a main row, else from a row of the same scope
@@ -249,6 +279,7 @@ for r in rows:
         k = known.get((r['award'], r['ceremony_year'], norm(r['film']))) or known_own.get((r['scope'], r['award'], r['ceremony_year'], norm(r['film'])))
         if k:
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            copied.append((r, k))
             filled += 1
 if any(not is_main(r) for r in rows):
     print('the same, for rows outside main:', filled)
@@ -261,11 +292,12 @@ for r in rows:
             near.setdefault((y, norm(r['film'])), {})[r['imdb']] = r
 filled = 0
 for r in rows:
-    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and is_main(r):
+    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and is_main(r) and not r.get('no_copy'):
         c = near.get((r['ceremony_year'], norm(r['film'])), {})
         if len(c) == 1:
             k = next(iter(c.values()))
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            copied.append((r, k))
             filled += 1
 print('IDs borrowed from the same title at another award:', filled)
 # the other scopes: the main rows and the row's own scope together must point to one film only
@@ -282,9 +314,22 @@ for r in rows:
         if len(c) == 1:
             k = next(iter(c.values()))
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+            copied.append((r, k))
             filled += 1
 if any(not is_main(r) for r in rows):
     print('the same, for rows outside main:', filled)
+# every copied ID is printed: each is to be confirmed by the film's own search (title, director, year) and the row
+# given a note in data/notes.csv saying how its IDs were found (18 Dec 2026). A row outside main says so by itself.
+for r, k in copied:
+    print(f"  IDs copied by title: {r['award']} {r['ceremony_year']} | {r['category']} | {r['film']} [{r['scope']}] <- "
+          f"{k['award']} {k['ceremony_year']} | {k['category']} | {k['film']} ({k['imdb']}, {k['wikidata']})")
+    ok = (r['award'], r['ceremony_year'], r['film'], r['imdb']) in CONFIRMED_COPIES
+    r['auto_note'] = ' '.join(x for x in (r.get('auto_note', ''),
+        f"The source names this film without a link to it. Its IDs are those of the row with the same title at {k['award']} {k['ceremony_year']} "
+        f"({k['category']}). " + ('Confirmed on 18 Dec 2026 by a search of IMDb: title, year and kind of film agree.' if ok else
+                                  "Not yet confirmed by a search of this film's own: treat the IDs with care.")) if x)
+    if not ok:
+        print('    ^ not in CONFIRMED_COPIES: check it')
 
 # --- a gt row that repeats a film the Wikipedia reader already has (same award, year and IMDb ID, or a known duplicate IMDb entry) is dropped
 GT_DUPLICATE_IDS = {'tt0243120': 'tt11378936'}
@@ -351,8 +396,36 @@ def note_applies(n, r):
     return not n['film'] or n['film'].lower() == r['film'].lower()
 
 
+# a film listed in two sections of one festival in one year has a row in each (18 Dec 2026): the rows outside main say so
+by_film = {}
 for r in rows:
-    r['note'] = ' | '.join(n['note'] for n in notes if note_applies(n, r))
+    if r['wikidata'] and r['result'] == 'selected' and r['award'] in ('Cannes', 'Venice', 'Berlin'):
+        by_film.setdefault((r['award'], r['ceremony_year'], r['wikidata']), []).append(r)
+twice = 0
+for same in by_film.values():
+    for r in same:
+        if r['scope'] not in ('classics', 'parallel') or 'kept_note' in r:
+            continue
+        others = sorted({(o['section'] or o['category'], o['scope']) for o in same if (o['section'] or o['category']) != (r['section'] or r['category'])})
+        if not others:
+            continue
+        twice += 1
+        said = '; '.join(f'{s} (scope {sc})' for s, sc in others)
+        extra = ''
+        if r['award'] == 'Cannes' and {r['section']} | {s for s, _ in others} >= {'Cannes Classics', 'Cinéma de la Plage'}:
+            extra = (" Restorations of Cannes Classics are also screened on the beach, and the festival's press releases list such a film in "
+                     "both programmes; the festival's own database files each film under one section only, so it is not a record of where a "
+                     'film was shown.')
+        r['auto_note'] = ' '.join(x for x in (r.get('auto_note', ''),
+            f'The same film has another row this year: {said}. The page lists it in both, and each row is one listing; counting films '
+            f'across sections counts it twice.{extra}') if x)
+print('rows outside main of a film listed in two sections of one year:', twice)
+
+for r in rows:
+    # a row of the --base file keeps its note (and adds what this run found out about it); the notes of data/notes.csv
+    # reach it through the run that wrote the base file
+    r['note'] = ' | '.join([x for x in [r.get('kept_note', ''), r.get('auto_note', '')] if x]) if 'kept_note' in r else \
+        ' | '.join([x for x in [r.get('auto_note', '')] if x] + [n['note'] for n in notes if note_applies(n, r)])
 unused = [n for n in notes if (n.get('scope') or 'main') != 'main' and any(r['scope'] == n['scope'] for r in rows)
           and not any(note_applies(n, r) for r in rows)]
 for n in unused:  # (main notes are left alone: a --base file of one award leaves most of them without a row)
@@ -373,7 +446,7 @@ rows = kept
 
 rows.sort(key=lambda r: (order[r['award']], r['ceremony_year'], r['ceremony'], r['category'], r['result'] != 'won', r['film']))
 with open(args.out, 'w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=COLS)
+    w = csv.DictWriter(f, fieldnames=COLS, extrasaction='ignore')
     w.writeheader()
     w.writerows(rows)
 print('wrote', len(rows), 'rows to', args.out, {a: sum(1 for r in rows if r['award'] == a) for a in order})

@@ -1643,6 +1643,25 @@ SEGMENT_MARK = re.compile(r'\(segment\b[^()]*\)', re.I)
 def marked_short(said):
     m = RUNNING_TIME.search(said)
     return bool(SHORT_MARK.search(said) or SEGMENT_MARK.search(said) or (m and int(m.group(1)) < 60))
+
+
+def short_note(said, sub=''):
+    """The sentence a row's note carries when the page marks the film as a short or gives it a running time under an
+    hour. Such a film is a row of the section that showed it (18 Dec 2026): what a section shows is what the file
+    records, whatever its length, and the note says what the page says so that a reader can draw their own line."""
+    m, seg = RUNNING_TIME.search(said), SEGMENT_MARK.search(said)
+    if seg:
+        return (f'The page lists a part of an anthology film shown on its own: "{seg.group(0).strip("()")}". The row is the part that was '
+                'shown; IDs, where the row has any, are those of the whole film.')
+    if m and int(m.group(1)) < 60:
+        return (f'Short or medium-length film: the page gives a running time of {int(m.group(1))} minutes. It is a row of the section that '
+                'showed it; this file draws no line between short and feature films inside a section.')
+    if SHORT_MARK.search(said):
+        return 'The page marks this entry as a short film. It is a row of the section that showed it, like the features beside it.'
+    if sub:
+        return (f'Listed under the heading "{sub}" inside the section: a short film. It is a row of the section that showed it, like the '
+                'features beside it.')
+    return ''
 # what a page writes after a title that is not part of it: the film's year, the prize it may compete for (Caméra
 # d'Or, Queer Palm, L'Œil d'or), opening and closing films, short, documentary, a running time
 TITLE_MARK = re.compile(r"\s*\((?:(?:18[89]\d|19\d\d|20\d\d)(?:[ ,][^()]*)?|CdO|QP|[ŒO]E?dO|[^()]*\b(?:opening|closing)\b[^()]*|"
@@ -2114,9 +2133,14 @@ def parse_page(award, text, skipped=None, year=None, held=None):
                 moved += 1
                 continue
             said = ' '.join([e['beside'], e.get('line', '')])
-            if (SHORTS_HEAD.search(sub) and not re.search(r'documentar', sub, re.I)) or marked_short(said):
-                shorts[sub if SHORTS_HEAD.search(sub) else '(short)'] += 1
+            shorts_part = bool(SHORTS_HEAD.search(sub) and not re.search(r'documentar', sub, re.I))
+            if shorts_part and sc == 'parallel':
+                # the short-film programme or competition of a section another body runs (Critics' Week, Directors'
+                # Fortnight, SIC@SIC): a line-up of its own, read with the short-film line-ups. Everything else a
+                # section shows is a row of it, short or not (18 Dec 2026)
+                shorts[sub] += 1
                 continue
+            is_short = shorts_part or marked_short(said)
             if e['cells'] is not None:
                 detail = '| ' + ' || '.join([e['title']] + ([e['orig']] if e['orig'] else []) + [c for c in e['cells'] if c])
             else:
@@ -2130,6 +2154,8 @@ def parse_page(award, text, skipped=None, year=None, held=None):
             r = {'category': section, 'category_label': path[-1], 'result': 'selected', 'link': e['link'], 'title': e['title'],
                  'detail': detail[:500], 'people': e['people'], 'section': ' > '.join(path), 'scope': sc, 'scope_section': section,
                  'lineup': True, 'by_text': e.get('by', '')}
+            if is_short:
+                r['short_note'] = short_note(said, sub if shorts_part else '')
             for (aw, yr, sect, listed, name), (new_title, item) in LINEUP_FIXES.items():
                 if (aw, yr, sect, listed) == (award, year, section, e['title']) and name in detail:
                     r['link'] = None
@@ -2137,13 +2163,10 @@ def parse_page(award, text, skipped=None, year=None, held=None):
                         r['add_fix'] = (item, new_title)
             text = ' '.join([e['title'], e['beside'], sub, e.get('line', '')] + (e['cells'] or []))
             if SERIES_MARK.search(text) or TV_MARK.search(text):
-                # a series: a row of the section when another body runs it; among a festival's own classics it is
-                # a row of scope television under the section's name
-                r['work_type'] = 'tv'
-                if sc == 'classics':
-                    if 'television' not in ENABLED:
-                        continue
-                    r.update(scope='television', category=section + ' – Series')
+                # a series or some of its episodes shown in a film section: a row of that section and a film row,
+                # because the programme showed it as a film (18 Dec 2026); the note says what the page says
+                mk = SERIES_MARK.search(text) or TV_MARK.search(text)
+                r['tv_made'] = mk.group(0)
             elif sub == 'Exhibition' or IMMERSIVE_LABEL.search(text):
                 r['work_type'] = 'immersive'
             got.append(r)
@@ -2155,7 +2178,7 @@ def parse_page(award, text, skipped=None, year=None, held=None):
         PARSING[0] = 'main'
         rec['rows'] += len(got)
         for head, n in shorts.items():
-            left_out(list(path) + [head], 'short films inside the section: they wait for scope shorts', entries=n, also=False)
+            left_out(list(path) + [head], 'the short-film programme of a parallel section: read with the short-film line-ups', entries=n, also=False)
         if shorts:
             rec['entries'] = max(rec['entries'] - sum(shorts.values()), 0)
         if moved:
@@ -2807,6 +2830,40 @@ def tv_flags(qids, log, cache):
     return True
 
 
+def film_lengths(qids, log, cache):
+    """Wikidata item -> {'short': is it classed as a short film, 'minutes': its running times in minutes}, for the films
+    of the classics and parallel sections: a short that a page does not mark stays a row of its section, and its note
+    says what Wikidata says of its length. Cached in CACHE_DIR/film-lengths.json, a file of its own, so that nothing a
+    main row reads can change."""
+    fn = os.path.join(cache, 'film-lengths.json')
+    known = json.load(open(fn)) if os.path.exists(fn) else {}
+    todo = sorted(q for q in qids if q and q not in known)
+    if todo and OFFLINE[0]:
+        log(f'offline: {len(todo)} films of the classics and parallel sections not asked for their length')
+        todo = []
+    for i in range(0, len(todo), 200):
+        batch = todo[i:i + 200]
+        query = ('SELECT ?item ?isShort ?sec WHERE { VALUES ?item {' + ' '.join('wd:' + q for q in batch) + '} '
+                 'BIND(EXISTS { ?item wdt:P31/wdt:P279* wd:Q24862 } AS ?isShort) '
+                 'OPTIONAL { ?item p:P2047/psn:P2047/wikibase:quantityAmount ?sec } }')
+        r = get('https://query.wikidata.org/sparql', data=urllib.parse.urlencode({'query': query}).encode(),
+                accept='application/sparql-results+json', gap=1.5)
+        got = {q: {'short': False, 'minutes': []} for q in batch}
+        for b in r['results']['bindings']:
+            e = got[b['item']['value'].rsplit('/', 1)[1]]
+            e['short'] = e['short'] or b.get('isShort', {}).get('value') == 'true'
+            if b.get('sec'):
+                m = round(float(b['sec']['value']) / 60)
+                if m and m not in e['minutes']:
+                    e['minutes'].append(m)
+        for e in got.values():
+            e['minutes'].sort()
+        known.update(got)
+        log(f'wikidata, film lengths {i + len(batch)}/{len(todo)}')
+        json.dump(known, open(fn, 'w'))
+    return {q: known[q] for q in qids if q in known}
+
+
 def norm_title(t):
     return ''.join(ch for ch in unicodedata.normalize('NFKD', t or '').casefold() if ch.isalnum())
 
@@ -3407,7 +3464,8 @@ def check_rows(rows):
         if r['scope'] == 'person' and (not r['nominees'] or any(r[c] for c in ('imdb', 'tmdb', 'wikidata', 'wikipedia', 'tmdb_tv'))
                                        or len({len(r[c].split('|')) for c in ('nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata')}) != 1):
             bad.append(f'a row of scope person names its recipient, with the three ID columns aligned, and no film ID: {where}')
-        if r['tmdb_tv'] and r['work_type'] != 'tv':
+        if r['tmdb_tv'] and r['work_type'] != 'tv' and r['scope'] not in ('classics', 'parallel'):
+            # (in a film section a work made for television is a film row and keeps its television number: see tv_made)
             bad.append(f'tmdb_tv on a row that is not tv: {where}')
         cats.setdefault((r['award'], r['category']), set()).add(r['scope'])
     for (award, cat), ss in sorted(cats.items()):
@@ -3438,6 +3496,27 @@ def label_outside(label, listed):
 
 def e_is_work(e):
     return bool(e.get('film') or e.get('tv'))
+
+
+def tv_made_note(r, q, e):
+    """The note of a film row for a work made for television that a film section showed."""
+    out = ['Made for television, shown in a film programme'
+           + (f" ({r.get('scope_section')})" if r.get('scope_section') else '') + ', so the row is a film row (work_type film).']
+    if r.get('tv_made'):
+        out.append(f'The page says: "{r["tv_made"].strip("()")}".')
+    if q and e.get('tv'):
+        out.append(f'Wikidata classes the item ({q}, https://www.wikidata.org/wiki/{q}) as a television work'
+                   + (' and as a film.' if e.get('film') else ' only, not as a film.'))
+    if e.get('imdb'):
+        out.append(f"IMDb: {e['imdb']} (https://www.imdb.com/title/{e['imdb']}/); IMDb keeps films, television films, series and "
+                   'episodes in one numbering, so this may be the number of the television form.')
+    if e.get('tmdb'):
+        out.append(f"TMDB lists it as a film: {e['tmdb']} (https://www.themoviedb.org/movie/{e['tmdb']}), in the column tmdb.")
+    else:
+        out.append('TMDB has no film entry on Wikidata for it, so the column tmdb is empty.')
+    if e.get('tmdb_tv'):
+        out.append(f"TMDB also lists it as television: {e['tmdb_tv']} (https://www.themoviedb.org/tv/{e['tmdb_tv']}), in the column tmdb_tv.")
+    return ' '.join(out)
 
 
 def work_type_of(r):
@@ -3633,7 +3712,7 @@ def process(rows, log, cache, first=None, selftest=False):
                 r['people'] = [p for p in r['people'] if p not in WRONG_PERSON_LINKS]
     res = resolve({r['link'] for r in rows if r['link']}, log, cache)
     # the items television rows name: asked for TMDB's TV-series number as well (see wikidata)
-    tv_items = set() if main_pass else {res[r['link']][1] for r in rows if r['link'] and res.get(r['link'], (None, None))[1] and work_type_of(r) == 'tv'} \
+    tv_items = set() if main_pass else {res[r['link']][1] for r in rows if r['link'] and res.get(r['link'], (None, None))[1] and (work_type_of(r) == 'tv' or r.get('tv_made'))} \
         | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and work_type_of(r) == 'tv'}
     other_fixed = set() if main_pass else {v[0] for k, v in LINK_FIXES_OTHER.items() if v[0] and any(
         (r['scope'], r['award'], int(r['ceremony_year']), r['title']) == k for r in rows)}
@@ -3707,6 +3786,7 @@ def process(rows, log, cache, first=None, selftest=False):
         log('people-groups.csv members whose name another person item has (check for a duplicate item): '
             + '; '.join(f'{q} {l} (also {", ".join(sorted(by_label[l] - {q}))})' for q, l in twins))
     link_rejected = []
+    lengths = {}  # classics and parallel films: what Wikidata says of their length (film_lengths)
     if not main_pass and not selftest:
         # A film of a classics or parallel section is taken from its link only while the link's item and the row
         # agree on who made it. The pages link many titles that have no article of their own, and the link then
@@ -3740,6 +3820,8 @@ def process(rows, log, cache, first=None, selftest=False):
         # the films of these sections cached before an entry said whether the item is a television work as well
         if tv_flags({res[r['link']][1] for r in own if r['link']}, log, cache):
             wd.update(unqualified(wikidata({res[r['link']][1] for r in own if r['link']}, log, cache)))
+        lengths.update(film_lengths({res[r['link']][1] for r in own if r['link']}
+                                    | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and r['scope'] in ('classics', 'parallel')}, log, cache))
     # the lookup key of a main row is what it always was, so cache/unlinked.json keeps answering; a row of another
     # scope has the scope in front, and its lookups can neither hit nor overwrite a main entry
     key = (lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}") if main_pass else \
@@ -3882,8 +3964,9 @@ def process(rows, log, cache, first=None, selftest=False):
         if season:
             art, q = None, TV_SEASONS[q]  # the series the season is part of gives the IDs; the title stays the season's
         e = wd.get(q, {}) if q else {}
-        if not main_pass and wt == 'film' and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']):
-            wt = 'tv'  # outside main a series shown at a festival is a row, marked as television
+        if not main_pass and wt == 'film' and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']) \
+                and r['scope'] not in ('classics', 'parallel'):
+            wt = 'tv'  # outside main a series shown at a festival is a row, marked as television (not in a film section: see tv_made)
         if main_pass and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']):
             # a series shown at a festival (festival series are left out by choice), even when Wikidata calls it a film or has no item
             series_copy(r)
@@ -3917,11 +4000,30 @@ def process(rows, log, cache, first=None, selftest=False):
         if main_pass and r['award'] in ('Cannes', 'Venice', 'Berlin') and r['link'] and q and not e.get('film') and e.get('tv') and not tv_kept:
             series_copy(r)  # (dropped just below, as before)
         own_section = not main_pass and r['scope'] in ('classics', 'parallel')
-        if own_section and wt == 'film' and q and e.get('tv') and (e.get('film') or r['scope'] == 'parallel') and not fix:
-            # a television film or a series shown in a parallel section, a television film or a miniseries also
-            # classed as a film among the classics: a row of the section, marked as television
-            wt = 'tv'
-        if own_section and r['link'] and q and not e.get('film') and wt == 'film' and not fix and (
+        # a work made for television shown in a film section (a television film, a series, an episode): a film row
+        # of that section, because that is how the programme showed it (18 Dec 2026). The film numbers come first
+        # (imdb, tmdb), TMDB's television number goes to tmdb_tv, and the note says how the databases class it
+        # Not, among a festival's own classics, a link to an item that is a television work only when the page says
+        # nothing of a series: such a link is often the programme an entry belongs to or a namesake, not what was
+        # shown (an episode linked to its anthology series, a film linked to an earlier series of the same name).
+        # That row keeps the page's title, takes no IDs, and its note says what the link was
+        tv_unsure = own_section and r['scope'] == 'classics' and wt == 'film' and bool(q and e.get('tv') and not e.get('film')) \
+            and not r.get('tv_made') and not fix
+        tv_made = own_section and wt == 'film' and not tv_unsure and (bool(r.get('tv_made')) or bool(q and e.get('tv')))
+        unsure_note = (f"The page links this entry to a television work, \"{e.get('label') or r['link']}\" ({q}, "
+                       f'https://www.wikidata.org/wiki/{q}), which Wikidata does not class as a film. Whether that item is the work that '
+                       'was shown, the series it belongs to or a namesake was not settled, so the row keeps the title the page gives and '
+                       'takes no IDs from the link.') if tv_unsure else ''
+        length_note = ''
+        if own_section and q and not tv_unsure and not r.get('short_note'):
+            ln = lengths.get(q, {})
+            mins = ln.get('minutes') or []
+            if ln.get('short') or (mins and max(mins) < 60):
+                length_note = ('The page does not mark it, but ' + ('Wikidata classes this film as a short film' if ln.get('short') else 'this is a short or medium-length film')
+                               + (f" (running time on Wikidata: {', '.join(str(m) for m in mins)} minutes)" if mins else ' (no running time on Wikidata)')
+                               + f', item {q}. It is a row of the section that showed it; this file draws no line between short and '
+                               'feature films inside a section.')
+        if own_section and r['link'] and q and not e.get('film') and not tv_made and wt == 'film' and not fix and (
                 r.get('lineup') or not pwd.get(q, {}).get('person') or re.search(r'\bby\b', r['detail'])):
             # a film of a classics or parallel section whose link lands on something that is not a film (a newsreel
             # series, the novel, the article of its director, a television programme among the classics): the film
@@ -3931,7 +4033,7 @@ def process(rows, log, cache, first=None, selftest=False):
                                  'title': r['title'], 'link': r['link'], 'wikidata': q, 'wikidata_label': 'row kept without IDs; the link is not a film: ' + (e.get('label') or pwd.get(q, {}).get('label') or ''),
                                  'detail': r['detail'], 'scope': r['scope']})
             art, q, e = None, None, {}
-        if r['link'] and q and not e.get('film') and not tv_kept and wt == 'film':  # outside main a row that is tv, a podcast or immersive by rule keeps its link
+        if r['link'] and q and not e.get('film') and not tv_kept and not tv_made and wt == 'film':  # outside main a row that is tv, a podcast or immersive by rule keeps its link
             if not main_pass and pwd.get(q, {}).get('person') and not re.search(r'\bby\b', r['detail']):
                 # the line's italic link is a person and it names no film: an award to a person, for the rows of
                 # scope person (Cesare Zavattini, Pietro Bianchi Award, Venice 1979). Not a film linked to the
@@ -4027,7 +4129,9 @@ def process(rows, log, cache, first=None, selftest=False):
                       # above is the page's heading path and stays in this file only). tmdb_tv: TMDB's TV-series
                       # number, on tv rows only (not read from Wikidata yet)
                       'scope': r['scope'], 'scope_section': r.get('scope_section', ''),
-                      'tmdb_tv': e.get('tmdb_tv', '') if (tv_kept or wt == 'tv') else ''})
+                      'tmdb_tv': e.get('tmdb_tv', '') if (tv_kept or wt == 'tv' or tv_made) else '',
+                      # what the build itself knows that a reader of the row should be told (joined with data/notes.csv in the merge)
+                      'auto_note': ' '.join(x for x in (tv_made_note(r, q, e) if tv_made else '', unsure_note, r.get('short_note', ''), length_note) if x)})
     if main_pass:
         add_unlinked_directors(final, log, cache)
         # what the second pass may read, completed: the film of every finished main row, under the title the page
