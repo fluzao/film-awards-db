@@ -322,6 +322,12 @@ OUTSIDE_DROPS = {
     # of 1998-2001 file the prize under the Fortnight. Which section gave it in these two years is not established
     ('independent', 'Cannes', 1993, "L'Exposé", "Critics' Week – Kodak Short Film Award"): "the page lists the film among the Directors' Fortnight's shorts; which section gave the prize is not established",
     ('independent', 'Cannes', 1994, 'Éternelles', "Critics' Week – Kodak Short Film Award"): "the page lists the film outside the Critics' Week; which section gave the prize is not established",
+    # Cannes 2003, 2004: the page's "Kodak Short Film Award" under the Critics' Week is the Semaine's own Prix Découverte Kodak:
+    # its own pages (prix.html of 2003, "Kodak s'associe à la Semaine ... pour lancer le Prix Découverte Kodak", a jury the
+    # Semaine names; the palmarès of 2004 among "the prizes of the Semaine", apart from "les autres prix"); the row comes
+    # from data/cannes-additions.csv as "Kodak Discovery Award for Best Short Film" (parallel), the name of 2008-2010 (19 Dec 2026)
+    ('independent', 'Cannes', 2003, 'The Truth About the Head', "Critics' Week – Kodak Short Film Award"): "the Semaine's own Prix Découverte Kodak: a row of scope parallel from data/cannes-additions.csv",
+    ('independent', 'Cannes', 2004, 'Ryan', "Critics' Week – Kodak Short Film Award"): "the Semaine's own Prix Découverte Kodak: a row of scope parallel from data/cannes-additions.csv",
     # Venice 2023: the page gives a Critics' Week "Best Technical Contribution" to Malqueridas, which won the Mario
     # Serandrei prize for the best technical contribution (a row of its own); the SIC@SIC short-film prize for the best
     # technical contribution went to We Should All Be Futurists by the Critics' Week's own list and the Biennale's
