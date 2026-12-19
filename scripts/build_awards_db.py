@@ -24,7 +24,7 @@ are linked to Wikidata, IMDb name IDs and TMDB person IDs the same way.
 
 Usage:  python3 -I build_awards_db.py OUT_CSV CACHE_DIR [--oscars N] [--globes N] [--bafta N]
                                     [--cannes YEAR] [--venice N] [--berlin N]   (0 leaves an award out)
-                                    [--scopes main|all|LIST] [--offline] [--sections-only]
+                                    [--scopes main|all|LIST] [--offline] [--no-reask] [--sections-only]
 The cache keeps each page's wikitext; delete a page's file to fetch it again
 (e.g. after a ceremony, to pick up the winners).
 
@@ -48,17 +48,28 @@ are built in a second pass that reads the first and cannot change it (see the no
 --offline: build from the cache alone. Any request to Wikipedia or Wikidata raises instead of being sent. What an
 earlier build looked up and did not find (a link with no article, a recent film with no Wikidata item) stays not
 found instead of being asked again, and is counted in the log.
+--no-reask: for a quick rebuild after a small change. A build asks Wikidata again, every time, for the films of each
+award's last two years that it found no item for before (they often get one after the festival); that search by title
+is the slow part of a build from a full cache. With --no-reask such a film keeps the answer of its last search as
+long as the search would be the same one: the same line on the page (titles, linked people), the same other
+spellings of its title among the films searched, the same search code. A film never asked, or one for which any of
+that changed, is searched. The result is that of a build without the flag unless Wikidata has changed for one of
+those films since. Leave the flag out before a release, and before the first build with a new edition
+(--cannes YEAR and the like): the two years move with the newest edition, and the films of the year that drops
+out would miss their last search. (Links to articles that do not exist are asked for again by every build, with or
+without the flag: a few requests to Wikipedia.)
 --sections-only: read the pages, write OUT-skipped-sections.csv and stop. That file is written by every build: one
 line per section, in-table sub-section or "(short)" mark the main rules leave out, with what data/sections.csv makes
 of it (a scope and section, "not data", or unmapped) and how many rows a built scope read from it.
 OUT-held-back.csv, also written by every build: the entries of those sections that name a person or a body and no
 film; they wait for the rows of scope person and are never written with an empty film.
 """
-import collections, copy, csv, difflib, hashlib, http.client, json, os, re, sys, time, types, unicodedata, urllib.error, urllib.parse, urllib.request
+import collections, copy, csv, difflib, hashlib, http.client, inspect, json, os, re, sys, time, types, unicodedata, urllib.error, urllib.parse, urllib.request
 
 UA = {'User-Agent': 'film-awards-db/0.1 (https://github.com/fluzao/film-awards-db)'}
 _last = [0.0]
 OFFLINE = [False]  # --offline: every request goes through get(), which then raises instead of fetching
+NO_REASK = [False]  # --no-reask: the recent films an earlier build found no item for are not searched by title again (see resolve_unlinked)
 # the parts of an award a row can belong to (the scope column); main is what the build covered before the column existed
 SCOPES = ('main', 'television', 'podcast', 'shorts', 'sidebar', 'classics', 'parallel', 'independent', 'person')
 ENABLED = {'main'}  # set by --scopes
@@ -127,6 +138,15 @@ def cache_file(page, cache):
     return os.path.join(cache, re.sub(r'[^A-Za-z0-9]+', '_', page) + '.json')
 
 
+def keep(obj, fn):
+    """Writes a cache file: to a file beside it, then moved over it, so a build stopped half-way never leaves half a
+    file where hours of lookups were."""
+    tmp = f'{fn}.{os.getpid()}.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(obj, f)
+    os.replace(tmp, fn)
+
+
 def prefetch(pages, cache, log):
     """Fetch the wikitext of many pages, 50 per request, into the cache."""
     todo = [p for p in pages if not os.path.exists(cache_file(p, cache))]
@@ -143,7 +163,7 @@ def prefetch(pages, cache, log):
             if pg is None:
                 continue  # not returned (continuation); page_text() will fetch it alone
             text = None if pg.get('missing') else pg['revisions'][0]['slots']['main']['content']
-            json.dump(text, open(cache_file(p, cache), 'w'))
+            keep(text, cache_file(p, cache))
         log(f'prefetched {min(i + 50, len(todo))}/{len(todo)} pages')
 
 
@@ -153,7 +173,7 @@ def page_text(page, cache):
         return json.load(open(fn))
     r = wp(action='parse', page=page, prop='wikitext', redirects=1)
     out = None if 'error' in r else r['parse']['wikitext']
-    json.dump(out, open(fn, 'w'))
+    keep(out, fn)
     return out
 
 
@@ -2568,7 +2588,7 @@ def resolve(links, log, cache):
         if (i // 50) % 40 == 0:
             log(f'resolved {i + len(batch)}/{len(links)} links')
     known.update(out)
-    json.dump(known, open(fn, 'w'))
+    keep(known, fn)
     return out
 
 
@@ -2622,7 +2642,7 @@ def wikidata(qids, log, cache, need_tv=()):
             known[q]['tmdb_tv'] = known[q]['tmdb_tv'] or b['tmdbtv']['value']
         log(f'wikidata, TMDB TV-series number only {i + len(batch)}/{len(no_key)}')
     if no_key:
-        json.dump(known, open(fn, 'w'))
+        keep(known, fn)
     out = {q: known[q] for q in qids if fresh(q)}
     qids = sorted(q for q in qids if q and not fresh(q))
     log(f'wikidata: {len(out)} cached, {len(qids)} to look up')
@@ -2655,7 +2675,7 @@ def wikidata(qids, log, cache, need_tv=()):
                 e['tv'] = True
         log(f'wikidata {i + len(batch)}/{len(qids)}')
     known.update(out)
-    json.dump(known, open(fn, 'w'))
+    keep(known, fn)
     for q, tt in IMDB_PREFERRED.items():
         if q in out:
             out[q] = dict(out[q], imdb=tt)
@@ -2703,7 +2723,7 @@ def wikidata_people(qids, log, cache):
             e.pop('mul_label', None)
         log(f'people {i + len(batch)}/{len(qids)}')
         known.update(out)
-        json.dump(known, open(fn, 'w'))
+        keep(known, fn)
     for q, label in PERSON_LABEL_FIXES.items():
         if q in out:
             out[q] = dict(out[q], label=label)
@@ -2783,7 +2803,7 @@ def add_unlinked_directors(final, log, cache):
             for b in sparql(q):
                 known[ck(b['film']['value'].rsplit('/', 1)[1], prop)].setdefault(b['d']['value'].rsplit('/', 1)[1], []).append(b['n']['value'])
             log(f'credits {prop} {i + len(batch)}/{len(qids)}')
-    json.dump(known, open(fn, 'w'))
+    keep(known, fn)
     hits, seen_as = {}, {}
     for r, prop in todo:
         festival_prize = r['award'] in ('Cannes', 'Venice', 'Berlin') and r['result'] == 'won'
@@ -2854,7 +2874,7 @@ def directors_of(qids, log, cache):
         known.update(got)
         log(f'directors of films found by title {i + len(batch)}/{len(todo)}')
     if todo:
-        json.dump(known, open(fn, 'w'))
+        keep(known, fn)
     return {q: known.get(q, {}) for q in qids}
 
 
@@ -2913,7 +2933,7 @@ def tv_flags(qids, log, cache):
                 known[q]['tv'] = got[q]['tv']
                 known[q].setdefault('tmdb_tv', got[q]['tmdb_tv'])
         log(f'wikidata, television work or not {i + len(batch)}/{len(todo)}')
-        json.dump(known, open(fn, 'w'))
+        keep(known, fn)
     return True
 
 
@@ -2947,7 +2967,7 @@ def film_lengths(qids, log, cache):
             e['minutes'].sort()
         known.update(got)
         log(f'wikidata, film lengths {i + len(batch)}/{len(todo)}')
-        json.dump(known, open(fn, 'w'))
+        keep(known, fn)
     return {q: known[q] for q in qids if q in known}
 
 
@@ -2980,11 +3000,33 @@ def sparql(query, gap=1.5):
     return r['results']['bindings']
 
 
+_RULES = []
+
+
+def lookup_rules():
+    """A checksum of the code that searches for an unlinked film. It is part of what --no-reask compares, so an answer
+    found by other rules (another list of languages, another way to pick) is not kept: the film is searched again."""
+    if not _RULES:
+        try:
+            src = ''.join(inspect.getsource(f) for f in (resolve_unlinked, norm_title, strip_article, sparql))
+        except Exception:
+            src = str(time.time())  # the source cannot be read: nothing on record matches, everything is searched
+        _RULES.append(hashlib.sha1((src + ' '.join(LANGS) + ARTICLES.pattern).encode('utf-8')).hexdigest())
+    return _RULES[0]
+
+
 def resolve_unlinked(items, log, cache):
     """items: key -> {'year', 'titles', 'people' (Wikidata QIDs), 'detail'}. Returns key -> film QID.
     Cached in CACHE_DIR/unlinked.json ('' = looked up, nothing safe found)."""
     fn = os.path.join(cache, 'unlinked.json')
     known = json.load(open(fn)) if os.path.exists(fn) else {}
+    # unlinked-asked.json: what each film's title search last rested on, as two checksums, written by every build that
+    # searches. --no-reask leaves a recent film's search alone only while both are what they were (see below)
+    afn = os.path.join(cache, 'unlinked-asked.json')
+    asked_with = json.load(open(afn)) if os.path.exists(afn) else {}
+    sha = lambda x: hashlib.sha1(json.dumps(x, ensure_ascii=False).encode('utf-8')).hexdigest()
+    # 1. the film's own side: the rules of the search, its year, its titles, the people linked on its line, the line
+    mark = lambda v: sha([lookup_rules(), int(v['year']), v['titles'], sorted(v['people']), v['detail']])
     # films of the last two years often get a Wikidata item after the festival: look those up again when none was found
     newest = {}
     # (the award from the item: the key of a main row is "award|year|title", that of another scope "scope:award|year|title")
@@ -3030,6 +3072,27 @@ def resolve_unlinked(items, log, cache):
     # 2. the rest: exact title in any language, checked against year and director
     rest = {k: v for k, v in todo.items() if k not in found}
     titles = sorted({t for v in rest.values() for t in v['titles']})
+    # The candidates below are pooled by title without case or accents, so a film's answer rests on every spelling
+    # of its titles that this search asks for, its own and those other films bring ("Éden" for "Eden").
+    # 2. the other side of a film's search: those spellings, as a checksum
+    spell = {}
+    for t in titles:
+        spell.setdefault(norm_title(t), set()).add(t)
+    pool = lambda v: sorted({t for own in v['titles'] for t in spell.get(norm_title(own), ())})
+    skipped = set()
+    if NO_REASK[0] and not OFFLINE[0]:
+        # --no-reask: a recent film searched before with nothing found is not searched by title again while both
+        # checksums are what they were at that search: the same rules, the same line, the same spellings in the pool.
+        # The search would then send the same questions and, unless Wikidata has changed, get the same answers. The
+        # films searched now are asked for with every spelling of their pool, those of the films left alone included,
+        # so each gets the candidates a build without the flag collects. (Step 1 above is never skipped: it is quick.)
+        before = [k for k in rest if k in known]
+        skipped = {k for k in before if asked_with.get(k) == [mark(rest[k]), sha(pool(rest[k]))]}
+        if before:
+            log(f'--no-reask: {len(skipped)} recent unlinked films not searched by title again'
+                + (f'; {len(before) - len(skipped)} searched again (their line or the spellings searched with them changed, '
+                   'or their last search is not on record)' if len(before) > len(skipped) else ''))
+        titles = sorted({t for k, v in rest.items() if k not in skipped for t in pool(v)})
     cand = {}
     failed_titles = set()
     for i in range(0, len(titles), 40):
@@ -3054,6 +3117,8 @@ def resolve_unlinked(items, log, cache):
             log(f'unlinked: title search {i + len(batch)}/{len(titles)}')
     second = 0
     for k, v in rest.items():
+        if k in skipped:
+            continue
         c = {}
         for t in v['titles']:
             c.update(cand.get(norm_title(t), {}))
@@ -3074,10 +3139,15 @@ def resolve_unlinked(items, log, cache):
             second += 1
     log(f'unlinked: {second} matched by title, year and director; {len(todo) - len(found)} left without an ID')
     for k in todo:
+        if k in skipped:
+            continue  # (its answer and its record stay as they are)
         if k not in found and any(norm_title(t) in failed_titles for t in todo[k]['titles']):
             continue
         known[k] = found.get(k, '')
-    json.dump(known, open(fn, 'w'))
+        asked_with[k] = [mark(todo[k]), sha(pool(todo[k]))]
+    keep(known, fn)
+    if len(todo) > len(skipped):
+        keep(asked_with, afn)
     return {k: known[k] for k in items if known.get(k)}
 
 
@@ -3129,8 +3199,8 @@ def resolve_sisters(items, log, cache):
             done += 1
             if done % 40 == 0:
                 log(f'sister pages read: {done}')
-                json.dump(sis, open(fn, 'w'))
-    json.dump(sis, open(fn, 'w'))
+                keep(sis, fn)
+    keep(sis, fn)
     allq = sorted({q for a, pg in pages for lang in SISTER_LANGS.get(a, ()) for q in sis[pg].get(lang, []) if q not in films})
     log(f'sister pages: {len(allq)} linked items to check')
     for i in range(0, len(allq), 200):
@@ -3150,8 +3220,8 @@ def resolve_sisters(items, log, cache):
             films[q] = e
         if (i // 200) % 10 == 0:
             log(f'sister pages: checked {i + len(batch)}/{len(allq)} items')
-            json.dump(films, open(ffn, 'w'))
-    json.dump(films, open(ffn, 'w'))
+            keep(films, ffn)
+    keep(films, ffn)
     out = {}
     for k, v in items.items():
         want = {norm_title(t) for t in v['titles']}
@@ -3195,6 +3265,8 @@ def main():
     def opt(name, default):
         return int(args[args.index(name) + 1]) if name in args else default
     OFFLINE[0] = '--offline' in args
+    NO_REASK[0] = '--no-reask' in args
+    lookup_rules()  # now, while the file on disk is still the code that is running
     scopes = args[args.index('--scopes') + 1] if '--scopes' in args else 'main'
     wanted = set(SCOPES) if scopes == 'all' else {x.strip() for x in scopes.split(',') if x.strip()}
     if not wanted or wanted - set(SCOPES):

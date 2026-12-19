@@ -168,7 +168,20 @@ python3 -I scripts/fetch_titles.py data/awards-db.csv titles.json     # the fest
 python3 -I scripts/compare_official.py data/awards-db.csv official.csv --titles titles.json --years-out by-year-check.csv --people-out people-check.csv
 ```
 
-The first step reads about 500 Wikipedia pages, including the Oscars pages used for the accuracy check, and resolves about 30,000 links to films and people. It works in batches of 50 with polite delays, so it takes roughly 40 minutes. The cache keeps pages and IDs; delete a page's cache file to fetch it again after a ceremony.
+The first step reads about 500 Wikipedia pages, including the Oscars pages used for the accuracy check, and resolves about 30,000 links to films and people. It works in batches of 50 with polite delays, so the first run takes roughly 40 minutes. The cache keeps pages and IDs; delete a page's cache file to fetch it again after a ceremony.
+
+The merge keeps what Wikidata answers (original titles; the item and TMDB number of an IMDb ID) in `cache/merge-wikidata.json`, with the time each answer was fetched. Its first run asks about every film and takes about half an hour; after that a run asks only for what it has never asked and takes seconds. `--refresh` asks for everything again, to pick up edits on Wikidata (a new title, a merged item): use it before a release. `--refresh HOURS` keeps the answers of the last HOURS hours.
+
+### After a small change
+
+One command runs the build, the merge, a check of the main rows against a file you trust and the self-audit, and prints one line per step:
+
+```bash
+python3 -I scripts/rebuild.py --work build/ --gt gt_films.csv --reference-public data/awards-db.csv
+python3 -I scripts/rebuild.py --work build/ --gt gt_films.csv --reference-public data/awards-db.csv --refresh    # before a release
+```
+
+It writes `build/wikipedia.csv`, `build/public.csv` and `build/audit.csv`, with each step's log beside them, and says what changed since the run before in that folder; nothing in `data/` is touched. From a full cache it takes one to two minutes: the build is run with `--no-reask`, which skips its slowest step, searching Wikidata again for the recent films it found no item for last time (a film whose line changed is still searched). With `--refresh` the build asks again and the merge fetches everything fresh. `--oscars oscars.csv` also writes `build/full.csv` (the file with the Oscars added) and `--background` starts the run detached. `--scopes`, `--globes N`, `--bafta N`, `--cannes YEAR`, `--venice N`, `--berlin N` and `--latest-oscars N` (the build's `--oscars N`) are passed on to the build. One run at a time: a second one on the same cache or the same work folder refuses to start. The runner needs macOS or Linux (it uses file locks); elsewhere, run the steps above by hand.
 
 `make_tables.py --library films.json --library-csv mine.csv` also counts, per year, how many of the films are in your own collection, given a JSON list of films with IMDb IDs.
 

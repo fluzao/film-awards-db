@@ -19,6 +19,14 @@ Usage:
     python3 -I merge_sources.py --wikipedia wikipedia.csv --gt gt_films.csv --out data/awards-db.csv
   Add the Oscars from DLu's current file to the published data:
     python3 -I merge_sources.py --base data/awards-db.csv --oscars oscars.csv --out all-awards.csv
+
+What Wikidata answers (the item, TMDB number and label of an IMDb ID; a film's original title) is kept in
+CACHE_DIR/merge-wikidata.json, each answer with the time it was fetched, "nothing found" included. A run asks only for
+what the file does not hold, so a second run, or a run on a file that shares most films with the last one, takes
+seconds. --refresh asks for everything again (before a release, and to pick up edits on Wikidata: a new title, a
+merged item, an item or a title that did not exist yet); --refresh HOURS keeps the answers fetched in the last HOURS
+hours, so the second merge of a release reuses what the first has just fetched. Run one merge at a time on a cache
+folder: two at once would each write the file without the other's answers.
 """
 import argparse, csv, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -28,9 +36,14 @@ ap.add_argument('--base', help='an existing file in this format (e.g. data/award
 ap.add_argument('--wikipedia', help='build_awards_db.py output (every award except the Oscars is used)')
 ap.add_argument('--gt', help="gt's data-raw/films.csv (Cannes competition films)")
 ap.add_argument('--oscars', help="DLu/oscar_data's oscars.csv (tab-separated)")
+ap.add_argument('--cache', metavar='CACHE_DIR', help="folder of the cache of Wikidata's answers (default: cache/ beside scripts/, the build's folder)")
+ap.add_argument('--refresh', nargs='?', type=float, const=0.0, metavar='HOURS',
+                help='ask Wikidata again instead of reading the cache; with HOURS, only for the answers fetched more than HOURS hours ago')
 args = ap.parse_args()
 if not (args.base or args.wikipedia or args.oscars):
     ap.error('give at least one of --base, --wikipedia, --oscars')
+if args.refresh is not None and not 0 <= args.refresh < 1e6:
+    ap.error('--refresh: HOURS is a number of hours, 0 or more')
 UA = {'User-Agent': 'film-awards-db/0.1 (https://github.com/fluzao/film-awards-db)',
       'Accept': 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded'}
 OSCAR_EARLY = {1: 1929, 2: 1930, 3: 1930, 4: 1931, 5: 1932, 6: 1934}
@@ -76,37 +89,130 @@ def sparql(query):
     raise RuntimeError('SPARQL failed')
 
 
+# ---------- the cache of Wikidata's answers ----------
+# CACHE_DIR/merge-wikidata.json: one table per kind of question, key -> [time fetched (seconds), answer]; the answer is
+# null when Wikidata had nothing, so that is not asked again either. Each answer depends on its own key alone (the
+# queries below take the keys in batches, and no row of a result depends on the other keys of its batch), so a table
+# filled over several runs, in other batches, holds what one run would have fetched.
+CACHE_DIR = args.cache or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cache')
+CACHE_FILE = os.path.join(CACHE_DIR, 'merge-wikidata.json')
+CACHE_TABLES = ('imdb_P4947', 'imdb_P4985', 'original_titles')
+STARTED = time.time()
+# --refresh HOURS: an answer fetched before this moment is asked for again; plain --refresh asks for every answer
+STALE_BEFORE = None if args.refresh is None else STARTED - args.refresh * 3600
+ASKED = {t: set() for t in CACHE_TABLES}  # per table: the keys fetched in this run (never asked twice in one run)
+READ = {t: [] for t in CACHE_TABLES}  # per table: the fetch times of the answers read from the cache
+
+
+def well_formed(table, entry):
+    """[time fetched, answer]: the answer null, or what the lookup of that table returns for one key."""
+    if not (isinstance(entry, list) and len(entry) == 2 and type(entry[0]) in (int, float) and 0 <= entry[0] < 1e11):
+        return False  # (a time that is no time, NaN included, fails the comparison)
+    if entry[1] is None:
+        return True
+    if table == 'original_titles':
+        return isinstance(entry[1], str)
+    return isinstance(entry[1], dict) and set(entry[1]) == {'wikidata', 'tmdb', 'label'} and all(isinstance(v, str) for v in entry[1].values())
+
+
+def load_cache():
+    cache = {}
+    if os.path.exists(CACHE_FILE):
+        try:
+            with open(CACHE_FILE, encoding='utf-8') as f:
+                cache = json.load(f)
+        except ValueError:
+            cache = None
+        if not isinstance(cache, dict) or not all(isinstance(cache.get(t, {}), dict) for t in CACHE_TABLES):
+            sys.exit(f'{CACHE_FILE} is not a cache this script wrote: delete it (the next run fetches everything again)')
+    for t in CACHE_TABLES:
+        table = cache.setdefault(t, {})
+        for k in [k for k, e in table.items() if not well_formed(t, e)]:
+            del table[k]  # an entry of another shape is asked for again
+    return cache
+
+
+def save_cache():
+    """Written to a file beside it and moved over it, so a run stopped half-way never leaves a broken file."""
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    tmp = f'{CACHE_FILE}.{os.getpid()}.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(CACHE, f, separators=(',', ':'))
+    os.replace(tmp, CACHE_FILE)
+
+
+CACHE = load_cache()
+
+
+def to_ask(table, keys):
+    """The keys the cache has no answer for, or an answer --refresh does not accept: every answer (plain --refresh),
+    or one fetched more than HOURS ago or stamped later than now (a clock that was wrong). The others are counted as read."""
+    known = CACHE[table]
+
+    def ask(k):
+        if k not in known:
+            return True
+        if k in ASKED[table] or STALE_BEFORE is None:
+            return False
+        return args.refresh == 0 or known[k][0] < STALE_BEFORE or known[k][0] > time.time() + 60
+    todo = sorted(k for k in keys if ask(k))
+    asked = set(todo)
+    READ[table] += [known[k][0] for k in keys if k not in asked]
+    return todo
+
+
 def ids_for_imdb(imdbs, tmdb_prop='P4947'):
     """IMDb ID -> Wikidata QID, TMDB ID, English label. tmdb_prop: P4947 for films, P4985 for people."""
-    out = {}
+    table = 'imdb_' + tmdb_prop
+    known = CACHE[table]
     imdbs = sorted(imdbs)
-    for i in range(0, len(imdbs), 300):
-        batch = imdbs[i:i + 300]
+    todo = to_ask(table, imdbs)
+    print(f'  wikidata ids: {len(imdbs) - len(todo)} from the cache, {len(todo)} to ask', flush=True)
+    numbers = {}  # IMDb ID -> the TMDB numbers on its item, for the note below
+    for i in range(0, len(todo), 300):
+        batch = todo[i:i + 300]
         q = ('SELECT ?imdb ?item ?tmdb ?label ?sl WHERE { VALUES ?imdb {' + ' '.join(f'"{x}"' for x in batch) + '} '
              '?item wdt:P345 ?imdb . OPTIONAL { ?item wdt:' + tmdb_prop + ' ?tmdb } OPTIONAL { ?item wikibase:sitelinks ?sl } '
              'OPTIONAL { ?item rdfs:label ?label FILTER(LANG(?label) = "en") } }')
         # several items can share an IMDb ID (a re-release, a fresh duplicate): keep the one with the most
         # sitelinks, then the oldest, so the choice does not depend on the order the query returns them in
         rows = sorted(sparql(q), key=lambda b: (-int(b.get('sl', {}).get('value', 0)), int(b['item']['value'].rsplit('/Q', 1)[1])))
+        out = {}
         for b in rows:
             e = out.setdefault(b['imdb']['value'], {'wikidata': b['item']['value'].rsplit('/', 1)[1], 'tmdb': '', 'label': ''})
             if e['wikidata'] != b['item']['value'].rsplit('/', 1)[1]:
                 continue
+            if b.get('tmdb'):
+                numbers.setdefault(b['imdb']['value'], set()).add(b['tmdb']['value'])
             if b.get('tmdb') and not e['tmdb']:
                 e['tmdb'] = b['tmdb']['value']
             if b.get('label') and not e['label']:
                 e['label'] = b['label']['value']
+        now = int(time.time())
+        for x in batch:
+            known[x] = [now, out.get(x)]
+        ASKED[table].update(batch)
+        save_cache()
         time.sleep(1.5)
-        print(f'  wikidata ids {i + len(batch)}/{len(imdbs)}', flush=True)
-    return out
+        print(f'  wikidata ids {i + len(batch)}/{len(todo)}', flush=True)
+    # an item with two TMDB numbers: the one Wikidata returned first is kept, as it always was; another run may be
+    # given the other first, so these are the cells that can differ between two runs that both ask Wikidata
+    several = sorted(k for k, v in numbers.items() if len(v) > 1)
+    if several:
+        print(f'  {len(several)} of them have an item with several TMDB numbers (the first returned is kept): '
+              + ', '.join(f"{k} {known[k][1]['tmdb']} of {'/'.join(sorted(numbers[k]))}" for k in several[:30]), flush=True)
+    return {x: known[x][1] for x in imdbs if known[x][1] is not None}
 
 
 def original_titles(qids):
     """Wikidata QID -> the film's title in its original language (Wikidata's "title" statement)."""
-    out = {}
+    table = 'original_titles'
+    known = CACHE[table]
     qids = sorted(qids)
-    for i in range(0, len(qids), 300):
-        batch = qids[i:i + 300]
+    todo = to_ask(table, qids)
+    print(f'  original titles: {len(qids) - len(todo)} from the cache, {len(todo)} to ask', flush=True)
+    for i in range(0, len(todo), 300):
+        batch = todo[i:i + 300]
         q = ('SELECT ?item ?title ?olang WHERE { VALUES ?item {' + ' '.join('wd:' + x for x in batch) + '} '
              '?item wdt:P1476 ?title . OPTIONAL { ?item wdt:P364/wdt:P424 ?olang } }')
         found = {}
@@ -115,13 +221,19 @@ def original_titles(qids):
             e['titles'].add((b['title'].get('xml:lang', ''), b['title']['value']))
             if b.get('olang'):
                 e['langs'].add(b['olang']['value'])
+        out = {}
         for k, e in found.items():
             # prefer a title in the film's original language, then any non-English one, then whatever there is
             ranked = sorted(e['titles'], key=lambda t: (t[0] not in e['langs'], t[0] in ('en', ''), t))
             out[k] = ranked[0][1]
+        now = int(time.time())
+        for x in batch:
+            known[x] = [now, out.get(x)]
+        ASKED[table].update(batch)
+        save_cache()
         time.sleep(1.5)
-        print(f'  original titles {i + len(batch)}/{len(qids)}', flush=True)
-    return out
+        print(f'  original titles {i + len(batch)}/{len(todo)}', flush=True)
+    return {x: known[x][1] for x in qids if known[x][1] is not None}
 
 
 COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'work_type', 'imdb', 'tmdb', 'wikidata',
@@ -450,3 +562,6 @@ with open(args.out, 'w', newline='') as f:
     w.writeheader()
     w.writerows(rows)
 print('wrote', len(rows), 'rows to', args.out, {a: sum(1 for r in rows if r['award'] == a) for a in order})
+read = [t for ts in READ.values() for t in ts]
+print(f"Wikidata's answers: {sum(len(v) for v in ASKED.values())} asked now, {len(read)} read from the cache"
+      + (f" (the oldest fetched {time.strftime('%d %b %Y %H:%M', time.localtime(min(read)))}; --refresh asks again)" if read else ''))

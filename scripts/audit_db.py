@@ -20,6 +20,7 @@ ap.add_argument('db')
 ap.add_argument('--out', default='audit.csv')
 ap.add_argument('--awards', default='Golden Globes,BAFTA,Cannes,Venice,Berlin,Oscars')
 ap.add_argument('--scope', default='main')
+ap.add_argument('--cache', default=None, help="the build's cache folder (default: cache/ beside scripts/), for the credits of check 11")
 a = ap.parse_args()
 
 # the patterns the checks look for (a category every year, nominees beside winners, one film per section) are those of
@@ -231,7 +232,7 @@ for (aw, c) in years_of:
     loose[(aw, squash2(c))].add(c)
 for (aw, k), cs in loose.items():
     if k and len(cs) > 1 and len({squash(c) for c in cs}) > 1 and (aw, frozenset(cs)) not in NOT_ONE_PRIZE:
-        short = min(cs, key=lambda c: len(years_of[(aw, c)]))
+        short = min(sorted(cs), key=lambda c: len(years_of[(aw, c)]))  # sorted: a tie must not depend on the order of a set
         if len(years_of[(aw, short)]) <= 3:
             add('one prize, two names?', aw, ', '.join(sorted(years_of[(aw, short)])), ' / '.join(sorted(cs)), 'the same once filler words are set aside')
 
@@ -311,7 +312,7 @@ for (aw, q, film), ys in span.items():
 # (Cannes 1955 "Marcello Balbi" for Marcello Baldi; romanisations such as Khamidhodjaev / Khamidkhodzhaev). Uses the
 # credits the build cached (CACHE/directors.json: film -> credited people -> their names), when present.
 import difflib, json, os
-credits_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cache', 'directors.json')
+credits_fn = os.path.join(a.cache or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cache'), 'directors.json')
 credits = json.load(open(credits_fn)) if os.path.exists(credits_fn) else {}
 by_film = collections.defaultdict(dict)
 for k, people in credits.items():
