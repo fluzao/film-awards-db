@@ -65,6 +65,11 @@ ENABLED = {'main'}  # set by --scopes
 # the scopes whose rows are a festival section's line-up and its prizes: read by own_sections, IDs only from the
 # row's own link or search, the item's director checked (classics, parallel 17 Dec 2026; sidebar, shorts 18 Dec 2026)
 LINEUP_SCOPES = ('classics', 'parallel', 'sidebar', 'shorts')
+# the festivals' own strands for series, from their own lists (19 Dec 2026): a series shown in one of these is a row of
+# scope television; a series shown in any other section is a film row of that section (see series_copy)
+SERIES_STRANDS = {('Berlin', 'Berlinale Special'): {2015, 2016, 2017, 2026},
+                  ('Venice', 'Out of Competition'): set(range(2021, 2100)),
+                  ('Venice', 'Venice Open — Out of Competition'): set(range(2021, 2100))}
 # sections that show immersive works only (virtual reality, installations): every row of them is work_type immersive
 IMMERSIVE_SECTIONS = ('Venice Immersive', 'Immersive Competition', 'Virtual Reality')
 
@@ -595,6 +600,13 @@ TV_UNLINK = {
 # A link on a row outside main that lands on another work of the same title, where Wikidata has an item for the right
 # one: (scope, award, year, title as listed) -> (item, None). The scope-keyed twin of LINK_FIXES.
 LINK_FIXES_OTHER = {
+    # series shown in a film section, which the page does not link or links to the wrong item; each item checked on
+    # Wikidata (director, country, year) on 19 Dec 2026. Heimat 3: the page links the article on the whole trilogy
+    ('main', 'Venice', 2004, 'Heimat 3: A Chronicle of Endings and Beginning'): ('Q478145', 'Heimat 3: A Chronicle of Endings and Beginnings'),
+    ('main', 'Berlin', 2024, 'Dostoyevsky'): ('Q124022794', None),  # Damiano and Fabio D'Innocenzo, Italy
+    ('main', 'Berlin', 2024, 'Zeit Verbrechen'): ('Q124305820', None),  # Mariko Minoguchi, Jan Bonny and others
+    ('main', 'Berlin', 2025, 'The Narrow Road to the Deep North'): ('Q123677299', None),  # Justin Kurzel, Australia
+    ('main', 'Berlin', 2025, "Other People's Money"): ('Q131948140', None),  # Die Affäre Cum-Ex
     # the page links the 1949 film; the nomination (Perry King) is for the 1983 television film, which the Globes' own
     # list names "The Hasty Heart (1983)". Q23900397: television film, 1983, tt0085650 (read from Wikidata, 17 Dec 2026)
     ('television', 'Golden Globes', 1984, 'The Hasty Heart'): ('Q23900397', None),
@@ -3316,6 +3328,15 @@ def main():
         log(f'selftest: {len(other_rows)} rows made up at parse time')
         other_rows += selftest_rows(main_rows, final, log, other_rows)
     other_rows += [r for r in first['moved'] if r['scope'] in ENABLED]
+    for r in other_rows:
+        # a series listed under a "Series" header inside the table of a section that is not one of the festival's own
+        # series strands that year (The Idol, Cannes 2023, under Out of Competition): a film row of that section, as
+        # series_copy does for the series the main pass leaves out (19 Dec 2026)
+        host = (r.get('scope_section') or '')[:-len(' – Series')] if (r.get('scope_section') or '').endswith(' – Series') else ''
+        if r['scope'] == 'television' and r['award'] in ('Cannes', 'Venice', 'Berlin') and host and r['result'] == 'selected' \
+                and int(r['ceremony_year']) not in SERIES_STRANDS.get((r['award'], host), ()):
+            mk = SERIES_MARK.search(r['detail'] or '') or TV_MARK.search(r['detail'] or '')
+            r.update(scope='main', scope_section='', category=host, series_film=True, tv_made=mk.group(0) if mk else 'series')
     if other_rows:
         # second pass: it is handed a read-only view of the first pass's table of linked films and nothing else
         log(f'second pass: {len(other_rows)} rows outside main')
@@ -3495,7 +3516,7 @@ def check_rows(rows):
         if r['scope'] == 'person' and (not r['nominees'] or any(r[c] for c in ('imdb', 'tmdb', 'wikidata', 'wikipedia', 'tmdb_tv'))
                                        or len({len(r[c].split('|')) for c in ('nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata')}) != 1):
             bad.append(f'a row of scope person names its recipient, with the three ID columns aligned, and no film ID: {where}')
-        if r['tmdb_tv'] and r['work_type'] != 'tv' and r['scope'] not in LINEUP_SCOPES:
+        if r['tmdb_tv'] and r['work_type'] != 'tv' and r['scope'] not in LINEUP_SCOPES + ('main',):
             # (in a film section a work made for television is a film row and keeps its television number: see tv_made)
             bad.append(f'tmdb_tv on a row that is not tv: {where}')
         cats.setdefault((r['award'], r['category']), set()).add(r['scope'])
@@ -3747,7 +3768,7 @@ def process(rows, log, cache, first=None, selftest=False):
         | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and work_type_of(r) == 'tv'}
     other_fixed = set() if main_pass else {v[0] for k, v in LINK_FIXES_OTHER.items() if v[0] and any(
         (r['scope'], r['award'], int(r['ceremony_year']), r['title']) == k for r in rows)}
-    tv_items |= {v[0] for k, v in LINK_FIXES_OTHER.items() if v[0] in other_fixed and k[0] == 'television'}
+    tv_items |= {v[0] for k, v in LINK_FIXES_OTHER.items() if v[0] in other_fixed and k[0] in ('television', 'main')}  # (main: the series shown in a film section)
     tv_items |= {TV_SEASONS[q] for q in tv_items if q in TV_SEASONS}
     wd = unqualified(wikidata({v[1] for v in res.values()} | (tv_items if not main_pass else set()), log, cache, need_tv=tv_items))
     if main_pass and 'television' in ENABLED:
@@ -3958,7 +3979,16 @@ def process(rows, log, cache, first=None, selftest=False):
             host = VENICE_NO_COMPETITION.get(int(r['ceremony_year']), host)
         host = re.sub(r'^Out of Competition - ', '', host)  # "Out of Competition - Berlinale Special" (2020) is the Berlinale Special
         name = host + ' – Series'
-        moved_out.append(dict(copy.deepcopy(r), scope='television', scope_section=name, category=name, category_label=r['category_label']))
+        yr = int(r['ceremony_year'])
+        if (r['award'], host) in SERIES_STRANDS and yr in SERIES_STRANDS[(r['award'], host)]:
+            moved_out.append(dict(copy.deepcopy(r), scope='television', scope_section=name, category=name, category_label=r['category_label']))
+        else:
+            # no series strand of the festival's own that year: the series was shown in a film programme, so it is a
+            # row of that section (scope main), work_type film, with the television numbers in tmdb_tv and a note
+            # (decided 18 Dec 2026; checked against the festivals' own lists, 19 Dec 2026)
+            mk = SERIES_MARK.search(r['detail'] or '') or TV_MARK.search(r['detail'] or '')
+            moved_out.append(dict(copy.deepcopy(r), scope='main', scope_section='', category=host, series_film=True,
+                                  tv_made=mk.group(0) if mk else ''))
 
     for r in rows:
         wt = 'film' if main_pass else work_type_of(r)  # a main row: film, or tv by Wikidata's class (tv_kept below), as before
@@ -3996,7 +4026,7 @@ def process(rows, log, cache, first=None, selftest=False):
             art, q = None, TV_SEASONS[q]  # the series the season is part of gives the IDs; the title stays the season's
         e = wd.get(q, {}) if q else {}
         if not main_pass and wt == 'film' and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']) \
-                and r['scope'] not in LINEUP_SCOPES:
+                and r['scope'] not in LINEUP_SCOPES and not r.get('series_film'):
             wt = 'tv'  # outside main a series shown at a festival is a row, marked as television (not in a film section: see tv_made)
         if main_pass and r['award'] in ('Cannes', 'Venice', 'Berlin') and SERIES_MARK.search(r['detail']):
             # a series shown at a festival (festival series are left out by choice), even when Wikidata calls it a film or has no item
@@ -4030,7 +4060,7 @@ def process(rows, log, cache, first=None, selftest=False):
             continue
         if main_pass and r['award'] in ('Cannes', 'Venice', 'Berlin') and r['link'] and q and not e.get('film') and e.get('tv') and not tv_kept:
             series_copy(r)  # (dropped just below, as before)
-        own_section = not main_pass and r['scope'] in LINEUP_SCOPES
+        own_section = not main_pass and (r['scope'] in LINEUP_SCOPES or bool(r.get('series_film')))
         # a work made for television shown in a film section (a television film, a series, an episode): a film row
         # of that section, because that is how the programme showed it (18 Dec 2026). The film numbers come first
         # (imdb, tmdb), TMDB's television number goes to tmdb_tv, and the note says how the databases class it
