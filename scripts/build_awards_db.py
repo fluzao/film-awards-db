@@ -634,6 +634,10 @@ LINK_FIXES_OTHER = {
     ('main', 'Berlin', 2024, 'Zeit Verbrechen'): ('Q124305820', None),  # Mariko Minoguchi, Jan Bonny and others
     ('main', 'Berlin', 2025, 'The Narrow Road to the Deep North'): ('Q123677299', None),  # Justin Kurzel, Australia
     ('main', 'Berlin', 2025, "Other People's Money"): ('Q131948140', None),  # Die Affäre Cum-Ex
+    # Venice 2009, Critics' Week: the page does not link Tehroun and the build's search misses it (the page writes the director
+    # "Nader T. Homayoun"). Q56357915: film, 2009, director Nader Takmil Homayoun, tt1499937 (IMDb: Tehran, 2009, with Ali Abdali
+    # and Sara Bahrami), TMDB 210131; found by its own search (title, director, year), checked on 19 Dec 2026. Both rows: the line-up and the audience award
+    ('parallel', 'Venice', 2009, 'Tehroun'): ('Q56357915', None),
     # the page links the 1949 film; the nomination (Perry King) is for the 1983 television film, which the Globes' own
     # list names "The Hasty Heart (1983)". Q23900397: television film, 1983, tt0085650 (read from Wikidata, 17 Dec 2026)
     ('television', 'Golden Globes', 1984, 'The Hasty Heart'): ('Q23900397', None),
