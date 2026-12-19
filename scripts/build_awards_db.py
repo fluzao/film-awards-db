@@ -320,6 +320,17 @@ SCOPE_MOVES = {
 # Rows outside main that are left out, by (scope, award, year, title as listed, category): the twin of ROW_DROPS for
 # the second pass, which reads none of the main tables. The reason goes to the dropped file.
 OUTSIDE_DROPS = {
+    # Cannes 2000: the page lists two short films of the Directors' Fortnight in its feature list as well as under
+    # its short films; the short-film rows are kept
+    ('parallel', 'Cannes', 2000, 'Jocelyne', "Directors' Fortnight"): 'a short film, listed again under the short films of the section on the same page',
+    ('parallel', 'Cannes', 2000, 'Grüezi wohl Frau Stirnimaa', "Directors' Fortnight"): 'a short film, listed again under the short films of the section on the same page',
+    # Berlin 2025, Forum Expanded: the page lists "Wilfred Buck" and links Lisa Jackson's feature of 2024; the
+    # Berlinale's programme archive has the 21-minute "Wilfred Buck's Star Stories" (Lisa Jackson, The Macronauts),
+    # which is the row kept (data/berlin-additions.csv)
+    ('parallel', 'Berlin', 2025, 'Wilfred Buck', 'Forum Expanded'): "another work than the one shown: the Berlinale's archive lists Wilfred Buck's Star Stories, which has its own row",
+    # Cannes 2005: the page lists The Buried Forest (93 minutes) in the Directors' Fortnight line-up and a second time
+    # at the head of its short films; the line-up row is kept
+    ('parallel', 'Cannes', 2005, 'The Buried Forest', "Directors' Fortnight – Short films"): 'a feature, already in the line-up of the section on the same page',
     # Golden Globes 1959: the English page lists five programmes under "Best TV Show"; the Globes' own list and Variety
     # (11 March 1959) name six people as the year's television winners and no programme.
     # The six are rows of scope person (data/people-awards.csv); the programmes are not added beside them.
@@ -531,7 +542,11 @@ RESULT_FIXES = {
     # lists the Goldwyn winner, Never on Sunday, as a plain line; the Globes' records and Variety (22 March 1961) give it the award
     ('Golden Globes', 1961, 'Pote tin Kyriaki'): 'won',
 }
-LABEL_FIXES = {'Q778772': 'Odd Man Out', 'Q137393022': 'De Gaulle'}  # label read "Roman Polanski: Odd Man Out", 15 Dec 2026
+LABEL_FIXES = {
+    'Q778772': 'Odd Man Out',      # label "Roman Polanski: Odd Man Out" (15 Dec 2026)
+    'Q137393022': 'De Gaulle',
+    'Q121220960': 'Cherries',      # label "Cherries (2022 short)", the article's title with its disambiguation (Cannes 2022)
+}
 # Television items whose English label on Wikidata is another work's or a later season's, while the item's IMDb number
 # and English Wikipedia article are the programme the page lists (17 Dec 2026): the article's title is used
 LABEL_FIXES.update({
@@ -543,6 +558,7 @@ LABEL_FIXES.update({
 # People whose English label on Wikidata is misspelt, where the English Wikipedia title, IMDb and the award's listing agree (16 Dec 2026)
 PERSON_LABEL_FIXES = {
     'Q29564107': 'Billie Eilish',            # label "Billie Eillish"
+    'Q536884': 'Saul Bass',                  # label "Saul Basura" (vandalism, seen 19 Dec 2026)
     'Q75718299': 'Ellen Hovde',              # label "Ellen Horde"
     'Q1389642': 'Lau Lauritzen Jr.',         # label "Lau Laritzen Jr."
     'Q1333793': 'Harris Savides',            # label "Haris Savides"
@@ -658,6 +674,15 @@ LINK_FIXES_OTHER = {
     # "Nader T. Homayoun"). Q56357915: film, 2009, director Nader Takmil Homayoun, tt1499937 (IMDb: Tehran, 2009, with Ali Abdali
     # and Sara Bahrami), TMDB 210131; found by its own search (title, director, year), checked on 19 Dec 2026. Both rows: the line-up and the audience award
     ('parallel', 'Venice', 2009, 'Tehroun'): ('Q56357915', None),
+    # Cannes 1993, short films: the page links the feature of 2003; the short in competition was the third of the
+    # series, Somewhere in California (Q3700710, tt0106584), as the Festival's own list names it
+    ('shorts', 'Cannes', 1993, 'Coffee and Cigarettes III'): ('Q3700710', None),
+    # Cannes Classics 2018: the page links the article on the whole series; it and the Festival's own list both name
+    # the first film, Andrei Bolkonsky (Q10548680, tt0059884)
+    ('classics', 'Cannes', 2018, 'War and Peace Part I'): ('Q10548680', None),
+    # Venice 1996, Finestra sulle Immagini: the title search took an item without an IMDb number; the Biennale's
+    # archive led to Pascale Ferran's film of 1995 (Q3205049, tt0118233), found by title, director and year
+    ('sidebar', 'Venice', 1996, 'The Age of Possibilities'): ('Q3205049', None),
     # the page links the 1949 film; the nomination (Perry King) is for the 1983 television film, which the Globes' own
     # list names "The Hasty Heart (1983)". Q23900397: television film, 1983, tt0085650 (read from Wikidata, 17 Dec 2026)
     ('television', 'Golden Globes', 1984, 'The Hasty Heart'): ('Q23900397', None),
@@ -668,9 +693,64 @@ LINK_FIXES_OTHER = {
     # the link is the article on every Jackie Gleason Show since 1952, whose item and IMDb number are the 1952 series';
     # the 1962-66 programme has an IMDb entry of its own (tt0055682) and no Wikidata item (searched 18 Dec 2026): no IDs
     ('television', 'Golden Globes', 1964, 'Jackie Gleason: American Scene Magazine'): ('', None),
+    # Berlin 2006, Teddy jury award: the page links "Combat (film)", the article of a 1927 American film (Q52790154,
+    # tt0017768); the prize went to Patrick Carpentier's short of 2006 (the Berlinale's programme archive lists it in the
+    # Forum that year, 57 minutes), which has no Wikidata item (searched by title, director and year, 19 Dec 2026): no IDs
+    ('independent', 'Berlin', 2006, 'Combat'): ('', None),
     # the third series of The Kingdom, shown in 2022: IMDb keeps it under the 1994 series' number (1994-2022), so the
     # item stays; only the title is the one listed
     ('television', 'Venice', 2022, 'The Kingdom Exodus'): ('Q1331994', 'The Kingdom Exodus'),
+}
+# The `sources` column of the additions files names the working batch a tool wrote the row in ("..., forum fill: URL");
+# the tools find their rows by it. The public file names the archive instead.
+ARCHIVE_NAME = {'Berlin': "the Berlinale's programme archive", 'Cannes': "the Festival de Cannes' own list",
+                'Venice': "the Biennale's archive (ASAC)"}
+
+
+def public_sources(award, sources):
+    out = re.sub(r', [a-z-]+ fill: ', ': ', sources)
+    if out != sources and out.startswith("The festival's own archive: ") and award in ARCHIVE_NAME:
+        out = ARCHIVE_NAME[award] + out[len("The festival's own archive"):]
+    return out
+
+
+# Items for rows of the pages that have no link, found when the same film was met on the festival's own list and
+# searched on Wikidata by title, director and year (data/found-items.csv): (scope, award, year, title as the page
+# lists it) -> (item, the note for the row)
+FOUND_ITEMS = {}
+_found_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'found-items.csv')
+if os.path.exists(_found_fn):
+    with open(_found_fn, newline='', encoding='utf-8') as _f:
+        for _m in csv.DictReader(_f):
+            FOUND_ITEMS[(_m['scope'], _m['award'], int(_m['ceremony_year']), _m['film'])] = (_m['wikidata'], _m['note'])
+
+# Rows outside main that the reader takes wrongly from the page: (scope, award, year, title as read) ->
+# [(text the row's detail contains, the title, the detail's start to replace, its replacement)]
+READ_FIXES_OTHER = {
+    # a stray bracket of a broken link on the page
+    ('shorts', 'Cannes', 2008, 'Megatron]'): [('Megatron]', 'Megatron', 'Megatron]', 'Megatron')],
+    # Venice 2005, Corto Cortissimo: three school films the page lists as "Nature - Machini", "Nature - Al buio" and
+    # "Nature - Consuelo"; the reader took "Nature" for the title of all three. The Biennale's archive has them as
+    # "Nature: Manichini", "Nature: Al buio" and "Nature: Consuelo" (asac.labiennale.org/attivita/cinema/236 to 238)
+    ('shorts', 'Venice', 2005, 'Nature'): [('[Machini;', 'Nature: Manichini', '| Nature ||', '| Nature - Machini ||'), ('[Al buio;', 'Nature: Al buio', '| Nature ||', '| Nature - Al buio ||'),
+                                           ('[Consuelo;', 'Nature: Consuelo', '| Nature ||', '| Nature - Consuelo ||')],
+    # Berlin 2001 Retrospective: the page writes "Die Nibelungen" and links the article's section on the second part
+    # (the first part, Siegfried, is the next line)
+    ('classics', 'Berlin', 2001, 'Die Nibelungen'): [('Die Nibelungen', 'Die Nibelungen: Kriemhilds Rache', '', '')],
+    # a disambiguation suffix or a remark of the page inside the title (the detail keeps the line as the page has it)
+    ('sidebar', 'Cannes', 2005, 'Conscience (film)'): [('Conscience (film)', 'Conscience', '', '')],
+    ('shorts', 'Berlin', 2019, 'Red Rubber Boots (out of competition)'): [('Red Rubber Boots', 'Red Rubber Boots', '', '')],
+    ('shorts', 'Berlin', 2019, 'The Station (out of competition)'): [('The Station', 'The Station', '', '')],
+}
+
+# TMDB numbers of rows outside main that Wikidata's item gives for another form of the work: (scope, award, year, title
+# as listed) -> the columns to write instead.
+ID_FIXES_OTHER = {
+    # The Kingdom Exodus (2022) is the third series of The Kingdom. IMDb files it under the series' number (tt0108906,
+    # "1994-2022") and TMDB as season 3, "Exodus", of its series 4267 (read 19 Dec 2026). The item's TMDB film number,
+    # 22137, is TMDB's entry for the 1994 release as one film of 4 h 35 min: not this row's work. Wikidata has 4267
+    # deprecated on the series' item and current on the item of Exodus alone, so the build does not read it
+    ('television', 'Venice', 2022, 'The Kingdom Exodus'): {'tmdb': '', 'tmdb_tv': '4267'},
 }
 # People links on rows outside main that Wikipedia redirects to another person's article: left out of the row's people
 WRONG_PERSON_LINKS = {
@@ -686,10 +766,23 @@ WRONG_PERSON_LINKS = {
     'Rick Barnes',       # Venice 2016, David Lynch: The Art Life: the article is the basketball coach
     'Jon Lindstrom',     # Cannes 1984, Sista leken (Jon Lindström): the article is the American actor
 }
+# People links on rows outside main that land on another person: the person the row means (19 Dec 2026). The same
+# links on main rows are left as they are until a release resets the main reference.
+PERSON_LINK_FIXES_OTHER = {
+    # Berlin 1959, Paradise and Fire Oven (OCIC Award, Youth Film Award): the page links "Victor Herbert", the composer
+    # (Q1275145); the film is Herbert Viktor's, as the page's own line-up and the Berlinale's archive name him
+    'Victor Herbert': 'Q95868053',
+    # Berlin 2017 and 2019 (Heiner Carow Prize, Five Stars and Beauty and Decay): the link "Annekatrin Hendel" redirects to
+    # Paul Gratzik, the subject of one of her films; she directed both (Wikidata's director of Q72993658: Q566038)
+    'Annekatrin Hendel': 'Q566038',
+}
 # A film of a classics or parallel section is not taken from its link when the link's item names directors and the
 # row names none of them (see process). These links were looked at and are the film the row means all the same:
 # (scope, award, year, item) -> why the names differ
 LINK_CONFIRMED = {
+    # sidebar rows whose item names a director the line does not: a link (Venice 1999) and a film found by title (Berlin 1959)
+    ('sidebar', 'Venice', 1999, 'Q15121267'): "Wisconsin Death Trip (United Kingdom, 1999, as on the page): the page writes the director James Marsh as 'James Trip'",
+    ('sidebar', 'Berlin', 1959, 'Q123287618'): "Power Among Men (1958, the United Nations film): the item credits Thorold Dickinson, who supervised it; the page names its three directors",
     ('parallel', 'Cannes', 2003, 'Q901145'): "Interstella 5555: the item credits Leiji Matsumoto, who supervised it; the page names Kazuhisa Takenouchi",
     ('parallel', 'Cannes', 2009, 'Q85773600'): "Karaoke: the item's description names Chris Chong Chan Fui, Malaysia, 2009, as the page does; its director statement names the co-writer",
     ('parallel', 'Cannes', 2014, 'Q16604373'): "When Animals Dream: the page misspells Jonas Alexander Arnby",
@@ -3416,8 +3509,9 @@ def main():
             (rows if sc == 'main' else others).append({'award': award, 'ceremony': page, 'ceremony_year': int(m['ceremony_year']),
                          'category': m['category'], 'category_label': label, 'result': m['result'], 'link': '',
                          'title': m['film'], 'section': 'Added from other sources',
-                         'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources']}",
+                         'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources'] if sc == 'main' else public_sources(award, m['sources'])}",
                          'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True,
+                         'people_listed': [x.strip() for x in m[names].split('|')],
                          'scope': sc, 'scope_section': (m.get('section') or '').strip(),
                          # optional column note: what the row's note says of an added row (its source, how its IDs were found)
                          'add_note': (m.get('note') or '').strip(),
@@ -3427,6 +3521,28 @@ def main():
                          **({'work_type': 'immersive'} if (m.get('section') or '').strip() in IMMERSIVE_SECTIONS else {})})
     if 'person' in ENABLED:
         others += people_awards_rows(rows, log)
+    for r in others:
+        for has, title, old, new in READ_FIXES_OTHER.get((r['scope'], r['award'], int(r['ceremony_year']), r['title']), []):
+            if has in r['detail']:
+                r['title'] = title
+                r['detail'] = (new + r['detail'][len(old):]) if r['detail'].startswith(old) else r['detail']
+                break
+        # Berlin 2023-2026: the pages list the Forum Expanded works inside the Forum's table, marked at the end of the
+        # line "[Forum Expanded]" (or "[Forum Expanded Exhibition(s)]"); in the other years, and in the Berlinale's
+        # archive, they are a section of their own
+        if r['award'] == 'Berlin' and r.get('scope_section') == 'Forum' and r['category'] == 'Forum' \
+                and re.search(r'\[[^\[\]]*Forum Expanded[^\[\]]*\]\s*$', r['detail']):
+            r['scope_section'] = r['category'] = 'Forum Expanded'
+            if r.get('category_label') == 'Forum':
+                r['category_label'] = 'Forum Expanded'
+        # Berlin 2017 and 2019: the pages list the prizes of the Generation 14plus International Jury under the heading
+        # "Generation KPlus"; the Berlinale's own awards list has them as prizes of Generation 14plus
+        if r['award'] == 'Berlin' and r.get('scope_section') == 'Generation Kplus' and r['category'].startswith('Generation Kplus – ') \
+                and 'Generation 14plus International Jury' in r['category']:
+            r['scope_section'] = 'Generation 14plus'
+            r['category'] = 'Generation 14plus – ' + r['category'][len('Generation Kplus – '):]
+            if r.get('category_label', '').startswith('Generation Kplus – '):
+                r['category_label'] = 'Generation 14plus – ' + r['category_label'][len('Generation Kplus – '):]
     log(f'parsed: {len(rows) + len(others)} rows; missing pages: {missing}')
     main_rows, other_rows = rows, others
     stray = sorted({str(r['scope']) for r in other_rows if r['scope'] not in ENABLED} | {str(r['scope']) for r in main_rows if r['scope'] != 'main'})
@@ -3993,7 +4109,8 @@ def process(rows, log, cache, first=None, selftest=False):
         if tv_flags({res[r['link']][1] for r in own if r['link']}, log, cache):
             wd.update(unqualified(wikidata({res[r['link']][1] for r in own if r['link']}, log, cache)))
         lengths.update(film_lengths({res[r['link']][1] for r in own if r['link']}
-                                    | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and lineup_like(r)}, log, cache))
+                                    | {r['add_fix'][0] for r in rows if r.get('add_fix') and r['add_fix'][0] and lineup_like(r)}
+                                    | {v[0] for v in FOUND_ITEMS.values()}, log, cache))
     # the lookup key of a main row is what it always was, so cache/unlinked.json keeps answering; a row of another
     # scope has the scope in front, and its lookups can neither hit nor overwrite a main entry
     key = (lambda r: f"{r['award']}|{r['ceremony_year']}|{r['title']}") if main_pass else \
@@ -4022,7 +4139,7 @@ def process(rows, log, cache, first=None, selftest=False):
         # accepts the only film of a title and year whose item names no director; outside main that is not enough
         strict = {}
         for r in rows:
-            if r['scope'] == 'parallel' and extra.get(key(r)):
+            if r['scope'] in ('parallel', 'sidebar') and extra.get(key(r)):  # sidebar since 19 Dec 2026 (Adam, La Cinef 2019)
                 strict.setdefault(key(r), []).append(r)
         credits = directors_of({extra[k] for k in strict}, log, cache)
         unsure = []
@@ -4030,11 +4147,18 @@ def process(rows, log, cache, first=None, selftest=False):
             ds = credits.get(extra[k], {})
             names = {norm_title(n) for ns in ds.values() for n in ns if len(norm_title(n)) > 4}
             linked = {pres[p][1] for r in rs for p in r['people'] if pres.get(p, (0, 0))[1]}
-            if not (linked & set(ds) or any(n in norm_title(r['detail']) for r in rs for n in names)):
+            if rs[0]['scope'] == 'sidebar':
+                # a sidebar film: refused only when the item names a director and the line names another (Hole, La
+                # Cinef 2023; Catching Birds, Generation 2023); an item without a director is kept, as the lookup found it
+                if ds and (rs[0]['scope'], rs[0]['award'], int(rs[0]['ceremony_year']), extra[k]) not in LINK_CONFIRMED \
+                        and not (linked & set(ds) or any(names_agree(r['detail'].split('; sources:')[0], ds) for r in rs)):
+                    unsure.append(f"{k} ({extra[k]})")
+                    del extra[k]
+            elif not (linked & set(ds) or any(n in norm_title(r['detail']) for r in rs for n in names)):
                 unsure.append(f"{k} ({extra[k]})")
                 del extra[k]
-        log(f'parallel films found by title: {len(strict) - len(unsure)} kept, the director agrees; {len(unsure)} left without an ID '
-            f'(no director on the item, or another spelling): {"; ".join(unsure)}')
+        log(f'parallel and sidebar films found by title: {len(strict) - len(unsure)} kept; {len(unsure)} left without an ID '
+            f'(parallel: no director on the item, or another spelling; sidebar: the item names another director): {"; ".join(unsure)}')
     if not main_pass and not selftest:
         # The people of a classics or parallel row. A linked name that lands on a namesake: when the row's film
         # credits a director of exactly that name (the same words, in any order) who is another item than the one
@@ -4060,11 +4184,23 @@ def process(rows, log, cache, first=None, selftest=False):
         if meant:
             log(f"classics and parallel: {len(meant)} linked names that land on a namesake, replaced by the film's director of that name: " + '; '.join(meant))
             pwd.update(unqualified(wikidata_people({q for r in own for q in r.get('people_q', [])}, log, cache)))
+        moved = []
+        for r in rows:
+            for p in [p for p in r['people'] if p in PERSON_LINK_FIXES_OTHER]:
+                r['people'] = [x for x in r['people'] if x != p]
+                if PERSON_LINK_FIXES_OTHER[p] not in r.get('people_q', []):
+                    r['people_q'] = list(r.get('people_q', [])) + [PERSON_LINK_FIXES_OTHER[p]]
+                moved.append(f"{r['award']} {r['ceremony_year']} {r['title']}: {p} -> {PERSON_LINK_FIXES_OTHER[p]}")
+        if moved:
+            log(f"person links outside main replaced by the person meant (PERSON_LINK_FIXES_OTHER): {len(moved)}: " + '; '.join(moved))
+            pwd.update(unqualified(wikidata_people(set(PERSON_LINK_FIXES_OTHER.values()), log, cache)))
     tkey = lambda r: (re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year'])
     # the second pass: the films its rows will take from the first pass's table (below) are items this pass's own
     # links never asked Wikidata for; without them such a row had the item and no IMDb or TMDB number (17 Dec 2026)
     lent = {lent_known[(r['award'],) + tkey(r)][1] for r in rows if takes_known(r) and (r['award'],) + tkey(r) in lent_known}
-    wd.update(unqualified(wikidata(set(extra.values()) | {v[0] for v in link_fixes.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')} | other_fixed | lent, log, cache, need_tv=tv_items)))
+    wd.update(unqualified(wikidata(set(extra.values()) | {v[0] for v in link_fixes.values() if v[0]} | {r['add_fix'][0] for r in rows if r.get('add_fix')} | other_fixed | lent
+                                      | (set() if main_pass else {v[0] for k, v in FOUND_ITEMS.items() if any(k == (r['scope'], r['award'], int(r['ceremony_year']), r['title']) for r in rows)}),
+                                      log, cache, need_tv=tv_items)))
     for q in FILM_ANYWAY | (set() if main_pass else FILMS_WIKIDATA_MISFILES):
         if q in wd:
             wd[q]['film'] = True
@@ -4110,6 +4246,30 @@ def process(rows, log, cache, first=None, selftest=False):
             moved_out.append(dict(copy.deepcopy(r), scope='main', scope_section='', category=host, series_film=True,
                                   tv_made=mk.group(0) if mk else ''))
 
+    def same_title_film(r):
+        # outside main: the same title linked at the same award that year, in the row's own pass, else in the
+        # main rows (read, never written)
+        tk = tkey(r)
+        ak = (r['award'],) + tk
+        kn = known.get(tk) if main_pass else (known_award.get(ak) or lent_known.get(ak)) if takes_known(r) else None
+        if not main_pass and lineup_like(r) and not r.get('lineup'):
+            # a prize of a classics or parallel section: the film its own line-up links that year; for a parallel
+            # section, else as above
+            own = known_lineup.get((r['award'], r.get('scope_section', '')) + tk)
+            return (own, True) if own else (kn if r['scope'] != 'classics' else None, False)
+        return kn, False
+
+    # A line-up row outside main without a link (a film on a festival's own list, a sidebar entry) takes the film of
+    # the same title linked elsewhere at the festival that year only when that film's director is named on its line:
+    # two films of one title in one year are common (Honey, Berlin 2010: the Golden Bear winner and a 12-minute
+    # work of the Forum Expanded)
+    def unlinked_lineup(r):
+        return not main_pass and not selftest and r['result'] == 'selected' and lineup_like(r) and not (r['link'] and wd.get(res.get(r['link'], (None, None))[1], {}).get('film'))
+    title_credits = {} if main_pass or selftest else directors_of({kn[1] for r in rows if unlinked_lineup(r) and not wd.get(extra.get(key(r)) or '', {}).get('film')
+                                                       for kn, own in [same_title_film(r)] if kn and not own and kn[1]}, log, cache)
+    refused = []
+    found_used = set()
+
     for r in rows:
         wt = 'film' if main_pass else work_type_of(r)  # a main row: film, or tv by Wikidata's class (tv_kept below), as before
         art, q = res.get(r['link'], (None, None)) if r['link'] else (None, None)
@@ -4117,20 +4277,29 @@ def process(rows, log, cache, first=None, selftest=False):
         if not (q and wd.get(q, {}).get('film')) and extra.get(key(r)) and wd.get(extra[key(r)], {}).get('film'):
             art, q, by_title = None, extra[key(r)], True
         elif not (q and wd.get(q, {}).get('film')):
-            tk = tkey(r)
-            # outside main: the same title linked at the same award that year, in the row's own pass, else in the
-            # main rows (read, never written)
-            ak = (r['award'],) + tk
-            kn = known.get(tk) if main_pass else (known_award.get(ak) or lent_known.get(ak)) if takes_known(r) else None
-            if not main_pass and lineup_like(r) and not r.get('lineup'):
-                # a prize of a classics or parallel section: the film its own line-up links that year; for a parallel
-                # section, else as above
-                kn = known_lineup.get((r['award'], r.get('scope_section', '')) + tk) or (kn if r['scope'] != 'classics' else None)
+            kn, own = same_title_film(r)
+            if kn and not own and unlinked_lineup(r):
+                ds = title_credits.get(kn[1], {})
+                linked = {pres[p][1] for p in r['people'] if pres.get(p, (0, 0))[1]} | set(r.get('people_q', []))
+                if not (linked & set(ds) or names_agree(r['detail'].split('; sources:')[0], ds)):
+                    refused.append(f"{r['award']} {r['ceremony_year']} {r.get('scope_section', '')}: {r['title']} ({kn[1]})")
+                    kn = None
             if kn:
                 art, q = kn
+                if not main_pass and r.get('add_note') and 'so the row has no IDs' in r['add_note']:
+                    # an added row whose own search found nothing: say where its IDs come from instead
+                    r['add_note'] = (re.sub(r'(, so the row has no IDs)(?=[.:])', '', r['add_note'], count=1)
+                                     .replace('No Wikidata item was found by its title, director and year.',
+                                              'Its own search on Wikidata (title, director and year) found no item.')
+                                     + ' Its IDs are those of the same film as the English Wikipedia page links it elsewhere at the festival that year.')
         fix = r.get('add_fix') or (None if r.get('manual') else link_fixes.get((r['award'], int(r['ceremony_year']), r['title'])))
         if not fix and not main_pass and not r.get('manual'):
             fix = LINK_FIXES_OTHER.get((r['scope'], r['award'], int(r['ceremony_year']), r['title']))
+            found = FOUND_ITEMS.get((r['scope'], r['award'], int(r['ceremony_year']), r['title']))
+            if not fix and found and not q and wd.get(found[0], {}).get('film'):  # only a row the page leaves without a link (or with a red link)
+                fix = (found[0], r['title'])
+                r['found_note'] = found[1]
+                found_used.add((r['scope'], r['award'], int(r['ceremony_year']), r['title']))
         linked_person = None
         if fix:
             pe = pwd.get(q) if q else None
@@ -4259,7 +4428,10 @@ def process(rows, log, cache, first=None, selftest=False):
         for pq in r.get('people_q', []):
             pe = pwd.get(pq)
             if pe and pe['person'] and pq not in pqs:
-                names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
+                # (an item without an English label: the name as the added line gives it, when the line names as many people as it has items)
+                listed = r.get('people_listed') or []
+                as_listed = listed[r['people_q'].index(pq)] if not main_pass and len(listed) == len(r['people_q']) else ''
+                names.append(pe['label'] or as_listed or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
         if linked_person and linked_person[3] not in pqs:
             names.append(linked_person[0]); nms.append(linked_person[1]); tms.append(linked_person[2]); pqs.append(linked_person[3])
         if r.get('honour'):  # a row of data/people-awards.csv: the recipient, a person or a body, and nobody else
@@ -4296,12 +4468,13 @@ def process(rows, log, cache, first=None, selftest=False):
                 pe = pwd.get(pq)
                 if pe and pe['person'] and pq not in pqs:
                     names.append(pe['label'] or pq); nms.append(pe['imdb'] or '?'); tms.append(pe['tmdb'] or '?'); pqs.append(pq)
+        id_fix = {} if main_pass else ID_FIXES_OTHER.get((r['scope'], r['award'], int(r['ceremony_year']), r['title']), {})
         final.append({'award': r['award'], 'ceremony_year': r['ceremony_year'], 'ceremony': r['ceremony'],
                       'category': cat, 'category_label': moved[1] if moved else VENICE_NO_COMPETITION.get(int(r['ceremony_year'])) if main_pass and r['award'] == 'Venice' and r['category'] == 'In Competition' and int(r['ceremony_year']) in VENICE_NO_COMPETITION else r['category_label'].rstrip('.'),  # a stray full stop on a heading (1973 Globes song)
                       'result': result_fixes.get((r['award'], int(r['ceremony_year']), r['title']), r['result']),
                       'film': (fix[1] if fix and fix[1] is not None else r['title'] if (by_title and not fix) or season or (not main_pass and wt == 'podcast') else LABEL_FIXES.get(q) or (e.get('label') if main_pass else label_outside(e.get('label'), r['title']))) or r['title'], 'film_as_listed': r['title'],
                       'matched_by': r.get('listed_in') or ('manual' if fix else 'title' if by_title else ('link' if q else '')),
-                      'work_type': 'tv' if tv_kept else wt, 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': e.get('tmdb', ''),
+                      'work_type': 'tv' if tv_kept else wt, 'wikipedia': art or '', 'wikidata': q or '', 'imdb': e.get('imdb', ''), 'tmdb': id_fix.get('tmdb', e.get('tmdb', '')),
                       'section': r['section'], 'detail': r['detail'],
                       'nominees': '|'.join(LABEL_QUALIFIER.sub('', n) for n in names), 'nominee_imdb': '|'.join(nms), 'nominee_tmdb': '|'.join(tms),
                       'nominee_wikidata': '|'.join(pqs),
@@ -4310,9 +4483,9 @@ def process(rows, log, cache, first=None, selftest=False):
                       # above is the page's heading path and stays in this file only). tmdb_tv: TMDB's TV-series
                       # number, on tv rows only (not read from Wikidata yet)
                       'scope': r['scope'], 'scope_section': r.get('scope_section', ''),
-                      'tmdb_tv': e.get('tmdb_tv', '') if (tv_kept or wt == 'tv' or tv_made) else '',
+                      'tmdb_tv': id_fix.get('tmdb_tv', e.get('tmdb_tv', '') if (tv_kept or wt == 'tv' or tv_made) else ''),
                       # what the build itself knows that a reader of the row should be told (joined with data/notes.csv in the merge)
-                      'auto_note': ' '.join(x for x in (r.get('add_note', ''), tv_made_note(r, q, e) if tv_made else '', unsure_note, r.get('short_note', ''), length_note) if x)})
+                      'auto_note': ' '.join(x for x in (r.get('add_note', ''), r.get('found_note', ''), tv_made_note(r, q, e) if tv_made else '', unsure_note, r.get('short_note', ''), length_note) if x)})
     if main_pass:
         add_unlinked_directors(final, log, cache)
         # what the second pass may read, completed: the film of every finished main row, under the title the page
@@ -4372,6 +4545,13 @@ def process(rows, log, cache, first=None, selftest=False):
             continue
         seen.add(key)
         dedup.append(r)
+    if not main_pass and not FOUND_ITEMS and not selftest:
+        log("data/found-items.csv: not found or empty: page rows without a link get no items from it")
+    if not main_pass and FOUND_ITEMS and not selftest:
+        unused = sorted(f'{k[1]} {k[2]} {k[3]}' for k in FOUND_ITEMS if k not in found_used)
+        log(f"found-items.csv: {len(found_used)} of {len(FOUND_ITEMS)} lines used" + (f"; not used (no such row, the row has a link by now, or the item is not a film): {'; '.join(unused)}" if unused else ''))
+    if refused:
+        log(f"line-up rows not given the film of the same title that year, its director is not on the line: {len(refused)}: {'; '.join(sorted(refused))}")
     return dedup, dropped, dropped_rows, {'known_award': known_award, 'moved': moved_out, 'held': held_back}
 
 

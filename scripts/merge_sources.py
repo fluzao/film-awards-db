@@ -28,7 +28,7 @@ merged item, an item or a title that did not exist yet); --refresh HOURS keeps t
 hours, so the second merge of a release reuses what the first has just fetched. Run one merge at a time on a cache
 folder: two at once would each write the file without the other's answers.
 """
-import argparse, csv, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, csv, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--out', required=True, help='CSV to write')
@@ -280,6 +280,9 @@ for x in dlu:
 # an honour to a person or a body (scope person) is not read from a Wikipedia page: it is a line of the reviewed list
 # data/people-awards.csv, whose sources column names what each line rests on; a line with one source says so here
 PEOPLE_SOURCE = "The award's own list and other sources, reviewed (data/people-awards.csv) + Wikidata"
+# a row outside main that a data/*-additions.csv file adds: the page does not have it, so the page is not its source.
+# (Added main rows keep the wording they were published with; their `detail` names the sources too.)
+ADDED_SOURCE = 'Sources named in detail + Wikidata'
 wiki = list(csv.DictReader(open(args.wikipedia))) if args.wikipedia else []
 for r in wiki:
     if r['award'] == 'Oscars':
@@ -293,6 +296,7 @@ for r in wiki:
                  'detail': r['detail'] if r.get('matched_by', '').startswith('people-awards') else clean_detail(r['detail']),
                  'source': PEOPLE_SOURCE + (' (single source)' if 'single source' in r['matched_by'] else '')
                            if r.get('matched_by', '').startswith('people-awards') else
+                           ADDED_SOURCE if r.get('scope', 'main') != 'main' and '; sources: ' in r['detail'] else
                            'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else ''),
                  # the build's own `section` is the page's heading path and is not published; scope_section is
                  'scope': r.get('scope') or 'main', 'section': r.get('scope_section', ''), 'tmdb_tv': r.get('tmdb_tv', ''),
@@ -305,7 +309,11 @@ for r in wiki:
 # is in it, so each of these steps is done for the main rows among themselves first, exactly as before. Rows of other
 # scopes come after: a film in a side section or with an outside jury's prize may take IDs from a main row or from
 # its own scope, never the other way round, and television, podcast, person, classics and short-film line-up rows
-# neither lend nor borrow (the same title there is usually another work).
+# neither lend nor borrow in those first steps (the same title there is usually another work). A last step (19 Dec
+# 2026, "the same film at the same festival") lets every scope but television, podcast and person lend and borrow,
+# within one festival and year only and under stricter conditions. A row outside main read from the --base file
+# went through these steps in the run that wrote that file and is not given IDs again (the full file then has the
+# same rows outside main as the public one).
 is_main = lambda r: r['scope'] == 'main'
 # (not the sections another body runs: the build gives a parallel film an ID by its title only when the director
 # agrees, and a prize of such a section the ID of its own line-up; the same title at another award is often another
@@ -381,18 +389,51 @@ for r in rows:
             filled += 1
 print('IDs borrowed from the same film in the same year:', filled)
 # the other scopes: from a main row, else from a row of the same scope
+def name_words(t):
+    """The words of a name, without accents, apostrophes or hyphens (O'Reilly = Oreilly, Byoung-gon = Byounggon)."""
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().casefold()
+    return [w for w in (re.sub(r"[^a-z]", '', w) for w in re.split(r'\s+', t)) if w]
+
+
+def names_on(k):
+    """The people a row names: its nominees, or, where it has none, the names after ' by ' in its own text."""
+    if k.get('nominees'):
+        return [n for n in k['nominees'].split('|') if n]
+    m = re.search(r' by (.+?)(?: \(|;|$)', k.get('detail', '').split('; sources:')[0])
+    return [n.strip() for n in re.split(r',| and ', m.group(1)) if n.strip()] if m else []
+
+
+def people_agree(r, k):
+    """A person on row k is named on row r: the same person item on both, or the last word of a name of k (the surname,
+    or the given name of a name written family name first) among the words of r's people and text. A first name alone
+    is not enough: Jean Denizo is not Jean Denizot. The same title in two sections of one festival is often two
+    films (a student short and a feature both called Adam, Cannes 2019)."""
+    if set(filter(None, k.get('nominee_wikidata', '').split('|'))) & set(filter(None, r.get('nominee_wikidata', '').split('|'))):
+        return True
+    mine = set(name_words(r.get('nominees', '').replace('|', ' ') + ' ' + r.get('detail', '').split('; sources:')[0]))
+    return any(len(w[-1]) >= 3 and w[-1] in mine for w in map(name_words, names_on(k)) if w)
+
+
+def may_copy(r, k):
+    return is_main(r) or r['result'] != 'selected' or people_agree(r, k)
+
+
 known_own = {}
+not_copied = []  # candidates refused outside main, printed below: a right film can be among them
 for r in rows:
     if r['imdb'] and r['award'] != 'Oscars' and borrows(r):
         known_own.setdefault((r['scope'], r['award'], r['ceremony_year'], norm(r['film'])), r)
 filled = 0
+from_base = lambda r: 'kept_note' in r and not is_main(r)
 for r in rows:
-    if not r['imdb'] and r['film'] and borrows(r):
+    if not r['imdb'] and r['film'] and borrows(r) and not from_base(r):
         k = known.get((r['award'], r['ceremony_year'], norm(r['film']))) or known_own.get((r['scope'], r['award'], r['ceremony_year'], norm(r['film'])))
-        if k:
+        if k and may_copy(r, k):
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
             copied.append((r, k))
             filled += 1
+        elif k:
+            not_copied.append((r, k, 'no person of that row is named on this line'))
 if any(not is_main(r) for r in rows):
     print('the same, for rows outside main:', filled)
 
@@ -412,7 +453,9 @@ for r in rows:
             copied.append((r, k))
             filled += 1
 print('IDs borrowed from the same title at another award:', filled)
-# the other scopes: the main rows and the row's own scope together must point to one film only
+# the other scopes: the main rows and the row's own scope together must point to one film only, and (since 19 Dec
+# 2026) only a film of the same festival and year is taken, so this step finds what the step above looks for, under
+# the rule of one candidate; the candidates from another award or year are printed, not copied
 near_own = {}
 for r in rows:
     if r['imdb'] and r['film'] and borrows(r):
@@ -420,22 +463,50 @@ for r in rows:
             near_own.setdefault((r['scope'], y, norm(r['film'])), {})[r['imdb']] = r
 filled = 0
 for r in rows:
-    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and borrows_near(r):
+    if not r['imdb'] and r['film'] and len(norm(r['film'])) > 3 and borrows_near(r) and not from_base(r):
         c = dict(near.get((r['ceremony_year'], norm(r['film'])), {}))
         c.update(near_own.get((r['scope'], r['ceremony_year'], norm(r['film'])), {}))
-        if len(c) == 1:
+        # outside main only from the same festival and year: the same title at another award or a year away was
+        # another film in three of the eight cases checked (student shorts named like a feature; 19 Dec 2026)
+        elsewhere = [k for k in c.values() if (k['award'], k['ceremony_year']) != (r['award'], r['ceremony_year'])]
+        c = {i: k for i, k in c.items() if k['award'] == r['award'] and k['ceremony_year'] == r['ceremony_year']}
+        not_copied += [(r, k, 'another award or year') for k in elsewhere]
+        if len(c) == 1 and not may_copy(r, next(iter(c.values()))):
+            not_copied.append((r, next(iter(c.values())), 'no person of that row is named on this line'))
+        if len(c) == 1 and may_copy(r, next(iter(c.values()))):
             k = next(iter(c.values()))
             r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
             copied.append((r, k))
             filled += 1
 if any(not is_main(r) for r in rows):
     print('the same, for rows outside main:', filled)
+def strip_no_ids(t):
+    """A row's note once it has IDs from another row: what its own search found stays, the 'no IDs' goes."""
+    t = re.sub(r'No Wikidata item was found by its title, director and year(?:, so the row has no IDs)?\.',
+               'Its own search on Wikidata (title, director and year) found no item.', t)
+    return re.sub(r', so the row has no IDs(?=[.:])', '', t, count=1)
+
+
+for r, k in copied:
+    r['_copied'] = True
+seen_nc = set()
+for r, k, why in not_copied:
+    line = (f"  IDs not copied ({why}): {r['award']} {r['ceremony_year']} | {r['category']} | {r['film']} [{r['scope']}] "
+            f"<- {k['award']} {k['ceremony_year']} | {k['category']} | {k['film']} ({k['imdb']}, {k['wikidata']})")
+    if not r['imdb'] and line not in seen_nc:
+        seen_nc.add(line); print(line)
 # every copied ID is printed: each is to be confirmed by the film's own search (title, director, year) and the row
 # given a note in data/notes.csv saying how its IDs were found (18 Dec 2026). A row outside main says so by itself.
 for r, k in copied:
     print(f"  IDs copied by title: {r['award']} {r['ceremony_year']} | {r['category']} | {r['film']} [{r['scope']}] <- "
           f"{k['award']} {k['ceremony_year']} | {k['category']} | {k['film']} ({k['imdb']}, {k['wikidata']})")
     ok = (r['award'], r['ceremony_year'], r['film'], r['imdb']) in CONFIRMED_COPIES
+    same_edition = (k['award'], k['ceremony_year']) == (r['award'], r['ceremony_year'])
+    if not is_main(r) and same_edition:
+        # a prize line or a second listing at the same festival in the same year: the same film's other row
+        r['auto_note'] = ' '.join(x for x in (strip_no_ids(r.get('auto_note', '')),
+            f"The source names this film without a link to it. Its IDs are those of the same film's row at the same festival that year ({k['category']}).") if x)
+        continue
     r['auto_note'] = ' '.join(x for x in (r.get('auto_note', ''),
         f"The source names this film without a link to it. Its IDs are those of the row with the same title at {k['award']} {k['ceremony_year']} "
         f"({k['category']}). " + ('Confirmed on 18 Dec 2026 by a search of IMDb: title, year and kind of film agree.' if ok else
@@ -482,7 +553,51 @@ for r in rows:
 ot = original_titles({r['wikidata'] for r in rows if r['wikidata'] and not r['original_title']})
 for r in rows:
     if not r['original_title']:
-        r['original_title'] = ot.get(r['wikidata'], '')
+        r['original_title'] = ot.get(r['wikidata'], '') if is_main(r) else ot.get(r['wikidata'], '').strip('\u00a0 ')
+
+# --- a row outside main still without IDs whose film has them on another row of the same festival and year, whatever
+# the scope (the short in competition and its prize in main; an outside jury's prize and the film's line-up row in a
+# parallel section). Stricter than the copies above: the title must equal that row's title or original title and all
+# such rows must be one film. A line-up row also needs a person of that row named on this one (see people_agree); a
+# prize row does not, because a prize at a festival goes to a film shown there that year, and a prize to an actor
+# names the actor, not the director. What fails is printed, not copied. The row lent from is chosen by a fixed order
+# (line-up rows first, then main, then by category), so the note names the same row in every run.
+LENDS = lambda k: k['scope'] not in ('television', 'podcast', 'person') and k['award'] != 'Oscars' and k.get('work_type', 'film') == 'film'
+by_title = {}
+for k in rows:
+    if k['wikidata'] and k['film'] and LENDS(k):
+        for t in {norm(k['film']), norm(k.get('original_title', ''))} - {''}:
+            by_title.setdefault((k['award'], k['ceremony_year'], t), []).append(k)
+lend_order = lambda k: (k['result'] != 'selected', not is_main(k), k['category'], k['film'], k['imdb'])
+filled, unsure = 0, []
+printed = {id(r) for r, k, why in not_copied}
+for r in rows:
+    if is_main(r) or r['wikidata'] or r['imdb'] or not r['film'] or len(norm(r['film'])) < 4 or not LENDS(r) or r.get('no_copy') or from_base(r):
+        continue
+    c = sorted({id(k): k for k in by_title.get((r['award'], r['ceremony_year'], norm(r['film'])), [])}.values(), key=lend_order)
+    if len({k['wikidata'] for k in c}) != 1:
+        continue
+    agree = next((k for k in c if people_agree(r, k)), None)
+    k = agree or (c[0] if r['result'] != 'selected' else None)
+    if not k:
+        if id(r) not in printed:
+            unsure.append((r, c[0]))
+        continue
+    r.update({f: k[f] for f in ('imdb', 'tmdb', 'wikidata', 'wikipedia')})
+    r['_copied'] = True
+    if not r.get('original_title'):
+        r['original_title'] = k.get('original_title', '')
+    why = ('the title and a person named on both rows agree' if agree else
+           'the titles agree, and a prize at the festival goes to a film shown there that year')
+    r['auto_note'] = ' '.join(x for x in (strip_no_ids(r.get('auto_note', '')),
+        f"The source names this film without a link to it. Its IDs are those of the same film's row at the same festival that year "
+        f"({k['category']}): {why}.") if x)
+    filled += 1
+if any(not is_main(r) for r in rows):
+    print('rows outside main given the IDs of the same film at the same festival that year:', filled)
+    for r, k in unsure:
+        print(f"  IDs not copied (same title at the same festival that year, a line-up row with no person in common): {r['award']} {r['ceremony_year']} | "
+              f"{r['category']} | {r['film']} [{r['scope']}] <- {k['category']} | {k['film']} ({k['imdb']}, {k['wikidata']})")
 
 # --- footnotes: data/notes.csv (award, years, category_contains, film, note); several matching notes are joined with " | "
 # An optional scope column says which rows a note is for; without it, or empty, the main rows (every note written
@@ -532,6 +647,21 @@ for same in by_film.values():
             f'The same film has another row this year: {said}. The page lists it in both, and each row is one listing; counting films '
             f'across sections counts it twice.{extra}') if x)
 print('rows outside main of a film listed in two sections of one year:', twice)
+
+# An added line-up row whose note says the page does not list the film, while the page names the same film among that
+# year's prizes (a row read from the page, not from an additions file, with the same item): the note says so instead
+NOT_LISTED = 'the English Wikipedia page of the festival does not list it.'
+prize_rows = {}
+for r in rows:
+    # only a prize row whose film is the page's own (its link, not a match by title and not a copy from another row)
+    if r['result'] != 'selected' and r['wikidata'] and '; sources: ' not in r['detail'] and r['source'] == 'English Wikipedia + Wikidata' and not r.get('_copied'):
+        prize_rows.setdefault((r['award'], r['ceremony_year'], r['wikidata']), r)
+for r in rows:
+    if not is_main(r) and r['result'] == 'selected' and r['wikidata'] and NOT_LISTED in r.get('auto_note', '') and 'kept_note' not in r:
+        k = prize_rows.get((r['award'], r['ceremony_year'], r['wikidata']))
+        if k:
+            r['auto_note'] = r['auto_note'].replace(NOT_LISTED, 'the English Wikipedia page of the festival does not list it in this section; '
+                                                    f"it names the film among the prizes of that year (the row \"{k['category']}\").")
 
 for r in rows:
     # a row of the --base file keeps its note (and adds what this run found out about it); the notes of data/notes.csv
