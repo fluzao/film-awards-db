@@ -2577,6 +2577,7 @@ def unqualified(cache_entries):
 # Films that Wikidata gives two IMDb IDs: the entry for the film the awards saw (checked 16 Dec 2026). The build logs any
 # other film with several IMDb IDs, so that it can be checked and added here.
 IMDB_PREFERRED = {
+    'Q29581088': 'tt1661815',  # Căutare (Ionuț Pițurescu, 2010 short; IMDb title Quest); tt1826823 shows no entry on IMDb (19 Dec 2026)
     'Q941279': 'tt0026564',    # La Kermesse héroïque (Venice 1936); tt0026577 is the German-language version, Die klugen Frauen
     'Q2144746': 'tt0037981',   # La perla, the Spanish-language version (Mexico, 12 Sep 1947; Venice 1947); tt5115690 is the English one of 1948
     'Q18162289': 'tt0216086',  # Play Safe (1978 short); tt0272780 is a duplicate entry without credits
