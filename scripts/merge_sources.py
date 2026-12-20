@@ -664,6 +664,30 @@ for r in rows:
             r['auto_note'] = r['auto_note'].replace(NOT_LISTED, 'the English Wikipedia page of the festival does not list it in this section; '
                                                     f"it names the film among the prizes of that year (the row \"{k['category']}\").")
 
+# --- section on main rows (since 20 Dec 2026): data/main-sections.csv (award, category, from_year, to_year, section,
+# note) names the programme, jury or honour of each main category, as the build does for the rows outside main, so one
+# filter on section works the same in every scope. Applied after the notes above, which name main rows by category.
+# The Oscars of the full file have no lines: their section stays empty. A main row with no line, or with two, is printed.
+ms_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'main-sections.csv')
+main_sections = {}
+for m in (csv.DictReader(open(ms_file, encoding='utf-8-sig')) if os.path.exists(ms_file) else []):
+    # an empty to_year: the category is still given (as in data/category-map.csv)
+    main_sections.setdefault((m['award'], m['category']), []).append((int(m['from_year']), int(m['to_year']) if m['to_year'] else 9999, m['section']))
+no_section = {}
+for r in rows:
+    if r['scope'] != 'main' or r['award'] == 'Oscars' or not main_sections:
+        continue
+    hit = [s for y0, y1, s in main_sections.get((r['award'], r['category']), []) if y0 <= r['ceremony_year'] <= y1]
+    if len(hit) == 1:
+        r['section'] = hit[0]
+    else:
+        no_section.setdefault((r['award'], r['category'], len(hit)), []).append(r['ceremony_year'])
+if main_sections:
+    print('main rows given a section (before exact duplicates are dropped):', sum(1 for r in rows if r['scope'] == 'main' and r['section']),
+          '| main rows with no line or two lines in data/main-sections.csv:', sum(len(v) for v in no_section.values()))
+    for (a, c, n), ys in sorted(no_section.items()):
+        print(f"  {'two lines' if n else 'no line'}: {a} | {c} | {', '.join(map(str, sorted(set(ys))))}")
+
 for r in rows:
     # a row of the --base file keeps its note (and adds what this run found out about it); the notes of data/notes.csv
     # reach it through the run that wrote the base file

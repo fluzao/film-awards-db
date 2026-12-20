@@ -13,6 +13,8 @@ Runs, one after the other, with one short line each:
   4. check_main.py                   each file against its reference, when one is given; then every row of the
                                      file, main or not, against the reference, as a count and the first differences
   5. audit_db.py                  -> DIR/audit.csv, and what changed in it since the last complete run in DIR
+  6. check_category_map.py           every row of each file against data/category-map.csv (the full file also against
+                                     --oscars-map): a category or year with no line is shown, the run does not fail
 Each step's full output goes to a log in DIR; the files of the last complete run are kept in DIR/previous. Nothing
 outside DIR and the cache is written: the released files are copied from DIR by hand, when a release is decided.
 
@@ -48,6 +50,7 @@ ap.add_argument('--gt', help="gt's data-raw/films.csv (Cannes competition films)
 ap.add_argument('--oscars', metavar='FILE', help="DLu/oscar_data's oscars.csv: also write DIR/full.csv")
 ap.add_argument('--reference-public', metavar='FILE', help='the file DIR/public.csv is checked against')
 ap.add_argument('--reference-full', metavar='FILE', help='the file DIR/full.csv is checked against')
+ap.add_argument('--oscars-map', metavar='FILE', help='the category map of the Oscars, for the check of DIR/full.csv against the map')
 ap.add_argument('--cache', default=os.path.join(HERE, '..', 'cache'), help='the cache folder (default: cache/ beside scripts/)')
 ap.add_argument('--scopes', default='all', help='handed to the build (default: all)')
 ap.add_argument('--refresh', action='store_true', help='before a release: the merge asks Wikidata for everything again, the build searches again')
@@ -120,6 +123,7 @@ if not os.environ.get('REBUILD_DETACHED'):
 # the last complete run: its logs, audit and files move to DIR/previous, so this run can say what changed. What a run
 # that stopped half-way left behind is not a state to compare with: it is cleared and DIR/previous stays as it is
 KEPT = ('build.log', 'merge-public.log', 'merge-full.log', 'check-public.log', 'check-full.log', 'audit.log', 'audit.csv',
+        'map-public.log', 'map-full.log',
         'wikipedia.csv', 'wikipedia-skipped-sections.csv', 'wikipedia-held-back.csv', 'wikipedia-dropped.csv', 'public.csv', 'full.csv')
 COMPLETE, MOVING = W('complete'), W('moving')
 if os.path.exists(COMPLETE):
@@ -370,6 +374,21 @@ if os.path.exists(before_fn):
             detail(f'{mark} ' + ' | '.join(x)[:220])
 else:
     say(line)
+
+# 6. the category map: every row joins one line (a new category after a ceremony has none until a line is added)
+for name, _, _ in merges:
+    extra = ['--map', os.path.join(HERE, '..', 'data', 'category-map.csv')] + (['--map', a.oscars_map] if name == 'full' and a.oscars_map else [])
+    missing = [x for x in extra[1::2] if not os.path.exists(x)]
+    if missing:
+        say(f"category map ({name}): not checked, map file not found: {', '.join(missing)}")
+        continue
+    status, lines, head = run(f'category map ({name})', 'check_category_map.py', [W(f'{name}.csv'), '--show', str(a.show)] + extra, f'map-{name}.log')
+    if lines and lines[0].startswith(('OK', 'PROBLEMS')):
+        say(f'category map ({name}): ' + lines[0])
+    else:
+        say(f"category map ({name}): the check failed, see {W(f'map-{name}.log')}")
+    for x in lines[1:a.show + 1]:
+        detail(x[:220])
 
 with open(COMPLETE, 'w') as f:
     f.write(time.strftime('%Y-%m-%d %H:%M:%S') + '\n')
