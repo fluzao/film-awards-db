@@ -202,6 +202,8 @@ def templates_to_text(t):
     t = re.sub(r'\{\{\s*lang-[a-z]+\s*\|((?:\[\[[^\]]*\]\]|[^|{}\[\]])*)(?:\|\s*[a-z]+\s*=[^|{}]*)*\}\}', r'\1', t, flags=re.I)
     t = re.sub(r'\{\{\s*(?:lang|lang-[a-z]+)\s*\|(?:[^|}]*\|)?([^|}]*)\}\}', r'\1', t, flags=re.I)
     t = re.sub(r'\{\{\s*(?:abbr|small|nowrap|nobold|noitalic|sc|smallcaps)\s*\|([^|}]*)[^}]*\}\}', r'\1', t, flags=re.I)
+    # {{fontcolor|black|Drama}}: the colour first, then the text (Golden Globes 2009 headings; 20 Dec 2026)
+    t = re.sub(r'\{\{\s*(?:font ?colou?r|colou?r)\s*\|[^|{}]*\|([^|{}]*)\}\}', r'\1', t, flags=re.I)
     for _ in range(3):
         t = re.sub(r'\{\{[^{}]*\}\}', '', t)
     return t
@@ -406,8 +408,9 @@ CATEGORY_MOVES = {
     ('Venice', 1980, 'Eugenio'): ('Out of Competition', 'Out of Competition'),
     ('Venice', 1980, 'Al-ayyam al-tawila'): ('Out of Competition', 'Out of Competition'),
     # 1940: one "Mussolini Cup" heading for the two cups of 1940-1942, each line naming which (Best Foreign Film: ...)
-    ('Venice', 1940, 'Der Postmeister'): ('Mussolini Cup – Best Foreign Film', 'Mussolini Cup'),
-    ('Venice', 1940, 'The Siege of the Alcazar'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
+    # (the prize row only: the same films' lines in the competition list stay In Competition; 20 Dec 2026)
+    ('Venice', 1940, 'Der Postmeister', 'Mussolini Cup'): ('Mussolini Cup – Best Foreign Film', 'Mussolini Cup'),
+    ('Venice', 1940, 'The Siege of the Alcazar', 'Mussolini Cup'): ('Mussolini Cup – Best Italian Film', 'Mussolini Cup'),
     # Berlin short-film prizes as the Berlinale's own awards archive gives them (berlinale.de, Archive > Awards & Juries):
     # 1958, the jury's extraordinary prize, which the page calls the Silver Bear for Best Short Film
     ('Berlin', 1958, 'Glass'): ('Short Film Silver Bear Extraordinary Jury Prize', 'Silver Bear Extraordinary Jury Prize (Short Film)'),
@@ -426,6 +429,11 @@ CATEGORY_MOVES = {
 # (award, ceremony year, title as listed, category) -> people's Wikidata items, added to the row's people: for a page that
 # misspells or romanises a name differently from Wikidata, or names a person without a link (checked by hand, 16 Dec 2026)
 PEOPLE_FIXES = {
+    # Golden Globes 1972, Klute: the page writes "Andy and Dave Lewis" without links (20 Dec 2026). Andy Lewis (Q20670175,
+    # nm0506920) and his brother David E. "Dave" Lewis (Q20127389, nm5557134, 1915-1981): Klute's full credits on IMDb and
+    # TMDB (466: persons 6350 and 2103373), IMDb's Golden Globes 1972 page, the Globes' film page ("Andy Lewis, Dave Lewis").
+    # Not Q112469607 ("Dave Lewis", 1909-1992): library records that joined Klute's credit to David P. Lewis's dates
+    ('Golden Globes', 1972, 'Klute', 'Best Screenplay'): ['Q20670175', 'Q20127389'],
     # the page links the screenwriting duo Swift and Shannon; BAFTA's nominee is Mark Swift the film's producer (bafta.org,
     # IMDb's credits; English Wikipedia's "Mark Swift"). Wikidata's film item gives the screenwriter as producer.
     ('BAFTA', 2023, 'Puss in Boots: The Last Wish', 'Best Animated Film'): ['Q72937954'],
@@ -585,6 +593,9 @@ LINK_FIXES = {
     # The Rock", "First Tuesday: Four Hours In My Lai")
     ('BAFTA', 1989, 'This Week'): ('Q5247615', 'Death on the Rock'),
     ('BAFTA', 1990, 'First Tuesday'): ('Q8565076', 'Four Hours in My Lai'),
+    # Cannes 1993, Short Film Palme d'Or: the page links the feature of 2003; the prize went to the third short of the
+    # series, Somewhere in California (Q3700710, tt0106584), as on the line-up row (LINK_FIXES_OTHER; 20 Dec 2026)
+    ('Cannes', 1993, 'Coffee and Cigarettes'): ('Q3700710', None),
     ('Golden Globes', 1950, 'Richard Todd'): ('Q1521238', 'The Hasty Heart'),
     ('Golden Globes', 1950, 'Juano Hernandez'): ('Q278127', 'Intruder in the Dust'),
     ('Golden Globes', 1950, 'Mercedes McCambridge'): ('Q817159', "All the King's Men"),
@@ -766,13 +777,13 @@ WRONG_PERSON_LINKS = {
     'Rick Barnes',       # Venice 2016, David Lynch: The Art Life: the article is the basketball coach
     'Jon Lindstrom',     # Cannes 1984, Sista leken (Jon Lindström): the article is the American actor
 }
-# People links on rows outside main that land on another person: the person the row means (19 Dec 2026). The same
-# links on main rows are left as they are until a release resets the main reference.
-PERSON_LINK_FIXES_OTHER = {
+# People links that land on another person: the person the row means (19 Dec 2026 for the rows outside main; main rows
+# too since 20 Dec 2026: Five Stars, Berlin 2017 Panorama).
+PERSON_LINK_FIXES = {
     # Berlin 1959, Paradise and Fire Oven (OCIC Award, Youth Film Award): the page links "Victor Herbert", the composer
     # (Q1275145); the film is Herbert Viktor's, as the page's own line-up and the Berlinale's archive name him
     'Victor Herbert': 'Q95868053',
-    # Berlin 2017 and 2019 (Heiner Carow Prize, Five Stars and Beauty and Decay): the link "Annekatrin Hendel" redirects to
+    # Berlin 2017 and 2019 (Panorama and Heiner Carow Prize, Five Stars and Beauty and Decay): the link "Annekatrin Hendel" redirects to
     # Paul Gratzik, the subject of one of her films; she directed both (Wikidata's director of Q72993658: Q566038)
     'Annekatrin Hendel': 'Q566038',
 }
@@ -1214,7 +1225,7 @@ INC_AW_VB = re.compile(r'award|prize|palmar', re.I)
 EXC_AW_VB = re.compile(r'independent|collateral|parallel|jur(y|ies)|honorary|lifetime|career|camera$|classic|immersive|virtual|'
                        r'final cut|series|generation|panorama|forum|teddy|critic|venice days|giornate|reference|note|external', re.I)
 OK_AW_VB = re.compile(r'main competition|in competition|competition$|venezia|official|orizzonti|horizons|lion of the future|'
-                      r'laurentiis|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$|short|blue angel', re.I)
+                      r'laurentii?s|debut|first feature|encounters|perspectives|documentary award|special awards?$|major awards?$|short|blue angel', re.I)
 
 
 EXC_SUBSECTION = re.compile(r"short|classic|restor|about cinema|on cinema|\bseries\b|immersive|virtual|\bvr\b|sic@sic|women.s tales|"
@@ -4184,16 +4195,17 @@ def process(rows, log, cache, first=None, selftest=False):
         if meant:
             log(f"classics and parallel: {len(meant)} linked names that land on a namesake, replaced by the film's director of that name: " + '; '.join(meant))
             pwd.update(unqualified(wikidata_people({q for r in own for q in r.get('people_q', [])}, log, cache)))
+    if not selftest:
         moved = []
         for r in rows:
-            for p in [p for p in r['people'] if p in PERSON_LINK_FIXES_OTHER]:
+            for p in [p for p in r['people'] if p in PERSON_LINK_FIXES]:
                 r['people'] = [x for x in r['people'] if x != p]
-                if PERSON_LINK_FIXES_OTHER[p] not in r.get('people_q', []):
-                    r['people_q'] = list(r.get('people_q', [])) + [PERSON_LINK_FIXES_OTHER[p]]
-                moved.append(f"{r['award']} {r['ceremony_year']} {r['title']}: {p} -> {PERSON_LINK_FIXES_OTHER[p]}")
+                if PERSON_LINK_FIXES[p] not in r.get('people_q', []):
+                    r['people_q'] = list(r.get('people_q', [])) + [PERSON_LINK_FIXES[p]]
+                moved.append(f"{r['award']} {r['ceremony_year']} {r['title']}: {p} -> {PERSON_LINK_FIXES[p]}")
         if moved:
-            log(f"person links outside main replaced by the person meant (PERSON_LINK_FIXES_OTHER): {len(moved)}: " + '; '.join(moved))
-            pwd.update(unqualified(wikidata_people(set(PERSON_LINK_FIXES_OTHER.values()), log, cache)))
+            log(f"person links replaced by the person meant (PERSON_LINK_FIXES), {'main' if main_pass else 'outside main'}: {len(moved)}: " + '; '.join(moved))
+            pwd.update(unqualified(wikidata_people(set(PERSON_LINK_FIXES.values()), log, cache)))
     tkey = lambda r: (re.sub(r'\W+', '', r['title'].casefold()), r['ceremony_year'])
     # the second pass: the films its rows will take from the first pass's table (below) are items this pass's own
     # links never asked Wikidata for; without them such a row had the item and no IMDb or TMDB number (17 Dec 2026)

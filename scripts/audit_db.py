@@ -430,6 +430,8 @@ def nn(s):
 for r in rows:
     if r['award'] != 'Golden Globes' or r['award'] not in awards or ' – ' not in r['detail']:
         continue
+    if r['detail'].startswith('"'):
+        continue  # a song line ("Song" – Film): after the dash comes the film, not people (20 Dec 2026)
     film, _, ppl = r['detail'].partition(' – ')
     if nn(film) not in (nn(r['film']), nn(r['original_title'])):
         continue

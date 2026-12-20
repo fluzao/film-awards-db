@@ -72,6 +72,7 @@ def nice(cat):
 def clean_detail(s):
     """Turn a leftover wikitable row ("| colspan=2| Film || data-sort-value=..| Director || Country") into "Film – Director – Country"."""
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r'\1', s).replace("''", '')
+    s = s.replace('&ndash;', '–').replace('&mdash;', '—')  # left in 519 Golden Globes lines until 20 Dec 2026
     s = re.sub(r'(?:colspan|rowspan|style|align|scope|class|data-sort-value|width)\s*=\s*("[^"]*"|[^\s|]+)\s*\|?', '', s)
     cells = [c.strip(" '") for c in re.split(r'\|+|!!|^\s*!', s)]
     return re.sub(r'\s+', ' ', ' – '.join(c for c in cells if c)).strip()
@@ -296,7 +297,7 @@ for r in wiki:
                  'detail': r['detail'] if r.get('matched_by', '').startswith('people-awards') else clean_detail(r['detail']),
                  'source': PEOPLE_SOURCE + (' (single source)' if 'single source' in r['matched_by'] else '')
                            if r.get('matched_by', '').startswith('people-awards') else
-                           ADDED_SOURCE if r.get('scope', 'main') != 'main' and '; sources: ' in r['detail'] else
+                           ADDED_SOURCE if '; sources: ' in r['detail'] else  # main rows too since 20 Dec 2026
                            'English Wikipedia + Wikidata' + (' (film matched by title)' if r.get('matched_by') == 'title' else ''),
                  # the build's own `section` is the page's heading path and is not published; scope_section is
                  'scope': r.get('scope') or 'main', 'section': r.get('scope_section', ''), 'tmdb_tv': r.get('tmdb_tv', ''),
