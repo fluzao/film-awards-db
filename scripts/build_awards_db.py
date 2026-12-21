@@ -457,6 +457,16 @@ def check_scope_moves():
             sys.exit(f'SCOPE_MOVES {k}: needs (scope other than main, section, category), got {v}')
 
 CATEGORY_MOVES = {
+    # one prize under one name (21 Dec 2026, CONFLICTS 94): the festival's own list calls both years' prize 'Prix
+    # International' (1954, 1959) and 'Prix du film de nature - court métrage' (1954, 1957); the English pages word them
+    # differently in one year only (INA's lists of winners agree with the festival)
+    ('Cannes', 1959, 'Nazarín', 'International Award'): ('International Prize', 'International Award'),
+    ('Cannes', 1957, 'Wiesensommer', 'Short Film Prize for Film in Nature'): ('Short Film Prize for Nature Film', 'Prize for Film in Nature'),
+    # Cannes 2013: the page nests the two special distinctions under the Short Film Palme d'Or line; the festival's list
+    # (festival-cannes.com/en/2013/awards-short-film-palme-d-or) gives the Palme to Safe and a 'Short Film Special
+    # Distinction (Ex-Aequo)' to 37°4 S and Hvalfjordur (also the Danish Film Institute: 'Whale Valley gets Special Mention')
+    ('Cannes', 2013, '37°4 S', "Short Film Palme d'Or"): ('Short Film Special Mention', 'Special Distinction'),
+    ('Cannes', 2013, 'Hvalfjordur', "Short Film Palme d'Or"): ('Short Film Special Mention', 'Special Distinction'),
     # 1961: the page lists the three foreign-film winners under the Samuel Goldwyn Award, which went to Never on Sunday
     # (the Golden Globes' records; Variety, 22 March 1961, p. 21)
     ('Golden Globes', 1961, 'The Trials of Oscar Wilde'): ('Best English-Language Foreign Film', 'Foreign Film – English Language'),
@@ -532,6 +542,15 @@ CATEGORY_MOVES = {
 # (award, ceremony year, title as listed, category) -> people's Wikidata items, added to the row's people: for a page that
 # misspells or romanises a name differently from Wikidata, or names a person without a link (checked by hand, 16 Dec 2026)
 PEOPLE_FIXES = {
+    # (21 Dec 2026, CONFLICTS 94) Berlin 2022: the page misspells the director 'Bruno Ribiero'; the Berlinale's list has
+    # Bruno Ribeiro, whom the film's item names as director (Q110946268 P57)
+    ('Berlin', 2022, 'Sunday Morning', 'Short Film Silver Bear Jury Prize'): ['Q110946321'],
+    # Cannes 2013: Adriano Valerio, named by the festival's list (Adriano VALERIO); Q118054284 (IMDb nm2384515)
+    ('Cannes', 2013, '37°4 S', 'Short Film Special Mention'): ['Q118054284'],
+    # Berlin 1957 and 1961: the directors the Berlinale's list and the films' items name (Herbert Seggelke, Q18748743,
+    # nm0782032; Wolfgang Müller-Sehn, Q94828167)
+    ('Berlin', 1957, 'Tausend kleine Zeichen', 'Silver Bear for Best Short Film'): ['Q18748743'],
+    ('Berlin', 1961, 'Dreamland of Desire', 'Silver Bear Special Prize (Documentaries)'): ['Q94828167'],
     # Golden Globes 1972, Klute: the page writes "Andy and Dave Lewis" without links (20 Dec 2026). Andy Lewis (Q20670175,
     # nm0506920) and his brother David E. "Dave" Lewis (Q20127389, nm5557134, 1915-1981): Klute's full credits on IMDb and
     # TMDB (466: persons 6350 and 2103373), IMDb's Golden Globes 1972 page, the Globes' film page ("Andy Lewis, Dave Lewis").
@@ -713,6 +732,15 @@ LINK_FIXES = {
     # Cannes 1993, Short Film Palme d'Or: the page links the feature of 2003; the prize went to the third short of the
     # series, Somewhere in California (Q3700710, tt0106584), as on the line-up row (LINK_FIXES_OTHER; 20 Dec 2026)
     ('Cannes', 1993, 'Coffee and Cigarettes'): ('Q3700710', None),
+    # (21 Dec 2026, CONFLICTS 94) films the page lists without a link, each checked against the festival's own list and the
+    # item's director: Whale Valley (Guðmundur Arnar Guðmundsson; Q20756579, tt2865272), I Give You a Star (Fyodor Khitruk,
+    # 1974; Q4155160, tt0260840; Russian Wikipedia names the 1975 prize), Twists and Turns (Garri Bardin, 1987; Q4128968,
+    # tt0242336; French label 'Fioritures', the festival's synopsis title), Traumland der Sehnsucht (Wolfgang Müller-Sehn,
+    # 1961, 93 minutes; Q106716858; filmportal.de node 21179)
+    ('Cannes', 2013, 'Hvalfjordur'): ('Q20756579', None),
+    ('Cannes', 1975, 'Daryu tebe zvezdu'): ('Q4155160', None),
+    ('Cannes', 1988, 'Vykrutasy'): ('Q4128968', None),
+    ('Berlin', 1961, 'Dreamland of Desire'): ('Q106716858', None),
     ('Golden Globes', 1950, 'Richard Todd'): ('Q1521238', 'The Hasty Heart'),
     ('Golden Globes', 1950, 'Juano Hernandez'): ('Q278127', 'Intruder in the Dust'),
     ('Golden Globes', 1950, 'Mercedes McCambridge'): ('Q817159', "All the King's Men"),
@@ -795,6 +823,12 @@ TV_UNLINK = {
 # A link on a row outside main that lands on another work of the same title, where Wikidata has an item for the right
 # one: (scope, award, year, title as listed) -> (item, None). The scope-keyed twin of LINK_FIXES.
 LINK_FIXES_OTHER = {
+    # (21 Dec 2026, CONFLICTS 94) the short-film line-up rows of the prize-winners linked on their main rows; the 1988
+    # page title is the festival's Cyrillic ВЫКРУТАСЫ read as Latin letters
+    ('shorts', 'Cannes', 1975, 'Daryu tebe zvezdu'): ('Q4155160', None),
+    ('shorts', 'Cannes', 1988, 'Bukpytacy'): ('Q4128968', 'Vykrutasy'),
+    ('shorts', 'Cannes', 2021, 'All the Crows in the World'): ('Q108003239', None),
+    ('shorts', 'Berlin', 2022, 'Sunday Morning'): ('Q110946268', None),
     # series shown in a film section, which the page does not link or links to the wrong item; each item checked on
     # Wikidata (director, country, year) on 19 Dec 2026. Heimat 3: the page links the article on the whole trilogy
     ('main', 'Venice', 2004, 'Heimat 3: A Chronicle of Endings and Beginning'): ('Q478145', 'Heimat 3: A Chronicle of Endings and Beginnings'),

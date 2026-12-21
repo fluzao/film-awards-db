@@ -362,8 +362,10 @@ for r in rows:
 # private/official.csv (the awards' own lists, parsed); skipped when it is not there.
 off_fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'private', 'official.csv')
 if os.path.exists(off_fn):
+    FOLD = str.maketrans({'ł': 'l', 'Ł': 'L', 'ð': 'd', 'Ð': 'D', 'þ': 'th', 'Þ': 'Th', 'ø': 'o', 'Ø': 'O', 'æ': 'ae', 'Æ': 'Ae', 'ß': 'ss', 'đ': 'd', 'Đ': 'D'})
     def nt(s):
-        s = unicodedata.normalize('NFKD', (s or '').replace('ł', 'l').replace('Ł', 'L')).encode('ascii', 'ignore').decode().lower()
+        s = (s or '').translate(FOLD)  # letters NFKD leaves whole (Hvalfjörður, Guðmundsson: CONFLICTS 94)
+        s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
         return re.sub(r'[^a-z0-9]', '', s)
     def surnames(s):
         return {nt(p.split()[-1]) for p in re.split(r'[|,]', s or '') if p.strip() and len(nt(p.split()[-1])) > 2}
