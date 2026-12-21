@@ -30,8 +30,7 @@ Golden Globes,New Star of the Year – Actor,1948,1983,Film,
 Golden Globes,New Star of the Year – Actress,1948,1983,Film,
 Golden Globes,Samuel Goldwyn Award,1959,1965,Film,"Competitive in some years (nominees 1962, 1963) and given to a film; the Globes' history page calls it the root of the foreign-language category, so 'Film'. Other reading: a named honour (Samuel Goldwyn International Award) with its own name as section."
 Golden Globes,Special Achievement Award,1947,1993,Special Achievement Award,"An honour outside the competitive categories that names a film; the same spelling as the person-scope rows (1954-1964). Includes 1960-1962 'Special Award', 'Outstanding Merit', 'Special Merit Award', which the Globes' records file as Special Achievement Award. Main rows: 1947, 1948, 1952-1954, 1956, 1960-1962, 1993."
-Golden Globes,Television Achievement,1956,1956,Television,"The one main row (Desi Arnaz, The American Comedy, 1956) is a television award, so 'Television' like the television-scope rows of this award. Other reading: the honour's name 'Television Achievement', as the person-scope rows of 1956-1961 have it."
-BAFTA,60 Seconds of Fame,2007,2008,60 Seconds of Fame,"A competition for one-minute films by members of the public, publicly voted (BAFTA's results pages tag it 'Publicly Voted', as they tag the Rising Star Award), with its own entries apart from the Academy's categories. Other reading: Film, as BAFTA's results pages list it on the Film awards page."
+BAFTA,60 Seconds of Fame,2007,2008,60 Seconds of Fame,"A competition for one-minute films by members of the public, regional winners publicly voted; in 2008 a BAFTA jury chose the overall winner (BAFTA's results pages tag it 'Publicly Voted', as they tag the Rising Star Award), with its own entries apart from the Academy's categories. Other reading: Film, as BAFTA's results pages list it on the Film awards page."
 BAFTA,Best Actor in a Leading Role,1969,,Film,
 BAFTA,Best Actor in a Supporting Role,1969,,Film,
 BAFTA,Best Actress in a Leading Role,1969,,Film,
@@ -75,6 +74,7 @@ BAFTA,Best Special Visual Effects,1983,,Film,
 BAFTA,Best Specialised Film,1960,1979,Film,
 BAFTA,Certificate of Merit,1954,1954,Certificate of Merit,Certificates given by the Academy's council outside the competitive categories; the same spelling as the person-scope row of 1954 (von Stroheim).
 BAFTA,John Grierson Award,1973,1976,Film,"A competitive documentary category with nominees, so 'Film', not the award's name."
+BAFTA,Lloyds Bank People's Vote for the Most Popular Film,1994,1996,Film,"A public vote, listed on BAFTA's results pages among the year's Film awards, as the Orange Film of the Year (1998-2005). Other reading: an audience prize apart from the Academy's juries, with its own name as section."
 BAFTA,Most Promising Newcomer to Film,1953,1960,Film,
 BAFTA,Most Promising Newcomer to Leading Film Roles,1961,1985,Film,
 BAFTA,Orange Film of the Year,1998,2005,Film,"A public vote from a box-office shortlist, presented at the film awards and listed on BAFTA's results pages among the year's Film awards, so 'Film'. Other reading: an audience prize apart from the Academy's juries, with its own name as section."
@@ -98,17 +98,16 @@ Cannes,Best Acting Award,1955,1956,In Competition,
 Cannes,Best Actor,1946,,In Competition,
 Cannes,Best Actress,1946,,In Competition,
 Cannes,Best Adventure and Crime Film,1947,1947,In Competition,One of the competition's 1947 genre Grands Prix.
-Cannes,Best Animation Design,1946,1947,In Competition,"The 1946 Grand Prix du dessin animé was shared by Make Mine Music (feature competition) and Jiří Trnka's Zvířátka a Petrovští, which the festival's selection lists among the short films. The festival's archive files the prize with the feature-film competition, so this line takes In Competition. Other reading for the Trnka row: Short Film Competition."
+Cannes,Best Animation Design,1946,1947,In Competition,"The 1946 Grand Prix du dessin animé was shared by Make Mine Music (feature competition) and Jiří Trnka's Zvířátka a Petrovští, which the festival's selection lists among the short films. The festival names one prize for both films, so the line takes the feature film's section, In Competition. Other reading for the Trnka row: Short Film Competition (Agence France-Presse's list of the prizes, Dutch press of 9 October 1946, counts 'a Czechoslovak cartoon' among the short-film prizes)."
 Cannes,Best Art Direction,1949,1951,In Competition,
 Cannes,Best Artistic Contribution,1981,1998,In Competition,
-Cannes,Best Avant-garde Film,1947,1947,Best Avant-garde Film,"Meshes of the Afternoon is on neither of the festival's own 1947 lists (selection or awards); the Amateur Cinema Database gives the prize to the Cannes International Amateur Film Festival of 1947, while Wikipedia files it among the festival's short-film prizes. Section: the prize's own name; other reading: Short Film Competition."
 Cannes,Best Cinematic Transposition,1962,1962,In Competition,
-Cannes,Best Cinematography,1946,1952,In Competition,"1949 has two prizes in this category: The Set-Up (feature competition) and Biały redyk, whose prize the festival's archive lists under the short films as 'Prix pour la photographie - court métrage'. A year range takes one section, so this line takes In Competition. Other reading for the Biały redyk row: Short Film Competition."
+Cannes,Best Cinematography,1946,1952,In Competition,Feature competition. 1949: The Set-Up; the short-film photography prize of that year (Biały redyk) is Short Film Prize for Photography.
 Cannes,Best Colour,1946,1946,In Competition,"1946: The Stone Flower, feature competition."
 Cannes,Best Colour,1949,1949,Short Film Competition,1949: Images Médiévales. The festival's archive lists the prize under the short films as 'Prix pour la couleur - court métrage'.
 Cannes,Best Comedy,1959,1962,In Competition,
 Cannes,Best Director,1946,,In Competition,
-Cannes,Best Documentary,1946,1946,Short Film Competition,The 1946 Grand Prix du documentaire went to Berlin (Raizman). The festival's selection lists the film among the short films; its awards page files the prize with the feature films. Chosen: the line-up the film competed in. Other reading: In Competition.
+Cannes,Best Documentary,1946,1946,Short Film Competition,"The 1946 Grand Prix du documentaire went to Berlin (Raizman). The festival's selection lists the film among the short films; its awards page files the prize with the feature films. Chosen: the line-up the film competed in. Other reading: In Competition. Pozner (1895, 2017) and Bolshakov (1950) name it the prize for the feature-length documentary; AFP's list of short-film prizes leaves it out."
 Cannes,Best Dramatic Film,1955,1955,In Competition,
 Cannes,Best Evocation of a Revolutionary Epic,1963,1963,In Competition,"Wikipedia lists it among 'other awards'. The festival's archive files it among the competition's awards, and the film was in competition. Other reading: the prize's own name."
 Cannes,Best First Work,1966,1977,In Competition,"The festival's own archive (festival-cannes.com, retrospective awards) files it among the awards of the feature-film competition."
@@ -138,7 +137,6 @@ Cannes,Grand Prix,1975,,In Competition,
 Cannes,Grand Prix Spécial du Jury,1967,1974,In Competition,
 Cannes,Grand Prix du Festival International du Film,1946,1974,In Competition,The festival's top prize in the years without a Palme d'Or.
 Cannes,Grand Prize of the Jury,1991,1998,In Competition,
-Cannes,Homage,1953,1953,Tribute,"The festival's own list calls this honour 'Tribute', not 'Hommage' (to Edgar Neville for Flamenco, a competition film), and files it with the competition's awards as it does its Tributes to people. Section 'Tribute' as on the person rows; other reading: In Competition."
 Cannes,In Competition,1946,,In Competition,Feature films only. The short films of the competition are the short-film line-up outside main (section 'Short Film Competition').
 Cannes,International Award,1959,1959,In Competition,
 Cannes,International Awards,1953,1953,In Competition,
@@ -179,6 +177,7 @@ Cannes,Short Film Prize for Factual Film,1954,1954,Short Film Competition,The sh
 Cannes,Short Film Prize for Film in Nature,1957,1957,Short Film Competition,The short-film line-up's section (festival-cannes.com: 'In Competition – Short films').
 Cannes,Short Film Prize for Filmed Coverage,1955,1955,Short Film Competition,The short-film line-up's section (festival-cannes.com: 'In Competition – Short films').
 Cannes,Short Film Prize for Nature Film,1954,1954,Short Film Competition,The short-film line-up's section (festival-cannes.com: 'In Competition – Short films').
+Cannes,Short Film Prize for Photography,1949,1949,Short Film Competition,"1949: Biały redyk. The festival's archive lists it as a short-film prize ('Prix pour la photographie - court métrage'); Variety, 21 September 1949, among the short-film awards."
 Cannes,Short Film Prize for Poetic Fantasy,1954,1954,Short Film Competition,The short-film line-up's section (festival-cannes.com: 'In Competition – Short films').
 Cannes,Short Film Prize for Puppet Film,1954,1954,Short Film Competition,The short-film line-up's section (festival-cannes.com: 'In Competition – Short films').
 Cannes,Short Film Second Jury Prize,1990,1994,Short Film Competition,The short-film line-up's section (festival-cannes.com: 'In Competition – Short films').
@@ -197,7 +196,6 @@ Cannes,Short Film Tribute,1959,1960,Short Film Competition,"The short-film line-
 Cannes,Special Award,1951,2009,In Competition,"The jury's exceptional prizes to competition films. 2009: the Prix exceptionnel du jury to Alain Resnais, for Wild Grass and his work."
 Cannes,Special Jury Prize,1951,1996,In Competition,
 Cannes,Special Mention,1953,1963,In Competition,
-Cannes,Special Mention,1964,1964,Tribute,"The festival's own list records Passenger's 1964 honour (Andrzej Munk) as a 'Tribute', filed with the competition's awards as are its Tributes to people. Section 'Tribute' as on the person rows; other reading: In Competition, like the other Special Mention years."
 Cannes,Special Mention,1965,2019,In Competition,
 Cannes,Special Palme d'Or,2018,2018,In Competition,"2018: given by the jury to Godard's The Image Book, a competition film."
 Cannes,Special Prize,2024,2025,In Competition,
@@ -206,7 +204,7 @@ Cannes,Technical Prize,2001,2001,In Competition,"The 2001 Prix du Jury à un tec
 Cannes,The Faithful,2020,2020,Faithful,"2020 had no festival. The Official Selection was a label announced in groupings, and the festival's archive files each grouping as a section of its own; the section takes the festival's English name ('Faithful'), the category Wikipedia's heading. Other reading: one section for the whole 2020 selection. To get all of it, filter ceremony_year 2020 on the seven 2020 sections."
 Cannes,The First Features,2020,2020,First Features,"2020 had no festival. The Official Selection was a label announced in groupings, and the festival's archive files each grouping as a section of its own; the section takes the festival's English name ('First Features'), the category Wikipedia's heading. Other reading: one section for the whole 2020 selection. To get all of it, filter ceremony_year 2020 on the seven 2020 sections."
 Cannes,The Newcomers,2020,2020,Newcomers,"2020 had no festival. The Official Selection was a label announced in groupings, and the festival's archive files each grouping as a section of its own; the section takes the festival's English name ('Newcomers'), the category Wikipedia's heading. Other reading: one section for the whole 2020 selection. To get all of it, filter ceremony_year 2020 on the seven 2020 sections."
-Cannes,Tribute,1955,1955,Tribute,"The festival's own list gives this Tribute to the actress Haya Harareet for Hill 24 Doesn't Answer, a competition film, and files it with the competition's awards as it does its Tributes to people. Section 'Tribute' as on the person rows; other reading: In Competition."
+Cannes,Tribute,1952,1964,Tribute,"The festival's own list gives its Tributes (Hommage) of 1952-1964 for films (1952 Alexandre Astruc, The Crimson Curtain, a film shown out of competition; 1953 Edgar Neville, Flamenco; 1955 the actress Haya Harareet, Hill 24 Doesn't Answer; 1964 Andrzej Munk, Passenger) and files them with the competition's awards, as it does its Tributes to people. Section 'Tribute' as on the person rows; other reading: In Competition (Out of Competition for 1952)."
 Cannes,Un Certain Regard,1978,,Un Certain Regard,
 Cannes,Un Certain Regard Best Actor,2006,,Un Certain Regard,
 Cannes,Un Certain Regard Best Actress,2006,,Un Certain Regard,
@@ -264,7 +262,7 @@ Venice,Best Short Film,1963,1967,International Documentary and Short Film Exhibi
 Venice,Best Short Film,2009,2009,Corto Cortissimo,"Short-film competition (ASAC 2009: 'Corto Cortissimo – In Concorso'), same value as the short line-up."
 Venice,Best Technical Perfection,1932,1932,Official Selection,No jury in 1932: a public referendum on the selection's films. Other reading: In Competition.
 Venice,Biennale Award,1942,1947,In Competition,Years 1942 and 1947: prizes of the Mostra's jury to films of its programme (1947: all fifteen in the competition line-up).
-Venice,Biennale Cup,1935,1941,In Competition,"Years 1935 and 1941. One programme, filed by country in ASAC; taken as In Competition."
+Venice,Biennale Cup,1935,1941,In Competition,"Years 1935, 1937 and 1941. One programme, filed by country in ASAC; taken as In Competition."
 Venice,Biennale Medal,1942,1942,In Competition,"One programme, filed by country in ASAC; taken as In Competition."
 Venice,Biennale Medal for documentary,1942,1942,In Competition – Short films,"The 1942 Mostra had one international jury, and ASAC files the winners by country with the features; same value as the 1934-1936 short prizes and the 1939-1946 short line-up. Other reading: a documentary exhibition (ASAC has an empty heading 'Mostra Internazionale del Film Documentario' that year)."
 Venice,Bronze Lion,1953,1953,In Competition,
@@ -278,7 +276,6 @@ Venice,Golden Lion for Best First Work,1980,1982,Best First Work,"First-work pri
 Venice,Golden Lion of Saint Mark,1949,1952,In Competition,
 Venice,Golden Lion – Experimental Film,1980,1980,In Competition,A second Golden Lion of the 1980 jury to a competition film (Alexander the Great).
 Venice,Golden Medal,1934,1934,In Competition,"Sponsor's gold medal of the Mostra's one programme (ASAC files the films by country), to a feature, Stadium (Stadio)."
-Venice,Golden Medal,1935,1935,In Competition – Short films,"The 1935 gold medal went to a short, The Band Concert, the same film as Best Animation 1935, which has the same value. Other reading: In Competition, as a general medal of the Mostra."
 Venice,Golden Osella,1987,2004,In Competition,
 Venice,Golden Osella for Best Cinematography,2005,2012,In Competition,
 Venice,Golden Osella for Best Screenplay,2000,2012,In Competition,
@@ -286,7 +283,7 @@ Venice,Golden Osella for Outstanding Technical Contribution,2009,2009,In Competi
 Venice,Grand International Prize of Venice,1947,1948,In Competition,
 Venice,Grand Jury Prize,1954,,In Competition,
 Venice,Grand Special Jury Prize,1983,2006,In Competition,
-Venice,Honorable Mention,1937,1996,In Competition,"Years 1937, 1968, 1987, 1996: the main jury's mentions. 1996 (Kolya) went to a film shown in Corsia di sorpasso, not in the competition."
+Venice,Honorable Mention,1937,1987,In Competition,"Years 1937, 1968, 1987: the main jury's mentions."
 Venice,Honorary Diploma,1934,1934,In Competition,"One programme, filed by country in ASAC; taken as In Competition."
 Venice,Horizons Extra,2022,2022,Orizzonti Extra,Same programme as Orizzonti Extra; 'Horizons Extra' is the page's English spelling.
 Venice,In Competition,1934,,In Competition,"1980-1982 the archive names it 'Cinema 80/81/82', 1983-1990 'Venezia 40' ... 'Venezia 47'."
@@ -307,7 +304,6 @@ Venice,Luigi De Laurentiis Award for a Debut Film,1996,,Luigi De Laurentiis Awar
 Venice,Marcello Mastroianni Award,1998,,In Competition,
 Venice,Medaglia d'oro,1941,1941,In Competition,"One programme, filed by country in ASAC; taken as In Competition."
 Venice,Medaglia d'oro della Biennale per la migliore regia,1941,1941,In Competition,"One programme, filed by country in ASAC; taken as In Competition."
-Venice,Medal,1938,1938,In Competition – Short films,"The 1938 Mostra had one international jury, and ASAC files the winners by country with the features; same value as the 1934-1936 short prizes and the 1939-1946 short line-up. Other reading: a documentary exhibition (ASAC has an empty heading 'Mostra Internazionale del Film Documentario' that year). The same ASAC 'Medaglia' list also holds features, which are under Special Recommendation 1938 (In Competition)."
 Venice,Most Amusing Film,1932,1932,Official Selection,No jury in 1932: a public referendum on the selection's films. Other reading: In Competition.
 Venice,Most Convincing Director,1932,1932,Official Selection,No jury in 1932: a public referendum on the selection's films. Other reading: In Competition.
 Venice,Most Favorite Actor,1932,1932,Official Selection,No jury in 1932: a public referendum on the selection's films. Other reading: In Competition.
@@ -381,7 +377,7 @@ Venice,Short Film Saint Mark Plaque (Experimental Film),1963,1967,International 
 Venice,Short Film Saint Mark Plaque (Narrative Film),1962,1967,International Documentary and Short Film Exhibition,Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
 Venice,Short Film Saint Mark Prize (Animation),1968,1968,International Documentary and Short Film Exhibition,Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
 Venice,Short Film Saint Mark Prize (Ethnographic Film),1968,1968,International Documentary and Short Film Exhibition,Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
-Venice,Short Film Saint Mark Prize (Fiction),1965,1968,International Documentary and Short Film Exhibition,Years 1965 and 1968. Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
+Venice,Short Film Saint Mark Prize (Fiction),1965,1968,International Documentary and Short Film Exhibition,"Years 1965, 1967 and 1968. Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling."
 Venice,Short Film Saint Mark Prize (Social Research Film),1968,1968,International Documentary and Short Film Exhibition,Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
 Venice,Short Film Second Prize (Experimental Film),1952,1952,International Documentary and Short Film Exhibition,Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
 Venice,Short Film Second Prize (Topical Film),1952,1952,International Documentary and Short Film Exhibition,Biennale's documentary and short-film exhibition beside the Mostra (names vary in ASAC); one spelling.
@@ -404,7 +400,7 @@ Venice,Special Prize,1934,1934,In Competition,"One programme, filed by country i
 Venice,Special Prize for Technical Merit,1984,1984,In Competition,
 Venice,Special Recommendation,1934,1938,In Competition,"Years 1934, 1936-1938: the jury's medal or recommendation list (ASAC 'Medaglia', 'Segnalazione della Giuria'), which takes in some documentaries and shorts. One programme, filed by country in ASAC; taken as In Competition."
 Venice,Special Screenings,1970,1993,Special Screenings,Years 1970-1971 and 1993; the archive mostly calls the programme 'Proiezioni speciali'.
-Venice,Special Screenings,1996,1997,Eventi Speciali,"The archive files these films under 'Eventi Speciali' (1996: 'Iniziative Speciali – Eventi Speciali' and '– Programmi Speciali'), the spelling of the sidebar rows of the same programme (1984-2002). Other reading: Special Screenings, as in the other years."
+Venice,Special Screenings,1996,1997,Eventi Speciali,"1996: the festival's programme 'Iniziative speciali'. l'Unità's daily programme (31 August-3 September 1996) uses that label for Fantoosh, Go Now, La porta del cielo, Small Wonders, Ken Loach in Nicaragua, Grace of My Heart and Nitrato d'argento. The Biennale's archive divides it into 'Eventi Speciali' (Festival, Nitrato d'argento, Grace of My Heart) and 'Programmi Speciali' (the others; Long Fliv the King and Flaming Fathers in its Pordenone strand), and files Fantoosh and Forgotten Silver under 'Finestra sulle Immagini'. 1997: 'Eventi Speciali'; the archive files Hurricane Rosy and The Third Man with the screenings for the career Golden Lions. Kept as one section, with the spelling of the sidebar rows (1984-2002). Other reading: 'Special Screenings' as in the other years, or 'Iniziative Speciali' for 1996."
 Venice,Special Screenings,1998,2023,Special Screenings,"In 2012, 2016 and 2020 the archive files them as a strand of Out of Competition ('Fuori Concorso – Proiezioni speciali'); kept as one section with the other years. Other reading: Out of Competition in those years."
 Venice,Targa di segnalazione,1941,1941,In Competition,"One programme, filed by country in ASAC; taken as In Competition."
 Venice,UIP Award for Best European Short Film,2002,2008,Corto Cortissimo,"Short-film competition (ASAC 'Corto Cortissimo'; 2002-2003 'Venezia 59/60 – Corti'), same value as the short line-up."
@@ -431,9 +427,9 @@ Berlin,Berlin Bear Anniversary Prize,1980,1980,In Competition,Main jury's prize 
 Berlin,Berlin Short Film Candidate for the European Film Awards,2009,,Berlinale Shorts,Given by the International Short Film Jury to a Berlinale Shorts film.
 Berlin,Berlinale Documentary Award,2017,,Berlinale Documentary Award,"Own jury looking at documentaries across Competition, Encounters, Panorama, Forum, Generation and Berlinale Special, so the prize's own name (Glashütte Original – Documentary Award 2017-2019). Other reading: the section of each winner."
 Berlin,Berlinale Documentary Award Special Mention,2020,,Berlinale Documentary Award,"Mention by the Berlinale Documentary Award jury, which looks across sections."
-Berlin,Berlinale Special,2015,2025,Berlinale Special,"Includes the Berlinale Special Gala strand (archive 2017 on). 2017: Below the Surface, Black Spot and The Same Sky are filed in the archive under 'Berlinale Special Series' (television scope uses 'Berlinale Special – Series'); 2025 Friendship's Death under 'Berlinale Special – Honorary Golden Bear'."
+Berlin,Berlinale Special,2012,2012,Berlinale Special,"2012: only Young Adult, which the page lists out of competition and the Berlinale's archive under Berlinale Special (a Gala screening); the year's other Berlinale Special films are not in the file."
+Berlin,Berlinale Special,2015,2025,Berlinale Special,Includes the Berlinale Special Gala strand (archive 2017 on). 2025: Friendship's Death is filed under 'Berlinale Special – Honorary Golden Bear'.
 Berlin,Berlinale Special Events,2023,2023,Berlinale Special,Page heading only; the archive files these films under Berlinale Special and Berlinale Special Gala.
-Berlin,Berlinale Special Gala,2013,2013,Out of Competition,"Real doubt: the page heads these 2013 films 'Berlinale Special Gala', but the Berlinale's archive files all five (Before Midnight, Dark Blood, Night Train to Lisbon, The Croods, The Grandmaster) as 'Competition (out of competition)'. Chosen: the archive. Other reading: 'Berlinale Special'."
 Berlin,Berlinale Special Gala,2014,2014,Berlinale Special,Berlinale Special Gala is a strand of the Berlinale Special programme; the archive files these 2014 films under Berlinale Special.
 Berlin,Berlinale Special — Out of Competition,2026,,Berlinale Special,"The archive files these films under Berlinale Special Gala, Midnight and Presentation (strands of Berlinale Special). Other reading: 'Out of Competition'. Everything Everywhere All at Once is filed under the 'Honorary Golden Bear' screening (person scope has section 'Honorary Golden Bear')."
 Berlin,Best First Feature Award,2006,2024,Best First Feature Award,"Own jury looking at first features across Competition, Panorama, Forum, Generation, Perspektive Deutsches Kino and Encounters, so the prize's own name (GWFF Best First Feature Award 2017-2024). Other reading: the section of each winner."
@@ -467,12 +463,12 @@ Berlin,Honourable Mention (Best Humorous Film),1956,1956,In Competition,Internat
 Berlin,Honourable Mention (Colour),1956,1956,In Competition,International Feature Film Jury's prize (1956-1964 the feature jury) for competition films.
 Berlin,Honourable Mention (Director),1956,1956,In Competition,International Feature Film Jury's prize (1956-1964 the feature jury) for competition films.
 Berlin,Honourable Mention (Documentaries),1960,1960,Documentary and Short Film Competition,"Given by the International Documentary and Short Film Jury to films of the 1956-1964 documentary and short-film competition, whose line-up is the sidebar section of that name; the section joins the line-up and its bears (SCOPE-DESIGN)."
-Berlin,In Competition,1951,,In Competition,"Archive name: 'Competition' (Wettbewerb). 1970: the festival was broken off, no prizes. Per row: the archive files 1983 The Ghost (Das Gespenst) and 1984 Star 80 as 'Competition (out of competition)', and 2004 Trilogy: The Weeping Meadow under Forum."
-Berlin,Out of Competition,1973,2019,Out of Competition,"From 1982 the archive files these as 'Competition (out of competition)'; for 1973-1981 the archive lists only the competition, and these films are not in it (page rows only). Other reading: 'In Competition'; kept apart because the films did not compete. Per row: 2010 Portrait of the Fighter as a Young Man is filed under Forum and 2012 Young Adult under Berlinale Special in the archive."
+Berlin,In Competition,1951,,In Competition,"Archive name: 'Competition' (Wettbewerb). 1970: the festival was broken off, no prizes. Per row: the archive files 2004 Trilogy: The Weeping Meadow under Forum."
+Berlin,Out of Competition,1973,2019,Out of Competition,"From 1982 the archive files these as 'Competition (out of competition)'; for 1973-1981 the archive lists only part of the competition and none of these films; the Berlinale's own year chronicles (1974, 1978 Close Encounters) and contemporary papers (1978 Close Encounters, 1979, 1980 Cruising, 1981) confirm the out-of-competition screenings, the other rows carry a note. Other reading: 'In Competition'; kept apart because the films did not compete. 2013: five films the page heads ""Berlinale Special Gala"" are filed here, as the archive files them (CATEGORY_MOVES)."
 Berlin,Out of Competition - Berlinale Special,2020,2020,Berlinale Special,"The page joins two names; the archive files every matched film (17) under Berlinale Special or Berlinale Special Gala, so the programme is Berlinale Special. Other reading: 'Out of Competition'."
-Berlin,Panorama,2011,,Panorama,Includes the Panorama Dokumente and Panorama Special strands (archive). Per row: 2016 Little Men is filed under Generation in the archive.
+Berlin,Panorama,2011,,Panorama,Includes the Panorama Dokumente and Panorama Special strands (archive).
 Berlin,Panorama Dokumente,2016,2016,Panorama,"Panorama Dokumente is a strand of Panorama, and the archive files these 2016 films under Panorama; other years' Dokumente films are under category Panorama too. Other reading: a separate section 'Panorama Dokumente'."
-Berlin,Panorama Short Film Award,2003,2005,Berlinale Shorts,Given by the International Short Film Jury to Panorama shorts (archive). Other reading: Panorama (the films' programme).
+Berlin,Panorama Short Film Award,2003,2006,Berlinale Shorts,Given by the International Short Film Jury to Panorama shorts (archive). Other reading: Panorama (the films' programme).
 Berlin,Panorama Short Film Honorable Mention,2005,2006,Berlinale Shorts,Given by the International Short Film Jury to Panorama shorts (archive). Other reading: Panorama (the films' programme).
 Berlin,Panorama Short Film Special Jury Prize,2005,2005,Berlinale Shorts,Given by the International Short Film Jury to Panorama shorts (archive). Other reading: Panorama (the films' programme).
 Berlin,Perspectives,2025,,Perspectives,Competition for first features since 2025.
@@ -513,5 +509,5 @@ Berlin,Special Award – Silver Bear,2012,2012,In Competition,Main jury's prize 
 Berlin,Special Mention,1965,2022,In Competition,Main jury's prize (archive: International Jury) for competition films. The archive calls the 2013 ones Honourable Mention.
 Berlin,Special Prize of the City of Berlin,1951,1951,Special Prize of the City of Berlin,"The archive lists it under its own heading (the City's prize), not the German jury's. Other reading: 'In Competition' (the films were in the 1951 competition)."
 Berlin,Special Recognition,1966,1978,In Competition,Main jury's prize (archive: International Jury) for competition films.
-Berlin,Special Recognition (Documentaries),1972,1972,In Competition,Given by the main International Jury to documentaries of the competition (the separate documentary competition ended in 1964).
+Berlin,Special Recognition (Documentaries),1971,1972,In Competition,Given by the main International Jury to documentaries of the competition (the separate documentary competition ended in 1964).
 Berlin,UIP Award for Best European Short Film,2006,2008,Berlinale Shorts,Given by the International Short Film Jury; the 2006 winner (El cerco / The Fence) was a Panorama short. Other reading: the prize's own name.

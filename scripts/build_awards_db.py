@@ -288,6 +288,10 @@ ROW_DROPS = {
     # and Bianco e nero (October-November 1965) gives its Special Jury Prize to that festival's jury; the main jury's prize
     # went ex aequo to Simón del desierto and Mne dvadtsat let only, and the eleven films in competition do not include it
     ('Venice', 1965, 'Modiga mindre män'): "children's film festival, not the main competition",
+    # 1968: the English page lists Mandabi among the Special Jury Prizes; it was shown in the Informativa, outside the
+    # competition. The Biennale's archive gives the jury's special prize to Le Socrate and Nostra Signora dei Turchi only,
+    # as the reports of the verdict do (Het Rotterdamsch Parool, Reuter/AP, and Algemeen Handelsblad, 9 September 1968)
+    ('Venice', 1968, 'Mandabi', 'Special Jury Prize'): 'Informativa, not a prize of the main jury',
     # 1958: the English page lists At Midnight both in the competition and in the Informativa; the Biennale's archive and Bianco
     # e nero (October-November 1958, which reviews fourteen films in competition) have it in the Informativa only
     ('Venice', 1958, 'At Midnight'): 'Informativa, not the competition',
@@ -303,6 +307,49 @@ ROW_DROPS = {
     # l'Unità's daily programme (29 August 1996) and review (30 August), and Variety's review (23 September 1996: "Reviewed
     # at Venice Film Festival (Window on Images)"): the English page also lists it in the competition
     ('Venice', 1996, 'Chronicle of a Disappearance', 'In Competition'): 'Window on Images, not the competition',
+    # 1996: the English page (since an edit of November 2011 that follows IMDb) gives Kolya an Honorable Mention of the main
+    # jury; the film was in Corsia di sorpasso, outside the competition, and the Biennale's archive has no such prize. l'Unità
+    # (8 September 1996, Spettacoli page, the report on the Catholic jury) gives the 'menzione speciale per Kolja' after the
+    # OCIC prizes to The Funeral and Ponette
+    ('Venice', 1996, 'Kolya', 'Honorable Mention'): "not a prize of the main jury: the Biennale's archive has none; l'Unità reports the mention with the OCIC jury's prizes",
+    # Golden Globes 1956: 'The American Comedy' is no programme (no title on IMDb or Wikidata). The Globes' own history page
+    # (goldenglobes.com/articles/history) gives the 1956 honours as Trailblazer awards to Walt Disney (American story-telling),
+    # Dinah Shore (American song) and Lucille Ball and Desi Arnaz (American comedy), and the Globes' database files the record
+    # 'American Comedy, The' under Desi Arnaz with Ball in its credits: an honour to two people, rows of scope person in
+    # data/people-awards.csv. Other reading: Sheward's book and Today.com (21 Jan 2004) list 'The American Comedy' as a
+    # winner of its own beside Arnaz and Ball / I Love Lucy; the award's own site is followed
+    ('Golden Globes', 1956, 'The American Comedy'): "an honour to Desi Arnaz and Lucille Ball for American comedy (the Globes' own history page), not a programme; rows of scope person",
+    # Cannes 1947: the page lists a 'Grand Prix – Films d'Avant-garde' to Meshes of the Afternoon; the festival's own lists
+    # have neither the film nor an avant-garde prize (six Grand Prix, as Variety of 1 Oct 1947 reports), and the Amateur
+    # Cinema Database gives the prize to the international amateur film contest held at Cannes during the festival
+    # (Dutch press, Aug-Sep 1947; Movie Makers, 1947)
+    ('Cannes', 1947, 'Meshes of the Afternoon', 'Best Avant-garde Film'): "the amateur film contest's prize, not the festival's",
+    # 1935: the English page lists Disney's gold medal twice, as 'Golden Medal' and as 'Best Animation'; the Biennale's
+    # archive has one prize for the film ('Medaglia d'oro della Confederazione Nazionale Fascista Professionisti e Artisti')
+    # and Variety (11 September 1935, Rome, 10 September) one gold medal 'for the best animated cartoon'; kept as Best Animation
+    ('Venice', 1935, 'The Band Concert', 'Golden Medal'): 'the same prize as the Best Animation row',
+    # 1960: the English page repeats the 1959 short-film extraordinary prize (Horse on Holiday, which has its 1959 row); the
+    # Berlinale's own awards list has it in 1959 only ("Hest paa ferie") and no such prize in 1960, and AP's report of the
+    # 1959 awards (The Japan Times, 9 July 1959) names "Hest Paa Ferie" among the short documentaries given Silver Bears
+    ('Berlin', 1960, 'Hest på sommerferie'): 'won in 1959, not 1960',
+    # 2017: three series the page lists in its Berlinale Special table without marking them; the Berlinale's archive files them
+    # under "Berlinale Special Series" (programme 201719841, 201719853, 201719817), the festival's own strand for series, as do
+    # France Televisions (Zone blanche), filmportal.de (Der gleiche Himmel: "IFF - Berlinale Series") and the Danish Film Institute
+    ('Berlin', 2017, 'Below the Surface', 'Berlinale Special'): "series in the festival's series strand",
+    ('Berlin', 2017, 'Black Spot', 'Berlinale Special'): "series in the festival's series strand",
+    ('Berlin', 2017, 'The Same Sky', 'Berlinale Special'): "series in the festival's series strand",
+    # 2010: the page lists Portrait of the Fighter as a Young Man out of competition; the Berlinale's archive (programme 20100471),
+    # the Forum's own catalogue (Arsenal, forum pdf2010) and perlentaucher's Berlinale blog (13 February 2010, "Forum 2010") have it
+    # in the Forum, and the archive's out-of-competition list does not have it; its Forum row (scope parallel) stays
+    ('Berlin', 2010, 'Portrait of the Fighter as a Young Man', 'Out of Competition'): 'Forum, not out of competition',
+    # 1983: listed both in the competition and out of it on the English page; the Berlinale's programme has "Competition (out of
+    # competition)" (programme 19830660), and Die Welt's preview (18 February 1983, Doris Blum) names the three West German films in
+    # the race (Heller Wahn, Utopia, Dies rigorose Leben) and counts 23 competing films: the page's 24 less Das Gespenst
+    ('Berlin', 1983, 'The Ghost', 'In Competition'): 'out of competition, not in it',
+    # 2016: the page lists Little Men in the Panorama; the Berlinale's archive (programme 201613748), the Teddy Award's archive
+    # ("Berlinale Section: Generation") and Next Projection's interview with Ira Sachs (16 February 2016: "this year to the
+    # Generation section") have it in Generation only; its Generation row (scope sidebar) stays
+    ('Berlin', 2016, 'Little Men', 'Panorama'): 'Generation, not Panorama',
 }
 
 # Rows a page lists inside a main section that belong to another scope (an independent jury's prize in the list of
@@ -316,6 +363,14 @@ SCOPE_MOVES = {
     # the two FIPRESCI prizes the Berlin pages list among the festival's own (ROW_DROPS, above)
     ('Berlin', 1990, 'Karaul', 'FIPRESCI Award'): ('independent', 'FIPRESCI Prize', 'FIPRESCI Prize'),
     ('Berlin', 2007, 'I Served the King of England', 'FIPRESCI Award'): ('independent', 'FIPRESCI Prize', 'FIPRESCI Prize'),
+    # the amateur film contest's prize the Cannes page of 1947 lists among the festival's (ROW_DROPS, above)
+    ('Cannes', 1947, 'Meshes of the Afternoon', 'Best Avant-garde Film'): ('independent', 'International Amateur Film Festival', 'International Amateur Film Festival – Grand Prix'),
+    # Kolya's mention at Venice 1996, filed with the OCIC jury's prizes as l'Unità reports it (ROW_DROPS, above)
+    ('Venice', 1996, 'Kolya', 'Honorable Mention'): ('independent', 'SIGNIS Award', 'SIGNIS Award – Honorable Mention'),
+    # the three 2017 series of the Berlinale Special table (ROW_DROPS, above)
+    ('Berlin', 2017, 'Below the Surface', 'Berlinale Special'): ('television', 'Berlinale Special – Series', 'Berlinale Special – Series'),
+    ('Berlin', 2017, 'Black Spot', 'Berlinale Special'): ('television', 'Berlinale Special – Series', 'Berlinale Special – Series'),
+    ('Berlin', 2017, 'The Same Sky', 'Berlinale Special'): ('television', 'Berlinale Special – Series', 'Berlinale Special – Series'),
 }
 
 
@@ -373,6 +428,21 @@ OUTSIDE_DROPS = {
     # Berlin 2016, Teddy 30: on the page, and in neither of the two lists of the programme: the Teddy Award's own
     # announcement of 17 December 2015 (16 films) and the Berlinale's page on the anniversary programme (17 films)
     ('classics', 'Berlin', 2016, 'I Shot Andy Warhol', 'Teddy 30'): "not in the Teddy 30 programme as the Teddy Award announced it or as the Berlinale lists it",
+    # Venice 2001: the page gives Cinema del Presente's Lion of the Year to Seafood; the Biennale's archive and l'Unità
+    # (9 September 2001, p. 18) give it to L'emploi du temps, and Seafood shared the section's special jury prize with
+    # Le souffle: those rows come from data/venice-additions.csv
+    ('sidebar', 'Venice', 2001, 'Seafood', 'Cinema del Presente Award'): "the Lion of the Year went to L'emploi du temps; Seafood shared the special jury prize (the Biennale's archive; l'Unità, 9 September 2001)",
+    # Venice 2005, 2006: the page lists a 'Venice Authors Prize' under the Giornate degli Autori. The Giornate's own lists of
+    # all prizes to their films (10 September 2005; 19 September 2006) and the Biennale's archive have no such prize; IMDb,
+    # the page's other source, lists Love as a nominee (its name for the line-up). The line-up rows stay
+    ('parallel', 'Venice', 2005, 'Love', 'Giornate degli Autori – Venice Authors Prize'): "no such prize on the Giornate's own list of 2005 or in the Biennale's archive; the film's line-up row stays",
+    ('parallel', 'Venice', 2006, 'Chicha tu madre', 'Giornate degli Autori – Venice Authors Prize'): "no such prize on the Giornate's own list of 2006 or in the Biennale's archive; the film's line-up row stays",
+    ('parallel', 'Venice', 2006, 'Mientras tanto', 'Giornate degli Autori – Venice Authors Prize'): "no such prize on the Giornate's own list of 2006 or in the Biennale's archive; the film's line-up row stays",
+    # Berlin 1958: English Wikipedia nests La Passe du diable under the OCIC Award as "Special Mention (Berlin Senate
+    # Education Prize)"; German Wikipedia lists it as the year's Jugendfilmpreis (documentary). The prize named is the
+    # West Berlin Senate's youth film prize (the Senator für Volksbildung opened the festival's youth programme in 1958,
+    # Landesarchiv Berlin), not the Catholic OCIC jury's; the row is written again from data/berlin-additions.csv
+    ('independent', 'Berlin', 1958, 'La Passe du diable', 'OCIC Award – Special Mention (Berlin Senate Education Prize)'): "the Berlin Senate's youth film prize, not an OCIC mention: its row in data/berlin-additions.csv",
 }
 
 
@@ -424,6 +494,39 @@ CATEGORY_MOVES = {
     ('Berlin', 2003, 'The Tram #9 Was Going'): ('Short Film Silver Bear Jury Prize', 'Jury Prize Silver Bear (Short Film)'),
     ('Berlin', 2005, 'The Intervention'): ('Short Film Silver Bear Jury Prize', 'The Jury Prize - Silver Bear'),
     ('Berlin', 2005, 'Jam Session'): ('Short Film Silver Bear Jury Prize', 'The Jury Prize - Silver Bear'),
+    # Cannes 1953: the page heads Neville's honour 'Homage'; the festival's own list calls it 'Hommage' (English pages:
+    # 'Tribute'), as it does its honours of 1952, 1955 and 1964; Variety (6 May 1953) reported it as a special mention
+    ('Cannes', 1953, 'Flamenco', 'Homage'): ('Tribute', 'Tribute'),
+    # Cannes 1964: the page lists Munk's honour as a Special Mention; the festival's own list calls it 'Hommage'
+    # ('Tribute'), as in 1952, 1953 and 1955; De Tijd (15 May 1964) an honourable mention
+    ('Cannes', 1964, 'Passenger', 'Special Mention'): ('Tribute', 'Tribute'),
+    # Cannes 1962: the page lists Pan (Herman van der Horst) under the short-film technical prize; the festival's own list
+    # and film page give it the short-film special jury prize, ex aequo with Oczekiwanie, and do not have it among the CST's;
+    # Reuter/AP and ANP reports of 24 May 1962: one of the two special prizes for short films
+    ('Cannes', 1962, 'Pan', 'Short Film Technical Prize'): ('Short Film Special Jury Prize', 'Prix spécial du Jury'),
+    # Cannes 1949: the page heads the short-film photography prize like the feature prize; the festival's own list gives
+    # 'Prix pour la photographie - court métrage' to Biały redyk, and Variety's cable (21 September 1949) lists it among the
+    # short-film awards, apart from The Set-Up's photography prize
+    ('Cannes', 1949, 'Biały redyk', 'Best Cinematography'): ('Short Film Prize for Photography', 'Prize for Best Cinematography'),
+    # 1938: the page lists Natur und Technik's medal apart, as 'Medal'; it is one of the archive's twenty 'Medaglie', the
+    # batch the page calls Special Recommendation (the archive; Dutch papers of 3 and 10 September 1938: twenty medals)
+    ('Venice', 1938, 'Natur und Technik', 'Medal'): ('Special Recommendation', 'Medaglia'),
+    # 2012: the page lists Young Adult out of competition; the Berlinale's archive files it under Berlinale Special (programme
+    # 20122038), not in its out-of-competition list, and the festival's press release of 17 January 2012 (Screen Daily the same
+    # day) adds it to the Berlinale Special Gala screenings at the Friedrichstadt-Palast
+    ('Berlin', 2012, 'Young Adult'): ('Berlinale Special', 'Berlinale Special'),
+    # 1984: the page lists Star 80 in the competition; the Berlinale's archive has it as "Competition (out of competition)"
+    # (programme 19844067), and Die Welt's preview (16 February 1984) names it with Terms of Endearment and Testament as the three
+    # American films shown "außer Konkurrenz"; German Wikipedia the same
+    ('Berlin', 1984, 'Star 80'): ('Out of Competition', 'Out of Competition'),
+    # Berlin 2013: the page heads five films "Berlinale Special Gala" and says they were "selected to be screened out of
+    # competition"; the Berlinale's programme files all five as "Competition (out of competition)" (its Berlinale
+    # Special films of 2013 are filed apart), and Screen Daily's line-up marks each out of competition
+    ('Berlin', 2013, 'Before Midnight'): ('Out of Competition', 'Out of Competition'),
+    ('Berlin', 2013, 'The Croods'): ('Out of Competition', 'Out of Competition'),
+    ('Berlin', 2013, 'Dark Blood'): ('Out of Competition', 'Out of Competition'),
+    ('Berlin', 2013, 'The Grandmaster'): ('Out of Competition', 'Out of Competition'),
+    ('Berlin', 2013, 'Night Train to Lisbon'): ('Out of Competition', 'Out of Competition'),
 }
 # a result the page leaves unmarked or marks wrongly: (award, year, title as listed) -> result
 # (award, ceremony year, title as listed, category) -> people's Wikidata items, added to the row's people: for a page that
@@ -486,6 +589,13 @@ PEOPLE_FIXES = {
     ('Venice', 1947, 'The Pearl', 'Best Cinematography'): ['Q1489209'],
     ('Venice', 1947, 'The Strike', 'Best Score'): ['Q457687'],
     ('Venice', 1947, 'Spring', 'Best Screenplay'): ['Q561459'],
+    # Cannes 1955: the festival's own list gives its 'Hommage' (Tribute) to the actress Haya Harareet for the film; the
+    # page names the director only. Variety (18 May 1955) and the Dutch wire report of 12 May 1955 name her
+    ('Cannes', 1955, "Hill 24 Doesn't Answer", 'Tribute'): ['Q238391'],
+    # Venice 1938: the page writes 'Ulrich K. T. Schultz' without a link; Ulrich K. T. Schulz, the Ufa Kulturfilm director
+    # (filmportal; Wikidata's director of Der Bienenstaat, Q16089573)
+    ('Venice', 1938, 'Der Bienenstaat', 'Best Educative or Scientific Film'): ['Q1628237'],
+    ('Venice', 1938, 'Natur und Technik', 'Special Recommendation'): ['Q1628237'],  # the category after CATEGORY_MOVES
 }
 # rows whose link to a duo (data/people-groups.csv) is not to be read as its members: (award, year, title as listed, category)
 GROUP_LINK_SKIP = {
@@ -633,6 +743,10 @@ LINK_FIXES = {
     # the 1956 short, linked to the 1950 film's article; BAFTA's records: "Gerald McBoing Boing On Planet Moo" (16 Dec 2026)
     ('BAFTA', 1957, 'Gerald McBoing! Boing! on Planet Moo'): ('Q1509949', 'Gerald McBoing! Boing! on Planet Moo'),
     ('Cannes', 2011, 'Cross-Country'): ('', 'Cross-Country'),  # the link redirects to Maryna Vroda's article; no item for the film
+    ('Venice', 1938, 'Der Bienenstaat'): ('Q16089573', 'Der Bienenstaat'),
+    # Venice 1942: the page writes 'I funerali (István Horty)'; the Biennale's archive lists the Hungarian newsreel (Magyar
+    # Világhíradó, Magyar Film Iroda) on István Horthy's life and death under its Biennale title (asac.labiennale.org/attivita/cinema/1659)
+    ('Venice', 1942, 'I funerali'): ('', 'Vita e morte di Stefano Horty'),  # Ufa Kulturfilm, 1937/38, Ulrich K. T. Schulz (filmportal; the Biennale's archive spells it 'Der Bienenstadt')
 }
 VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Selected Films'}
 # a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
@@ -711,6 +825,10 @@ LINK_FIXES_OTHER = {
     # the third series of The Kingdom, shown in 2022: IMDb keeps it under the 1994 series' number (1994-2022), so the
     # item stays; only the title is the one listed
     ('television', 'Venice', 2022, 'The Kingdom Exodus'): ('Q1331994', 'The Kingdom Exodus'),
+    # Berlin 2017, Berlinale Special Series: the page does not link these two series; items checked on Wikidata (television
+    # series, 2017, creator and country) on 21 Dec 2026
+    ('television', 'Berlin', 2017, 'Below the Surface'): ('Q29108232', None),  # Gidseltagningen, Kasper Barfoed, Denmark; tt5180734, TMDB TV 71302
+    ('television', 'Berlin', 2017, 'Black Spot'): ('Q30742469', None),  # Zone blanche, Mathieu Missoffe, France/Belgium; tt6519410, TMDB TV 70613
 }
 # The `sources` column of the additions files names the working batch a tool wrote the row in ("..., forum fill: URL");
 # the tools find their rows by it. The public file names the archive instead.
