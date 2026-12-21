@@ -664,6 +664,33 @@ for r in rows:
             r['auto_note'] = r['auto_note'].replace(NOT_LISTED, 'the English Wikipedia page of the festival does not list it in this section; '
                                                     f"it names the film among the prizes of that year (the row \"{k['category']}\").")
 
+# --- IDs found by research where Wikidata has none or gives the wrong one (since 21 Dec 2026): data/found-ids.csv
+# (award, ceremony_year, scope, category, film, wikidata, imdb, tmdb, note). A line with an empty wikidata is for a row
+# with no item: its imdb and tmdb fill the row's empty ones. A line that names an item is for the row with that item:
+# its imdb or tmdb takes the place of the number Wikidata gives (or of none). Every line says in note how the numbers
+# were checked; the note goes on the row. A row of the --base file already has them. Lines that find no row are printed.
+fi_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'found-ids.csv')
+found_ids = list(csv.DictReader(open(fi_file, encoding='utf-8-sig'))) if os.path.exists(fi_file) else []
+fi_used = set()
+for r in rows:
+    if 'kept_note' in r:
+        continue
+    for i, m in enumerate(found_ids):
+        if (m['award'], int(m['ceremony_year']), m['scope'] or 'main', m['category'], m['film'].casefold()) != \
+                (r['award'], r['ceremony_year'], r['scope'], r['category'], r['film'].casefold()) or m['wikidata'] != r['wikidata']:
+            continue
+        for col in ('imdb', 'tmdb'):
+            if m[col] and (m['wikidata'] or not r[col]):
+                r[col] = m[col]
+        if m['note']:
+            r['auto_note'] = ' '.join(x for x in (r.get('auto_note', ''), m['note']) if x)
+        fi_used.add(i)
+if found_ids:
+    print(f'data/found-ids.csv: {len(fi_used)} of {len(found_ids)} lines used')
+    for i, m in enumerate(found_ids):
+        if i not in fi_used and (any(r['award'] == m['award'] and r['scope'] == (m['scope'] or 'main') for r in rows if 'kept_note' not in r)):
+            print(f"  found-ids line with no row (or the row's item differs): {m['award']} {m['ceremony_year']} | {m['category']} | {m['film']} ({m['wikidata']})")
+
 # --- section on main rows (since 20 Dec 2026): data/main-sections.csv (award, category, from_year, to_year, section,
 # note) names the programme, jury or honour of each main category, as the build does for the rows outside main, so one
 # filter on section works the same in every scope. Applied after the notes above, which name main rows by category.

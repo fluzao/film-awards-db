@@ -699,6 +699,13 @@ LINK_FIXES = {
     ('BAFTA', 1985, 'Up'): ('Q30929352', '28 Up'),
     ('BAFTA', 1985, 'Afghanistan Reports: Allah Against the Sunships'): ('', 'Afghanistan Reports: Allah Against the Gunships'),
     ('BAFTA', 1985, 'South Bank Show: Allan Bennett'): ('', 'South Bank Show: Alan Bennett'),
+    # misspelt on the 20th and 68th BAFTA pages; bafta.org nominations 340742 ("Matador", Kevin Billington's documentary of
+    # 1966) and 352615 ("Monkey Love Experiments"; IMDb tt3484826, a short of 2014 by Ainslie Henderson and Cam Fraser) (21 Dec 2026)
+    ('BAFTA', 1967, 'Matadar'): ('', 'Matador'),
+    ('BAFTA', 2015, 'Money Love Experiments'): ('', 'Monkey Love Experiments'),
+    # Karen Watson's short of 1988: the film's own Wikipedia article, the Close-Up Film Centre's library and IMDb
+    # (tt0215690) call it "Daddy's Little Bit of Dresden China"; bafta.org nomination 351453 "...Piece Of Dresden China" (note)
+    ('BAFTA', 1989, "Daddie's Little Piece of Dresden China"): ('Q5207940', "Daddy's Little Bit of Dresden China"),
     # the winner lines link the series and then name the programme, which has its own item (BAFTA: "This Week: Death On
     # The Rock", "First Tuesday: Four Hours In My Lai")
     ('BAFTA', 1989, 'This Week'): ('Q5247615', 'Death on the Rock'),
@@ -3122,7 +3129,10 @@ def names_agree(said, people):
                 return True  # the whole name as written (Graham Foy: a surname too short to count on its own)
             ws = name_words(n)
             for a in (ws if len(ws) == 1 else ws[1:]):
-                if len(a) >= 4 and any(a == w or (min(len(a), len(w)) >= 5 and difflib.SequenceMatcher(None, a, w).ratio() >= 0.8) for w in words):
+                # a near spelling counts for the surname only: a middle name nearly matching a first name made Mario
+                # Daidone agree with Rebecca Maria Hall (Venice 1936; 21 Dec 2026)
+                near = a == ws[-1]
+                if len(a) >= 4 and any(a == w or (near and min(len(a), len(w)) >= 5 and difflib.SequenceMatcher(None, a, w).ratio() >= 0.8) for w in words):
                     return True
     return False
 
