@@ -741,6 +741,20 @@ LINK_FIXES = {
     ('Cannes', 1975, 'Daryu tebe zvezdu'): ('Q4155160', None),
     ('Cannes', 1988, 'Vykrutasy'): ('Q4128968', None),
     ('Berlin', 1961, 'Dreamland of Desire'): ('Q106716858', None),
+    # (21 Dec 2026, release checks; CONFLICTS 95) links to the wrong film, each checked on Wikidata: the page links a namesake
+    # (Goya, 2022, Pablo Orta; Let My People Go: The Story of Israel, 1965, Marshall Flaum; Verder dan de maan, 2003) or a later
+    # version (The Titan, the 1950 American re-edit of Oertel's film). Emmer's Goya (1950) and the 1962 BAFTA 'Let My People Go'
+    # have no Wikidata item. The Cruel Sea / Bas ya Bahar (Q6743856): Khaled Al Siddiq, Kuwait, 1972
+    ('Berlin', 1951, 'Goya'): ('', None),
+    ('BAFTA', 1962, 'Let My People Go'): ('', None),
+    ('Venice', 1972, 'Sea of Silence'): ('Q6743856', None),
+    ('Venice', 1938, 'Michelangelo'): ('Q3856423', None),  # Curt Oertel's first version, as on the line-up row (CONFLICTS 92)
+    # prize rows of 1934 and 1938 that took their IDs from the same-titled line-up row: the item checked (director and year
+    # agree with the Biennale's archive)
+    ('Venice', 1934, 'Dood water'): ('Q1908601', None),
+    ('Venice', 1938, 'Geniusz sceny'): ('Q11699587', 'Geniusz sceny'),
+    # BAFTA 1953: the page misspells 'Fishermen of Negombo' (BAFTA's own list), which the additions file had added again
+    ('BAFTA', 1953, 'Fisherman of Negombo'): ('', 'Fishermen of Negombo'),
     ('Golden Globes', 1950, 'Richard Todd'): ('Q1521238', 'The Hasty Heart'),
     ('Golden Globes', 1950, 'Juano Hernandez'): ('Q278127', 'Intruder in the Dust'),
     ('Golden Globes', 1950, 'Mercedes McCambridge'): ('Q817159', "All the King's Men"),
@@ -825,6 +839,8 @@ TV_UNLINK = {
 LINK_FIXES_OTHER = {
     # (21 Dec 2026, CONFLICTS 94) the short-film line-up rows of the prize-winners linked on their main rows; the 1988
     # page title is the festival's Cyrillic ВЫКРУТАСЫ read as Latin letters
+    # (21 Dec 2026, CONFLICTS 95) Herşeye Rağmen (Orhan Oğuz, 1987) is not Q63686494 (A pesar de todo, 2019); no item
+    ('independent', 'Cannes', 1988, 'Herseye Ragmen'): ('', None),
     ('shorts', 'Cannes', 1975, 'Daryu tebe zvezdu'): ('Q4155160', None),
     ('shorts', 'Cannes', 1988, 'Bukpytacy'): ('Q4128968', 'Vykrutasy'),
     ('shorts', 'Cannes', 2021, 'All the Crows in the World'): ('Q108003239', None),
