@@ -22,12 +22,16 @@ propose never changes the sheet. It writes a file with the evidence lines and, u
 source and the sheet differ. Each open point needs a "resolution" before apply takes the file:
     {"do": "keep",   "reason": ...}                      the sheet stays; the evidence line shows the difference
     {"do": "reject" | "open", "reason": ...}             an entry only the source has: not added / not yet settled
-    {"do": "done",   "reason": ...}                      dealt with under "changes", "add" or "remove"
+    {"do": "done",   "reason": ...}                      dealt with under "changes", "add" or "remove"; closes the entry's
+                                                         line in rejected.csv ('settled') if it was open there
 Changes are written by hand (or by a script) in the same file:
     "changes": [{"row_id", "field", "old", "new", "reason", "sources": [..], "own_list": true|false,
                  "second_check": who or what confirmed it, "status": "settled"|"disputed", "case": ""}]
     "add":     [{"row": {column: value}, "reason", "sources", "own_list", "second_check", "after": row_id}]
     "remove":  [{"row_id", "reason", "sources", "own_list", "second_check"}]
+    "before":  [{"row_id", "field", "old", "reason", "sources"}]   a correction already in the sheet when it was made:
+                 old is what the source has; nothing changes, the reason is kept and check passes over it
+propose stays quiet about a difference that is already on an evidence line of the same source and row.
 apply refuses a change without a reason or a source, one whose old value is not what the sheet holds, and, for a main
 row's film, people, result, category or existing ID, one that has neither the award's own list nor two sources, or no
 second check. It writes all tables, runs check, and commits; if check fails, nothing is changed.
@@ -142,6 +146,8 @@ def replay(start_rows, decisions):
     bad = []
     for d in decisions:
         i = d['row_id']
+        if d['action'] == 'before':  # made before the sheet existed: a record, not a change
+            continue
         if d['action'] == 'add':
             if i in rows:
                 bad.append(f"decision {d['decision_id']}: row {i} added twice")
@@ -254,6 +260,14 @@ def get(url):
             time.sleep(min(float(w) if w.isdigit() else 20 * (n + 1), 180))
 
 
+# links on a line that lead to a country or an award, not to a person
+NOT_PEOPLE = re.compile(r'(Cinema of|List of) |.* (Award|Prize)$|Grand Prix$|Marché du Film$|Metro Manila$')
+COUNTRIES = {norm(x) for x in '''Argentina|Australia|Austria|Belgium|Brazil|Bulgaria|Canada|Chile|China|Cuba|Czechoslovakia|Czech Republic|Denmark|East Germany|Egypt|
+England|Finland|France|Germany|Greece|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Ireland|Israel|Italy|Japan|Lebanon|Mexico|Netherlands|New Zealand|Norway|Pakistan|Peru|Philippines|
+Poland|Portugal|Romania|Russia|Scotland|Senegal|South Africa|South Korea|Soviet Union|Spain|Sweden|Switzerland|Taiwan|Thailand|Tunisia|Turkey|Ukraine|United Kingdom|United States|
+Venezuela|Vietnam|Wales|West Germany|Yugoslavia'''.replace('\n', '').split('|')}
+
+
 def plain_name(t):
     return re.sub(r'\s*\([^)]*\)\s*$', '', t)
 
@@ -262,14 +276,15 @@ def source_enwiki(a, rows, copy_dir):
     page = next(r['ceremony'] for r in rows)
     text, ref, day = fetch_wiki('en', page, copy_dir, a.fresh)
     b = load('build_awards_db')
+    b.ENABLED = set(b.SCOPES)  # (every section of the page, not only the main ones)
     out = []
     for r in b.parse_page(a.award, text, year=int(a.year)):
         if a.scope != 'all' and r.get('scope', 'main') not in a.scope.split(','):
             continue
         out.append({'category': r['category'], 'result': r['result'], 'films': [x for x in (r['title'], plain_name(r.get('link') or '')) if x],
-                    'people': [plain_name(p) for p in r['people']], 'says': r['detail'], 'reference': ref})
+                    'people': [q for q in map(plain_name, r['people']) if norm(q) not in COUNTRIES and not NOT_PEOPLE.match(q)], 'says': r['detail'], 'reference': ref})
     # honours to people: the reader leaves them out, so each person row is looked up on its own: a list line with the name,
-    # under a heading or label that names the honour, bold for a winner. An honour only the page has is not noticed here.
+    # under a heading or label that names the honour (an honour is seldom in bold, so the page's list says nothing on the result). An honour only the page has is not noticed here.
     lines = b.COMMENT.sub('', text).split('\n')
     for r in rows:
         if r['scope'] != 'person' or a.scope != 'all':
@@ -279,7 +294,7 @@ def source_enwiki(a, rows, copy_dir):
             shown = b.plain(re.sub(r'<ref.*', '', ln))
             if re.match(r'\s*\*', ln) and all(norm(p) in norm(shown) for p in r['nominees'].split('|')) and \
                     any(all(w in words(h) for w in key) for h in lines[max(0, i - 8):i]):
-                out.append({'category': r['category'], 'result': 'won' if "'''" in ln else 'nominated', 'films': [], 'people': r['nominees'].split('|'),
+                out.append({'category': r['category'], 'result': 'won' if "'''" in ln else r['result'], 'films': [], 'people': r['nominees'].split('|'),
                             'says': shown.strip('* '), 'reference': ref})
                 break
     return 'en.wikipedia.org', day, out, False
@@ -349,7 +364,7 @@ def pair_categories(claims, rows):
     return out
 
 
-def compare(claims, rows):
+def compare(claims, rows, again=True):
     """(row -> (claim, differences), claims without a row, rows without a claim, category pairs)"""
     cats = pair_categories(claims, rows)
     left = collections.defaultdict(list)
@@ -361,7 +376,8 @@ def compare(claims, rows):
         f = bool(r['film'] and same_title(c['films'], r))
         ppl = [p for p in r['nominees'].split('|') if p]
         n = sum(any(close(p, q) for q in c['people']) or norm(p) in norm(c['says']) for p in ppl)
-        return 10 * f + n + (c['result'] == r['result']) * .5 if f or n else 0
+        same = norm(c['says']) == norm(r['detail'].split('; sources:')[0])  # the line the row was read from
+        return 10 * f + 8 * same + n + (c['result'] == r['result']) * .5 if f or n or same else 0
     pairs = sorted(((score(c, r), -i, -j) for i, c in enumerate(claims) for j, r in enumerate(rows) if cats.get(c['category']) == r['category']), reverse=True)
     dc, dr = {}, set()
     for s, i, j in pairs:
@@ -379,18 +395,40 @@ def compare(claims, rows):
         if not film_ok:
             d.append('film: ' + c['says'])
         ppl = [p for p in r['nominees'].split('|') if p]
-        said = norm(c['says'])
+        said, said_words = norm(c['says']), set(words(c['says']))
+        film_words = {w for t in c['films'] for w in words(t)}
+        # a source that names nobody (only the film, and perhaps its country) does not contradict the people of the row
+        silent = r['film'] and not any(close(p, q) for p in ppl for q in c['people']) and not any(set(words(p)) & (said_words - film_words) for p in ppl)
         for p in ppl:
-            if norm(p) not in said and not any(norm(p) == norm(q) for q in c['people']):
-                q = next((q for q in c['people'] if close(p, q)), '')
-                d.append(f'name form: {q} for {p}' if q else f'person not named: {p}')
+            if norm(p) in said or any(norm(p) == norm(q) for q in c['people']) or set(words(p)) <= said_words:  # (Joel and Ethan Coen)
+                continue
+            q = next((q for q in c['people'] if close(p, q)), '')
+            if q:
+                fine.append(f'name form: {q} for {p}')
+            else:
+                (fine if silent and not c['people'] else d).append(f'person not named: {p}')
         for q in c['people']:
             if any(close(q, p) for p in ppl) or (r['film'] and same_title([q], r)) or (not film_ok and q == c['films'][0]):
+                continue
+            if norm(q) not in said and any(set(words(p)) <= said_words for p in ppl):
+                fine.append(f'also links: {q}')  # the article behind the words is a duo's, an award's or a country's cinema
                 continue
             # (a person without an item is named in detail, not in nominees)
             (fine if norm(q) in norm(r['detail']) else d).append(f"{'named in detail only' if norm(q) in norm(r['detail']) else 'also names'}: {q}")
         hits.append((r, c, d, fine))
-    return hits, extra, [r for j, r in enumerate(rows) if j not in dr], cats
+    left, rest = [r for j, r in enumerate(rows) if j not in dr], []
+    for c in extra:  # what is left on both sides under different category names: the same film
+        best = max(((2 * bool(r['film'] and same_title(c['films'], r)) + (c['result'] == r['result']) * .5 + bool({norm(x) for x in c['people']} & {norm(x) for x in r['nominees'].split('|')})
+                     + (c.get('scope') == r['scope']) * .25, -i) for i, r in enumerate(left)), default=(0, 0)) if again else (0, 0)
+        if best[0] >= 2:
+            r = left[-best[1]]
+            h = compare([dict(c, category=r['category'])], [r], again=False)[0]
+            if h:
+                left.remove(r)
+                hits.append((r, c, h[0][2] + ([f"category: {c['category']}"] if c['category'] != r['category'] else []), h[0][3]))
+                continue
+        rest.append(c)
+    return hits, rest, left, cats
 
 
 def ours(s, source, row_id):
@@ -415,12 +453,16 @@ def propose(a):
     src, day, claims, complete = SOURCES[a.source](a, every, a.copies)
     hits, extra, missing, cats = compare(claims, rows)
     ev, op = [], []
+    seen = {e['row_id']: e['differences'] for e in s.t['evidence'] if e['source'] == src}
+    old = 0
     for r, c, d, fine in hits:
         ev.append({'row_id': r['row_id'], 'source': src, 'reference': c['reference'], 'read_on': day, 'verdict': 'differs' if d else 'agrees',
                    'differences': '; '.join(d + fine), 'independent': 'no' if ours(s, src, r['row_id']) else 'yes'})
-        if d:
+        if d and '; '.join(d) in seen.get(r['row_id'], ''):
+            old += 1  # already on the evidence line, so already looked at or listed as open
+        elif d:
             op.append({'kind': 'differs', 'row_id': r['row_id'], 'sheet': label(r), 'result': r['result'], 'differences': d, 'source_says': c['says'], 'resolution': None})
-    known = {(x['award'], x['ceremony_year'], x['source'], x['category'], x['says']) for x in s.t['rejected'] if x['status'] == 'rejected'}
+    known = {(x['award'], x['ceremony_year'], x['source'], x['category'], x['says']) for x in s.t['rejected']}  # (open ones are listed there already)
     quiet = 0
     for c in extra:
         if (a.award, a.year, src, c['category'], c['says']) in known:
@@ -428,17 +470,21 @@ def propose(a):
             continue
         op.append({'kind': 'only in the source', 'category': c['category'], 'sheet_category': cats.get(c['category'], ''), 'result': c['result'],
                    'source_says': c['says'], 'reference': c['reference'], 'resolution': None})
+    here, elsewhere = {e['row_id'] for e in s.t['evidence'] if e['source'] == src and e['verdict'] != 'not listed'}, {e['row_id'] for e in s.t['evidence'] if e['source'] != src and e['verdict'] != 'not listed'}
+    never = [r for r in missing if r['row_id'] in elsewhere and r['row_id'] not in here]  # from another source, and this one never had them: nothing new
     for r in missing:
         if complete:
             ev.append({'row_id': r['row_id'], 'source': src, 'reference': claims[0]['reference'].split(' (')[0], 'read_on': day, 'verdict': 'not listed',
                        'differences': '', 'independent': 'no' if ours(s, src, r['row_id']) else 'yes'})
+        if any(r is x for x in never):
+            continue
         op.append({'kind': 'only in the sheet', 'row_id': r['row_id'], 'sheet': label(r), 'result': r['result'], 'resolution': None})
     out = {'batch': f'{a.award} {a.year} {src}', 'decided_by': '', 'award': a.award, 'ceremony_year': a.year, 'source': src, 'read_on': day,
            'category_pairs': cats, 'evidence': ev, 'open': op, 'changes': [], 'add': [], 'remove': []}
     json.dump(out, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     n = collections.Counter(e['verdict'] for e in ev)
     print(f"{src}, {a.award} {a.year}: {len(claims)} entries read, {len(rows)} rows in the sheet; {n['agrees']} agree, {n['differs']} differ, "
-          f"{len(extra) - quiet} only in the source, {len(missing)} only in the sheet" + (f'; {quiet} already rejected' if quiet else ''))
+          f"{len(extra) - quiet} only in the source, {len(missing) - len(never)} only in the sheet" + (f'; {len(never)} rows known from other sources' if never else '') + (f'; {quiet} already in rejected.csv' if quiet else '') + (f'; {old} of the differences already recorded' if old else ''))
     for o in op[:a.show]:
         print('  ' + o['kind'] + ' | ' + (o.get('sheet') or o['category'] + ': ' + o['source_says']) + (' | ' + '; '.join(o['differences']) if o.get('differences') else ''))
 
@@ -498,6 +544,14 @@ def apply(a):
                                  'old': old, 'new': new, 'reason': x.get('reason', ''), 'sources': ' | '.join(x.get('sources') or []),
                                  'own_list': 'yes' if x.get('own_list') else '', 'second_check': x.get('second_check', ''),
                                  'status': x.get('status') or 'settled', 'decided_by': p.get('decided_by', ''), 'case': x.get('case', '')})
+    for x in p.get('before', []):
+        r = s.by_id.get(x['row_id'])
+        what = f"earlier correction of row {x['row_id']} {x['field']}"
+        if r is None or x['field'] not in s.cols:
+            bad.append(f'{what}: no such cell')
+            continue
+        gate(x, False, what)
+        decide('before', x['row_id'], x['field'], x.get('old', ''), r[x['field']], x)
     for x in p.get('changes', []):
         r = s.by_id.get(x['row_id'])
         what = f"change of row {x['row_id']} {x['field']}"
@@ -538,10 +592,16 @@ def apply(a):
             bad.append(f'{what}: no resolution with a reason')
         elif z['do'] == ('keep' if o['kind'] == 'only in the source' else 'reject'):
             bad.append(f"{what}: cannot be resolved with '{z['do']}'")
-        elif z['do'] in ('reject', 'open'):
-            s.t['rejected'].append({'award': p['award'], 'ceremony_year': p['ceremony_year'], 'source': p['source'], 'reference': o.get('reference', ''),
-                                    'read_on': p['read_on'], 'category': o.get('category', ''), 'result': o['result'], 'says': o.get('source_says') or o.get('sheet'),
-                                    'status': 'rejected' if z['do'] == 'reject' else 'open', 'reason': z['reason'], 'batch': p['batch']})
+        elif z['do'] in ('reject', 'open') or o['kind'] == 'only in the source':
+            g = lambda k: o.get(k) or p[k]  # (a batch over many ceremonies names them on each point)
+            key = (g('award'), g('ceremony_year'), g('source'), o.get('category', ''), o.get('source_says') or o.get('sheet'))
+            was = [x for x in s.t['rejected'] if (x['award'], x['ceremony_year'], x['source'], x['category'], x['says']) == key]
+            s.t['rejected'] = [x for x in s.t['rejected'] if not any(x is y for y in was)]  # decided again: the new line replaces it, git keeps the old
+            if z['do'] == 'done' and not was:
+                continue
+            s.t['rejected'].append({'award': g('award'), 'ceremony_year': g('ceremony_year'), 'source': g('source'), 'reference': o.get('reference', ''),
+                                    'read_on': g('read_on'), 'category': o.get('category', ''), 'result': o['result'], 'says': o.get('source_says') or o.get('sheet'),
+                                    'status': {'reject': 'rejected', 'done': 'settled'}.get(z['do'], 'open'), 'reason': z['reason'], 'batch': p['batch']})
     new = {(e['row_id'], e['source']) for e in p.get('evidence', [])}  # a source read again replaces its older line; git keeps that
     s.t['evidence'] = [e for e in s.t['evidence'] if (e['row_id'], e['source']) not in new]
     s.t['evidence'] += [{c: e.get(c, '') for c in TABLES['evidence']} for e in p.get('evidence', [])]
