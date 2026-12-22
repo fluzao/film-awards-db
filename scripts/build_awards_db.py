@@ -683,6 +683,8 @@ LABEL_FIXES = {
     'Q778772': 'Odd Man Out',      # label "Roman Polanski: Odd Man Out" (15 Dec 2026)
     'Q137393022': 'De Gaulle',
     'Q121220960': 'Cherries',      # label "Cherries (2022 short)", the article's title with its disambiguation (Cannes 2022)
+    'Q123372719': 'Outline of Detergency',  # label "Outline Of Detergency", a catalogue's capitals (BAFTA 1961)
+    'Q64995791': 'Misterio',       # label "Mystery"; the film's own title, as the festival lists it (Berlin 2013)
 }
 # Television items whose English label on Wikidata is another work's or a later season's, while the item's IMDb number
 # and English Wikipedia article are the programme the page lists (17 Dec 2026): the article's title is used
@@ -710,9 +712,99 @@ FILMS_WIKIDATA_MISFILES = {
 }
 
 LINK_FIXES = {
+    # Films the pages do not link, found by their own search on Wikidata (title, director, year) and confirmed one by one by
+    # two independent checks against the item and a second source (21 Dec 2026). The title stays as the page gives it.
+    ('BAFTA', 1950, 'Au Carrefour de la Vie (Crossroads of Life)'): ('Q123372513', 'Au Carrefour de la Vie (Crossroads of Life)'),
+    ('BAFTA', 1954, 'World without End'): ('Q123373163', 'World without End'),
+    ('BAFTA', 1957, 'History of the Cinema'): ('Q123288706', 'History of the Cinema'),
+    ('BAFTA', 1966, 'Birds, Bees and Storks'): ('Q123307489', 'Birds, Bees and Storks'),
+    ('BAFTA', 1967, 'A River Must Live'): ('Q123289205', 'A River Must Live'),
+    ('BAFTA', 1969, 'Genetics and Plant Breeding'): ('Q123306297', 'Genetics and Plant Breeding'),
+    ('BAFTA', 1971, 'The Gallery'): ('Q123303831', 'The Gallery'),
+    ('BAFTA', 1977, 'The Canadians (Los Canadienses)'): ('Q98245668', 'The Canadians (Los Canadienses)'),
+    ('BAFTA', 1977, 'Energy in Perspective'): ('Q123305833', 'Energy in Perspective'),
+    ('BAFTA', 1984, 'Paddington Goes to the Movies'): ('Q123302896', 'Paddington Goes to the Movies'),
+    ('BAFTA', 1998, 'Transit'): ('Q3511927', 'Transit'),
+    ('BAFTA', 2003, 'The Dog Who Was a Cat Inside'): ('Q20757269', 'The Dog Who Was a Cat Inside'),
+    ('BAFTA', 2004, 'Dear Sweet Emma'): ('Q15804876', 'Dear Sweet Emma'),
+    ('BAFTA', 2012, 'Only Sound Remains'): ('Q120306795', 'Only Sound Remains'),
+    ('BAFTA', 2013, "I'm Fine Thanks"): ('Q123306975', "I'm Fine Thanks"),
+    ('Cannes', 1952, 'Groenland: Vingt mille lieux sur les glaces'): ('Q48749427', 'Groenland: Vingt mille lieux sur les glaces'),
+    ('Cannes', 1967, "Le Conquérent de l'inutile"): ('Q3221723', "Le Conquérent de l'inutile"),
+    ('Cannes', 1972, 'La dérive'): ('Q3208487', 'La dérive'),
+    ('Cannes', 1976, 'Le pont de singe'): ('Q113330458', 'Le pont de singe'),
+    ('Cannes', 1980, "Portrait of a '60% Perfect Man': Billy Wilder"): ('Q128694471', "Portrait of a '60% Perfect Man': Billy Wilder"),
+    ('Cannes', 1982, 'Bonjour Mr. Lewis'): ('Q60851326', 'Bonjour Mr. Lewis'),
+    ('Cannes', 1984, 'Andrei Tarkovsky: A Poet in the Cinema'): ('Q128694468', 'Andrei Tarkovsky: A Poet in the Cinema'),
+    ('Cannes', 1992, 'Othello'): ('Q2704454', 'Othello'),
+    ('Cannes', 2011, 'The Postman'): ('Q12184682', 'The Postman'),
+    ('Cannes', 2019, 'Que sea ley (ŒdO)'): ('Q93616835', 'Que sea ley (ŒdO)'),
+    ('Cannes', 2021, 'Les Héroïques (CdO)'): ('Q107550907', 'Les Héroïques (CdO)'),
+    ('Cannes', 2023, 'Intrusion'): ('Q130757029', 'Intrusion'),
+    ('Cannes', 2026, 'The Fast and the Furious'): ('Q155476', 'The Fast and the Furious'),
+    ('Venice', 1937, 'Barbara Radziwillówna'): ('Q4077989', 'Barbara Radziwillówna'),
+    ('Venice', 1948, 'Shaped by Danish Hands'): ('Q20757127', 'Shaped by Danish Hands'),
+    ('Venice', 1983, 'Farrebique ou Les Quatre Saisons'): ('Q3067000', 'Farrebique ou Les Quatre Saisons'),
+    ('Venice', 1983, 'The Happy Bachelors'): ('Q123305074', 'The Happy Bachelors'),
+    ('Venice', 1984, 'Chi mi aiuta...?'): ('Q23900080', 'Chi mi aiuta...?'),
+    ('Venice', 1993, 'Donersen Islic Cal'): ('Q6085388', 'Donersen Islic Cal'),
+    ('Venice', 1996, 'Flaming Fathers'): ('Q3553074', 'Flaming Fathers'),
+    ('Venice', 2006, 'El cobrador: In God We Trust'): ('Q142124683', 'El cobrador: In God We Trust'),
+    ('Venice', 2008, 'Tutto è musica'): ('Q4000947', 'Tutto è musica'),
+    ('Venice', 2009, 'Paraiso'): ('Q62573282', 'Paraiso'),
+    ('Venice', 2017, 'La lunga strada del ritorno'): ('Q137573067', 'La lunga strada del ritorno'),
+    ('Venice', 2025, 'Pin de fartie'): ('Q137553132', 'Pin de fartie'),
+    ('Venice', 2026, 'What Belongs to Others'): ('Q140948666', 'What Belongs to Others'),
+    ('Venice', 2026, 'Nino – A Film About Nino Rota'): ('Q142833865', 'Nino – A Film About Nino Rota'),
+    ('Berlin', 1977, 'Ortsfremd ... wohnhaft vormals Mainzerlandstraße'): ('Q106716213', 'Ortsfremd ... wohnhaft vormals Mainzerlandstraße'),
+    ('Berlin', 1983, 'War and Peace'): ('Q106717378', 'War and Peace'),
+    ('Berlin', 1989, 'Solovky Power (Власть Соловецкая. Свидетельства и документы)'): ('Q24937492', 'Solovky Power (Власть Соловецкая. Свидетельства и документы)'),
+    ('Berlin', 2011, 'Asshole'): ('Q5520783', 'Asshole'),
+    ('Berlin', 2012, "L'âge atomique"): ('Q16010132', "L'âge atomique"),
+    ('Berlin', 2016, 'Weekends'): ('Q26899433', 'Weekends'),
+    ('Berlin', 2017, 'Revolution of Sound: Tangerine Dream'): ('Q37850667', 'Revolution of Sound: Tangerine Dream'),
+    ('Berlin', 2018, 'Shut Up and Play the Piano'): ('Q56487366', 'Shut Up and Play the Piano'),
+    ('Berlin', 2026, 'Our Secret'): ('Q138381624', 'Our Secret'),
+    ('Golden Globes', 1974, 'The Second Gun'): ('Q138835548', 'The Second Gun'),
+    ('Golden Globes', 1974, 'Time to Run'): ('Q20004237', 'Time to Run'),
+    ('BAFTA', 1967, 'Goal! The World Cup'): ('Q122640126', 'Goal! The World Cup'),
+    ('BAFTA', 1974, 'Tchou Tchou'): ('Q59277683', 'Tchou Tchou'),
+    ('BAFTA', 1982, 'The Sweater'): ('Q1810316', 'The Sweater'),
+    ('BAFTA', 1983, "Some of Your Bits Ain't Nice"): ('Q140316883', "Some of Your Bits Ain't Nice"),
+    ('Cannes', 1958, "La Joconde: Histoire d'une obsession"): ('Q15968269', "La Joconde: Histoire d'une obsession"),
+    ('Cannes', 1963, 'In wechselndem Gefälle'): ('Q131905668', 'In wechselndem Gefälle'),
+    ('Cannes', 1975, "Je t'aime, tu danses"): ('Q18214980', "Je t'aime, tu danses"),
+    ('Cannes', 1977, 'Dearest Executioners'): ('Q582095', 'Dearest Executioners'),
+    ('Cannes', 1977, 'Moi Tintin'): ('Q3319173', 'Moi Tintin'),
+    ('Cannes', 1993, 'Foreboding'): ('Q4376740', 'Foreboding'),
+    ('Cannes', 1997, '...Is It the Design on the Wrapper?'): ('Q107485220', '...Is It the Design on the Wrapper?'),
+    ('Cannes', 2005, 'Darshan: The Embrace'): ('Q56311450', 'Darshan: The Embrace'),
+    ('Cannes', 2023, 'Strangers by Night'): ('Q117842396', 'Strangers by Night'),
+    ('Cannes', 2026, 'Marvelous Mornings'): ('Q139567204', 'Marvelous Mornings'),
+    ('Venice', 1936, 'Polesie'): ('Q106463205', 'Polesie'),
+    ('Venice', 1955, 'Mãos Sangrentas'): ('Q10334660', 'Mãos Sangrentas'),
+    ('Venice', 1968, 'Kierion'): ('Q3196464', 'Kierion'),
+    ('Venice', 1969, "L'indiscret"): ('Q3204148', "L'indiscret"),
+    ('Venice', 1971, 'Dead Aim'): ('Q1339710', 'Dead Aim'),
+    ('Venice', 1972, 'The Two Seasons of Life'): ('Q112595341', 'The Two Seasons of Life'),
+    ('Venice', 1983, 'The Crazy Years of the Twist'): ('Q3232716', 'The Crazy Years of the Twist'),
+    ('Venice', 2003, 'Neft'): ('Q12843235', 'Neft'),
+    ('Venice', 2006, 'Have You Another Apple?'): ('Q14755629', 'Have You Another Apple?'),
+    ('Venice', 2017, 'Gros Chagrin'): ('Q86333626', 'Gros Chagrin'),
+    ('Venice', 2025, 'Without Kelly'): ('Q142532836', 'Without Kelly'),
+    ('Berlin', 1971, 'In continuo'): ('Q123287626', 'In continuo'),
+    ('Berlin', 1985, 'Niemanns Zeit – Ein deutscher Heimatfilm'): ('Q142126034', 'Niemanns Zeit – Ein deutscher Heimatfilm'),
+    ('Berlin', 2020, 'Surge'): ('Q85804297', 'Surge'),
+    ('Berlin', 2021, 'Rock Bottom Riser'): ('Q105466074', 'Rock Bottom Riser'),
+    ('Berlin', 2021, 'A Balance'): ('Q109358467', 'A Balance'),
+    ('Berlin', 2023, 'My Worst Enemy'): ('Q126102463', 'My Worst Enemy'),
+    ('Berlin', 2025, 'Canone effimero'): ('Q134571199', 'Canone effimero'),
+    ('Berlin', 2026, 'Sometimes, I Imagine Them All at a Party'): ('Q139710156', 'Sometimes, I Imagine Them All at a Party'),
+    ('Berlin', 2026, 'Bucks Harbor'): ('Q138405212', 'Bucks Harbor'),
+    ('Berlin', 2026, 'Lali'): ('Q138480866', 'Lali'),
     # Venice, misspelt on the English pages; the Biennale's archive and Italian Wikipedia's pages for the 70th and 78th editions
     ('Venice', 2013, 'The Voice of Berliguer'): ('', 'The Voice of Berlinguer'),
-    ('Venice', 2021, 'Deandré#Deandré Storio di un Impiegato'): ('', 'DeAndré#DeAndré – Storia di un impiegato'),
+    ('Venice', 2021, 'Deandré#Deandré Storio di un Impiegato'): ('Q110455466', 'DeAndré#DeAndré – Storia di un impiegato'),
     # 1985 documentary: the page links the whole Up series; the title lookup found Up (1984), a short by Mike Hoover.
     # BAFTA's records name the winner 28 Up (16 Dec 2026). Two titles misspelt on the page, as BAFTA's records spell them.
     ('BAFTA', 1985, 'Up'): ('Q30929352', '28 Up'),
@@ -780,7 +872,7 @@ LINK_FIXES = {
     ('Venice', 2009, "The Man's Woman and Other Stories"): ('', "The Man's Woman and Other Stories"),  # Amit Dutta
     ('Venice', 2009, 'Faces of Seoul'): ('', 'Faces of Seoul'),  # Gina Kim
     ('Venice', 2009, 'Haibin Du'): ('', '1428'),
-    ('Berlin', 2012, 'Dollhouse'): ('', 'Dollhouse'),  # Kirsten Sheridan
+    ('Berlin', 2012, 'Dollhouse'): ('Q140719159', 'Dollhouse'),  # Kirsten Sheridan's film, in English Wikipedia as Dollhouse (film); the item has no numbers (data/found-ids.csv)
     # titles misspelt on the ceremony pages, checked against BAFTA's own results pages and the makers' catalogues (15 Dec 2026)
     ('BAFTA', 1971, 'Espollo'): ('Q123288416', 'Espolio'),  # Sidney Goldsmith, National Film Board of Canada, 1970
     ('BAFTA', 1965, 'And Glaadly Would He Learn'): ('', 'And Gladly Would He Learn'),
@@ -791,12 +883,17 @@ LINK_FIXES = {
     ('Venice', 1942, 'Noi vivi, Addio Kira!'): ('Q3344956', 'We the Living'),  # the link goes to the novel's section on the film
     # the 1956 short, linked to the 1950 film's article; BAFTA's records: "Gerald McBoing Boing On Planet Moo" (16 Dec 2026)
     ('BAFTA', 1957, 'Gerald McBoing! Boing! on Planet Moo'): ('Q1509949', 'Gerald McBoing! Boing! on Planet Moo'),
-    ('Cannes', 2011, 'Cross-Country'): ('', 'Cross-Country'),  # the link redirects to Maryna Vroda's article; no item for the film
+    ('Cannes', 2011, 'Cross-Country'): ('Q12115004', 'Cross-Country'),  # the link redirects to Maryna Vroda's article; the film's item is labelled Cross
     ('Venice', 1938, 'Der Bienenstaat'): ('Q16089573', 'Der Bienenstaat'),
     # Venice 1942: the page writes 'I funerali (István Horty)'; the Biennale's archive lists the Hungarian newsreel (Magyar
     # Világhíradó, Magyar Film Iroda) on István Horthy's life and death under its Biennale title (asac.labiennale.org/attivita/cinema/1659)
     ('Venice', 1942, 'I funerali'): ('', 'Vita e morte di Stefano Horty'),  # Ufa Kulturfilm, 1937/38, Ulrich K. T. Schulz (filmportal; the Biennale's archive spells it 'Der Bienenstadt')
 }
+# Editions the English Wikipedia has no page for: every row comes from data/venice-additions.csv (the Biennale's archive).
+# 1974 (11-20 October, after the festival of 1973 was called off) was left out of the festival's own count of editions, as
+# 1946 was; 1975 is the 34th. Dates and programmes: Italian Wikipedia's pages of the two editions and the archive (22 Dec 2026).
+EDITIONS_WITHOUT_PAGE = {('Venice', '1974'): 'Venice International Film Festival (1974)',
+                         ('Venice', '1975'): '34th Venice International Film Festival'}
 VENICE_NO_COMPETITION = {1969: 'Invited Films', 1970: 'Invited Films', 1971: 'Selected Films'}
 # a festival listing that marks a series: "(series)", "(7 episodes)", "(episodes 1-5)"; "(Screen One episode 5)" is a single TV film and stays
 SERIES_MARK = re.compile(r'\((?:[^()]*\bseries|\d+ episodes|episodes? [\d–\-, and]+)\)', re.I)
@@ -894,7 +991,7 @@ ARCHIVE_NAME = {'Berlin': "the Berlinale's programme archive", 'Cannes': "the Fe
 
 
 def public_sources(award, sources):
-    out = re.sub(r', [a-z-]+ fill: ', ': ', sources)
+    out = re.sub(r', [a-z0-9-]+ fill: ', ': ', sources)
     if out != sources and out.startswith("The festival's own archive: ") and award in ARCHIVE_NAME:
         out = ARCHIVE_NAME[award] + out[len("The festival's own archive"):]
     return out
@@ -2887,6 +2984,7 @@ def unqualified(cache_entries):
 # other film with several IMDb IDs, so that it can be checked and added here.
 IMDB_PREFERRED = {
     'Q29581088': 'tt1661815',  # Căutare (Ionuț Pițurescu, 2010 short; IMDb title Quest); tt1826823 shows no entry on IMDb (19 Dec 2026)
+    'Q629580': 'tt0001593',    # Enoch Arden (D. W. Griffith, 1911): Part I; tt0001594 is Part II, released separately in the same week
     'Q941279': 'tt0026564',    # La Kermesse héroïque (Venice 1936); tt0026577 is the German-language version, Die klugen Frauen
     'Q2144746': 'tt0037981',   # La perla, the Spanish-language version (Mexico, 12 Sep 1947; Venice 1947); tt5115690 is the English one of 1948
     'Q18162289': 'tt0216086',  # Play Safe (1978 short); tt0272780 is a duplicate entry without credits
@@ -3668,6 +3766,9 @@ def main():
         # a main row is added to the years whose page gave main rows, and labelled from those rows: counted over the
         # main rows only, so that a page read for another scope as well admits and labels the same main additions
         pages = {str(r['ceremony_year']): r['ceremony'] for r in rows if r['award'] == award}
+        for (aw, y), name in EDITIONS_WITHOUT_PAGE.items():
+            if aw == award:
+                pages.setdefault(y, name)
         # a row of another scope: the page of its own scope's rows that year, else the main page (never the other way
         # round: a main addition under the name of a parallel section's page was possible until 17 Dec 2026)
         other_pages = {}
@@ -3698,7 +3799,7 @@ def main():
             (rows if sc == 'main' else others).append({'award': award, 'ceremony': page, 'ceremony_year': int(m['ceremony_year']),
                          'category': m['category'], 'category_label': label, 'result': m['result'], 'link': '',
                          'title': m['film'], 'section': 'Added from other sources',
-                         'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources'] if sc == 'main' else public_sources(award, m['sources'])}",
+                         'detail': f"{m['film']}{f' ({who})' if who else ''}; sources: {m['sources'] if sc == 'main' and (award, m['ceremony_year']) not in EDITIONS_WITHOUT_PAGE else public_sources(award, m['sources'])}",
                          'people': [], 'people_q': [q for q in m[qids].split('|') if q], 'manual': True,
                          'people_listed': [x.strip() for x in m[names].split('|')],
                          'scope': sc, 'scope_section': (m.get('section') or '').strip(),

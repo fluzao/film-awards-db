@@ -682,6 +682,9 @@ for r in rows:
         for col in ('imdb', 'tmdb'):
             if m[col] and (m['wikidata'] or not r[col]):
                 r[col] = m[col]
+        if m['note'] and not m['wikidata']:  # the row's own note may say it has no IDs: it has now
+            r['auto_note'] = re.sub(r' ?No Wikidata item was found by its title, director and year, so the row has no IDs\.|, so the row has no IDs(?=[.:])',
+                                    '', r.get('auto_note', ''))
         if m['note']:
             r['auto_note'] = ' '.join(x for x in (r.get('auto_note', ''), m['note']) if x)
         fi_used.add(i)
