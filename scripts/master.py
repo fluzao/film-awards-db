@@ -34,7 +34,8 @@ Changes are written by hand (or by a script) in the same file:
 propose stays quiet about a difference that is already on an evidence line of the same source and row.
 apply refuses a change without a reason or a source, one whose old value is not what the sheet holds, and, for a main
 row's film, people, result, category or existing ID, one that has neither the award's own list nor two sources, or no
-second check. It writes all tables, runs check, and commits; if check fails, nothing is changed.
+second check. An ID that an earlier decision took out of a cell comes back only with "again": why, on the change.
+It writes all tables, runs check, and commits; if check fails, nothing is changed.
 """
 import argparse, collections, csv, datetime, difflib, fcntl, importlib.util, io, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 
@@ -572,7 +573,7 @@ def apply(a):
         nonlocal n
         n += 1
         s.t['decisions'].append({'decision_id': str(n), 'date': today, 'batch': p['batch'], 'action': action, 'row_id': row_id, 'field': field,
-                                 'old': old, 'new': new, 'reason': x.get('reason', ''), 'sources': ' | '.join(x.get('sources') or []),
+                                 'old': old, 'new': new, 'reason': x.get('reason', '') + (f" (brought back: {x['again']})" if x.get('again') else ''), 'sources': ' | '.join(x.get('sources') or []),
                                  'own_list': 'yes' if x.get('own_list') else '', 'second_check': x.get('second_check', ''),
                                  'status': x.get('status') or 'settled', 'decided_by': p.get('decided_by', ''), 'case': x.get('case', '')})
     for x in p.get('before', []):
@@ -583,6 +584,11 @@ def apply(a):
             continue
         gate(x, False, what)
         decide('before', x['row_id'], x['field'], x.get('old', ''), r[x['field']], x)
+    parts = lambda v: {q for q in v.split('|') if q not in ('', '?')}
+    gone = collections.defaultdict(dict)  # the IDs an earlier decision took out of a cell
+    for d in s.t['decisions']:
+        if d['action'] == 'change' and (d['field'] in ('imdb', 'tmdb', 'wikidata') or d['field'].startswith('nominee_')):
+            gone[(d['row_id'], d['field'])].update({q: d for q in parts(d['old']) - parts(d['new'])})
     for x in p.get('changes', []):
         r = s.by_id.get(x['row_id'])
         what = f"change of row {x['row_id']} {x['field']}"
@@ -592,6 +598,9 @@ def apply(a):
         if r[x['field']] != x['old']:
             bad.append(f"{what}: the sheet holds {r[x['field']]!r}, not {x['old']!r}")
             continue
+        for q in (parts(x['new']) - parts(x['old'])) & set(gone[(x['row_id'], x['field'])]):
+            if not x.get('again'):
+                bad.append(f"{what}: decision {gone[(x['row_id'], x['field'])][q]['decision_id']} took {q} out; say in \"again\" why it comes back")
         gate(x, r['scope'] == 'main' and x['field'] in KEY_FIELDS and x['old'] != '', what)
         decide('change', x['row_id'], x['field'], x['old'], x['new'], x)
         r[x['field']] = x['new']
