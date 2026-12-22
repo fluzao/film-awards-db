@@ -365,6 +365,8 @@ def close(x, y):
         return True
     if x[-1] == y[-1] and x[0][0] == y[0][0]:
         return True
+    if len(''.join(x)) >= 7 and sorted(''.join(x)) == sorted(''.join(y)):
+        return True  # the same letters in another order or division (Kore-eda Hirokazu, Hirokazu Koreeda)
     return difflib.SequenceMatcher(None, ''.join(x), ''.join(y)).ratio() >= .85 or same_sound(x, y)
 
 
