@@ -88,8 +88,10 @@ class Sheet:
         self.by_id = {r['row_id']: r for r in self.rows}
 
     def next_row(self):
-        used = [int(r['row_id']) for r in self.rows] + [int(x['row_id']) for x in self.t['decisions'] if x['row_id']]
-        return max(used) + 1
+        if not getattr(self, 'top', 0):  # counted once, then one up for every new row
+            self.top = max([int(r['row_id']) for r in self.rows] + [int(x['row_id']) for x in self.t['decisions'] if x['row_id']])
+        self.top += 1
+        return self.top
 
     def save(self):
         write(os.path.join(self.d, 'awards.csv'), self.cols, self.rows)
@@ -601,6 +603,10 @@ def apply(a):
         gate(x, r['scope'] == 'main', f"removal of row {x['row_id']}")
         decide('remove', x['row_id'], '', json.dumps(r, ensure_ascii=False), '', x)
         s.rows.remove(r)
+    last, behind = {}, collections.defaultdict(list)
+    for y in s.rows:
+        last[(y['award'], y['ceremony_year'])] = last[(y['award'], y['ceremony_year'], y['category'])] = last['end'] = y
+    end = last.get('end')
     for x in p.get('add', []):
         extra = set(x['row']) - set(s.cols)
         if extra:
@@ -609,11 +615,21 @@ def apply(a):
         r = {**{c: '' for c in s.cols}, **x['row'], 'row_id': str(s.next_row())}
         gate(x, r['scope'] == 'main', f'new row {label(r)}')
         decide('add', r['row_id'], '', '', json.dumps(r, ensure_ascii=False), x)
-        same = [i for i, y in enumerate(s.rows) if y['award'] == r['award'] and y['ceremony_year'] == r['ceremony_year']]
-        near = [i for i in same if s.rows[i]['category'] == r['category']]
-        at = next((i for i, y in enumerate(s.rows) if y['row_id'] == str(x.get('after', ''))), (near or same or [len(s.rows) - 1])[-1])
-        s.rows.insert(at + 1, r)
+        ed, cat = (r['award'], r['ceremony_year']), (r['award'], r['ceremony_year'], r['category'])
+        at = s.by_id.get(str(x.get('after', ''))) or last.get(cat) or last.get(ed) or end
+        behind[id(at)].append(r)  # placed behind that row when all are read
+        for k in (cat, ed, 'end'):
+            if k not in last or last[k] is at:
+                last[k] = r
+        end = last['end']
         s.by_id[r['row_id']] = r
+    if behind:
+        out, todo = [], s.rows[::-1]
+        while todo:
+            y = todo.pop()
+            out.append(y)
+            todo += behind.pop(id(y), [])  # the last one added comes first, as when each was put in at once
+        s.rows = out
     for o in p.get('open', []):
         z = o.get('resolution') or {}
         what = f"open point ({o['kind']}: {o.get('sheet') or o.get('source_says')})"
