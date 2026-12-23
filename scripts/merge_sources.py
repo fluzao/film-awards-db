@@ -237,7 +237,7 @@ def original_titles(qids):
     return {x: known[x][1] for x in qids if known[x][1] is not None}
 
 
-COLS = ['award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'work_type', 'imdb', 'tmdb', 'wikidata',
+COLS = ['row_id', 'award', 'ceremony_year', 'ceremony', 'category', 'category_label', 'result', 'film', 'original_title', 'work_type', 'imdb', 'tmdb', 'wikidata',
         'wikipedia', 'nominees', 'nominee_imdb', 'nominee_tmdb', 'nominee_wikidata', 'detail', 'source', 'note',
         # scope: the part of the award a row belongs to (main = the coverage before the column existed); section: the
         # programme, jury or honour inside the scope; tmdb_tv: TMDB's TV-series number (tmdb is the film number only)
