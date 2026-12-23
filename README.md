@@ -172,7 +172,7 @@ m = m[(m.ceremony_year >= m.from_year) & (m.ceremony_year <= m.to_year.fillna(99
 m[(m.group == "Best Director") & (m.result == "won")]  # the best-director winners of all five awards
 ```
 
-The map was made for this dataset: one pass per award, each line checked by a second reader against the awards' own lists, and a check across awards for the same kind of prize filed two ways. The Oscars are not in this map: rows added from DLu's data (see [Adding the Oscars](#adding-the-oscars)) join no line. Two groups, `Other Craft Prize` and `Scientific and Technical Award`, are defined for them.
+The map was made for this dataset: one pass per award, each line checked by a second reader against the awards' own lists, and a check across awards for the same kind of prize filed two ways. That holds for the lines of the release of 21 December 2026. The 994 lines added or changed on 23 December, for the new sections, shows and prizes, were filed by rule, without that second reading. The Oscars are not in this map: rows added from DLu's data (see [Adding the Oscars](#adding-the-oscars)) join no line. Two groups, `Other Craft Prize` and `Scientific and Technical Award`, are defined for them.
 
 ## People
 
