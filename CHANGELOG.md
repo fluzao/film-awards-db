@@ -2,6 +2,43 @@
 
 What changed in each release of the dataset, newest first. A release is named by its date. From the release of 23 December 2026 on, every single change is in [`data/decisions.csv.zip`](data/decisions.csv.zip), with the old value, the new one, the reason and the sources.
 
+## 25 December 2026
+
+77,233 rows (27,800 `main`), up from 68,825 (27,786 `main`).
+
+| Award | Before | Now |
+|---|--:|--:|
+| Golden Globes | 9,111 | 9,111 |
+| BAFTA | 6,995 | 6,996 |
+| BAFTA TV | – | 5,181 |
+| BAFTA TV Craft | – | 2,041 |
+| Cannes | 12,763 | 12,769 |
+| Venice | 20,779 | 20,787 |
+| Berlin | 19,177 | 20,348 |
+
+**If you already use the file**
+- `award` has two new values, `BAFTA TV` and `BAFTA TV Craft`. `award == "BAFTA"` still gives the film awards only.
+- Scope `television` grows from 3,485 rows to 10,509. For the Golden Globes' television awards alone, filter on `award` too.
+- The columns are the same. Ten rows are gone, none of them `main`: nine doubles and one prize that had been given to the wrong film.
+- The category map has 15 new groups, all named `Television – …`, and about 190 lines moved to another group.
+
+**Added**
+- The British Academy Television Awards (1955–2026) and Television Craft Awards (2000–2026): the whole of BAFTA's own list, 7,222 rows. 84% of the rows that name a programme and 65% of the people named have at least one ID.
+- Berlin Forum: 1,133 films of 1971–2008 from the archive of the Arsenal, which runs the section. The years 1972–1981 were missing before.
+- About 60 other rows, most of them prizes: the Berlin Today Award, critics' and Catholic juries' prizes of the 1960s to 1990s, the UNICEF jury at Berlin, and the Palme d'Or of the 1939 edition.
+- IDs on rows of the last release: 6,742 TMDB and 1,624 IMDb numbers of films, and about 7,700 TMDB and 3,000 IMDb numbers of people. Most come from TMDB's API, found by the film's IMDb number, title and director, or through the film's credits.
+
+**Fixed**
+- Every linked person was compared with the film's credits. About 80 rows pointed to a namesake and are corrected (John Smith, John Hughes, Faith Hubley, Julie Cohen, Peter Davis and others).
+- Six films had the IMDb number of a television series with the same title (*Patriot*, *Queens*, *Coming of Age*, *Vingança*, *Take 3*, *Money Honey*).
+- About 50 rows for a shared prize now name all the winners; one name had been lost on each.
+- The Pasinetti prize of 1985 is *Tangos, the Exile of Gardel*, not *The Tango of Our Childhood*.
+- *Nymphomaniac* is in as the part each festival showed.
+
+**Known limits**
+- BAFTA's television rows rest on BAFTA's own list alone, with other sources read for single cases. The list gives winners only for 1955–1964, 1966, 1967 and 1969. Programmes are identified least before 1970 and in sports and news, people in sports, news and craft.
+- One television winner is open (Children's Programme: Factual, 1994); the row's `note` says why.
+
 ## 23 December 2026
 
 68,825 rows (27,786 `main`), up from 52,341 (25,292 `main`).

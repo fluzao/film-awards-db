@@ -30,7 +30,9 @@ SOFTWARE.
 
 ## All other rows
 
-Nominations, selections and prizes were read from the ceremony and festival articles of the [English Wikipedia](https://en.wikipedia.org/) (text available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); thanks to its contributors). Only facts were extracted: what was nominated or selected, in which category, and the result. Many rows come from the awards' and festivals' own lists and archives and from the press; the README and each row name them. Most IMDb, TMDB and Wikidata identifiers come from [Wikidata](https://www.wikidata.org/), whose data is [CC0](https://creativecommons.org/publicdomain/zero/1.0/); for some films without a Wikidata item, IMDb numbers were found by title and checked by director.
+Nominations, selections and prizes were read from the ceremony and festival articles of the [English Wikipedia](https://en.wikipedia.org/) (text available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); thanks to its contributors). Only facts were extracted: what was nominated or selected, in which category, and the result. Many rows come from the awards' and festivals' own lists and archives and from the press; the README and each row name them. Most IMDb, TMDB and Wikidata identifiers come from [Wikidata](https://www.wikidata.org/), whose data is [CC0](https://creativecommons.org/publicdomain/zero/1.0/); for some films without a Wikidata item, IMDb numbers were found by title and checked by director. TMDB numbers that Wikidata lacks come from [TMDB](https://www.themoviedb.org/), through its API; only the numbers were taken.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Oscars — not included
 
