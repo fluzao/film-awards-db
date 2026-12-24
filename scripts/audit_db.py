@@ -18,7 +18,7 @@ import statistics
 ap = argparse.ArgumentParser()
 ap.add_argument('db')
 ap.add_argument('--out', default='audit.csv')
-ap.add_argument('--awards', default='Golden Globes,BAFTA,Cannes,Venice,Berlin,Oscars')
+ap.add_argument('--awards', default='Golden Globes,BAFTA,BAFTA TV,BAFTA TV Craft,Cannes,Venice,Berlin,Oscars')
 ap.add_argument('--scope', default='main')
 ap.add_argument('--cache', default=None, help="the build's cache folder (default: cache/ beside scripts/), for the credits of check 11")
 a = ap.parse_args()
@@ -64,7 +64,7 @@ for aw in awards:
                 add('thin year', aw, y, '', f'{per_year[y]} rows against about {med:.0f} in the years around it')
 
     # 3 and 4. nominees vs winners inside a category-year (awards with nominees only)
-    if aw in ('Golden Globes', 'BAFTA', 'Oscars'):
+    if aw in ('Golden Globes', 'BAFTA', 'BAFTA TV', 'BAFTA TV Craft', 'Oscars'):
         cy = collections.defaultdict(list)
         for r in R:
             cy[(r['category'], int(r['ceremony_year']))].append(r)
@@ -127,7 +127,7 @@ for (t, y), ids in titles.items():
         add('same title, different IDs', r['award'], y, r['category'], f'"{r["film"]}" in {y} has {sorted(ids)} (two films of one name, or a wrong match)')
 
 # 10. nominee counts that break the pattern of the years around them (awards with nominees only)
-for aw in ('Golden Globes', 'BAFTA', 'Oscars'):
+for aw in ('Golden Globes', 'BAFTA', 'BAFTA TV', 'BAFTA TV Craft', 'Oscars'):
     if aw not in awards:
         continue
     R = [r for r in rows if r['award'] == aw]
