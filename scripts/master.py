@@ -553,6 +553,11 @@ def apply(a):
     if not p.get('decided_by'):
         bad.append('decided_by is empty')
 
+    def only_fills(x):
+        """True when an ID cell only gets a number where it had '?': every known ID stays in its place."""
+        old, new = x['old'].split('|'), x['new'].split('|')
+        return x['field'].startswith('nominee_') and len(old) == len(new) and all(o in ('?', n) for o, n in zip(old, new))
+
     def gate(x, key, what):
         if not (x.get('reason') or '').strip():
             bad.append(f'{what}: no reason')
@@ -601,7 +606,7 @@ def apply(a):
         for q in (parts(x['new']) - parts(x['old'])) & set(gone[(x['row_id'], x['field'])]):
             if not x.get('again'):
                 bad.append(f"{what}: decision {gone[(x['row_id'], x['field'])][q]['decision_id']} took {q} out; say in \"again\" why it comes back")
-        gate(x, r['scope'] == 'main' and x['field'] in KEY_FIELDS and x['old'] != '', what)
+        gate(x, r['scope'] == 'main' and x['field'] in KEY_FIELDS and x['old'] != '' and not only_fills(x), what)
         decide('change', x['row_id'], x['field'], x['old'], x['new'], x)
         r[x['field']] = x['new']
     for x in p.get('remove', []):
