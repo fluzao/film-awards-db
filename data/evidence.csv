@@ -25453,7 +25453,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 21301,en.wikipedia.org,"BAFTA's results pages (bafta.org, archived copies at web.archive.org), Wikipedia, ""BAFTA Award for Best Documentary""",,agrees,,yes
 21302,bafta.org,https://www.bafta.org/awards/film/?award-year=1951 (nomination 339727),2026-12-16,agrees,listed under: Documentary,yes
 21302,en.wikipedia.org,https://en.wikipedia.org/wiki/4th_British_Academy_Film_Awards,2026-12-14,agrees,,yes
-21303,en.wikipedia.org,https://en.wikipedia.org/wiki/4th_British_Academy_Film_Awards,2026-12-14,agrees,,yes
 21304,bafta.org,https://www.bafta.org/awards/film/?award-year=1951 (nomination 339729),2026-12-16,agrees,listed under: Documentary,yes
 21304,en.wikipedia.org,https://en.wikipedia.org/wiki/4th_British_Academy_Film_Awards,2026-12-14,agrees,,yes
 21305,bafta.org,https://www.bafta.org/awards/film/?award-year=1951 (nomination 339731),2026-12-16,agrees,listed under: Film From Any Source,yes
@@ -42522,6 +42521,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 30773,en.wikipedia.org,https://en.wikipedia.org/wiki/1973_Cannes_Film_Festival,2026-12-14,agrees,,yes
 30773,festival-cannes.com,https://www.festival-cannes.com/en/f/we-can-t-go-home-again,2026-12-16,agrees,,yes
 30774,en.wikipedia.org,https://en.wikipedia.org/wiki/1973_Cannes_Film_Festival,2026-12-14,agrees,,yes
+30774,resolver.kb.nl,http://resolver.kb.nl/resolve?urn=ABCDDD:010849589:mpeg21:a0348:ocr,2026-12-25,agrees,,yes
 30775,en.wikipedia.org,https://en.wikipedia.org/wiki/1973_Cannes_Film_Festival,2026-12-14,agrees,,yes
 30776,en.wikipedia.org,https://en.wikipedia.org/wiki/1973_Cannes_Film_Festival,2026-12-14,agrees,,yes
 30776,festival-cannes.com,https://www.festival-cannes.com/en/f/balablok,2026-12-16,agrees,listed under: In Competition – Short films,yes
@@ -47989,7 +47989,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 34310,en.wikipedia.org,https://en.wikipedia.org/wiki/2002_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34311,en.wikipedia.org,https://en.wikipedia.org/wiki/2002_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34312,en.wikipedia.org,https://en.wikipedia.org/wiki/2002_Cannes_Film_Festival,2026-12-14,agrees,,yes
-34313,en.wikipedia.org,https://en.wikipedia.org/wiki/2002_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34314,en.wikipedia.org,https://en.wikipedia.org/wiki/2002_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34314,festival-cannes.com,https://www.festival-cannes.com/en/f/and-now-ladies-and-gentlemen,2026-12-16,agrees,,yes
 34315,en.wikipedia.org,https://en.wikipedia.org/wiki/2002_Cannes_Film_Festival,2026-12-14,agrees,,yes
@@ -48962,7 +48961,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 34954,festival-cannes.com,https://www.festival-cannes.com/en/f/before-dawn,2026-12-16,agrees,listed under: In Competition – Short films,yes
 34955,en.wikipedia.org,https://en.wikipedia.org/wiki/2005_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34955,festival-cannes.com,https://www.festival-cannes.com/en/f/clara,2026-12-16,agrees,listed under: In Competition – Short films,yes
-34956,en.wikipedia.org,https://en.wikipedia.org/wiki/2005_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34957,en.wikipedia.org,https://en.wikipedia.org/wiki/2005_Cannes_Film_Festival,2026-12-14,agrees,,yes
 34957,festival-cannes.com,https://www.festival-cannes.com/en/f/kitchen,2026-12-16,agrees,listed under: In Competition – Short films,yes
 34958,en.wikipedia.org,https://en.wikipedia.org/wiki/2005_Cannes_Film_Festival,2026-12-14,agrees,,yes
@@ -51353,7 +51351,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 36488,festival-cannes.com,https://www.festival-cannes.com/en/f/les-invisibles,2026-12-16,agrees,,yes
 36489,en.wikipedia.org,https://en.wikipedia.org/wiki/2012_Cannes_Film_Festival,2026-12-14,agrees,,yes
 36489,festival-cannes.com,https://www.festival-cannes.com/en/f/le-serment-de-tobrouk,2026-12-16,agrees,also names: Marc ROUSSEL,yes
-36490,en.wikipedia.org,https://en.wikipedia.org/wiki/2012_Cannes_Film_Festival,2026-12-14,agrees,,yes
 36491,en.wikipedia.org,https://en.wikipedia.org/wiki/2012_Cannes_Film_Festival,2026-12-14,agrees,,yes
 36491,festival-cannes.com,https://www.festival-cannes.com/en/f/a-musica-segundo-tom-jobim,2026-12-16,agrees,also names: Dora JOBIM,yes
 36492,en.wikipedia.org,https://en.wikipedia.org/wiki/2012_Cannes_Film_Festival,2026-12-14,agrees,,yes
@@ -51618,7 +51615,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 36661,festival-cannes.com,https://www.festival-cannes.com/en/f/needle,2026-12-16,agrees,listed under: Cinéfondation,yes
 36662,en.wikipedia.org,https://en.wikipedia.org/wiki/2013_Cannes_Film_Festival,2026-12-14,agrees,,yes
 36662,festival-cannes.com,https://www.festival-cannes.com/en/f/pandy,2026-12-16,agrees,listed under: Cinéfondation,yes
-36663,festival-cannes.com,https://www.festival-cannes.com/en/f/seon,2026-12-16,agrees,listed under: Cinéfondation,yes
 36664,en.wikipedia.org,https://en.wikipedia.org/wiki/2013_Cannes_Film_Festival,2026-12-14,agrees,,yes
 36664,festival-cannes.com,https://www.festival-cannes.com/en/f/stepsister,2026-12-16,agrees,listed under: Cinéfondation,yes
 36665,en.wikipedia.org,https://en.wikipedia.org/wiki/2013_Cannes_Film_Festival,2026-12-14,agrees,,yes
@@ -53538,7 +53534,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 37948,festival-cannes.com,https://www.festival-cannes.com/en/f/rambo-first-blood,,agrees,,yes
 37949,en.wikipedia.org,https://en.wikipedia.org/wiki/2019_Cannes_Film_Festival,2026-12-14,agrees,,yes
 37949,festival-cannes.com,https://www.festival-cannes.com/en/f/forman-vs-forman,2026-12-16,agrees,,yes
-37950,festival-cannes.com,https://www.festival-cannes.com/en/f/hu-shi-ri-ji,2026-12-16,agrees,,yes
 37951,festival-cannes.com,https://www.festival-cannes.com/en/f/la-prima-notte-di-quiete,2026-12-16,agrees,,yes
 37952,en.wikipedia.org,https://en.wikipedia.org/wiki/2019_Cannes_Film_Festival,2026-12-14,agrees,,yes
 37953,en.wikipedia.org,https://en.wikipedia.org/wiki/2019_Cannes_Film_Festival,2026-12-14,agrees,,yes
@@ -67108,7 +67103,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 47203,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
 47204,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
 47205,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
-47206,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
 47207,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
 47208,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-14,agrees,named in detail only: Golden Lion,yes
 47208,labiennale.org,https://asac.labiennale.org/attivita/cinema/694,2026-12-16,agrees,listed under: Leone d'oro per il miglior film,yes
@@ -67464,6 +67458,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 47470,labiennale.org,https://asac.labiennale.org/attivita/cinema/3024,2026-12-16,agrees,listed under: Venezia 59. Concorso,yes
 47471,en.wikipedia.org,https://en.wikipedia.org/wiki/59th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
 47472,en.wikipedia.org,https://en.wikipedia.org/wiki/59th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
+47473,agiscuola.it,http://web.archive.org/web/20201025162520/https://agiscuola.it/notizie-agiscuola/1151-leoncino-d-oro-agiscuola-2020.html?showall=1,2026-12-25,agrees,,yes
 47473,en.wikipedia.org,https://en.wikipedia.org/wiki/59th_Venice_International_Film_Festival,2026-12-14,agrees,,yes
 47474,en.wikipedia.org,https://en.wikipedia.org/wiki/59th_Venice_International_Film_Festival,2026-12-14,agrees,named in detail only: Silver Lion,yes
 47474,labiennale.org,https://asac.labiennale.org/attivita/cinema/3045,2026-12-16,agrees,listed under: Leone d'argento per il migliore cortometraggio,yes
@@ -82958,7 +82953,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 56139,berlinale.de,https://www.berlinale.de/en/1989/programme/19890670.html,2026-12-16,agrees,,yes
 56140,berlinale.de,https://www.berlinale.de/en/1989/programme/19891016.html,2026-12-16,agrees,,yes
 56140,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
-56141,berlinale.de,https://www.berlinale.de/en/1989/programme/19891025.html,2026-12-16,agrees,,yes
 56142,berlinale.de,https://www.berlinale.de/en/1989/programme/19891092.html,2026-12-22,agrees,,yes
 56142,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 56143,berlinale.de,https://www.berlinale.de/en/1989/programme/19891035.html,2026-12-16,agrees,,yes
@@ -83069,6 +83063,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 56199,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 56200,berlinale.de,https://www.berlinale.de/en/1989/programme/19891069.html,2026-12-16,agrees,,yes
 56200,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
+56201,berlinale.de,https://www.berlinale.de/en/1989/programme/19891025.html,2026-12-16,agrees,,yes
 56201,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 56202,berlinale.de,https://www.berlinale.de/en/1989/programme/19891096.html,2026-12-16,differs,person not named: Humphrey Jennings; person not named: Harry Watt; person not named: Pat Jackson (names Jackson/Jennings/Watt),yes
 56202,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
@@ -88232,6 +88227,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 59712,berlinale.de,https://www.berlinale.de/en/2004/programme/20040446.html,2026-12-16,agrees,listed under: Competition (out of competition),yes
 59712,en.wikipedia.org,https://en.wikipedia.org/wiki/54th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 59713,en.wikipedia.org,https://en.wikipedia.org/wiki/54th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
+59714,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,listed as En del av mitt hjärta,yes
 59714,en.wikipedia.org,https://en.wikipedia.org/wiki/54th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 59715,berlinale.de,https://www.berlinale.de/en/2004/programme/20041153.html,2026-12-16,agrees,,yes
 59716,berlinale.de,https://www.berlinale.de/en/2004/programme/20042790.html,2026-12-16,agrees,,yes
@@ -88652,7 +88648,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 60026,en.wikipedia.org,https://en.wikipedia.org/wiki/55th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 60027,berlinale.de,https://www.berlinale.de/en/2006/programme/20061754.html,2026-12-16,agrees,,yes
 60027,en.wikipedia.org,https://en.wikipedia.org/wiki/56th_Berlin_International_Film_Festival,2026-12-14,agrees,named in detail only: Alfred Bauer Prize,yes
-60028,en.wikipedia.org,https://en.wikipedia.org/wiki/56th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 60029,berlinale.de,https://www.berlinale.de,2026-12-16,agrees,,yes
 60030,berlinale.de,https://www.berlinale.de,2026-12-16,agrees,,yes
 60031,berlinale.de,https://www.berlinale.de,2026-12-16,agrees,,yes
@@ -90600,7 +90595,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 61444,berlinale.de,https://www.berlinale.de/en/2011/programme/20117148.html,2026-12-16,agrees,,yes
 61445,berlinale.de,https://www.berlinale.de/en/2011/programme/20110379.html,2026-12-16,agrees,,yes
 61446,berlinale.de,https://www.berlinale.de/en/2011/programme/20110388.html,2026-12-16,agrees,,yes
-61447,berlinale.de,https://www.berlinale.de/en/2011/programme/20117078.html,2026-12-16,agrees,,yes
 61448,berlinale.de,https://www.berlinale.de/en/2011/programme/20111000.html,2026-12-16,agrees,,yes
 61449,berlinale.de,https://www.berlinale.de/en/2011/programme/20111153.html,2026-12-16,agrees,,yes
 61450,berlinale.de,https://www.berlinale.de/en/2011/programme/20116623.html,2026-12-16,agrees,,yes
@@ -93364,6 +93358,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 63460,en.wikipedia.org,https://en.wikipedia.org/wiki/67th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 63461,en.wikipedia.org,https://en.wikipedia.org/wiki/67th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 63462,en.wikipedia.org,https://en.wikipedia.org/wiki/67th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
+63463,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/67_berlinale_awards.pdf,2026-12-22,agrees,listed as Shu'our akbar min el hob,yes
 63463,en.wikipedia.org,https://en.wikipedia.org/wiki/67th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 63464,en.wikipedia.org,https://en.wikipedia.org/wiki/67th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 63465,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/programmarchiv/2017/programm-forum/hauptprogramm/2-222-the-alphabet/,2026-12-23,agrees,,yes
@@ -94015,8 +94010,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 63899,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/programmarchiv/2018/programm-forum/hauptprogramm/yours-in-sisterhood/,2026-12-23,agrees,,yes
 63899,berlinale.de,https://www.berlinale.de/en/2018/programme/201819641.html,2026-12-16,agrees,,yes
 63900,berlinale.de,https://www.berlinale.de/en/2018/programme/201815540.html,2026-12-16,agrees,,yes
-63901,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/programmarchiv/2018/artikel/a-mechanism-capable-of-changing-itself/,2026-12-23,agrees,,yes
-63901,berlinale.de,https://www.berlinale.de/en/2018/programme/201802664.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
 63902,berlinale.de,https://www.berlinale.de/en/2018/programme/201802461.html,2026-12-16,agrees,,yes
 63903,berlinale.de,https://www.berlinale.de/en/2018/programme/201818969.html,2026-12-16,agrees,,yes
 63904,berlinale.de,https://www.berlinale.de/en/2018/programme/201818419.html,2026-12-16,agrees,,yes
@@ -94054,11 +94047,9 @@ row_id,source,reference,read_on,verdict,differences,independent
 63936,berlinale.de,https://www.berlinale.de/en/2018/programme/201818713.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
 63937,berlinale.de,https://www.berlinale.de/en/2018/programme/201817819.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
 63938,berlinale.de,https://www.berlinale.de/en/2018/programme/201814882.html,2026-12-16,agrees,,yes
-63939,berlinale.de,https://www.berlinale.de/en/2018/programme/201802666.html,2026-12-16,agrees,,yes
 63940,berlinale.de,https://www.berlinale.de/en/2018/programme/201810879.html,2026-12-16,agrees,,yes
 63941,berlinale.de,https://www.berlinale.de/en/2018/programme/201819782.html,2026-12-16,agrees,,yes
 63942,berlinale.de,https://www.berlinale.de/en/2018/programme/201802416.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
-63943,berlinale.de,https://www.berlinale.de/en/2018/programme/201802726.html,2026-12-16,agrees,,yes
 63944,berlinale.de,https://www.berlinale.de/en/2018/programme/201815020.html,2026-12-16,agrees,,yes
 63945,berlinale.de,https://www.berlinale.de/en/2018/programme/201819240.html,2026-12-16,agrees,,yes
 63946,berlinale.de,https://www.berlinale.de/en/2018/programme/201813134.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
@@ -94389,7 +94380,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 64190,berlinale.de,https://www.berlinale.de/en/2019/programme/201918732.html,2026-12-16,agrees,,yes
 64191,berlinale.de,https://www.berlinale.de/en/2019/programme/201915597.html,2026-12-16,agrees,,yes
 64191,en.wikipedia.org,https://en.wikipedia.org/wiki/69th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
-64192,berlinale.de,https://www.berlinale.de/en/2019/programme/201902532.html,2026-12-16,agrees,,yes
 64193,berlinale.de,https://www.berlinale.de/en/2019/programme/201916162.html,2026-12-16,agrees,,yes
 64193,en.wikipedia.org,https://en.wikipedia.org/wiki/69th_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 64194,berlinale.de,https://www.berlinale.de/en/2019/programme/201916654.html,2026-12-16,agrees,,yes
@@ -94587,7 +94577,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 64294,berlinale.de,https://www.berlinale.de/en/2019/programme/201919530.html,2026-12-16,agrees,,yes
 64295,berlinale.de,https://www.berlinale.de/en/2019/programme/201902402.html,2026-12-16,agrees,,yes
 64296,berlinale.de,https://www.berlinale.de/en/2019/programme/201902401.html,2026-12-16,agrees,,yes
-64297,berlinale.de,https://www.berlinale.de/en/2019/programme/201902418.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
 64298,berlinale.de,https://www.berlinale.de/en/2019/programme/201919485.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
 64299,berlinale.de,https://www.berlinale.de/en/2019/programme/201902323.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
 64300,berlinale.de,https://www.berlinale.de/en/2019/programme/201902282.html,2026-12-16,agrees,listed under: Forum Expanded Exhibition,yes
@@ -96301,6 +96290,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 65397,en.wikipedia.org,https://en.wikipedia.org/wiki/72nd_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 65398,en.wikipedia.org,https://en.wikipedia.org/wiki/72nd_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 65399,en.wikipedia.org,https://en.wikipedia.org/wiki/72nd_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
+65400,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,listed as Mars Exalté,yes
 65400,en.wikipedia.org,https://en.wikipedia.org/wiki/72nd_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 65401,en.wikipedia.org,https://en.wikipedia.org/wiki/72nd_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
 65402,en.wikipedia.org,https://en.wikipedia.org/wiki/73rd_Berlin_International_Film_Festival,2026-12-14,agrees,,yes
@@ -101086,6 +101076,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 68829,berlinale.de,https://www.berlinale.de/en/1991/programme/19910126.html,2026-12-22,agrees,,yes
 68830,berlinale.de,https://www.berlinale.de/en/1991/programme/19910159.html,2026-12-22,agrees,,yes
 68831,berlinale.de,https://www.berlinale.de/en/1991/programme/19910739.html,2026-12-22,agrees,,yes
+68831,www.amosnews.ro,https://www.amosnews.ro/masterclass-in-regie-de-film-documentar-cu-copel-moscu/,2026-12-25,agrees,,yes
 68832,berlinale.de,https://www.berlinale.de/en/1991/programme/19910725.html,2026-12-22,agrees,,yes
 68833,berlinale.de,https://www.berlinale.de/en/1991/programme/19910474.html,2026-12-22,agrees,,yes
 68834,berlinale.de,https://www.berlinale.de/en/1991/programme/19910905.html,2026-12-22,agrees,,yes
@@ -103668,7 +103659,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 71408,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/546,2026-12-22,agrees,,yes
 71409,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/548,2026-12-22,agrees,,yes
 71410,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/550,2026-12-22,agrees,,yes
-71411,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/552,2026-12-22,agrees,,yes
 71412,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/553,2026-12-22,agrees,,yes
 71413,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/555,2026-12-22,agrees,,yes
 71414,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/558,2026-12-22,agrees,,yes
@@ -105576,8 +105566,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 73289,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/10022,2026-12-22,agrees,,yes
 73290,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/5031,2026-12-22,agrees,,yes
 73291,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/675,2026-12-22,agrees,,yes
-73292,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/230709,2026-12-22,agrees,,yes
-73293,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/230710,2026-12-22,agrees,,yes
 73294,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/379469,2026-12-22,agrees,,yes
 73295,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/124767,2026-12-22,agrees,,yes
 73296,labiennale.org,the Biennale's archive (ASAC): https://asac.labiennale.org/attivita/cinema/179572,2026-12-22,agrees,,yes
@@ -105657,7 +105645,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 73370,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
 73371,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
 73372,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
-73373,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
 73374,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
 73375,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
 73376,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/54_ifb_awards_2004.pdf,2026-12-22,agrees,,yes
@@ -105970,7 +105957,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 73683,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/66_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73684,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/66_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73685,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/66_berlinale_awards.pdf,2026-12-22,agrees,,yes
-73686,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/67_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73687,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/67_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73688,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/67_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73689,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/67_berlinale_awards.pdf,2026-12-22,agrees,,yes
@@ -106014,7 +106000,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 73727,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/69_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73728,berlinale.de,https://www.berlinale.de/media/download/preise-jurys/69_berlinale_awards.pdf,2026-12-22,agrees,,yes
 73729,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2020.pdf,2026-12-22,agrees,,yes
-73730,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2020.pdf,2026-12-22,agrees,,yes
 73731,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2020.pdf,2026-12-22,agrees,,yes
 73732,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2020.pdf,2026-12-22,agrees,,yes
 73733,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2020.pdf,2026-12-22,agrees,,yes
@@ -106053,7 +106038,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 73766,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
 73767,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
 73768,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
-73769,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
 73770,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
 73771,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
 73772,berlinale.de,https://www.berlinale.de/media/en/download/awards-juries/berlinale-awards-2022.pdf,2026-12-22,agrees,,yes
@@ -106376,12 +106360,10 @@ row_id,source,reference,read_on,verdict,differences,independent
 74089,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2021,2026-12-22,agrees,,yes
 74090,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2021,2026-12-22,agrees,,yes
 74091,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2021,2026-12-22,agrees,,yes
-74092,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2022,2026-12-22,agrees,,yes
 74093,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2023,2026-12-22,agrees,,yes
 74094,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2023,2026-12-22,agrees,,yes
 74095,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2023,2026-12-22,agrees,,yes
 74096,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2023,2026-12-22,agrees,,yes
-74097,berlinale.de,https://www.berlinale.de/en/archive/awards-juries/awards.html/y=2023,2026-12-22,agrees,,yes
 74098,en.wikipedia.org,https://www.teddyaward.tv/de/archiv/la-ley-del-deseo/ https://de.wikipedia.org/wiki/Teddy_Award https://en.wikipedia.org/wiki/Teddy_Award,2026-12-22,agrees,,yes
 74099,en.wikipedia.org,https://www.teddyaward.tv/de/archiv/five-ways-to-kill-yourself/ https://de.wikipedia.org/wiki/Teddy_Award https://en.wikipedia.org/wiki/Teddy_Award,2026-12-22,agrees,,yes
 74100,en.wikipedia.org,https://www.teddyaward.tv/de/archiv/my-new-friend/ https://de.wikipedia.org/wiki/Teddy_Award https://en.wikipedia.org/wiki/Teddy_Award,2026-12-22,agrees,,yes
@@ -107377,6 +107359,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 74990,it.wikipedia.org,https://it.wikipedia.org/wiki/61ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 74991,it.wikipedia.org,https://it.wikipedia.org/wiki/61ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 74992,it.wikipedia.org,https://it.wikipedia.org/wiki/61ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
+74993,en.wikipedia.org,https://en.wikipedia.org/wiki/61st_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 74993,it.wikipedia.org,https://it.wikipedia.org/wiki/61ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 74994,it.wikipedia.org,https://it.wikipedia.org/wiki/62ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 74995,it.wikipedia.org,https://it.wikipedia.org/wiki/62ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
@@ -107433,8 +107416,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 75046,it.wikipedia.org,https://it.wikipedia.org/wiki/71ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75047,it.wikipedia.org,https://it.wikipedia.org/wiki/71ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75048,it.wikipedia.org,https://it.wikipedia.org/wiki/71ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
-75049,it.wikipedia.org,https://it.wikipedia.org/wiki/71ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
-75050,it.wikipedia.org,https://it.wikipedia.org/wiki/71ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75051,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75052,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75053,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
@@ -107445,8 +107426,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 75058,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75059,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75060,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
-75061,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
-75062,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75063,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75064,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
 75065,it.wikipedia.org,https://it.wikipedia.org/wiki/72ª_Mostra_internazionale_d'arte_cinematografica_di_Venezia,2026-12-22,agrees,,yes
@@ -107804,7 +107783,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 75402,en.wikipedia.org,https://en.wikipedia.org/wiki/57th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75403,en.wikipedia.org,https://en.wikipedia.org/wiki/57th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75404,en.wikipedia.org,https://en.wikipedia.org/wiki/57th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
-75405,en.wikipedia.org,https://en.wikipedia.org/wiki/58th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75406,en.wikipedia.org,https://en.wikipedia.org/wiki/59th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75406,labiennale.org,https://asac.labiennale.org/,2026-12-22,agrees,,yes
 75407,en.wikipedia.org,https://en.wikipedia.org/wiki/59th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
@@ -107821,7 +107799,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 75414,labiennale.org,https://asac.labiennale.org/,2026-12-22,agrees,,yes
 75415,labiennale.org,https://asac.labiennale.org/,2026-12-22,agrees,,yes
 75416,labiennale.org,https://asac.labiennale.org/,2026-12-22,agrees,,yes
-75417,en.wikipedia.org,https://en.wikipedia.org/wiki/61st_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75418,en.wikipedia.org,https://en.wikipedia.org/wiki/61st_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75419,en.wikipedia.org,https://en.wikipedia.org/wiki/62nd_Venice_International_Film_Festival,2026-12-22,agrees,,yes
 75420,en.wikipedia.org,https://en.wikipedia.org/wiki/62nd_Venice_International_Film_Festival,2026-12-22,agrees,,yes
@@ -108275,7 +108252,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 75868,labiennale.org,https://asac.labiennale.org/attivita/cinema/1368,2026-12-22,agrees,,yes
 75869,labiennale.org,https://asac.labiennale.org/attivita/cinema/1327,2026-12-22,agrees,,yes
 75870,labiennale.org,https://asac.labiennale.org/attivita/cinema/1294,2026-12-22,agrees,,yes
-75871,labiennale.org,https://asac.labiennale.org/attivita/cinema/1659,2026-12-22,agrees,,yes
 75872,labiennale.org,https://asac.labiennale.org/attivita/cinema/1707,2026-12-22,agrees,,yes
 75873,labiennale.org,https://asac.labiennale.org/attivita/cinema/1707,2026-12-22,agrees,,yes
 75874,labiennale.org,https://asac.labiennale.org/attivita/cinema/1708,2026-12-22,agrees,,yes
@@ -108373,6 +108349,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 75966,bafta.org,"BAFTA's results pages (bafta.org, archived copies at web.archive.org), nomination 340537",2026-12-22,agrees,,yes
 75967,goldenglobes.com,https://goldenglobes.com/film/treasure-of-the-sierra-madre-the/,2026-12-22,agrees,,yes
 75968,Filmweb,https://www.filmweb.pl/nagrody/31/779,2026-12-22,agrees,,yes
+75968,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-25,agrees,,yes
 75969,Filmweb,https://www.filmweb.pl/nagrody/31/333,2026-12-22,agrees,,yes
 75970,Filmweb,https://www.filmweb.pl/nagrody/31/887,2026-12-22,agrees,,yes
 75971,Filmweb,https://www.filmweb.pl/nagrody/31/887,2026-12-22,agrees,,yes
@@ -108480,6 +108457,7 @@ row_id,source,reference,read_on,verdict,differences,independent
 76042,Filmweb,https://www.filmweb.pl/nagrody/31/1011,2026-12-22,agrees,,yes
 76043,Filmweb,https://www.filmweb.pl/nagrody/31/1011,2026-12-22,agrees,,yes
 76044,Filmweb,https://www.filmweb.pl/nagrody/31/1010,2026-12-22,agrees,,yes
+76044,resolver.kb.nl,http://resolver.kb.nl/resolve?urn=KBNRC01:000026204:mpeg21:a0058:ocr,2026-12-25,agrees,,yes
 76045,Filmweb,https://www.filmweb.pl/nagrody/31/1010,2026-12-22,agrees,,yes
 76046,Filmweb,https://www.filmweb.pl/nagrody/31/1010,2026-12-22,agrees,,yes
 76046,en.wikipedia.org,https://en.wikipedia.org/wiki/The_Brothers_Lionheart_(film),2026-12-22,agrees,,yes
@@ -108495,8 +108473,10 @@ row_id,source,reference,read_on,verdict,differences,independent
 76052,it.wikipedia.org,https://it.wikipedia.org/wiki/La_danza_del_corvo,2026-12-22,agrees,,yes
 76053,Filmweb,https://www.filmweb.pl/nagrody/31/984,2026-12-22,agrees,,yes
 76053,de.wikipedia.org,https://de.wikipedia.org/wiki/Das_Boot_ist_voll,2026-12-22,agrees,,yes
+76053,resolver.kb.nl,http://resolver.kb.nl/resolve?urn=KBNRC01:000027421:mpeg21:a0071:ocr,2026-12-25,agrees,,yes
 76054,Filmweb,https://www.filmweb.pl/nagrody/31/984,2026-12-22,agrees,,yes
 76054,fr.wikipedia.org,https://fr.wikipedia.org/wiki/À_la_recherche_de_la_famine,2026-12-22,agrees,,yes
+76054,resolver.kb.nl,http://resolver.kb.nl/resolve?urn=KBNRC01:000027421:mpeg21:a0071:ocr,2026-12-25,agrees,,yes
 76055,Filmweb,https://www.filmweb.pl/nagrody/31/779,2026-12-22,agrees,,yes
 76055,de.wikipedia.org,https://de.wikipedia.org/wiki/Bürgschaft_für_ein_Jahr,2026-12-22,agrees,,yes
 76056,Filmweb,https://www.filmweb.pl/nagrody/31/779,2026-12-22,agrees,,yes
@@ -108652,8 +108632,10 @@ row_id,source,reference,read_on,verdict,differences,independent
 76168,de.wikipedia.org,https://de.wikipedia.org/wiki/Letzte_Bilder_eines_Schiffbruchs,2026-12-22,agrees,,yes
 76169,Filmweb,https://www.filmweb.pl/nagrody/25/619,2026-12-22,agrees,,yes
 76170,Filmweb,https://www.filmweb.pl/nagrody/25/275,2026-12-22,agrees,,yes
+76170,www.cannes-fest.com,http://web.archive.org/web/20110708114430/http://www.cannes-fest.com/pr1990.htm,2026-12-25,agrees,,yes
 76171,Filmweb,https://www.filmweb.pl/nagrody/25/275,2026-12-22,agrees,,yes
 76171,en.wikipedia.org,https://en.wikipedia.org/wiki/Sur_(film),2026-12-22,agrees,,yes
+76171,www.cannes-fest.com,http://web.archive.org/web/20110708114430/http://www.cannes-fest.com/pr1990.htm,2026-12-25,agrees,,yes
 76172,Filmweb,https://www.filmweb.pl/nagrody/25/199,2026-12-22,agrees,,yes
 76174,Filmweb,https://www.filmweb.pl/nagrody/25/195,2026-12-22,agrees,,yes
 76174,fr.wikipedia.org,https://fr.wikipedia.org/wiki/Libero_(film),2026-12-22,agrees,,yes
@@ -108753,22 +108735,14 @@ row_id,source,reference,read_on,verdict,differences,independent
 76246,Filmweb,https://www.filmweb.pl/nagrody/34/649,2026-12-22,agrees,,yes
 76247,Filmweb,https://www.filmweb.pl/nagrody/34/1477,2026-12-22,agrees,,yes
 76248,Filmweb,https://www.filmweb.pl/nagrody/34/826,2026-12-22,agrees,,yes
-76249,Filmweb,https://www.filmweb.pl/nagrody/34/647,2026-12-22,agrees,,yes
 76250,Filmweb,https://www.filmweb.pl/nagrody/34/1009,2026-12-22,agrees,,yes
-76251,Filmweb,https://www.filmweb.pl/nagrody/34/1088,2026-12-22,agrees,,yes
-76252,Filmweb,https://www.filmweb.pl/nagrody/34/666,2026-12-22,agrees,,yes
-76253,Filmweb,https://www.filmweb.pl/nagrody/34/666,2026-12-22,agrees,,yes
-76254,Filmweb,https://www.filmweb.pl/nagrody/34/708,2026-12-22,agrees,,yes
-76255,Filmweb,https://www.filmweb.pl/nagrody/34/1047,2026-12-22,agrees,,yes
-76256,Filmweb,https://www.filmweb.pl/nagrody/34/1087,2026-12-22,agrees,,yes
-76257,Filmweb,https://www.filmweb.pl/nagrody/34/1087,2026-12-22,agrees,,yes
-76257,it.wikipedia.org,https://it.wikipedia.org/wiki/Una_vita_alla_rovescia_(film_1964),2026-12-22,agrees,,yes
-76258,Filmweb,https://www.filmweb.pl/nagrody/34/1180,2026-12-22,agrees,,yes
 76259,Filmweb,https://www.filmweb.pl/nagrody/34/1179,2026-12-22,agrees,,yes
 76260,Filmweb,https://www.filmweb.pl/nagrody/34/591,2026-12-22,agrees,,yes
 76263,Filmweb,https://www.filmweb.pl/nagrody/34/2980,2026-12-22,agrees,,yes
 76264,Filmweb,https://www.filmweb.pl/nagrody/34/974,2026-12-22,agrees,,yes
+76264,agiscuola.it,http://web.archive.org/web/20201025162520/https://agiscuola.it/notizie-agiscuola/1151-leoncino-d-oro-agiscuola-2020.html?showall=1,2026-12-25,agrees,,yes
 76265,Filmweb,https://www.filmweb.pl/nagrody/34/553,2026-12-22,agrees,,yes
+76265,agiscuola.it,http://web.archive.org/web/20201025162520/https://agiscuola.it/notizie-agiscuola/1151-leoncino-d-oro-agiscuola-2020.html?showall=1,2026-12-25,agrees,,yes
 76266,Filmweb,https://www.filmweb.pl/nagrody/34/647,2026-12-22,agrees,,yes
 76267,Filmweb,https://www.filmweb.pl/nagrody/34/1034,2026-12-22,agrees,,yes
 76268,Filmweb,https://www.filmweb.pl/nagrody/34/183,2026-12-22,agrees,,yes
@@ -108821,7 +108795,9 @@ row_id,source,reference,read_on,verdict,differences,independent
 76301,Filmweb,https://www.filmweb.pl/nagrody/34/804,2026-12-22,agrees,,yes
 76302,Filmweb,https://www.filmweb.pl/nagrody/34/553,2026-12-22,agrees,,yes
 76303,Filmweb,https://www.filmweb.pl/nagrody/34/649,2026-12-22,agrees,,yes
+76303,www.movieconnection.it,https://www.movieconnection.it/speciali/ve94.htm,2026-12-25,agrees,,yes
 76304,Filmweb,https://www.filmweb.pl/nagrody/34/649,2026-12-22,agrees,,yes
+76304,www.movieconnection.it,https://www.movieconnection.it/speciali/ve94.htm,2026-12-25,agrees,,yes
 76305,Filmweb,https://www.filmweb.pl/nagrody/34/877,2026-12-22,agrees,,yes
 76305,de.wikipedia.org,https://de.wikipedia.org/wiki/Die_Jüdin_–_Edith_Stein,2026-12-22,agrees,,yes
 76306,Filmweb,https://www.filmweb.pl/nagrody/34/808,2026-12-22,agrees,,yes
@@ -113863,7 +113839,6 @@ row_id,source,reference,read_on,verdict,differences,independent
 81347,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
 81348,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
 81349,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
-81350,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
 81351,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
 81352,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
 81353,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1976/,2026-12-23,agrees,,yes
@@ -114776,8 +114751,13 @@ row_id,source,reference,read_on,verdict,differences,independent
 82245,it.wikipedia.org,https://it.wikipedia.org/wiki/Tangos_-_L'esilio_di_Gardel,2026-12-22,agrees,,yes
 82246,L'Unità,https://archivio.unita.news/assets/main/1981/09/12/page_011.pdf,2026-12-22,agrees,,yes
 82246,L'Unità,https://archivio.unita.news/assets/main/1981/09/13/page_003.pdf,2026-12-22,agrees,,yes
+82249,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=961,2026-12-22,agrees,,yes
+82249,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=969,2026-12-22,agrees,,yes
+82250,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=1018,2026-12-22,agrees,,yes
+82251,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=1067,2026-12-22,agrees,,yes
 82252,berlinale.de,https://www.berlinale.de/en/archive/yearbooks/1993.html,2026-12-22,agrees,,yes
 82253,de.wikipedia.org,https://de.wikipedia.org/wiki/Arend_Agthe,2026-12-22,agrees,,yes
+82254,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=1028,2026-12-22,agrees,,yes
 82255,bafta.org,"bafta.org's own results page (Wayback copy), nomination 339974",2026-12-22,agrees,,yes
 82256,arsenal-berlin.de,https://www.arsenal-berlin.de/forum-forum-expanded/archiv/katalogarchiv/blaetter/1980/,2026-12-22,agrees,,yes
 82257,labiennale.org,https://asac.labiennale.org/attivita/cinema/249784,2026-12-22,agrees,,yes
@@ -122061,3 +122041,188 @@ row_id,source,reference,read_on,verdict,differences,independent
 89480,bafta.org,https://web.archive.org/web/20260501004653/https://www.bafta.org/awards/tv-craft/?award-year=2026 (nomination 375670),2026-12-24,agrees,,yes
 89480,en.wikipedia.org,https://en.wikipedia.org/wiki/2026_British_Academy_Television_Craft_Awards,2026-12-24,agrees,,yes
 89480,tvbeurope.com,https://www.tvbeurope.com/production-post/the-traitors-adolescence-win-at-bafta-television-craft-awards,2026-12-24,agrees,,yes
+89481,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89482,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89483,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89484,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89485,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89486,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89487,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89488,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89489,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89490,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89491,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89492,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89493,"Ekran (Ljubljana), 1981",https://www.dlib.si/details/URN:NBN:SI:DOC-30P1EH5U,2026-12-22,agrees,,yes
+89494,agiscuola.it,http://web.archive.org/web/20201025162520/https://agiscuola.it/notizie-agiscuola/1151-leoncino-d-oro-agiscuola-2020.html?showall=1,2026-12-22,agrees,,yes
+89495,agiscuola.it,http://web.archive.org/web/20201025162520/https://agiscuola.it/notizie-agiscuola/1151-leoncino-d-oro-agiscuola-2020.html?showall=1,2026-12-22,agrees,,yes
+89496,movie-on.blogspot.com,https://movie-on.blogspot.com/2007/09/64th-venice-film-festival-collateral.html,2026-12-22,agrees,,yes
+89497,movie-on.blogspot.com,https://movie-on.blogspot.com/2007/09/64th-venice-film-festival-collateral.html,2026-12-22,agrees,,yes
+89498,movie-on.blogspot.com,https://movie-on.blogspot.com/2007/09/64th-venice-film-festival-collateral.html,2026-12-22,agrees,,yes
+89499,icrewplay.com,https://cinema.icrewplay.com/celebrato-a-venezia-con-50-anni-di-carriera,2026-12-22,agrees,,yes
+89500,cinemaitaliano.info,https://www.cinemaitaliano.info/news/64302/venezia-78-il-premio-bianchi-a-dominique.html,2026-12-22,agrees,,yes
+89501,www1.hfpa.org (2006),the Golden Globes' own database as archived in 2006,2026-12-22,agrees,,yes
+89503,en.wikipedia.org,https://en.wikipedia.org/wiki/39th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89505,en.wikipedia.org,https://en.wikipedia.org/wiki/44th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89506,en.wikipedia.org,https://en.wikipedia.org/wiki/44th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89507,en.wikipedia.org,https://en.wikipedia.org/wiki/45th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89508,en.wikipedia.org,https://en.wikipedia.org/wiki/45th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89509,en.wikipedia.org,https://en.wikipedia.org/wiki/46th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89510,en.wikipedia.org,https://en.wikipedia.org/wiki/48th_Venice_International_Film_Festival,2026-12-22,agrees,,yes
+89511,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1970/30/275,2026-12-22,agrees,,yes
+89511,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1970,2026-12-22,agrees,,yes
+89512,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1970/30/275,2026-12-22,agrees,,yes
+89512,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1970,2026-12-22,agrees,,yes
+89513,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1970/30/275,2026-12-22,agrees,,yes
+89513,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1970,2026-12-22,agrees,,yes
+89514,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1971/31/340,2026-12-22,agrees,,yes
+89514,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1971,2026-12-22,agrees,,yes
+89515,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1971/31/340,2026-12-22,agrees,,yes
+89515,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1971,2026-12-22,agrees,,yes
+89516,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1971/31/340,2026-12-22,agrees,,yes
+89516,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1971,2026-12-22,agrees,,yes
+89517,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1971/31/340,2026-12-22,agrees,,yes
+89517,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1971,2026-12-22,agrees,,yes
+89518,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1971/31/340,2026-12-22,agrees,,yes
+89518,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1971,2026-12-22,agrees,,yes
+89519,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1971/31/340,2026-12-22,agrees,,yes
+89519,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1971,2026-12-22,agrees,,yes
+89520,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1972/32/349,2026-12-22,agrees,,yes
+89520,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1972,2026-12-22,agrees,,yes
+89521,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1972/32/349,2026-12-22,agrees,,yes
+89521,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1972,2026-12-22,agrees,,yes
+89522,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-002/1972/32/349,2026-12-22,agrees,,yes
+89522,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1972,2026-12-22,agrees,,yes
+89523,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1974/26/582,2026-12-22,agrees,,yes
+89523,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1974,2026-12-22,agrees,,yes
+89524,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1976/28/608,2026-12-22,agrees,,yes
+89524,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1976,2026-12-22,agrees,,yes
+89525,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1977/29/608,2026-12-22,agrees,,yes
+89525,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1977,2026-12-22,agrees,,yes
+89526,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1977/29/608,2026-12-22,agrees,,yes
+89526,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1977,2026-12-22,agrees,,yes
+89527,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1977/29/608,2026-12-22,agrees,,yes
+89527,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1977,2026-12-22,agrees,,yes
+89528,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1977/29/608,2026-12-22,agrees,,yes
+89528,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1977,2026-12-22,agrees,,yes
+89529,Der Filmberater / Zoom-Filmberater,https://www.e-periodica.ch/view/zoo-006/1977/29/608,2026-12-22,agrees,,yes
+89529,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1977,2026-12-22,agrees,,yes
+89530,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1973,2026-12-22,agrees,,yes
+89531,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1973,2026-12-22,agrees,,yes
+89532,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1973,2026-12-22,agrees,,yes
+89533,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1973,2026-12-22,agrees,,yes
+89534,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1974,2026-12-22,agrees,,yes
+89535,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1975,2026-12-22,agrees,,yes
+89536,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1975,2026-12-22,agrees,,yes
+89537,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1975,2026-12-22,agrees,,yes
+89538,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1975,2026-12-22,agrees,,yes
+89539,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1975,2026-12-22,agrees,,yes
+89540,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1976,2026-12-22,agrees,,yes
+89541,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1976,2026-12-22,agrees,,yes
+89542,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1980,2026-12-22,agrees,,yes
+89543,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1981,2026-12-22,agrees,,yes
+89544,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1982,2026-12-22,agrees,,yes
+89545,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1983,2026-12-22,agrees,,yes
+89546,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1984,2026-12-22,agrees,,yes
+89547,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1984,2026-12-22,agrees,,yes
+89548,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1984,2026-12-22,agrees,,yes
+89549,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1985,2026-12-22,agrees,,yes
+89550,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1987,2026-12-22,agrees,,yes
+89551,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1989,2026-12-22,agrees,,yes
+89552,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1990,2026-12-22,agrees,,yes
+89553,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1991,2026-12-22,agrees,,yes
+89554,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1991,2026-12-22,agrees,,yes
+89555,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89556,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89557,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89558,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89559,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89560,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89561,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89562,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89563,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89564,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89565,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89566,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89567,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89568,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89569,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89570,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89571,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89572,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89573,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89574,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89575,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89576,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89577,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89578,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89579,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89580,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89581,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89582,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89583,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89584,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89585,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89586,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89587,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89588,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1996,2026-12-22,agrees,,yes
+89589,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1983,2026-12-22,agrees,,yes
+89590,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1986,2026-12-22,agrees,,yes
+89591,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1986,2026-12-22,agrees,,yes
+89592,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1988,2026-12-22,agrees,,yes
+89593,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=734,2026-12-22,agrees,,yes
+89593,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1985,2026-12-22,agrees,,yes
+89594,filminstitutet.se,https://www.filminstitutet.se/sv/fa-kunskap-om-film/svensk-film-i-utlandet/utmarkelser/berlin/,2026-12-22,agrees,,yes
+89594,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1985,2026-12-22,agrees,,yes
+89595,filminstitutet.se,https://www.filminstitutet.se/sv/fa-kunskap-om-film/svensk-film-i-utlandet/utmarkelser/berlin/,2026-12-22,agrees,,yes
+89595,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1988,2026-12-22,agrees,,yes
+89596,dfi.dk,https://www.dfi.dk/viden-om-film/filmdatabasen/person/niels-grabol,2026-12-22,agrees,,yes
+89597,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=1620,2026-12-22,agrees,,yes
+89598,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=371,2026-12-22,agrees,,yes
+89599,filmpolski.pl,https://filmpolski.pl/fp/index.php?film=126636,2026-12-22,agrees,,yes
+89600,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1982,2026-12-22,agrees,,yes
+89601,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1983,2026-12-22,agrees,,yes
+89602,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1984,2026-12-22,agrees,,yes
+89603,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1986,2026-12-22,agrees,,yes
+89604,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1986,2026-12-22,agrees,,yes
+89605,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1988,2026-12-22,agrees,,yes
+89606,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1990,2026-12-22,agrees,,yes
+89607,it.wikipedia.org,https://it.wikipedia.org/wiki/Festival_di_Berlino_1998,2026-12-22,agrees,,yes
+89608,dfi.dk,https://www.dfi.dk/viden-om-film/filmdatabasen/person/niels-grabol,2026-12-22,agrees,,yes
+89609,Kinder- und Jugendfilm Korrespondenz,http://www.kjk-muenchen.de/archiv/index.php?id=1028,2026-12-22,agrees,,yes
+89610,cicae.org,https://cicae.org/upload/download/2026/cicae-arthouse-cinema-award-archive-1979-2026-final.xlsx,2026-12-22,agrees,,yes
+89611,NRC Handelsblad,http://resolver.kb.nl/resolve?urn=KBNRC01:000027421:mpeg21:a0071:ocr,2026-12-25,agrees,,yes
+89612,movieconnection.it,https://www.movieconnection.it/speciali/ve91.htm,2026-12-25,agrees,,yes
+89613,cinematografo.it,https://www.cinematografo.it/film/uno-due-tre-stella-n8nvfm4k,2026-12-25,agrees,,yes
+89614,cinematografo.it,https://www.cinematografo.it/cinedatabase/film/det-means-girl/40976/,2026-12-25,agrees,,yes
+89615,oocities.org (Cabrera filmography),https://www.oocities.org/unprocer/cabrera.htm,2026-12-25,agrees,,yes
+89616,L'Unità,https://archivio.unita.news/assets/main/1964/09/11/page_007.pdf,2026-12-25,agrees,,yes
+89617,L'Unità,https://archivio.unita.news/assets/main/1964/09/11/page_007.pdf,2026-12-25,agrees,,yes
+89618,L'Unità,https://archivio.unita.news/assets/main/1991/09/15/page_019.pdf,2026-12-25,agrees,,yes
+89619,L'Unità,https://archivio.unita.news/assets/main/1991/09/15/page_019.pdf,2026-12-25,agrees,,yes
+89620,L'Unità,https://archivio.unita.news/assets/main/1991/09/15/page_019.pdf,2026-12-25,agrees,,yes
+89621,L'Unità,https://archivio.unita.news/assets/main/1991/09/15/page_019.pdf,2026-12-25,agrees,,yes
+89622,L'Unità,https://archivio.unita.news/assets/main/1991/09/15/page_019.pdf,2026-12-25,agrees,,yes
+89623,L'Unità,https://archivio.unita.news/assets/main/1991/09/15/page_019.pdf,2026-12-25,agrees,,yes
+89624,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89625,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89626,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89627,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89628,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89629,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89630,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89631,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89632,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89633,L'Unità,https://archivio.unita.news/assets/main/1992/09/13/page_019.pdf,2026-12-25,agrees,,yes
+89634,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89635,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89635,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_021.pdf,2026-12-25,agrees,,yes
+89636,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_021.pdf,2026-12-25,agrees,,yes
+89637,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89638,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89639,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89640,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89641,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89642,L'Unità,https://archivio.unita.news/assets/main/1993/09/12/page_020.pdf,2026-12-25,agrees,,yes
+89643,L'Unità,https://archivio.unita.news/assets/main/1964/09/11/page_007.pdf,2026-12-25,agrees,,yes
+89644,L'Unità,https://archivio.unita.news/assets/main/1964/09/11/page_007.pdf,2026-12-25,agrees,,yes

@@ -2,6 +2,48 @@
 
 What changed in each release of the dataset, newest first. A release is named by its date. From the release of 23 December 2026 on, every single change is in [`data/decisions.csv.zip`](data/decisions.csv.zip), with the old value, the new one, the reason and the sources.
 
+## 25 December 2026, evening
+
+77,356 rows (27,796 `main`), up from 77,233 (27,800 `main`). The second release of the day, tag `2026-12-25b`: mostly IDs, and corrections of wrong ones.
+
+| Award | Before | Now |
+|---|--:|--:|
+| Golden Globes | 9,111 | 9,112 |
+| BAFTA | 6,996 | 6,995 |
+| BAFTA TV | 5,181 | 5,181 |
+| BAFTA TV Craft | 2,041 | 2,041 |
+| Cannes | 12,769 | 12,776 |
+| Venice | 20,787 | 20,834 |
+| Berlin | 20,348 | 20,417 |
+
+**If you already use the file**
+- The columns and the row numbers are the same. If you joined on IDs, join again: numbers were corrected as well as added.
+- These `main` rows had a number of another film, or a wrong number in one of the three databases, and are corrected. BAFTA: La Boule (23934), The Apple (22100), Race for Life (21744; the film is *Si tous les gars du monde*), the United Nations Award of 1964 (22230; John Irvin's *Inheritance*), Dilemma (23377), Sleeping with the Fishes (26644), Henry Moore (21363). Cannes: Oh My Darling (31285), Murderers (35186, 35211), Lovers Rock (38290). Venice: Der zerbrochene Krug (40142), Carnival in Flanders (40239, 40282), Studies for Louisiana Story (42904), Orfeo (45002), La Storia (45064), On Your Mark (48127), Warriors of the Rainbow (49375), Redemption (49873), Back Home (52603), Dust (53010), Intermission (53018), Oasis (53030), Conversation with the Sea (53042). Berlin: Come Back Swallow (54399), Aşura (62244), What Comes Around (64096), Greta (64450), Hell Hole (64451), Selfie (64464), Nardjes A. (64841), Bad Living (65652, 65767), Where To? (66665). About 30 more outside `main`.
+- Two results changed: The Governor & J.J. won the Golden Globe for best television comedy of 1970 (13791), not The Carol Burnett Show (13787). The Associated Press report of the ceremony and the Los Angeles Times' list agree.
+- The Samuel Goldwyn Award of 1965 went to Marriage Italian-Style, not to Sallah Shabati (13276). BAFTA's Safety Net (23319) had film and director in reverse.
+- 41 rows are gone, four of them `main`: two films that only the English Wikipedia lists at Cannes (34313, 36490) and two doubles (21303, 75871). The others are 29 more doubles (among them nine Venice prizes under two names of one giver), two prizes under the wrong giver (47206, 75405), and six entries of Berlin programmes that are not films, such as concerts and a talk.
+- One row moved from `main` to `independent`: the Golden Phoenix for Marianne and Juliane at Venice (44342), an outside prize.
+- About 60 titles that had been cut short are whole again, and about 150 misprinted titles and the names on 285 rows are corrected. `detail` keeps the source's own spelling.
+
+**Added**
+- First IDs for 4,838 rows of films and programmes, and for about 6,700 credits of people. Many come from IMDb's public data files. Rows of works without any ID: 6,277, down from 11,123.
+- 161 prizes of outside juries (OCIC, CICAE, UNICEF, UNESCO, CIFEJ, Ciak and others) at Berlin, Venice and Cannes. Those known from one list say so in the `note`.
+- About 100 co-directors, producers and writers that the rows had left out.
+- `wikipedia` on about 6,900 more rows, `original_title` on about 1,170 more.
+
+**Fixed**
+- People: about 200 credits had the number of a namesake, and about 160 a number IMDb has since merged into another.
+- Wikidata items: 36 people were linked to somebody else of the same name (a biochemist for a set decorator, a cricketer for a screenwriter).
+- Television: about 140 series numbers were changed or taken off, mostly numbers of a later series or a remake of the same name. About 280 rows that name an episode or a single play now have its own IMDb number.
+- Berlin, Forum Expanded: installations, live performances and works of the exhibition say so in the `note`.
+- About 15 disputed rows are settled, most of them with newspapers of the time.
+
+**Known limits**
+- Films matched on title and year alone, with no director to compare, say so in the `note`.
+- 6,277 rows of works and about 4,570 credits of people have no ID.
+- About 480 people on BAFTA rows were matched as the only one of the name with the right trade and years; no credit confirms them.
+- 170 rows, nearly all of them outside prizes, rest on one secondary source; their `note` says so.
+
 ## 25 December 2026
 
 77,233 rows (27,800 `main`), up from 68,825 (27,786 `main`).

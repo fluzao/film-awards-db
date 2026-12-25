@@ -6,7 +6,7 @@ A dataset in one CSV file covering five major film awards from their first editi
 - **BAFTA Television Awards** and **Television Craft Awards**: every winner since 1955 and every nominee BAFTA lists.
 - **Cannes, Venice and Berlin film festivals**: every film in the official selection, and the winners of the official prizes (Palme d'Or, Golden Lion, Golden Bear and the rest, short-film prizes included).
 
-These nominees, winners and official selections are the core of the dataset: 27,800 rows, marked `main` in the `scope` column. Around them the file holds the other parts of each award, 49,433 rows more, each marked with its own scope: the television awards of the Golden Globes and BAFTA, honours given to people, the prizes of independent juries at the festivals, and the festivals' classics sections, parallel sections (Critics' Week, Directors' Fortnight, Forum and others), other sections and short-film line-ups. **For the nominees, winners and official selections alone, keep the rows where `scope` is `main`.** See [Scopes](#scopes).
+These nominees, winners and official selections are the core of the dataset: 27,796 rows, marked `main` in the `scope` column. Around them the file holds the other parts of each award, 49,560 rows more, each marked with its own scope: the television awards of the Golden Globes and BAFTA, honours given to people, the prizes of independent juries at the festivals, and the festivals' classics sections, parallel sections (Critics' Week, Directors' Fortnight, Forum and others), other sections and short-film line-ups. **For the nominees, winners and official selections alone, keep the rows where `scope` is `main`.** See [Scopes](#scopes).
 
 Each row carries the film's **IMDb, TMDB and Wikidata IDs** and the same three IDs for the **people** (actors, directors, writers), so it can be joined to other film data.
 
@@ -16,37 +16,36 @@ Other open datasets of these awards match on title text. Wikidata itself holds o
 
 | Award | Ceremonies | Rows | Distinct films | Films that won | Rows with an IMDb ID | Rows naming people |
 |---|---|--:|--:|--:|--:|--:|
-| Golden Globes | 1st–84th (1944–2027) | 5,538 | 2,695 | 866 | 99.9% | 4,129 |
-| BAFTA | 1st–79th (1949–2026) | 6,724 | 2,980 | 920 | 97.4% | 6,140 |
-| Cannes | 1946–2026, and one prize for 1939 | 4,908 | 4,080 | 1,016 | 98.7% | 4,896 |
-| Venice | 1932–2026 | 4,903 | 4,036 | 1,046 | 96.6% | 4,855 |
-| Berlin | 1st–76th (1951–2026) | 5,727 | 4,938 | 937 | 95.9% | 5,699 |
-| **Total** | | **27,800** | | | | |
+| Golden Globes | 1st–84th (1944–2027) | 5,539 | 2,695 | 866 | 99.9% | 4,129 |
+| BAFTA | 1st–79th (1949–2026) | 6,723 | 2,979 | 920 | 99.4% | 6,140 |
+| Cannes | 1946–2026, and one prize for 1939 | 4,906 | 4,078 | 1,016 | 99.3% | 4,894 |
+| Venice | 1932–2026 | 4,901 | 4,036 | 1,045 | 97.8% | 4,854 |
+| Berlin | 1st–76th (1951–2026) | 5,727 | 4,933 | 937 | 98.4% | 5,701 |
+| **Total** | | **27,796** | | | | |
 
 The table counts the `main` rows. All rows, by award and scope:
 
 | Award | main | television | podcast | person | independent | classics | parallel | sidebar | shorts | All |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Golden Globes | 5,538 | 3,352 | 12 | 209 | | | | | | 9,111 |
-| BAFTA | 6,724 | | | 272 | | | | | | 6,996 |
+| Golden Globes | 5,539 | 3,352 | 12 | 209 | | | | | | 9,112 |
+| BAFTA | 6,723 | | | 272 | | | | | | 6,995 |
 | BAFTA TV | | 5,007 | | 174 | | | | | | 5,181 |
 | BAFTA TV Craft | | 2,017 | | 24 | | | | | | 2,041 |
-| Cannes | 4,908 | | | 149 | 986 | 973 | 3,774 | 652 | 1,327 | 12,769 |
-| Venice | 4,903 | 61 | | 283 | 1,786 | 3,461 | 1,139 | 7,849 | 1,305 | 20,787 |
-| Berlin | 5,727 | 72 | | 190 | 1,616 | 3,259 | 4,886 | 2,888 | 1,710 | 20,348 |
-| **Total** | **27,800** | **10,509** | **12** | **1,301** | **4,388** | **7,693** | **9,799** | **11,389** | **4,342** | **77,233** |
+| Cannes | 4,906 | | | 149 | 998 | 972 | 3,774 | 651 | 1,326 | 12,776 |
+| Venice | 4,901 | 61 | | 285 | 1,836 | 3,461 | 1,137 | 7,849 | 1,304 | 20,834 |
+| Berlin | 5,727 | 72 | | 190 | 1,695 | 3,258 | 4,880 | 2,886 | 1,709 | 20,417 |
+| **Total** | **27,796** | **10,509** | **12** | **1,303** | **4,529** | **7,691** | **9,791** | **11,386** | **4,339** | **77,356** |
 
-**New in this release (25 December 2026):**
+**New in this release (25 December 2026, evening):**
 
-- **77,233 rows, up from 68,825.**
-- **BAFTA's television awards:** the whole of BAFTA's own list for the British Academy Television Awards (1955–2026) and the Television Craft Awards (2000–2026), 7,222 rows. They have their own values in `award`, `BAFTA TV` and `BAFTA TV Craft`, so `BAFTA` alone still means the film awards, and `main` is the same coverage as before.
-- **The Berlinale's Forum without gaps:** about 1,130 more films of 1971–2008, from the archive of the Arsenal, which runs the section.
-- **More IDs:** about 6,700 rows of the last release gained a TMDB number and 1,600 an IMDb number; more people are identified too.
-- **Corrections:** every linked person was compared with the film's credits, and about 80 rows that pointed to a namesake were put right.
+- **Many more IDs.** 4,838 rows of films and programmes that had no ID at all now have one, and so do about 6,700 credits of people. 92% of the rows that name a work have an ID now (85% before), and 95% of the people named (87% before).
+- **Wrong IDs corrected.** About 50 rows had stood on another film of the same title, four BAFTA winners among them. About 200 credits had pointed to a namesake.
+- **161 more prizes of independent juries** at Berlin, Venice and Cannes. 41 rows are gone, most of them doubles.
+- 77,356 rows. The columns and row numbers are the same.
 
 The [changelog](https://github.com/fluzao/film-awards-db/blob/main/CHANGELOG.md) has the details, and what changed in earlier releases.
 
-Released 25 December 2026. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
+Released 25 December 2026, evening. The 84th Golden Globes (January 2027) have nominations only; the winners will be added after the ceremony.
 
 **Also available on** [Kaggle](https://www.kaggle.com/datasets/piripak/golden-globes-and-cannes-awards-with-imdbtmdb-ids) and [Hugging Face](https://huggingface.co/datasets/piripak/film-awards-db). This repository is the home of the dataset: the code is here, and corrections are welcome as issues.
 
@@ -58,7 +57,7 @@ Released 25 December 2026. The 84th Golden Globes (January 2027) have nomination
 - [`data/sections.csv`](data/sections.csv) — which heading of a Wikipedia page belongs to which scope and section, with notes on the cases that could be read two ways.
 - [`data/main-sections.csv`](data/main-sections.csv) — the section of each category of the `main` rows, by years, with notes on the cases that could be read two ways.
 - [`data/category-map.csv`](data/category-map.csv) and [`data/category-groups.csv`](data/category-groups.csv) — the category map: each category of each award under a group (`Top Prize`, `Best Director`, `Best Short Film`, `FIPRESCI Prize`…), so that one kind of prize can be followed across awards and years; see [Category map](#category-map).
-- [`data/evidence.csv`](data/evidence.csv) — what the sources say about the rows (14 have no line yet): `row_id`, `source`, `reference`, `read_on` (empty where the reading date was not kept), `verdict` (`agrees`, `differs`, `not listed`), `differences`, `independent`.
+- [`data/evidence.csv`](data/evidence.csv) — what the sources say about the rows (12 have no line yet): `row_id`, `source`, `reference`, `read_on` (empty where the reading date was not kept), `verdict` (`agrees`, `differs`, `not listed`), `differences`, `independent`.
 - [`data/decisions.csv.zip`](data/decisions.csv.zip) — every change since December 2026: the old value, the new one, the reason and the sources (zipped for its size; pandas reads it as it is).
 - [`data/rejected.csv`](data/rejected.csv) — what a source has and this file does not, with the reason, or marked `open` where it is not settled.
 - The other files in `data/` (`*-additions.csv`, `people-awards.csv`, `notes.csv`, `found-ids.csv` and the like) are the lists of additions and corrections used while the file was still built by script. Their content is in the table now; they are kept for reference and no longer updated.
@@ -114,25 +113,25 @@ Every row belongs to exactly one scope.
 
 | `scope` | Rows | What it holds | Awards and years | `result` | Rows with an IMDb ID |
 |---|--:|---|---|---|--:|
-| `main` | 27,800 | The film categories of the Golden Globes and BAFTA; the festivals' official selections and official prizes, short-film prizes included | all five, 1932–2027 | won, nominated, selected | 97.7% |
-| `television` | 10,509 | BAFTA's television and television craft awards (7,024 rows), the Golden Globes' television categories (3,352 rows), and the series shown in a festival's own strand for series (133 rows: Venezia TV, Venice's Out of Competition – Series, Berlinale Series, Berlinale Special – Series) | BAFTA 1955–2026, craft on its own from 2000; Golden Globes 1956–1957 and 1961–2027 (the television awards of 1958–1960 went to people and are `person` rows); Venice from 1974, with gaps; Berlin 2015–2023 and 2026 | won, nominated, selected | 84.8% |
+| `main` | 27,796 | The film categories of the Golden Globes and BAFTA; the festivals' official selections and official prizes, short-film prizes included | all five, 1932–2027 | won, nominated, selected | 99.0% |
+| `television` | 10,509 | BAFTA's television and television craft awards (7,024 rows), the Golden Globes' television categories (3,352 rows), and the series shown in a festival's own strand for series (133 rows: Venezia TV, Venice's Out of Competition – Series, Berlinale Series, Berlinale Special – Series) | BAFTA 1955–2026, craft on its own from 2000; Golden Globes 1956–1957 and 1961–2027 (the television awards of 1958–1960 went to people and are `person` rows); Venice from 1974, with gaps; Berlin 2015–2023 and 2026 | won, nominated, selected | 93.7% |
 | `podcast` | 12 | The Golden Globes' Best Podcast award | Golden Globes 2026–2027 | won, nominated | 5 of 12 |
-| `person` | 1,301 | Honours to a person or an organisation that name no film: career awards, fellowships, tributes, the BAFTA Rising Star nominees, BAFTA's special television awards. An honour a partner gives at a festival (the Trophée Chopard, the Carrosse d'Or, the Pierre Angénieux tribute, the Special Teddy Award) is `person` too, not `independent`. The recipient is in `nominees`; `film` is empty | all, 1951–2026 | won; nominated for Rising Star, World Film Favorite and four early Cecil B. DeMille nominees | 91.2% (rows whose recipient has an IMDb number) |
-| `independent` | 4,388 | Prizes given at a festival by a jury or sponsor that is not the festival's: FIPRESCI, the Ecumenical Jury and SIGNIS, the Queer Palm, the Teddy Award, the Pasinetti Award and many others (237 names of juries and prizes, some of them one prize under two names); also the prizes that partners give inside a parallel section (Label Europa Cinemas, SACD and the like), with `section` naming that section | Cannes 1946–2026, Venice 1934–2026, Berlin 1954–2026 | won; a few nominated | 98.2% |
-| `classics` | 7,693 | Old films shown again: Cannes Classics and Cinéma de la Plage; Venice Classics, Venice's retrospectives and homages, from the festival's pages and the Biennale's archive; the Berlinale's Retrospective, Homage and Berlinale Classics; with the Venice Classics prizes | Cannes 2000–2026, Venice 1938–2026, Berlin 1977–2026 | selected, won | 87.0% |
-| `parallel` | 9,799 | Sections run beside a festival by another organisation, with their line-ups, short-film programmes and own prizes: Critics' Week, Directors' Fortnight and ACID at Cannes; Critics' Week and Giornate degli Autori at Venice; Forum and Forum Expanded at Berlin | Cannes 1962–2026, Venice 1984–2026, Berlin 1971–2026 | selected, won | 79.9% |
-| `sidebar` | 11,389 | The festivals' other sections, with their prizes: La Cinef and the Immersive Competition at Cannes; Venice Immersive, Biennale College, the side sections of earlier decades (Informativa, Officina Veneziana, Finestra sulle Immagini, Nuovi Territori and others) and the narrow-gauge film shows of 1934–1936 (`Film a passo ridotto`) at Venice, with the separate shows of 1947–1968 (`Documentary and Short Film Show`, `Children's Film Show`, `Scientific Film and Art Documentary Show`, `Films on Art Show`, `Newsreel Show` and others) and their prizes; Generation and Perspektive Deutsches Kino at Berlin | Cannes 1998–2026, Venice 1934–2026, Berlin 1956–2026 | selected, won | 55.6% |
-| `shorts` | 4,342 | The festivals' short-film line-ups: the Cannes Short Film Competition, the short films of Venice's competitions of 1934–1942, Corto Cortissimo and the Orizzonti short films at Venice, Berlinale Shorts, and the short films shown out of competition. The short-film *prizes* are in `main` | Cannes 1946–2026, Venice 1932–2026, Berlin 1972–2026 | selected | 56.3% |
+| `person` | 1,303 | Honours to a person or an organisation that name no film: career awards, fellowships, tributes, the BAFTA Rising Star nominees, BAFTA's special television awards. An honour a partner gives at a festival (the Trophée Chopard, the Carrosse d'Or, the Pierre Angénieux tribute, the Special Teddy Award) is `person` too, not `independent`. The recipient is in `nominees`; `film` is empty | all, 1951–2026 | won; nominated for Rising Star, World Film Favorite and four early Cecil B. DeMille nominees | 91.7% (rows whose recipient has an IMDb number) |
+| `independent` | 4,529 | Prizes given at a festival by a jury or sponsor that is not the festival's: FIPRESCI, the Ecumenical Jury and SIGNIS, the Queer Palm, the Teddy Award, the Pasinetti Award and many others (241 names of juries and prizes, some of them one prize under two names); also the prizes that partners give inside a parallel section (Label Europa Cinemas, SACD and the like), with `section` naming that section | Cannes 1946–2026, Venice 1934–2026, Berlin 1954–2026 | won; a few nominated | 99.6% |
+| `classics` | 7,691 | Old films shown again: Cannes Classics and Cinéma de la Plage; Venice Classics, Venice's retrospectives and homages, from the festival's pages and the Biennale's archive; the Berlinale's Retrospective, Homage and Berlinale Classics; with the Venice Classics prizes | Cannes 2000–2026, Venice 1938–2026, Berlin 1977–2026 | selected, won | 91.0% |
+| `parallel` | 9,791 | Sections run beside a festival by another organisation, with their line-ups, short-film programmes and own prizes: Critics' Week, Directors' Fortnight and ACID at Cannes; Critics' Week and Giornate degli Autori at Venice; Forum and Forum Expanded at Berlin | Cannes 1962–2026, Venice 1984–2026, Berlin 1971–2026 | selected, won | 88.3% |
+| `sidebar` | 11,386 | The festivals' other sections, with their prizes: La Cinef and the Immersive Competition at Cannes; Venice Immersive, Biennale College, the side sections of earlier decades (Informativa, Officina Veneziana, Finestra sulle Immagini, Nuovi Territori and others) and the narrow-gauge film shows of 1934–1936 (`Film a passo ridotto`) at Venice, with the separate shows of 1947–1968 (`Documentary and Short Film Show`, `Children's Film Show`, `Scientific Film and Art Documentary Show`, `Films on Art Show`, `Newsreel Show` and others) and their prizes; Generation and Perspektive Deutsches Kino at Berlin | Cannes 1998–2026, Venice 1934–2026, Berlin 1956–2026 | selected, won | 67.5% |
+| `shorts` | 4,339 | The festivals' short-film line-ups: the Cannes Short Film Competition, the short films of Venice's competitions of 1934–1942, Corto Cortissimo and the Orizzonti short films at Venice, Berlinale Shorts, and the short films shown out of competition. The short-film *prizes* are in `main` | Cannes 1946–2026, Venice 1932–2026, Berlin 1972–2026 | selected | 73.6% |
 
 Things to know before counting:
 
-- **`main` is defined by history, not by a rule,** so it has a few odd members: 20 rows for 11 television programmes BAFTA honoured in film categories, 48 rows for series that a festival showed in a film section (`work_type` = `film`, the series number in `tmdb_tv`, a `note` on each), three honours to a person that name a film and the two winners of BAFTA's 60 Seconds of Fame (a competition for one-minute films).
+- **`main` is defined by history, not by a rule,** so it has a few odd members: 20 rows for 11 television programmes BAFTA honoured in film categories, 54 rows for series that a festival showed in a film section (`work_type` = `film`, the series number in `tmdb_tv`, a `note` on each), three honours to a person that name a film and the two winners of BAFTA's 60 Seconds of Fame (a competition for one-minute films).
 - **Counting films across scopes counts some twice.** A film in Critics' Week that won the Caméra d'Or has a `parallel` row and a `main` row; a prize of an independent jury usually goes to a film that also has its selection row; a film shown in two sections of one year has two rows, and the row outside `main` usually carries a `note` naming the other (a `main` row does not). A few works are rows both as a whole and in their parts, as the page and the festival's own list give them (*Dekalog* at Venice 1989, *Subway Stories* at Venice 1997, *11'09"01* at Venice 2002); the parts' notes say so.
 - **The year is the year of the screening.** In the classics sections it is not the year of the film: *A Touch of Zen* (1971) is a 2015 row.
 - **Who selects the films decides between `parallel` and `sidebar`.** The Berlinale's Forum is `parallel`: Arsenal, which founded it in 1971 as the International Forum of Young Cinema, selects its films, as the Société des réalisateurs de films does for the Directors' Fortnight. The other reading: the Berlinale presents the Forum as one of its own sections, and its archive lists it beside Panorama and Generation. If you follow the festival's own filing, treat `section` = `Forum` and `Forum Expanded` as Berlinale sections.
 - **Who gives a prize decides between `parallel` and `independent`.** A parallel section's own prize is `parallel`; a prize a partner gives inside it is `independent`, with the parallel section in `section`. Which is which was settled from the organisers' own sites; a prize whose giver stayed unclear is `independent` with a `note`.
 - **Short films are not marked by a column, and not all of them are in scope `shorts`.** `shorts` holds the festivals' own short-film competitions and programmes. The short-film programmes of the parallel sections are `parallel` rows whose `category` ends in `– Short films` (979 rows), La Cinef (`sidebar`) is a selection of student short films, and a short or medium-length film shown inside another section stays a row of that section. About 11,000 rows carry a `note` saying the film is short or giving a running time under 60 minutes, where that is known.
-- **Much of the file outside `main` comes from the festivals' own archives,** above all for Berlin and for Venice before 1970, where the English Wikipedia pages list little beyond the competition. Those rows were identified by a search of Wikidata on title, director and year, and many have no IDs. **An empty ID means the film was not identified here, not that IMDb or TMDB lacks it:** most of the IDs come from Wikidata, most of these films have no item there, and some have one under a title or spelling the search did not match. The share of rows with an IMDb ID in the table above says how far each scope can be joined to other data.
+- **Much of the file outside `main` comes from the festivals' own archives,** above all for Berlin and for Venice before 1970, where the English Wikipedia pages list little beyond the competition. Those rows were identified by a search on title, director and year, and some have no IDs. **An empty ID means the film was not identified here, not that IMDb or TMDB lacks it:** what is left was looked for in Wikidata, TMDB and IMDb's data files, and may be there under a title or spelling the search did not match. The share of rows with an IMDb ID in the table above says how far each scope can be joined to other data.
 - **Film and television are told apart by `award` and `scope`.** `award == "BAFTA"` is the film awards; add `BAFTA TV` and `BAFTA TV Craft` for television. Craft categories were part of the television awards before 2000 and are `BAFTA TV` rows there.
 
 Ready-made filters, with the file read as text (`film` is empty on person rows, and `tmdb` and `tmdb_tv` are identifiers, not numbers):
@@ -144,14 +143,14 @@ df = pd.read_csv("data/awards-db.csv", dtype=str, keep_default_na=False)
 
 | You want | Filter | Rows |
 |---|---|--:|
-| Nominees, winners and official selections: the dataset's first coverage | `df[df.scope == "main"]` | 27,800 |
-| Films only, in every part of the awards | `df[df.work_type == "film"]` | 65,041 |
-| Without the independent juries' prizes and the parallel sections | `df[~df.scope.isin(["independent", "parallel"])]` | 63,046 |
+| Nominees, winners and official selections: the dataset's first coverage | `df[df.scope == "main"]` | 27,796 |
+| Films only, in every part of the awards | `df[df.work_type == "film"]` | 65,162 |
+| Without the independent juries' prizes and the parallel sections | `df[~df.scope.isin(["independent", "parallel"])]` | 63,036 |
 | The films in the main competition at Cannes, Venice and Berlin (at Venice in 1934–1942 the competition for the Mussolini Cup) | `df[df.category == "In Competition"]` | 5,394 |
-| Films, without the classics sections (retrospectives and restorations) | `df[(df.work_type == "film") & (df.scope != "classics")]` | 57,348 |
-| Television programmes | `df[df.work_type == "tv"]` | 10,369 |
-| Every row that names a work (drops the honours to people) | `df[df.work_type != "no_work"]` | 75,787 |
-| Honours to people | `df[df.scope == "person"]` | 1,301 |
+| Films, without the classics sections (retrospectives and restorations) | `df[(df.work_type == "film") & (df.scope != "classics")]` | 57,471 |
+| Television programmes | `df[df.work_type == "tv"]` | 10,359 |
+| Every row that names a work (drops the honours to people) | `df[df.work_type != "no_work"]` | 75,898 |
+| Honours to people | `df[df.scope == "person"]` | 1,303 |
 
 "Television programmes" is 10,369 and not the 10,509 of the `television` scope: it also takes the 20 BAFTA rows in `main`, and leaves out 160 rows of the scope that are films or name no programme (an acting award given for the year's work, for example). The filter without independent juries and parallel sections is not exactly "what the festival gives itself": the honours partners give to people (scope `person`) stay in. Leaving out `classics` does not leave only new films: a retrospective or tribute inside another section (the Forum, the side sections of earlier decades) stays.
 
@@ -234,21 +233,21 @@ The five awards below are the `main` rows; the other scopes follow under [Outsid
 
 - **BAFTA's television awards (`BAFTA TV`, `BAFTA TV Craft`):** every nomination on BAFTA's own list, read from archived copies.
   - A nomination that names several programmes has one row for each, with a `note`. In the early years an award could go to a person for a year's work: the programmes listed are rows, and where none is named `film` is empty.
-  - An entry for one episode, or one edition of a strand such as Panorama, carries the numbers of its series, and the `note` says so. Teams credited as "Production Team" stand in `detail` only.
+  - An entry for one episode, a play in a strand or one edition of a programme such as Panorama has its own IMDb number where one was found, and otherwise the numbers of its series; the `note` says which. `tmdb_tv` is always the number of the series. Teams credited as "Production Team" stand in `detail` only.
   - BAFTA has moved the ceremonies it once dated 1966–1968 one year back, to 1965–1967, so there are no awards under 1968. Wikipedia still uses the older years; the rows say so.
   - Where BAFTA's list marks no winner, the winner was added when other sources settle it. One category stays open: Children's Programme: Factual 1994, where most lists name *It'll Never Work* but all seem to go back to IMDb. The Panorama interview with the Princess of Wales (Talk Show 1996) is `won`: the BBC returned the award in 2021, and the `note` says so.
-  - 84% of the rows that name a programme have at least one ID, and 65% of the people named. Programmes are identified least before 1970 and in sports and news, people in the sports, news and craft categories.
+  - 95% of the rows that name a programme have at least one ID, and 90% of the people named. Programmes are identified least before 1970 and in sports and news, people in the sports, news and craft categories.
   - BAFTA's list gives winners only for 1955–1964, 1966, 1967 and 1969, so there are no nominees in those years.
   - The Robert Flaherty documentary award and the short animation award of 1984–1991, which BAFTA also lists with television, are in the film awards.
 - **Television and podcast (Golden Globes):** the television categories as the English Wikipedia ceremony pages list them, from the first television awards of 1956, nominees and winners, and the Best Podcast award since 2026. A programme has its IMDb number and, for a series, TMDB's series number in `tmdb_tv`. A season of an anthology series nominated under its own title (*American Horror Story: Coven*) keeps that title and takes the IDs of the series. In 2023 there were two supporting awards for actors and two for actresses, one for series and one for limited series and television films; they are four categories that year. Five categories the pages lack come from the Globes' own records, with the reports of the time where they were found: Best Television Series – Drama 1963 (The Defenders), Best Television Special 1973 (the Globes' database names it Television Special – Variety or Musical, but the reports of the time say Television Special and its nominees were not variety programmes), the television-film award of 1976 and 1979 (filed under its later name, Best Limited or Anthology Series or Television Film) and Best Television Special – Variety or Musical 1982. Their winners are in the press of the time, except 1982's; most nominees rest on the Globes' list alone, and each row's `note` says so. International News Coverage 1963, which went to the Telstar satellite and names no programme, is a `person` row.
 - **Television at the festivals:** `television` only where the festival itself ran a strand for series: Venezia TV (1984 and 1986) and Out of Competition – Series at Venice, Berlinale Series and Berlinale Special – Series at Berlin, `result` = `selected`, except the Berlinale Series Award of 2023 (`won`, two rows). A series a festival showed in a film section (Cannes Premiere, Out of Competition, Berlinale Special) is a row of that section in `main`, `work_type` = `film`, with the series number in `tmdb_tv` and a `note`.
 - **Honours to people:** career and honorary awards (Cecil B. DeMille Award, BAFTA Fellowship, Honorary Golden Bear, Golden Lion for Lifetime Achievement, Honorary Palme d'Or), tributes, and awards to newcomers that name no film (BAFTA Rising Star, with its nominees). BAFTA's special television awards come from its own list. The others are reviewed by hand in [`data/people-awards.csv`](data/people-awards.csv); each line names its sources, the award's own list first where there is one, and says where sources disagree. Honours a partner gives at a festival (the Trophée Chopard, the Société des réalisateurs de films' Carrosse d'Or, the Pierre Angénieux tribute, the Special Teddy Award) are here too, not among the independent juries' prizes.
-- **Independent juries (Cannes, Venice, Berlin):** the prizes of the critics', church, youth and trade juries and of sponsors, from the festival pages of Wikipedia in several languages, the festivals' own lists, the juries' own sites (FIPRESCI, Interfilm, the Teddy Award, the Critics' Week, the Directors' Fortnight, the Giornate degli Autori) and, for the last gaps, Filmweb's lists of each year's prizes. 198 rows rest on one source and say so in `note`. A prize keeps the name its source gives it, so one prize can appear under two names in different years.
+- **Independent juries (Cannes, Venice, Berlin):** the prizes of the critics', church, youth and trade juries and of sponsors, from the festival pages of Wikipedia in several languages, the festivals' own lists, the juries' own sites (FIPRESCI, Interfilm, the Teddy Award, the Critics' Week, the Directors' Fortnight, the Giornate degli Autori) and, for the last gaps, Filmweb's lists of each year's prizes. 170 rows rest on one source and say so in `note`. A prize keeps the name its source gives it, so one prize can appear under two names in different years.
 - **Classics:** the films as the festival pages list them, completed from the festivals' own archives. A film's IDs come from the article the page links, and only when that film's director is the one the page names, or from a search by title, director and year together. A classics film is never identified by its title alone, because old titles have too many namesakes.
 - **Venice's separate shows of 1947–1968:** beside the Mostra the Biennale ran shows of documentaries and shorts, scientific films, films on art, children's films and newsreels, each with its own jury and prizes. Line-ups and prizes come from the Biennale's archive. `category_label` keeps the archive's Italian heading. A film shown in two shows of one year has two rows. The film markets of those years are left out. Few of these films are on Wikidata, and for about 490 the archive names no director. The other reading: these are events of their own and not part of the festival; to leave them out, drop the `sidebar` rows of Venice for 1947–1968.
-- **Parallel sections:** line-ups, short-film programmes and the sections' own prizes (the Critics' Week Grand Prize, the Giornate's GdA Director's Award and others). The Forum and Forum Expanded come mostly from the Berlinale's archive and, for 1971–2008, from the programme archive of the Arsenal, the only source for most of 1972–1981; the English pages list the Forum for nine years only (1971, 2011, 2013, 2015, 2022–2026). Where a page lists the Forum Expanded works inside the Forum's table (2023–2025), they are filed under `Forum Expanded` as in the other years. 32 of the archive's Forum and Forum Expanded entries (and 5 of its Retrospective entries) are programmes of several films, exhibitions, a concert or a talk, not single films; they are kept as listed, with a `note`. Critics' Week, Directors' Fortnight and Giornate prizes missing from the pages were added from the organisers' own sites, archived copies included.
+- **Parallel sections:** line-ups, short-film programmes and the sections' own prizes (the Critics' Week Grand Prize, the Giornate's GdA Director's Award and others). The Forum and Forum Expanded come mostly from the Berlinale's archive and, for 1971–2008, from the programme archive of the Arsenal, the only source for most of 1972–1981; the English pages list the Forum for nine years only (1971, 2011, 2013, 2015, 2022–2026). Where a page lists the Forum Expanded works inside the Forum's table (2023–2025), they are filed under `Forum Expanded` as in the other years. 33 of the archive's Forum and Forum Expanded entries (and 5 of its Retrospective entries) are programmes of several films or exhibitions, not single films; they are kept as listed, with a `note`. About 90 Forum Expanded rows are installations, live performances or works of the section's exhibition, and say so. Concerts and talks are left out. Critics' Week, Directors' Fortnight and Giornate prizes missing from the pages were added from the organisers' own sites, archived copies included.
 - **Sidebars:** the festivals' other sections as the pages and the festivals' own lists give them, with their prizes (the La Cinef prizes, the Generation juries' Crystal Bears, the Venice Immersive awards). Virtual-reality works and installations are `work_type` = `immersive`. The Berlinale's section for children and young people is under its later name `Generation` also for 1982–2006, when it was the Kinderfilmfest, and under `Generation Kplus` and `Generation 14plus` where the source names the two competitions. A sidebar film found by its title is refused when Wikidata's item names another director than the page. Two Venice sections sit in two scopes: Informativa is `sidebar` for 1957–1962 and 1968 but `main` for 1969 and 1971, the years without a competition, and the Venice Spotlight line-up (2025–2026) is `main` with its audience award in `sidebar`.
-- **Short-film line-ups:** the competitions and programmes of short films. Many of these films are not on Wikidata, so only some rows have IDs (56.3%).
+- **Short-film line-ups:** the competitions and programmes of short films. Many of these films are in no database, so only some rows have IDs (73.6%).
 - **A film named without a link** on a row outside `main` takes the IDs of the same film's row at the same festival in the same year when the title is the same and all rows of that title there are one film; a line-up row also needs a person in common (the same person item, or a surname named on both rows), while a prize row does not, because a prize at a festival goes to a film shown there that year (a short film's line-up row and its prize row in `main`, an independent jury's prize and the film's row in a parallel section). The row's `note` says which row lent the IDs and why. A line-up row whose title agrees but whose people cannot be compared stays without IDs.
 - **Not included:** BAFTA's children's, games, Scotland and Cymru awards (separate ceremonies); the film markets and fringe events; Venice's virtual-reality programmes of 2017–2021.
 - **Known gaps inside the years the table gives:** no Venice Critics' Week rows for 1995–1996; no Homage at Berlin for 1997–2006, 2021 and 2025–2026, and no Berlin classics rows at all for 2021; no Venice Classics for 2021; few or no short-film line-ups at Venice between 1952 and 1996 outside the shows of 1947–1968; no Berlin `sidebar` rows for 1965–1981; the Cannes Critics' Week's own prizes for 2000 and from 2002, the Venice Critics' Week's from 2004, and the Giornate degli Autori's for 2005, 2010 and from 2013.
@@ -258,20 +257,20 @@ The five awards below are the `main` rows; the other scopes follow under [Outsid
 | What | Source |
 |---|---|
 | The starting point: Golden Globes, BAFTA, the festivals' selections, prizes and many of their other sections | English Wikipedia's ceremony and festival articles |
-| 11,482 Venice rows the pages lack: line-ups, side sections, retrospectives, the shows of 1947–1968, prizes | The Biennale's archive ([ASAC](https://asac.labiennale.org/)) and its lists of collateral awards |
-| 12,361 Berlin rows the pages lack: Forum, Panorama, Retrospective, Generation, short films, prizes | The Berlinale's archive (berlinale.de) |
+| 11,478 Venice rows the pages lack: line-ups, side sections, retrospectives, the shows of 1947–1968, prizes | The Biennale's archive ([ASAC](https://asac.labiennale.org/)) and its lists of collateral awards |
+| 12,348 Berlin rows the pages lack: Forum, Panorama, Retrospective, Generation, short films, prizes | The Berlinale's archive (berlinale.de) |
 | 1,134 Berlin rows of the Forum | The Arsenal's archive of the Forum's programme sheets (arsenal-berlin.de) |
-| 806 Cannes rows: classics, short films, La Cinef, prizes; 249 of the ACID programme | The Festival de Cannes' own lists; lacid.org |
+| 804 Cannes rows: classics, short films, La Cinef, prizes; 249 of the ACID programme | The Festival de Cannes' own lists; lacid.org |
 | The prizes of the independent juries | The juries' and sections' own sites (fipresci.org, inter-film.org, teddyaward.tv, semainedelacritique.com, quinzaine-cineastes.fr, sicvenezia.it, giornatedegliautori.com), Wikipedia in German, French and Italian, Filmweb |
 | Golden Globes corrections and additions | The Golden Globes' records (goldenglobes.com), their awards database as archived in 2006, the Los Angeles Times' list of winners |
 | BAFTA's television awards; corrections, additions and people of its film awards | BAFTA's results pages (archived copies at web.archive.org) |
 | Single cases | The press of the time (Variety, Boxoffice, Motion Picture Exhibitor, Kinematograph Weekly, l'Unità, Bianco e nero, Dutch newspapers on Delpher), film archives and catalogues; `detail`, `note` and `evidence.csv` name them |
 | 5 Cannes competition films | The [gt](https://github.com/rstudio/gt) package, `data-raw/films.csv` (MIT) |
-| IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) (CC0); for some films without a Wikidata item, IMDb numbers found by title and checked by director (each has a `note`); [TMDB](https://www.themoviedb.org/)'s API for TMDB numbers Wikidata lacks, and for people through a film's credits |
+| IMDb, TMDB and Wikidata IDs | [Wikidata](https://www.wikidata.org/) (CC0); for some films without a Wikidata item, IMDb numbers found by title and checked by director (each has a `note`); [TMDB](https://www.themoviedb.org/)'s API and [IMDb's public data files](https://developer.imdb.com/non-commercial-datasets/) for numbers Wikidata lacks, and for people through a film's credits |
 
-Only facts were taken: what was shown, nominated or awarded, when, and to whom. From TMDB only the numbers were taken, no titles, texts or pictures. This product uses the TMDB API but is not endorsed or certified by TMDB.
+Only facts were taken: what was shown, nominated or awarded, when, and to whom. From TMDB and IMDb only the numbers were taken, no texts or pictures. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-Films are identified through the Wikipedia article an entry links to, or by a search of Wikidata or TMDB on title, director and year; television programmes by title and the years they ran. A title alone does not count, except in a few cases read by hand that say so in `note`.
+Films are identified through the Wikipedia article an entry links to, or by a search of Wikidata, TMDB or IMDb's data files on title, director and year; television programmes by title and the years they ran. A title alone does not count. Where the row names nobody to compare, title and year had to do, and the `note` says so.
 
 ## Accuracy
 
@@ -279,18 +278,19 @@ Films are identified through the Wikipedia article an entry links to, or by a se
 
 | Award | `main`: two or more | one | none | other scopes: two or more | one | none |
 |---|--:|--:|--:|--:|--:|--:|
-| Golden Globes | 5,261 | 270 | 7 | 1,350 | 2,217 | 6 |
-| BAFTA | 5,944 | 762 | 18 | 7 | 265 | 0 |
+| Golden Globes | 5,261 | 271 | 7 | 1,350 | 2,217 | 6 |
+| BAFTA | 5,944 | 761 | 18 | 7 | 265 | 0 |
 | BAFTA TV | | | | 2 | 5,179 | 0 |
 | BAFTA TV Craft | | | | 25 | 2,016 | 0 |
-| Cannes | 3,956 | 932 | 20 | 2,467 | 5,368 | 26 |
-| Venice | 3,827 | 1,060 | 16 | 3,374 | 12,499 | 11 |
-| Berlin | 2,825 | 2,893 | 9 | 4,300 | 10,256 | 65 |
+| Cannes | 3,956 | 930 | 20 | 2,469 | 5,375 | 26 |
+| Venice | 3,827 | 1,058 | 16 | 3,379 | 12,541 | 13 |
+| Berlin | 2,825 | 2,893 | 9 | 4,328 | 10,301 | 61 |
 
 "Agree" means that the source has the same award, year, film, result and people. It does not cover the IDs. Sources copy each other, so two lines are not always two independent witnesses. Most rows outside `main` rest on one source, usually the festival's own archive, which is the authority on what it showed. "None" means that no source has the row exactly as it stands: the sources differ in a detail, or their reading was not kept.
 
-- 35 rows are marked disputed in `note`: the evidence could not settle them, and the cautious value stands.
-- **Checks on what is new:** a second reader, who was not given our conclusions, went through 70 television rows drawn at random: no wrong ID among the 45 it could check on IMDb, and all 20 results it compared were right. Another checked 60 people whom the films' credits could not confirm: 57 confirmed, two very likely, one doubtful, none wrong. The pages of the latest ceremonies were read again before the release: no winner had changed, and BAFTA's own list confirms the television craft winners of 2026.
+- 19 rows are marked disputed in `note`: the evidence could not settle them, and the cautious value stands.
+- **Checks of the IDs:** the films' and people's IMDb numbers were compared with IMDb's data files of 25 December 2026: is the row's director credited on the film, does the running time fit the festival's, is the number still alive, is the person's trade the one of the category. What did not fit was read case by case. For 92 people credited in `main`, a second reader chose the number without being told ours, and chose the same one in 90.
+- **The latest ceremonies** were read again on 24 December 2026: no winner had changed.
 - **Against the Academy's data:** the reader of the Wikipedia pages, run on the Oscars pages, found 93.8% of the nominated films in the Academy's official data, with 0.2% of its matches wrong, and 98% of the winners.
 
 The rows outside `main` have been checked less: expect some doubles and wrong IDs to remain, and please report them as issues.
