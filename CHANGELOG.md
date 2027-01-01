@@ -2,6 +2,49 @@
 
 What changed in each release of the dataset, newest first. A release is named by its date. From the release of 23 December 2026 on, every single change is in [`data/decisions.csv.zip`](data/decisions.csv.zip), with the old value, the new one, the reason and the sources.
 
+## 1 January 2027
+
+95,194 rows (35,039 `main`), up from 85,058 (27,823 `main`).
+
+| Award | Before | Now |
+|---|--:|--:|
+| Golden Globes | 9,112 | 9,112 |
+| BAFTA | 6,992 | 6,992 |
+| BAFTA TV | 5,181 | 5,181 |
+| BAFTA TV Craft | 2,041 | 2,041 |
+| BAFTA Children's | 2,044 | 2,044 |
+| BAFTA Scotland | 1,338 | 1,338 |
+| BAFTA Cymru | 3,007 | 3,007 |
+| BAFTA Games | – | 2,287 |
+| BAFTA Interactive | – | 399 |
+| European Film Awards | – | 2,623 |
+| César | – | 4,827 |
+| Cannes | 13,090 | 13,090 |
+| Venice | 21,675 | 21,675 |
+| Berlin | 20,578 | 20,578 |
+
+**If you already use the file**
+- **`scope` = `main` now holds seven awards.** A filter on `main` alone returns the European Film Awards and the César too (7,216 rows). For the earlier coverage add `award` in Golden Globes, BAFTA, Cannes, Venice, Berlin.
+- `BAFTA Games` and `BAFTA Interactive` are under the scope `branch`; their honours to people and companies are `person`.
+- No row is gone, and no result, film or category of an earlier row has changed. The columns and the row numbers are the same.
+- On `César` rows `film` is the French title, as the Academy lists it, and `original_title` the original one. The César keep the French name each category had that year; the category map joins them.
+- The category map has 12 new groups: 11 for games (`Games – …`) and `Digital – Website, Disc or Interactive Work`. The category `Game` of BAFTA Children's, Scotland and Cymru moved there from `Television – Other Craft Prize`.
+
+**Added**
+- The European Film Awards since 1988, from the European Film Academy's site, and the LUX Audience Award given with the European Parliament. 14 rows are no longer on the Academy's site and rest on two other sources; their `note` names them.
+- The César since 1976, from the Academy's database, compared with French Wikipedia entry by entry.
+- BAFTA's games awards (2004–2026) and Interactive Awards (1998–2005), from BAFTA's own pages.
+- First Wikidata items for 83 earlier rows, and a few numbers of films and people that were missing.
+
+**Known limits**
+- The 84th Golden Globes and the 39th European Film Awards (both January 2027) have nominations only.
+- Websites, discs and installations of the Interactive Awards are in no film database: 31% of the rows have an ID.
+
+**Checked**
+- A second reader who did not see our values looked up 90 random rows of the European Film Awards and the César: one was wrong, a double on the César Academy's list, now out. For 60 random rows of those added from the Academy's film pages and other sources, result, film number and person were the same in all 60. For 70 rows of the games awards every number the reader found was the same as ours.
+- The latest three years of the five older awards were read again on 1 January 2027: no winner had changed.
+- The new lines of the category map had a second blind reading.
+
 ## 26 December 2026
 
 85,058 rows (27,823 `main`), up from 77,356 (27,796 `main`).

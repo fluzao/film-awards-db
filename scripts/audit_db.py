@@ -18,7 +18,7 @@ import statistics
 ap = argparse.ArgumentParser()
 ap.add_argument('db')
 ap.add_argument('--out', default='audit.csv')
-ap.add_argument('--awards', default='Golden Globes,BAFTA,BAFTA TV,BAFTA TV Craft,Cannes,Venice,Berlin,Oscars')
+ap.add_argument('--awards', default='Golden Globes,BAFTA,BAFTA TV,BAFTA TV Craft,European Film Awards,César,Cannes,Venice,Berlin,Oscars')
 ap.add_argument('--scope', default='main')
 ap.add_argument('--cache', default=None, help="the build's cache folder (default: cache/ beside scripts/), for the credits of check 11")
 a = ap.parse_args()

@@ -98,3 +98,15 @@ Television – Best Screenplay,Writing,"A prize for screenplay in television, an
 Television – Best Sound,Craft,"A prize for sound in television, any genre.",BAFTA TV Craft: Sound: Factual; BAFTA TV Craft: Sound: Fiction; BAFTA TV Craft: Sound: Fiction/Entertainment
 Television – Best Visual Effects,Craft,"A prize for visual effects in television, any genre.","BAFTA TV Craft: Special, Visual & Graphic Effects; BAFTA TV Craft: Visual Effects; BAFTA TV Craft: Visual Effects & Graphic Design"
 Television – Other Craft Prize,Craft,"A television prize for craft work that has no group of its own (technical, titles and graphics, craft teams, interactive).",BAFTA TV Craft: Entertainment Craft Team; BAFTA TV Craft: Titles & Graphic Identity; BAFTA TV Craft: Digital Creativity
+Games – Best Game,Picture,The award's prize for the best video game of the year.,BAFTA Games: Best Game
+Games – Genre or Platform Prize,Picture,"A prize for the best game of one genre, platform, audience or way of playing.",BAFTA Games: Sports; BAFTA Games: Handheld; BAFTA Games: Multiplayer; BAFTA Games: Family; BAFTA Scotland: Game
+Games – Other Game Prize,Picture,"A prize to a game for something other than genre or craft: a first game, a British game, a new property, a game kept alive by updates, a purpose beyond entertainment.",BAFTA Games: Debut Game; BAFTA Games: British Game; BAFTA Games: Evolving Game
+Games – Best Performance,Acting,"A prize for a performance in a game; lead and supporting together, or lead where a supporting prize exists.",BAFTA Games: Performer; BAFTA Games: Performer in a Leading Role
+Games – Best Supporting Performance,Acting,A prize for a supporting performance in a game.,BAFTA Games: Performer in a Supporting Role
+Games – Best Writing,Writing,"A prize for the story, script, characters or narrative of a game.",BAFTA Games: Narrative; BAFTA Games: Story; BAFTA Games: Screenplay
+Games – Best Art and Animation,Craft,"A prize for the art direction, look or animation of a game.",BAFTA Games: Artistic Achievement; BAFTA Games: Animation
+Games – Best Music,Craft,"A prize for the music of a game, written for it or chosen.",BAFTA Games: Music; BAFTA Games: Original Score; BAFTA Games: Soundtrack
+Games – Best Sound,Craft,A prize for the sound of a game.,BAFTA Games: Audio Achievement; BAFTA Games: Sound
+Games – Best Design,Craft,A prize for the design or the play of a game.,BAFTA Games: Game Design; BAFTA Games: Gameplay
+Games – Technical Prize,Craft,A prize for the technology or an innovation of a game.,BAFTA Games: Technical Achievement; BAFTA Games: Game Innovation
+"Digital – Website, Disc or Interactive Work",Picture,"A prize for a website, a disc, an interactive programme or installation, or for one quality of such a work (factual, learning, design, news).",BAFTA Interactive: Factual; BAFTA Interactive: Online Learning; BAFTA Interactive: Interactive TV

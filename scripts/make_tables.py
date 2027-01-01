@@ -29,7 +29,7 @@ rows = [r for r in csv.DictReader(open(args.db)) if scopes is None or r.get('sco
 lib = json.load(open(args.library)) if args.library else None
 by_imdb = {f['imdb']: f for f in lib if f.get('imdb')} if lib else {}
 
-AWARDS = [a for a in ['Oscars', 'Golden Globes', 'BAFTA', 'Cannes', 'Venice', 'Berlin'] if any(r['award'] == a for r in rows)]
+AWARDS = [a for a in ['Oscars', 'Golden Globes', 'BAFTA', 'European Film Awards', 'César', 'Cannes', 'Venice', 'Berlin'] if any(r['award'] == a for r in rows)]
 FESTIVALS = ('Cannes', 'Venice', 'Berlin')
 key = lambda r: r['imdb'] or r['wikidata'] or ('t:' + r['film'].lower())
 films, winners, owned = defaultdict(set), defaultdict(set), defaultdict(set)
