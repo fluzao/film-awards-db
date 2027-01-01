@@ -1,15 +1,17 @@
 # Film awards dataset (CSV): Golden Globes, BAFTA (film, television and games), European Film Awards, César, Cannes, Venice and Berlin nominees and winners, with IMDb, TMDB and Wikidata IDs
 
-A dataset in one CSV file covering seven major film awards from their first edition to today:
+**Who won what at the big film awards, in one CSV file.** Nominees and winners of the Golden Globes, BAFTA, the European Film Awards and the César, and the official selections and prizes of Cannes, Venice and Berlin, from 1932 to today: 95,194 rows.
 
-- **Golden Globes** (film categories) and **BAFTA Film Awards**: every nominee and winner.
-- **BAFTA Television Awards** and **Television Craft Awards**: every winner since 1955 and every nominee BAFTA lists; with BAFTA's children's awards, its awards in Scotland and Wales, and its games and interactive awards.
-- **European Film Awards** and **César** (film categories): every nominee and winner on the two academies' own sites.
-- **Cannes, Venice and Berlin film festivals**: every film in the official selection, and the winners of the official prizes (Palme d'Or, Golden Lion, Golden Bear and the rest, short-film prizes included).
+Every film and person that could be identified has its **IMDb, TMDB and Wikidata ID**, so the file joins with ratings, budgets, cast lists or your own film collection without matching titles.
 
-These nominees, winners and official selections are the core of the dataset: 35,039 rows, marked `main` in the `scope` column. Around them the file holds the other parts of each award, 60,155 rows more, each marked with its own scope: the television awards of the Golden Globes and BAFTA, BAFTA's awards for children's programmes, regions and games, honours given to people, the prizes of independent juries at the festivals, and the festivals' classics sections, parallel sections (Critics' Week, Directors' Fortnight, Forum and others), other sections and short-film line-ups. **For the nominees, winners and official selections alone, keep the rows where `scope` is `main`.** See [Scopes](#scopes).
+**Three things it can tell you**
+- *Emilia Pérez* has the most prizes of any film at these seven awards: 20.
+- Seven films won at five of the seven awards: *Cinema Paradiso*, *Cyrano de Bergerac*, *All About My Mother*, *The Artist*, *Amour*, *Anatomy of a Fall* and *Emilia Pérez*.
+- Roman Polanski and Paul Thomas Anderson have won best director at five of them, more than anyone else.
 
-Each row carries the film's **IMDb, TMDB and Wikidata IDs** and the same three IDs for the **people** (actors, directors, writers), so it can be joined to other film data.
+**How good is it?** The data comes from the awards' own sites and archives wherever they can be read, and from Wikipedia. Known doubts are written on the row, and every change has its source in the files beside it. 99% of the main film rows have an IMDb ID.
+
+The nominees, winners and official selections are the core of the dataset: 35,039 rows, marked `main` in the `scope` column. Around them the file holds the other parts of each award, 60,155 rows more, each marked with its own scope: the television awards of the Golden Globes and BAFTA, BAFTA's awards for children's programmes, regions and games, honours given to people, the prizes of independent juries at the festivals, and the festivals' classics sections, parallel sections (Critics' Week, Directors' Fortnight, Forum and others), other sections and short-film line-ups. **For the nominees, winners and official selections alone, keep the rows where `scope` is `main`.** See [Scopes](#scopes).
 
 Other open datasets of these awards match on title text. Wikidata itself holds only a handful of nominations per year for most of them. This dataset adds the identifiers.
 
