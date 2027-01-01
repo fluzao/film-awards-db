@@ -662,6 +662,7 @@ def apply(a):
                                     'read_on': g('read_on'), 'category': o.get('category', ''), 'result': o['result'], 'says': o.get('source_says') or o.get('sheet'),
                                     'status': {'reject': 'rejected', 'done': 'settled'}.get(z['do'], 'open'), 'reason': z['reason'], 'batch': p['batch']})
     new = {(e['row_id'], e['source']) for e in p.get('evidence', [])}  # a source read again replaces its older line; git keeps that
+    new |= {(e['row_id'], e['source']) for e in p.get('drop_evidence', [])}  # lines put in under a wrong source name
     s.t['evidence'] = [e for e in s.t['evidence'] if (e['row_id'], e['source']) not in new]
     s.t['evidence'] += [{c: e.get(c, '') for c in TABLES['evidence']} for e in p.get('evidence', [])]
     s.t['evidence'].sort(key=lambda e: (int(e['row_id']), e['source']))

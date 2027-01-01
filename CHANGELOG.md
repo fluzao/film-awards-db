@@ -2,6 +2,53 @@
 
 What changed in each release of the dataset, newest first. A release is named by its date. From the release of 23 December 2026 on, every single change is in [`data/decisions.csv.zip`](data/decisions.csv.zip), with the old value, the new one, the reason and the sources.
 
+## 26 December 2026
+
+85,058 rows (27,823 `main`), up from 77,356 (27,796 `main`).
+
+| Award | Before | Now |
+|---|--:|--:|
+| Golden Globes | 9,112 | 9,112 |
+| BAFTA | 6,995 | 6,992 |
+| BAFTA TV | 5,181 | 5,181 |
+| BAFTA TV Craft | 2,041 | 2,041 |
+| BAFTA Children's | – | 2,044 |
+| BAFTA Scotland | – | 1,338 |
+| BAFTA Cymru | – | 3,007 |
+| Cannes | 12,776 | 13,090 |
+| Venice | 20,834 | 21,675 |
+| Berlin | 20,417 | 20,578 |
+
+**If you already use the file**
+- Three new awards, `BAFTA Children's`, `BAFTA Scotland` and `BAFTA Cymru`, under the new `scope` value `branch` (their honours to people are `person`). `work_type` has two new values, `game` and `other`. To leave them out: `award` not one of the three.
+- 156 rows are gone. 113 of them are films of a season the Biennale held in the spring of 2000, not at the festival. The others are doubles, and films or prizes that the festivals' own lists or a second source showed to be mistakes; 12 were `main` rows.
+- `main` rows with another film: the special mention of the Caméra d'Or 2004 went to Bitter Dream, not Earth and Ashes (34563); a Golden Osella of Venice 1998 went to Luca Bigazzi for Shooting the Moon (46708), not for The Way We Laughed; Naughty Boys at Venice 1983 (44749) is Eric de Kuyper's film, not the Hong Kong one; The Funeral stood as The Funerals (46415, 46464).
+- `main` rows with another category: seven Volpi Cups of 1993–1996 went to supporting roles; two technical prizes of 1948 and 1950 are Best Production Design (41308, 41411); the Orizzonti prizes of 2005 for East of Paradise and First on the Moon were the wrong way round (48113, 48114); the Education Ministry's cup for Heimat (Venice 1938, 40502) was filed as Best Director and is now `independent`; 38 Cannes films of 1982–2013 are Special Screenings instead of Out of Competition; four screenings for honorary Palmes d'Or of 2024 have a category of their own.
+- Cannes: the Catholic jury's prizes of 1952–1973 are called `OCIC Award`; `Prize of the Ecumenical Jury` starts in 1974. The immersive works of 2024 and 2025 outside the competition are `Immersive Selection – …`.
+- One spelling for the same title and the same person in `film`, `original_title` and `nominees`; what the source prints is in `detail`.
+- `nominee_imdb`, `nominee_tmdb` and `nominee_wikidata` always have one entry per name in `nominees`, with `?` for an unknown one.
+
+**Added**
+- BAFTA's awards for children's programmes (1996–2022), in Scotland (1991–2025) and in Wales (1991–2025), from BAFTA's own results pages.
+- Venice: the shows of 1969–1972, and about 250 outside prizes, most of 1952–1968 and 1976–1999, from newspapers of the time and the film journal Bianco e Nero. Those known from one of them say so in the `note`.
+- Cannes: about 200 films of the side sections and the short-film days, from the sections' own old pages. Berlin: films of 1966–1979 from newspapers and film journals, and the NETPAC prizes of 1994–1996.
+- `original_title` on about 20,300 rows that had none, and about 2,070 dubbed, translated, cut or damaged titles corrected. Most of the new ones come from the festivals' own archives, which sometimes give the English title of a foreign film; a sample before the last clean-up had 3 to 5 in 100 wrong.
+- First ID numbers for about 770 rows that had none. People with a number: about 93,800 of 96,700, up from 83,100 of 87,700. Rows of works without any number: about 7,200, up from 6,277, because the new rows are mostly short films and local programmes that no database has.
+
+**Fixed**
+- About 60 films have the co-director they lacked.
+- Names of about 60 Venice prizes, after the juries' printed statements.
+- Prizes whose givers' own lists do not have them are out (FIPRESCI Venice 2015 and Berlin 2003, Palm Dog 2009).
+- Golden Globes 1969: Michel Legrand is no longer named for the song "Star!"; the Globes' own records do not have him.
+- Numbers of namesakes, and episodes that carried the numbers of the whole film, corrected or taken off.
+
+**Checked**
+- Random samples read by a second reader who did not see our sources: 255 prizes of outside juries and side programmes (241 right, none wrong, 11 without a second source); 260 rows of BAFTA and the Golden Globes (258 right, 1 slip of BAFTA's own page, 1 not found elsewhere); 220 numbers of people (218 right, 2 not provable). Earlier samples of the same week had found a few wrong titles and numbers, now corrected.
+- The people of about 40,000 films and programmes compared with TMDB's credits.
+- About 600 Venice prizes of 1937–1968 against the juries' statements in Bianco e Nero, and about 1,250 prizes against the lists of the prize-givers and the festivals.
+- 281 prizes that stood on one source were looked up again: 106 have a second independent source now, the doubtful ones say so in the `note`.
+- The new lines of the category map had a second blind reading.
+
 ## 25 December 2026, evening
 
 77,356 rows (27,796 `main`), up from 77,233 (27,800 `main`). The second release of the day, tag `2026-12-25b`: mostly IDs, and corrections of wrong ones.

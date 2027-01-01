@@ -126,6 +126,7 @@ BAFTA,Special Award,1949,1958,Special Award,"BAFTA's own results pages mark ever
 BAFTA,Special Award,1959,2019,Career Honour,"From 1959 the name is used for honours to people and bodies for their work or service to cinema, not for one film (the Children's Film Foundation, Dilys Powell, Ray Harryhausen, anniversary awards to Eon Productions and the National Film Theatre in 2002). The kind of prize changed, so the category has two lines."
 BAFTA,Special Award for Craft,1989,1994,Career Honour,"An honour to a craftsperson for a body of work (Richard Williams, John Box, Tom Smith, Douglas Slocombe, Phyllis Dalton), not a competitive craft category."
 BAFTA,United Nations Award,1949,1976,Social Cause Prize,For the best film embodying one or more of the principles of the United Nations Charter (BAFTA's own name).
+BAFTA,Lloyds Bank Film Challenge,1994,1994,Best Short Film,"BAFTA's own list: a competition for young film makers, presented at the film ceremony (other reading: Special Award)."
 BAFTA TV,Actor,1955,2014,Television – Best Actor,
 BAFTA TV,Actor in a Comedy,2026,,Television – Best Actor,
 BAFTA TV,Actress,1955,2014,Television – Best Actress,
@@ -297,6 +298,261 @@ BAFTA TV Craft,Visual Effects & Graphic Design,2001,2013,Television – Best Vis
 BAFTA TV Craft,Writer,2006,2012,Television – Best Screenplay,
 BAFTA TV Craft,Writer: Comedy,2013,,Television – Best Screenplay,
 BAFTA TV Craft,Writer: Drama,2013,,Television – Best Screenplay,
+BAFTA Children's,Animation,1996,2022,Television – Other Programme Prize,
+BAFTA Children's,BAFTA Young Game Designers,2010,2011,Television – Special Award,
+BAFTA Children's,BAFTA Young Game Designers: Game Concept,2012,2012,Television – Special Award,
+BAFTA Children's,BAFTA Young Game Designers: Game Making,2012,2012,Television – Special Award,
+BAFTA Children's,Breakthrough Talent,2007,2009,Television – Best Newcomer,
+BAFTA Children's,CBBC Me and My Movie,2007,2009,Television – Special Award,
+BAFTA Children's,Channel of the Year,2006,2019,Television – Special Award,
+BAFTA Children's,Comedy,2010,2019,Television – Other Programme Prize,
+BAFTA Children's,Content for Change,2018,2022,Television – Special Award,
+BAFTA Children's,Digital,2018,2019,Television – Other Craft Prize,
+BAFTA Children's,Director,2018,2022,Television – Best Director,
+BAFTA Children's,Drama,1996,2019,Television – Other Programme Prize,
+BAFTA Children's,Entertainment,1996,2019,Television – Other Programme Prize,
+BAFTA Children's,Factual,1996,2019,Television – Other Programme Prize,
+BAFTA Children's,Factual Entertainment,2019,2019,Television – Other Programme Prize,
+BAFTA Children's,Feature Film,1998,2022,Best Children's Film,
+BAFTA Children's,Game,2007,2022,Television – Other Craft Prize,
+BAFTA Children's,Independent Production Company,2006,2017,Television – Special Award,
+BAFTA Children's,Interactive,2002,2017,Television – Other Craft Prize,
+BAFTA Children's,Interactive: Adapted,2014,2016,Television – Other Craft Prize,
+BAFTA Children's,Interactive: Original,2014,2016,Television – Other Craft Prize,
+BAFTA Children's,International,1998,2022,Television – Other Programme Prize,
+BAFTA Children's,International Animation,2018,2019,Television – Other Programme Prize,
+BAFTA Children's,International Live Action,2018,2019,Television – Other Programme Prize,
+BAFTA Children's,International Pre-School,2018,2018,Television – Other Programme Prize,
+BAFTA Children's,Kids' Vote,1998,2008,Audience Award,
+BAFTA Children's,Kids' Vote – Feature Film,2009,2016,Audience Award,
+BAFTA Children's,Kids' Vote – Game,2011,2016,Audience Award,
+BAFTA Children's,Kids' Vote – Television,2009,2016,Audience Award,
+BAFTA Children's,Kids' Vote – Video Game,2009,2013,Audience Award,
+BAFTA Children's,Kids' Vote – Website,2009,2014,Audience Award,
+BAFTA Children's,Learning,2017,2017,Television – Other Programme Prize,
+BAFTA Children's,Learning – Primary,2006,2016,Television – Other Programme Prize,
+BAFTA Children's,Learning – Secondary,2006,2016,Television – Other Programme Prize,
+BAFTA Children's,Multiplatform,2013,2013,Television – Other Craft Prize,
+BAFTA Children's,Non-Scripted,2022,2022,Television – Other Programme Prize,
+BAFTA Children's,Performer,2010,2022,Television – Best Performance,
+BAFTA Children's,Pre-School,1996,1999,Television – Other Programme Prize,
+BAFTA Children's,Pre-School Animation,2000,2022,Television – Other Programme Prize,
+BAFTA Children's,Pre-School Live Action,2000,2022,Television – Other Programme Prize,
+BAFTA Children's,Presenter,2000,2022,Television – Best Performance,
+BAFTA Children's,Schools Factual – Primary,1999,2005,Television – Other Programme Prize,
+BAFTA Children's,Schools Factual – Secondary,1999,2005,Television – Other Programme Prize,
+BAFTA Children's,Schools – Documentary,1996,1996,Television – Other Programme Prize,
+BAFTA Children's,Schools – Drama,1996,2005,Television – Other Programme Prize,
+BAFTA Children's,Schools – Factual,1997,1998,Television – Other Programme Prize,
+BAFTA Children's,Scripted,2022,2022,Television – Other Programme Prize,
+BAFTA Children's,Short Form,2006,2019,Television – Other Programme Prize,
+BAFTA Children's,Special Award,1996,2019,Television – Special Award,
+BAFTA Children's,Teen,2019,2019,Television – Other Programme Prize,
+BAFTA Children's,Writer,2000,2022,Television – Best Screenplay,
+BAFTA Children's,Writer – Adapted,2004,2005,Television – Best Screenplay,
+BAFTA Children's,Writer – Original,2004,2005,Television – Best Screenplay,
+BAFTA Children's,Young Performer,2018,2022,Best Young Performer,
+BAFTA Cymru,Actor,1991,,Television – Best Actor,
+BAFTA Cymru,Actress,1991,,Television – Best Actress,
+BAFTA Cymru,Actuality Coverage,1994,1995,Television – Other Programme Prize,
+BAFTA Cymru,Actuality Crew,1991,1999,Television – Other Craft Prize,
+BAFTA Cymru,Animation,1994,2009,Television – Other Programme Prize,
+BAFTA Cymru,Breakthrough Cymru,2012,,Television – Best Newcomer,
+BAFTA Cymru,Camera,2011,2011,Television – Best Cinematography,
+BAFTA Cymru,Camera: Drama,1996,2001,Television – Best Cinematography,
+BAFTA Cymru,Camera: Factual,1996,2001,Television – Best Cinematography,
+BAFTA Cymru,Camera: Not Drama,2002,2010,Television – Best Cinematography,
+BAFTA Cymru,Children's,2021,2022,Television – Other Programme Prize,
+BAFTA Cymru,Children's Programme,1995,,Television – Other Programme Prize,
+BAFTA Cymru,"Children's Programme, Including Animation",2012,2016,Television – Other Programme Prize,
+BAFTA Cymru,Children's or Youth Programme,1997,1997,Television – Other Programme Prize,
+BAFTA Cymru,"Children's, Youth or School Programme",1998,2000,Television – Other Programme Prize,
+BAFTA Cymru,Cinematography,1993,1993,Television – Best Cinematography,
+BAFTA Cymru,Cinematography: Drama,1998,1999,Television – Best Cinematography,
+BAFTA Cymru,Cinematography: Factual,1998,1999,Television – Best Cinematography,
+BAFTA Cymru,Cinematography: Film,1991,1995,Television – Best Cinematography,
+BAFTA Cymru,Cinematography: Video,1991,1991,Television – Best Cinematography,
+BAFTA Cymru,Contribution to Animation,1991,1993,Television – Other Programme Prize,
+BAFTA Cymru,Contribution to Light Entertainment,1991,1993,Television – Other Programme Prize,
+BAFTA Cymru,Contribution to Musical Entertainment,1991,1993,Television – Other Programme Prize,
+BAFTA Cymru,Contribution to Youth or Children's Programmes,1991,1993,Television – Other Programme Prize,
+BAFTA Cymru,Costume Design,1993,2024,Television – Best Costume Design,
+BAFTA Cymru,Costume: Film or Video,1991,1995,Television – Best Costume Design,
+BAFTA Cymru,Coverage of a Live Event,2010,2010,Television – Other Programme Prize,
+BAFTA Cymru,Current Affairs,1995,2016,Television – Other Programme Prize,
+BAFTA Cymru,Design,1993,2010,Television – Best Production Design,
+BAFTA Cymru,Design: Film or Video,1995,1995,Television – Best Production Design,
+BAFTA Cymru,Design: Film/Video,1991,1991,Television – Best Production Design,
+BAFTA Cymru,Digital Creativity & Games,2012,2012,Television – Other Craft Prize,
+BAFTA Cymru,Director,1991,2010,Television – Best Director,
+BAFTA Cymru,Director of Photography: Drama,2002,2010,Television – Best Cinematography,
+BAFTA Cymru,Director of Photography: Fiction,2011,2011,Television – Best Cinematography,
+BAFTA Cymru,Director: Drama,2001,2008,Television – Best Director,
+BAFTA Cymru,Director: Factual,2012,,Television – Best Director,
+BAFTA Cymru,Director: Fiction,2011,,Television – Best Director,
+BAFTA Cymru,Director: Film/Drama,2009,2010,Television – Best Director,Films and television dramas together.
+BAFTA Cymru,Director: Not Drama,2001,2004,Television – Best Director,
+BAFTA Cymru,Documentary/Drama Documentary,1994,2010,Television – Best Documentary,
+BAFTA Cymru,Documentary/Factual Programme,1991,1993,Television – Best Documentary,
+BAFTA Cymru,Drama,2000,2002,Television – Best Drama Series,"Series, serials and single dramas compete together (other reading: Television – Best Limited Series or TV Film)."
+BAFTA Cymru,Drama Series,1991,2010,Television – Best Drama Series,
+BAFTA Cymru,Drama/Drama Serial for Television,2007,2008,Television – Best Drama Series,
+BAFTA Cymru,Drama: English,1991,1999,Television – Best Drama Series,"Series, serials and single dramas compete together (other reading: Television – Best Limited Series or TV Film)."
+BAFTA Cymru,Editing,1996,,Television – Best Editing,
+BAFTA Cymru,Editing: Factual,2011,2023,Television – Best Editing,
+BAFTA Cymru,Editing: Fiction,2011,2023,Television – Best Editing,
+BAFTA Cymru,Educational Programme,2001,2004,Television – Other Programme Prize,
+BAFTA Cymru,Entertainment Programme,2015,,Television – Other Programme Prize,
+BAFTA Cymru,Factual Programme,2007,2010,Television – Other Programme Prize,
+BAFTA Cymru,Factual Series,2011,,Television – Other Programme Prize,
+BAFTA Cymru,Feature Programme,2006,2006,Television – Other Programme Prize,
+BAFTA Cymru,Feature/Magazine Programme,1994,1995,Television – Other Programme Prize,
+BAFTA Cymru,Feature/Television Film,2012,2024,Television – Best Limited Series or TV Film,Film and television together.
+BAFTA Cymru,Film,2001,2008,Best National or Regional Film,
+BAFTA Cymru,Film Editor,1991,1995,Television – Best Editing,
+BAFTA Cymru,Film For Cinema,2003,2003,Best National or Regional Film,
+BAFTA Cymru,Film/Drama,2009,2010,Best National or Regional Film,Film and television together.
+BAFTA Cymru,Film/Video Sound,1991,1995,Television – Best Sound,
+BAFTA Cymru,Game,2017,2019,Television – Other Craft Prize,
+BAFTA Cymru,Graphic Design,2009,2012,Television – Other Craft Prize,
+BAFTA Cymru,Graphics/Titles,1991,2008,Television – Other Craft Prize,
+BAFTA Cymru,Gwyn Alf Williams Award for Best Documentary/Drama Documentary,1999,2015,Television – Best Documentary,
+BAFTA Cymru,Interactive,2009,2010,Television – Other Craft Prize,
+BAFTA Cymru,Light Entertainment,1994,2010,Television – Other Programme Prize,
+BAFTA Cymru,Lighting,2011,2011,Television – Other Craft Prize,"For lighting alone, not camera work. Other reading: Television – Best Cinematography, with the prizes for photography and lighting."
+BAFTA Cymru,Lighting Camera: Film,1994,1994,Television – Best Cinematography,
+BAFTA Cymru,Lighting Camera: Video,1994,1994,Television – Best Cinematography,
+BAFTA Cymru,Lighting Director,1998,1998,Television – Other Craft Prize,"For lighting alone, not camera work. Other reading: Television – Best Cinematography, with the prizes for photography and lighting."
+BAFTA Cymru,Lighting Director: Not Camera,1995,2010,Television – Other Craft Prize,"For lighting alone, not camera work. Other reading: Television – Best Cinematography, with the prizes for photography and lighting."
+BAFTA Cymru,Lighting: Studio or Location,1994,1994,Television – Other Craft Prize,"For lighting alone, not camera work. Other reading: Television – Best Cinematography, with the prizes for photography and lighting."
+BAFTA Cymru,Live Outside Broadcast,2000,2017,Television – Other Programme Prize,
+BAFTA Cymru,Magazine Programme,1996,1997,Television – Other Programme Prize,
+BAFTA Cymru,Magazine/Feature Programme,1998,2005,Television – Other Programme Prize,
+BAFTA Cymru,Make Up & Hair,1993,2024,Television – Best Makeup and Hair,
+BAFTA Cymru,Make Up Film/Video,1991,1991,Television – Best Makeup and Hair,
+BAFTA Cymru,Music Programme,1995,2010,Television – Other Programme Prize,
+BAFTA Cymru,Music and Entertainment,1994,2014,Television – Other Programme Prize,
+BAFTA Cymru,New Media,2001,2011,Television – Other Craft Prize,
+BAFTA Cymru,New Media Film or TV Related,2003,2008,Television – Other Craft Prize,
+BAFTA Cymru,New Media Not Film or TV Related,2003,2007,Television – Other Craft Prize,
+BAFTA Cymru,Newcomer,2001,2008,Television – Best Newcomer,
+BAFTA Cymru,News/Current Affairs Programme,1991,,Television – Other Programme Prize,
+BAFTA Cymru,On-screen Presenter,2000,2010,Television – Best Performance,
+BAFTA Cymru,Original Music,1993,2020,Television – Best Music,
+BAFTA Cymru,Original Music Soundtrack,2003,2010,Television – Best Music,
+BAFTA Cymru,Outstanding Contribution to Film and Television,2017,2020,Career Honour,
+BAFTA Cymru,Outstanding Contribution to Television,2018,,Career Honour,
+BAFTA Cymru,Photography & Lighting Fiction,2012,,Television – Best Cinematography,
+BAFTA Cymru,Photography: Factual,2012,2024,Television – Best Cinematography,
+BAFTA Cymru,Presenter,1999,,Television – Best Performance,
+BAFTA Cymru,Production Design,2011,2024,Television – Best Production Design,
+BAFTA Cymru,Production Lighting,1991,1993,Television – Other Craft Prize,"For lighting alone, not camera work. Other reading: Television – Best Cinematography, with the prizes for photography and lighting."
+BAFTA Cymru,Promo,2001,2004,Television – Other Craft Prize,
+BAFTA Cymru,Screenwriter,1996,2010,Television – Best Screenplay,
+BAFTA Cymru,Screenwriter: English,1991,1995,Television – Best Screenplay,
+BAFTA Cymru,Screenwriter: Welsh,1991,1995,Television – Best Screenplay,
+BAFTA Cymru,Short Film,1998,,Best Short Film,
+BAFTA Cymru,Short Form,2011,2011,Television – Other Programme Prize,
+BAFTA Cymru,Sian Phillips Award,2005,,Career Honour,
+BAFTA Cymru,Single Documentary,2011,,Television – Best Documentary,
+BAFTA Cymru,Sound,1996,,Television – Best Sound,
+BAFTA Cymru,Special Achievement Award for Film,2013,2013,Special Award,
+BAFTA Cymru,Special Award,2012,2018,Career Honour,
+BAFTA Cymru,Special Award: BAFTA Cymru Lifetime Achievement Award,1991,2011,Career Honour,
+BAFTA Cymru,"Special and Visual Effects, Titles and Graphic Identity",2014,2019,Television – Best Visual Effects,
+BAFTA Cymru,Sport and Live Outside Broadcast,2012,2015,Television – Other Programme Prize,
+BAFTA Cymru,Television Drama,2011,,Television – Best Drama Series,"Series, serials and single dramas compete together (other reading: Television – Best Limited Series or TV Film)."
+BAFTA Cymru,Titles and Graphic Identity,2010,2015,Television – Other Craft Prize,
+BAFTA Cymru,Video Camera Person,1995,1995,Television – Best Cinematography,
+BAFTA Cymru,Video Editor,1991,1995,Television – Best Editing,
+BAFTA Cymru,Videography,1993,1993,Television – Best Cinematography,
+BAFTA Cymru,Visual and Graphic Effects,2013,2013,Television – Best Visual Effects,
+BAFTA Cymru,Writer,2011,,Television – Best Screenplay,
+BAFTA Cymru,Youth Programme,1994,2010,Television – Other Programme Prize,
+BAFTA Scotland,Acting Performance – Film,2008,2009,Best Performance,
+BAFTA Scotland,Acting Performance – Television,2006,2008,Television – Best Performance,
+BAFTA Scotland,Actor Film/Television,2025,,Television – Best Actor,Film and television together.
+BAFTA Scotland,Actor – Film,1991,2024,Best Actor,
+BAFTA Scotland,Actor – Television,1993,2024,Television – Best Actor,
+BAFTA Scotland,Actor/Actress – Film,2011,2013,Best Performance,
+BAFTA Scotland,Actor/Actress – Television,2011,2013,Television – Best Performance,
+BAFTA Scotland,Actress Film/Television,2025,,Television – Best Actress,Film and television together.
+BAFTA Scotland,Actress – Film,1993,2024,Best Actress,
+BAFTA Scotland,Actress – Television,1991,2024,Television – Best Actress,
+BAFTA Scotland,Animation,2004,2019,Television – Other Programme Prize,
+BAFTA Scotland,Arts Programme or Film,1991,1997,Television – Other Programme Prize,Film and television together.
+BAFTA Scotland,Audience Award,2004,2022,Audience Award,
+BAFTA Scotland,Audience Award for Most Popular Scottish Television Programme,2007,2007,Audience Award,
+BAFTA Scotland,Audience Award for Most Popular Television Programme,2006,2006,Audience Award,
+BAFTA Scotland,Audience Award: Favourite Scot on Screen,2023,,Audience Award,
+BAFTA Scotland,BAFTA Scotland Award for Craft,1993,2009,Television – Other Craft Prize,
+BAFTA Scotland,Children's,1991,2006,Television – Other Programme Prize,
+BAFTA Scotland,Children's Film or Programme,1997,2016,Television – Other Programme Prize,Film and television together.
+BAFTA Scotland,Comedy/Entertainment Programme,2007,2016,Television – Other Programme Prize,
+BAFTA Scotland,Commercial,1993,1993,Television – Other Programme Prize,
+BAFTA Scotland,Craft,1993,1993,Television – Other Craft Prize,
+BAFTA Scotland,Current Affairs,1993,2019,Television – Other Programme Prize,
+BAFTA Scotland,Director – Factual,2017,,Television – Best Director,
+BAFTA Scotland,Director – Fiction,2017,,Television – Best Director,
+BAFTA Scotland,Director – Film/Television,2004,2016,Television – Best Director,Film and television together.
+BAFTA Scotland,Documentary,1993,2007,Television – Best Documentary,
+BAFTA Scotland,Documentary (Film),2005,2005,Best Documentary,
+BAFTA Scotland,Documentary – Television,2004,2005,Television – Best Documentary,
+BAFTA Scotland,Documentary/Factual Programme or Film,1991,1991,Television – Best Documentary,Film and television together.
+BAFTA Scotland,Drama,2004,2007,Television – Best Drama Series,"Series, serials and single dramas compete together (other reading: Television – Best Limited Series or TV Film)."
+BAFTA Scotland,Drama Series or Serial,1991,1997,Television – Best Drama Series,
+BAFTA Scotland,Entertainment,1995,,Television – Other Programme Prize,
+BAFTA Scotland,Factual,2004,2009,Television – Other Programme Prize,
+BAFTA Scotland,Factual Entertainment,2007,,Television – Other Programme Prize,
+BAFTA Scotland,Factual Series,2008,,Television – Other Programme Prize,
+BAFTA Scotland,Feature Film,1991,,Best National or Regional Film,
+BAFTA Scotland,Features,2020,2024,Television – Other Programme Prize,
+BAFTA Scotland,Features and Factual Series,2017,2019,Television – Other Programme Prize,
+BAFTA Scotland,Features/Factual Entertainment,2012,2016,Television – Other Programme Prize,
+BAFTA Scotland,Gaelic Language,2004,2005,Television – Other Programme Prize,
+BAFTA Scotland,Game,2009,2022,Television – Other Craft Prize,
+BAFTA Scotland,Herald Award For Best TV Journalist,1993,1993,Television – Best Performance,
+BAFTA Scotland,Herald Award for Best TV Presenter,1997,1997,Television – Best Performance,
+BAFTA Scotland,Herald Television Reporter Award,1995,1995,Television – Best Performance,
+BAFTA Scotland,Interactive,2007,2009,Television – Other Craft Prize,
+BAFTA Scotland,Lifetime Achievement Award,1993,1997,Career Honour,
+BAFTA Scotland,Light Entertainment,1991,1993,Television – Other Programme Prize,
+BAFTA Scotland,Live Event Coverage,2011,2011,Television – Other Programme Prize,
+BAFTA Scotland,Multimedia,2008,2008,Television – Other Craft Prize,
+BAFTA Scotland,New Media/Interactive,2004,2004,Television – Other Craft Prize,
+BAFTA Scotland,News,1995,1997,Television – Other Programme Prize,
+BAFTA Scotland,News & Current Affairs,1991,,Television – Other Programme Prize,
+BAFTA Scotland,Outside Broadcast,1995,1997,Television – Other Programme Prize,
+BAFTA Scotland,Outstanding Achievement in Film,2004,2006,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Broadcasting,2009,2015,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Craft,2011,2024,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Film,2009,2024,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Film and Television,1991,,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Scottish Broadcasting,2008,2008,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Scottish Film,2008,2008,Career Honour,
+BAFTA Scotland,Outstanding Contribution to Television,2014,2024,Career Honour,
+BAFTA Scotland,Outstanding Contribution to the Scottish Industry,2018,,Career Honour,
+BAFTA Scotland,Outstanding International Achievement (Digital Media),2009,2009,Career Honour,
+BAFTA Scotland,Outstanding International Contribution,2007,2007,Career Honour,
+BAFTA Scotland,Screenplay,2004,2007,Best Screenplay,The nominees are cinema films.
+BAFTA Scotland,Short Film,1993,2019,Best Short Film,
+BAFTA Scotland,Short Film & Animation,2020,,Best Short Film,
+BAFTA Scotland,Single Documentary,2011,,Television – Best Documentary,
+BAFTA Scotland,Single Drama,1991,1997,Television – Best Limited Series or TV Film,
+BAFTA Scotland,Special Contribution to Scottish Broadcasting,2004,2007,Career Honour,
+BAFTA Scotland,Special Contribution to Scottish Film,2007,2007,Career Honour,
+BAFTA Scotland,Special Interest,1993,1997,Television – Other Programme Prize,
+BAFTA Scotland,Specialist Factual,2016,2023,Television – Other Programme Prize,
+BAFTA Scotland,Sports Programme or Film,1991,1991,Television – Other Programme Prize,Film and television together.
+BAFTA Scotland,Television Award for Children's Programming,2004,2004,Television – Other Programme Prize,
+BAFTA Scotland,Television Drama,2008,2016,Television – Best Drama Series,"Series, serials and single dramas compete together (other reading: Television – Best Limited Series or TV Film)."
+BAFTA Scotland,Television Scripted,2017,,Television – Other Programme Prize,
+BAFTA Scotland,The Russell Hunter Award for Best Short Film,2006,2006,Best Short Film,
+BAFTA Scotland,Web,2009,2009,Television – Other Craft Prize,
+BAFTA Scotland,Writer,1991,2015,Television – Best Screenplay,
+BAFTA Scotland,Writer Film/Television,2008,,Television – Best Screenplay,Film and television together.
+BAFTA Scotland,Writer – Film,1995,1995,Best Screenplay,
+BAFTA Scotland,Writer – Television,1995,2007,Television – Best Screenplay,
 Cannes,20th Anniversary Prize,1966,1966,Special Award,"A one-off prize for the festival's 20th edition, outside the regular list. The festival's own list records it as a Tribute (Hommage) to Orson Welles with no film named; Wikipedia ties it to Chimes at Midnight. The festival's 'Grand Prix du XXe anniversaire' of 1966 is the top prize and is filed under 'Grand Prix du Festival International du Film'. Other reading: Career Honour (an honour to Welles)."
 Cannes,25th Anniversary Prize,1971,1971,Special Award,"A one-off prize for the festival's 25th anniversary, given to a film in competition, outside the regular list."
 Cannes,35th Anniversary Prize,1982,1982,Special Award,"A one-off prize for the festival's 35th anniversary, given to a film in competition, outside the regular list."
@@ -309,7 +565,6 @@ Cannes,70th Anniversary Events,2017,2017,Selection – Out of Competition,"The O
 Cannes,70th Anniversary Prize,2017,2017,Other Honour,"Given by the 2017 jury to Nicole Kidman with no film named on the Festival's own list; the press tied it to her four works shown that year. Neither a prize for one film (Special Award) nor a career honour, so Other Honour, as for the Special Prize of the 61st Festival (2008). Other reading: Special Award."
 Cannes,75th Anniversary Prize,2022,2022,Special Award,"A one-off prize for the festival's 75th anniversary, given to a film in competition, outside the regular list."
 Cannes,ACID,1993,,Selection – Parallel Section,"The line-up of ACID (Association du cinéma indépendant pour sa diffusion), run beside the Festival; ACID Trip (2017: Serbia) is its guest programme and is filed here with a note on the rows."
-Cannes,AFCAE Award,2003,2003,Art Cinema Award,"An art-house cinema association's prize (AFCAE, the French art-house cinemas' association)."
 Cannes,Animated Films,2020,2020,Selection – Non-Competitive Edition,"2020: the festival was not held; the Official Selection was announced as a label under headings such as this one, with no competition."
 Cannes,Award of the best selection to Czechoslovakia,1959,1959,Special Award,"A one-off prize ('Prix de la meilleure sélection', festival's own list) to the Czechoslovak selection as a whole, shared by its films; not a prize for one film's rank or genre."
 Cannes,Best Acting Award,1955,1956,Best Performance,"One acting category open to any performer. 1955: Spencer Tracy (Bad Day at Black Rock; 'Acting Prize' on the festival's list) and the whole male and female cast of A Big Family ('Collective Acting Prize'); 1956: Susan Hayward (I'll Cry Tomorrow; 'Prix International de la meilleure interprétation'). Other reading: split into Best Actor, Best Actress and Best Ensemble (not done: it would change the rows)."
@@ -345,7 +600,7 @@ Cannes,CICAE Prize,1990,2008,Art Cinema Award,"An art-house cinema association's
 Cannes,CST Prize,2003,,Independent Craft Prize,"The CST's prize to an artist-technician of a competition film (Vulcan Award of the Technical Artist; from 2016 the CST Award for Best Artist-Technician). The giver is the CST (Commission Supérieure Technique), an outside body, though the Festival's own list names the prize with its competition. Other reading: Technical Prize."
 Cannes,CST Prize – Artistic Direction Mention,2019,2019,Special Mention,A mention of the CST (Commission Supérieure Technique).
 Cannes,CST Prize – CST Award for Best Young Female Artist-Technician,2021,,Independent Craft Prize,"The CST's prize to a young woman technician for her work on a competition film. The giver is the CST (Commission Supérieure Technique), an outside body, though the Festival's own list names the prize with its competition. Other reading: Technical Prize. A second other reading, Rising Talent Honour, was not taken because the prize is for a film."
-Cannes,CST Prize – Short Film - Special Mention,1969,1969,Special Mention,A mention of the CST (Commission Supérieure Technique).
+Cannes,CST Prize – Short Film - Special Mention,1967,1969,Special Mention,A mention of the CST (Commission Supérieure Technique).
 Cannes,CST Prize – Special Mention,1965,2019,Special Mention,A mention of the CST (Commission Supérieure Technique).
 Cannes,CST Prize – Technical Grand Prize,1951,2000,Independent Craft Prize,"The CST's technical grand prize (Grand Prix de la Commission Supérieure Technique). The giver is the CST (Commission Supérieure Technique), an outside body, though the Festival's own list names the prize with its competition. Other reading: Technical Prize."
 Cannes,CST Prize – Technical Grand Prize - Feature Film Special Mention,1961,1961,Special Mention,A mention of the CST (Commission Supérieure Technique).
@@ -358,7 +613,7 @@ Cannes,Cannes Premiere,2021,,Selection – Out of Competition,A non-competitive 
 Cannes,Cannes Soundtrack Award,2012,,Independent Craft Prize,"Prize for the best music of a film of the Official Selection, given by the Cannes Soundtrack association's jury of journalists, outside the Festival's palmarès. Other reading: Critics' and Journalists' Prize (the jury is of journalists); the craft is kept, as for Venice's Soundtrack Stars Award."
 Cannes,Carrosse d'Or,2002,,Career Honour,"Given by the Société des réalisatrices et réalisateurs de films (the Directors' Fortnight's organiser), not by the Festival, at the Fortnight's opening, to a filmmaker for a body of work."
 Cannes,Cinema for the Climate,2021,2021,Selection – Other Section,
-Cannes,Cinéma de la Plage,2009,,Selection – Classics,"Open-air screenings on the beach, mostly older and restored films; a few recent films (the four of 2023 among them) are shown there too, and the Festival files the section with Cannes Classics."
+Cannes,Cinéma de la Plage,2005,,Selection – Classics,"Open-air screenings on the beach, mostly older and restored films; a few recent films (the four of 2023 among them) are shown there too, and the Festival files the section with Cannes Classics."
 Cannes,Comedy Films,2020,2020,Selection – Non-Competitive Edition,"2020: the festival was not held; the Official Selection was announced as a label under headings such as this one, with no competition."
 Cannes,Contemporary Cinema Prize,1981,1981,Special Award,"'Prix du cinéma contemporain au Festival International du Film' (festival's own list, filed in competition; Séquences, July 1981, prints it in the palmarès). Who chose it and on what terms was not found. Other readings: Jury Prize; a forerunner of the youth prizes (Youth Jury Prize). Compare 'Young Cinema Award' (1979)."
 Cannes,Critics' Week,1962,,Selection – Parallel Section,The feature line-up of the Semaine de la Critique (run by the French film critics' union beside the Festival; its competition is limited to first and second features).
@@ -410,8 +665,8 @@ Cannes,Critics' Week – Prix Petit Rail d'Or,2001,2001,Other Independent Prize,
 Cannes,Critics' Week – Prix SACD,2006,2012,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Critics' Week, not its own jury's (the Semaine lists such prizes among the partners')."
 Cannes,Critics' Week – Prix de la (Toute) Jeune Critique,2003,2003,Youth Jury Prize,The (Toute) Jeune Critique prize: a jury of young critics (with the Franco-German youth office OFAJ and TV5 in some years) for films of the Critics' Week. Giver not named on the Semaine's own site; a youth jury either way.
 Cannes,Critics' Week – Prix de la Toute Jeune Critique,2006,2006,Youth Jury Prize,The (Toute) Jeune Critique prize: a jury of young critics (with the Franco-German youth office OFAJ and TV5 in some years) for films of the Critics' Week. Giver not named on the Semaine's own site; a youth jury either way.
-Cannes,Critics' Week – Regards Jeunes Prize – Best Feature,2003,2006,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
-Cannes,Critics' Week – Regards Jeunes Prize – Best Short,2004,2004,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
+Cannes,Critics' Week – Regards Jeunes Prize – Best Feature,2003,2007,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
+Cannes,Critics' Week – Regards Jeunes Prize – Best Short,2003,2004,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
 Cannes,Critics' Week – Rising Star Award,2026,,Best Newcomer (Other Section),"The Critics' Week jury's 'Révélation' prize to a performer (2018 on, with the Louis Roederer Foundation until 2025). Usually a newcomer, but 2019 went to an established actor (Ingvar Eggert Sigurðsson); other reading: Best Performance (Other Section)."
 Cannes,Critics' Week – SACD Award,2008,,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Critics' Week, not its own jury's (the Semaine lists such prizes among the partners')."
 Cannes,Critics' Week – SACD Award – Best Feature,1991,1992,Top Prize (Other Section),"The Critics' Week's own feature prize in its first two years under its sponsor's name ('Prix SACD du meilleur long métrage' on the Semaine's own archive pages, its only feature prize each year), which Allociné gives as the Semaine's prize voted by the accredited journalists since 1991; it is not the SACD's partner prize of 2004 on. Other reading: an SACD prize (Other Independent Prize). The rows themselves are filed as a partner's prize (scope independent), and their notes say the Semaine's own pages do not settle it; the Semaine's archived pages (Wayback Machine) present it as the section's feature prize. Which reading holds is to be researched."
@@ -455,9 +710,9 @@ Cannes,Directors' Fortnight – Prix Art and Essay,2006,2006,Art Cinema Award,"C
 Cannes,Directors' Fortnight – Prix Gras Savoye,2005,2006,Other Independent Prize,"The insurance broker Gras Savoye's prize, given to short films in these years; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
 Cannes,Directors' Fortnight – Prix Regard Jeune,2006,2006,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
 Cannes,Directors' Fortnight – Prix Regards Jeunes,2007,2009,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
-Cannes,Directors' Fortnight – Prix Regards Jeunes – Feature Film,2004,2004,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
-Cannes,Directors' Fortnight – Prix Regards Jeunes – Short Film,2004,2004,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
-Cannes,Directors' Fortnight – Prix SACD,2009,2013,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
+Cannes,Directors' Fortnight – Prix Regards Jeunes – Feature Film,2003,2004,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
+Cannes,Directors' Fortnight – Prix Regards Jeunes – Short Film,2003,2004,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
+Cannes,Directors' Fortnight – Prix SACD,2008,2013,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
 Cannes,Directors' Fortnight – Prix SACD Best French-Language Short,2006,2007,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
 Cannes,Directors' Fortnight – Prix SACD du Court métrage,2005,2005,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
 Cannes,Directors' Fortnight – Prix SACD – Special Mention,2013,2013,Special Mention,A partner's mention at the Directors' Fortnight.
@@ -468,7 +723,7 @@ Cannes,Directors' Fortnight – SACD Award for Best French-Language Film,2019,20
 Cannes,Directors' Fortnight – SACD Award – SACD Special Mention,2016,2016,Special Mention,A partner's mention at the Directors' Fortnight.
 Cannes,Directors' Fortnight – SACD Prize,2014,2015,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
 Cannes,Directors' Fortnight – SACD Prize for Best French Film,2024,,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
-Cannes,Directors' Fortnight – SACD Short Film Award,2004,2004,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
+Cannes,Directors' Fortnight – SACD Short Film Award,1999,2004,Other Independent Prize,"The authors' society SACD's prize; a partner's prize at the Directors' Fortnight (its own site: sponsors present the awards, the Fortnight gives none)."
 Cannes,Directors' Fortnight – Short films,1969,,Selection – Short Films,Short (and in some years medium-length) films of the Directors' Fortnight; the format decides the group.
 Cannes,Distinction to two children,1955,1955,Special Mention,"The festival's own list: 'Distinction to two children (ex aequo)' (Boot Polish, Miracle of Marcelino); the festival uses 'Distinction' for what other lists call a special mention, so it is grouped as a mention. Other reading: Best Young Performer."
 Cannes,Documentary Films,2020,2020,Selection – Non-Competitive Edition,"2020: the festival was not held; the Official Selection was announced as a label under headings such as this one, with no competition."
@@ -487,6 +742,7 @@ Cannes,Grand Prix Spécial du Jury,1967,1974,Second Prize,"'Jury's Special Grand
 Cannes,Grand Prix du Festival International du Film,1946,1974,Top Prize,The festival's top prize before the Palme d'Or (1946-1954) and between the Palme's two periods (1964-1974). 1946: shared by eleven films.
 Cannes,Grand Prize of the Jury,1991,1998,Second Prize,The Grand Prix under another English name; ranked directly below the Palme d'Or.
 Cannes,Honorary Palme d'Or,1997,,Career Honour,
+Cannes,Honorary Palme d'Or – Screening,2024,2024,Selection – Out of Competition,Films shown when an honorary Palme was given; not part of the festival's selection.
 Cannes,Immersive Competition,2024,,Selection – Immersive,
 Cannes,Immersive Competition Award,2024,,Best Immersive Work,The top prize of the Festival's Immersive Competition (2024 on). The 2026 row for The Black Mirror Experience is a Special Mention filed under this category; it joins this line until the category is split.
 Cannes,In Competition,1946,,Selection – Competition,
@@ -517,28 +773,27 @@ Cannes,Omnibus Film,2020,2020,Selection – Non-Competitive Edition,"2020: the f
 Cannes,Out of Competition,1949,,Selection – Out of Competition,"Includes one series, The Idol (2023), shown out of competition (work_type film; not a series strand)."
 Cannes,Out of Competition – Short films,1965,2012,Selection – Short Films,Short films shown out of competition; the format decides the group.
 Cannes,Palm Dog,2001,,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
-Cannes,Palm Dog – Grand Jury Prize,2012,,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
+Cannes,Palm Dog – Grand Jury Prize,2002,,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
 Cannes,Palm Dog – Highly Commended Canine,2023,2023,Special Mention,A commendation of the Palm Dog jury.
 Cannes,Palm Dog – Mutt Moment,2023,2025,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
-Cannes,Palm Dog – Palm DogManitarian Award,2015,2016,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
-Cannes,Palm Dog – Special Jury Prize,2008,2011,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
+Cannes,Palm Dog – Palm DogManitarian Award,2015,2026,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
 Cannes,Palm Dog – Underdog Award,2019,2019,Other Independent Prize,"The Palm Dog: a prize of film journalists for the best canine performance, outside the Festival. Other reading: Critics' and Journalists' Prize."
 Cannes,Palme d'Or,1955,,Top Prize,1955-1963 and from 1975; the top prize of 1946-1954 and 1964-1974 is 'Grand Prix du Festival International du Film'.
 Cannes,Perspectives du cinéma français,1973,1991,Selection – Parallel Section,"A line-up of new French films, features and shorts together, run beside the Festival by the Société des réalisateurs de films; not competitive."
 Cannes,Pierre Angénieux Special Encouragement,2018,,Rising Talent Honour,"Angénieux's encouragement to a young cinematographer, not a prize for a film role."
 Cannes,Pierre Angénieux Tribute,2013,,Career Honour,"The lens maker Angénieux's tribute to a cinematographer for a career, given during the Festival (until 2019 'Pierre Angénieux ExcelLens in Cinematography'). An honour to a person comes before the giver in the order of rules."
 Cannes,Prix François Chalais,1997,,Other Independent Prize,The François Chalais association's prize for a film for the values of life and journalism. Other reading: Social Cause Prize; not taken because journalism is not one of the causes the group names.
-Cannes,Prix François Chalais – Special Mention,2014,2021,Special Mention,A mention of the François Chalais jury.
+Cannes,Prix François Chalais – Special Mention,2004,2024,Special Mention,A mention of the François Chalais jury.
 Cannes,Prix Regards Jeunes,2008,2010,Youth Jury Prize,"The Prix Regards Jeunes: a jury of young film-goers, for first and second films of the Critics' Week and the Directors' Fortnight."
 Cannes,Prix Roberto Rossellini,1989,1993,Career Honour,"On the Festival's own list (1989-1993) to people with no film named: directors, film historians and a distributor; an honour for service to cinema."
 Cannes,Prix de l'Éducation nationale,2003,2003,Other Independent Prize,"The French ministry of education's prize for a film of the Official Selection suited to teaching. Other reading: Youth Jury Prize, not taken: the giver is the ministry, not a youth jury."
-Cannes,Prix de la Citoyenneté,2021,,Social Cause Prize,"A prize for a film's stand on citizenship, secularism and equality, given by an outside jury."
+Cannes,Prix de la Citoyenneté,2018,,Social Cause Prize,"A prize for a film's stand on citizenship, secularism and equality, given by an outside jury."
 Cannes,Prix de la Citoyenneté – Special Mention,2026,,Special Mention,
 Cannes,Prix de la Jeunesse,1979,2012,Youth Jury Prize,"The Prix de la Jeunesse: a jury of young people (set up by the French ministry for youth), split into a French and a foreign film in 1982-2002."
 Cannes,Prix de la Jeunesse – Foreign Film,1982,2002,Youth Jury Prize,"The Prix de la Jeunesse: a jury of young people (set up by the French ministry for youth), split into a French and a foreign film in 1982-2002."
 Cannes,Prix de la Jeunesse – French Film,1981,2002,Youth Jury Prize,"The Prix de la Jeunesse: a jury of young people (set up by the French ministry for youth), split into a French and a foreign film in 1982-2002."
-Cannes,Prix de la Jeunesse – Prix Regard Jeune,2012,2012,Youth Jury Prize,"Filed under the Prix de la Jeunesse on the page (2012); probably the Prix Regards Jeunes, also a young people's jury. Youth Jury Prize either way."
-Cannes,Prix de la Jeunesse – Special Award,2000,2000,Youth Jury Prize,"The Prix de la Jeunesse: a jury of young people (set up by the French ministry for youth), split into a French and a foreign film in 1982-2002."
+Cannes,Prix de la Jeunesse – Prix Regard Jeune,2010,2012,Youth Jury Prize,"Filed under the Prix de la Jeunesse on the page (2010 and 2012); probably the Prix Regards Jeunes, also a young people's jury. Youth Jury Prize either way."
+Cannes,Prix de la Jeunesse – Special Award,1988,2000,Youth Jury Prize,"The Prix de la Jeunesse: a jury of young people (set up by the French ministry for youth), split into a French and a foreign film in 1982-2002."
 Cannes,Prix de la Jeunesse – Special Award of the Youth,1992,1992,Youth Jury Prize,"The Prix de la Jeunesse: a jury of young people (set up by the French ministry for youth), split into a French and a foreign film in 1982-2002."
 Cannes,Prix des Cinémas Art et Essai,2019,,Art Cinema Award,An art-house cinema association's prize (AFCAE) for a film of the Official Selection.
 Cannes,Prix des Cinémas Art et Essai – Special Mention,2019,2025,Special Mention,A mention of the AFCAE art-house cinemas' jury.
@@ -549,9 +804,11 @@ Cannes,Prix du Regard vers l'Avenir,2004,2004,Jury Prize (Other Section),An Un C
 Cannes,Prize for Best Editing,1949,1949,Other Short Film Prize,"'Prix pour le montage – court métrage' (festival's own list): a prize of the short-film contest, so the short format decides. Other reading: Best Editing."
 Cannes,Prize for Best Filmed Coverage,1949,1949,Best Short Documentary,"'Prix pour le reportage filmé – court métrage' (festival's own list): a prize limited to filmed reportage, a factual form. Other reading: Other Short Film Prize."
 Cannes,Prize for Best Subject,1949,1949,Other Short Film Prize,"'Prix pour le sujet – court métrage' (festival's own list): a prize of the short-film contest, so the short format decides. Other reading: Best Story."
-Cannes,Prize of the Ecumenical Jury,1952,,Ecumenical Jury Prize,"The Catholic OCIC's prize until 1973, the joint Ecumenical Jury's (OCIC or SIGNIS with Interfilm) from 1974."
+Cannes,OCIC Award,1952,1973,Ecumenical Jury Prize,Prize of the Catholic OCIC (before the joint Ecumenical Jury of 1974).
+Cannes,Prize of the Ecumenical Jury,1974,,Ecumenical Jury Prize,Prize of the joint jury of the Catholic OCIC (SIGNIS from 2002) and the Protestant Interfilm.
 Cannes,Prize of the Ecumenical Jury – Commendations,2015,2016,Special Mention,Commendations of the Ecumenical Jury.
-Cannes,Prize of the Ecumenical Jury – Special Mention,1952,2023,Special Mention,A mention of the OCIC or Ecumenical Jury.
+Cannes,OCIC Award – Special Mention,1952,1973,Special Mention,A mention of the Catholic OCIC.
+Cannes,Prize of the Ecumenical Jury – Special Mention,1974,2023,Special Mention,
 Cannes,Queer Palm,2010,,Queer Prize,"The Queer Palm's independent jury (2010 on), all its sub-awards."
 Cannes,Queer Palm – Best Short Film,2012,,Queer Prize,"The Queer Palm's independent jury (2010 on), all its sub-awards."
 Cannes,Queer Palm – Discovery Prize,2026,,Queer Prize,"The Queer Palm's independent jury (2010 on), all its sub-awards."
@@ -563,7 +820,7 @@ Cannes,Short Film Best Film on Art,1953,1953,Best Short Documentary,"'Prix du fi
 Cannes,Short Film Competition,1946,,Selection – Short Films,The Festival's own short-film competition (listed with the competition as 'In Competition – Short films' in its early years).
 Cannes,Short Film Documentary Prize,1946,1957,Best Short Documentary,1946: 'Grand Prix International du film documentaire'; 1953: 'Prix du film de réalité'; 1955-1957: documentary prizes of the short-film contest.
 Cannes,Short Film First Jury Prize,1984,1994,Other Short Film Prize,A jury prize below the short-film Palme d'or (1984: 'Prix du court métrage').
-Cannes,Short Film Grand Prix,1952,1974,Best Short Film,"The highest short-film prize in the years without a short-film Palme d'or (1952-1953, 1966-1974)."
+Cannes,Short Film Grand Prix,1951,1974,Best Short Film,"The highest short-film prize in the years without a short-film Palme d'or (1952-1953, 1966-1974)."
 Cannes,Short Film Grand Prix (Educational Film),1946,1946,Best Short Documentary,1946 short-film Grands Prix were split by kind; this one ('film pédagogique') is limited to a factual kind. Other reading: Other Short Film Prize.
 Cannes,Short Film Grand Prix (Fiction),1946,1946,Best Short Film,"1946 short-film Grands Prix were split by kind, with no overall prize; this one ('film à scénario') is the fiction prize."
 Cannes,Short Film Grand Prix (Newsreel),1946,1946,Best Short Documentary,1946 short-film Grands Prix were split by kind; this one ('film d'actualité') is limited to a factual kind. Other reading: Other Short Film Prize.
@@ -594,7 +851,7 @@ Cannes,Short Film Special Prize,1958,1958,Other Short Film Prize,
 Cannes,Short Film Technical Grand Prize,1966,1966,Independent Craft Prize,"Given by the Commission Supérieure Technique (CST), an outside body ('C.S.T. Prize' on the festival's list); the giver decides before the short format."
 Cannes,Short Film Technical Prize,1962,1967,Independent Craft Prize,"The CST's technical prize to shorts ('Grand Prix of the C.S.T.' / 'C.S.T. Prize' on the festival's list), an outside body; the giver decides before the short format. Other reading: Other Short Film Prize."
 Cannes,Short Film Technical Prize Special Mention,1961,1961,Special Mention,'Special Distinction by the C.S.T.' (festival's own list).
-Cannes,Short Film Third Prize,1987,1987,Other Short Film Prize,
+Cannes,Short Film Third Prize,1965,1987,Other Short Film Prize,
 Cannes,Short Film Tribute,1959,1960,Special Mention,"'Hommage – court métrage' (festival's own list; 1959 to La mer et les jours, whose director died during the shoot): a recognition with no prize of its own. Other reading: Other Short Film Prize (1960 also had a separate 'Mention d'honneur')."
 Cannes,Special Award,1951,1973,Special Award,"1951: 'Prix exceptionnel' (The Tales of Hoffmann); 1973: 'Prix spécial' (Fantastic Planet). 1957 mixes a 'Special Prize' (The Forty-First) with the 'Prix du documentaire romanesque' (Qivitoq, Shiroi sanmyaku), a prize by kind (other reading for those two rows: Genre Prize)."
 Cannes,Special Award,2009,2009,Career Honour,"'Prix exceptionnel du jury' to Alain Resnais, given with Wild Grass; the festival's own list names it 'Lifetime achievement award for his work and exceptional contribution to the history of cinema'. Other reading: Special Award (a prize tied to a film in competition)."
@@ -605,7 +862,7 @@ Cannes,Special Mention,1957,2019,Special Mention,
 Cannes,Special Palme d'Or,2018,2018,Special Award,"A one-off prize the jury created for The Image Book (Godard), outside the regular list."
 Cannes,Special Prize,2024,2025,Special Award,"'Prix spécial' of the jury outside the regular list (2024 The Seed of the Sacred Fig, 2025 Resurrection)."
 Cannes,Special Prize of the 61st Festival,2008,2008,Other Honour,"Listed with the 2008 jury's prizes, ex aequo to Catherine Deneuve and Clint Eastwood, with no film named on the Festival's list. Other reading: Special Award (each had a film in competition) or Career Honour."
-Cannes,Special Screenings,1983,,Selection – Out of Competition,A non-competitive strand of the Official Selection.
+Cannes,Special Screenings,1982,,Selection – Out of Competition,A non-competitive strand of the Official Selection.
 Cannes,Special Screenings – Short films,1989,2023,Selection – Short Films,Short films shown as special screenings; the format decides the group.
 Cannes,Technical Prize,2001,2001,Artistic Contribution,"'Prix du Jury à un technicien' (festival's own list): the competition jury's prize to the sound engineer Tu Duu-chih for his work on two films, the same kind as Venice's jury prizes for an individual technical contribution (Golden Osella for Outstanding Technical Contribution 2009, Award for Outstanding Individual Contribution 2002-2003), which are Artistic Contribution. Press and Wikipedia call it the Technical Grand Prize, which in other years is the CST's (Independent Craft Prize); other reading: Technical Prize."
 Cannes,The Faithful,2020,2020,Selection – Non-Competitive Edition,"2020: the festival was not held; the Official Selection was announced as a label under headings such as this one, with no competition."
@@ -690,7 +947,7 @@ Venice,Best Italian Film,1947,1951,Best National or Regional Film,"'Premio della
 Venice,Best Music,1935,1949,Best Music,"1935: the archive's 'Coppa della Città di Venezia', given to the composer Mischa Spoliansky for Sanders of the River. 1949: the archive's 'Premio internazionale per la migliore musica'."
 Venice,Best Original Music,1948,1952,Best Music,'Premio internazionale per la migliore musica' / 'per il miglior commento musicale'.
 Venice,Best Original Screenplay,1948,1952,Best Screenplay,"'Original' is the English page's word. The Biennale's names are 'miglior soggetto e sceneggiatura' (1948) and 'miglior scenario' (1949-1952); Venice had no separate prize for adapted screenplays, and winners include adaptations (The Fallen Idol, La Ronde, Phone Call from a Stranger). So Best Screenplay, not Best Original Screenplay."
-Venice,Best Production Design,1949,1952,Best Production Design,'Premio internazionale per la (migliore) scenografia'.
+Venice,Best Production Design,1948,1952,Best Production Design,'Premio internazionale per la (migliore) scenografia'.
 Venice,Best Score,1947,1947,Best Music,'Premio internazionale per il miglior commento musicale' (E. F. Burian for The Strike).
 Venice,Best Screenplay,1937,1937,Best Screenplay,Les perles de la couronne. Italian Wikipedia: 'Premio per il miglior scenario'; the Biennale's archive lists only the general 'Coppa della Direzione Generale della Cinematografia' (also to Condottieri). Other reading: a general jury prize.
 Venice,Best Screenplay,1947,1947,Best Story,"The archive's 'Premio internazionale per il miglior soggetto originale' (best original story) for Springtime, a prize for the story, not the screenplay; the English page calls it Best Screenplay (the other reading)."
@@ -699,7 +956,6 @@ Venice,Best Screenplay,2013,,Best Screenplay,'Premio per la migliore sceneggiatu
 Venice,Best Short - Fiction,1938,1938,Best Short Film,The archive's 'Targa per il miglior cortometraggio' to three films; 'fiction' is the English page's word (Karakoram is a mountain documentary). The highest short-film prize of 1938.
 Venice,Best Short Film,1934,1934,Best Short Film,"The archive's 'Medaglia d'oro del consiglio provinciale dell'economia corporativa per il miglior cortometraggio', for Marcel De Hubsch's 'three-minute films'."
 Venice,Best Short Film,1963,1963,Other Short Film Prize,"The War Game (Mai Zetterling): the archive's 'Targa Leone di San Marco per il miglior cortometraggio narrativo', a plaque below the short-film Grand Prix of Saint Mark (Szoral szora); the same prize as the category Short Film Saint Mark Plaque (Narrative Film). 'Best Short Film' is the English page's name."
-Venice,Best Short Film,1967,1967,Best Documentary,"From One to Eight (Ot edno do osem, Hristo Kovachev): the Biennale's archive gives it the 'Premio Leone di San Marco per il miglior documentario' of the 18th Mostra Internazionale del Film Documentario, whose terms set no length; the archive files the film itself among the narrative short and medium-length films, and the English page calls the prize Best Short Film (other readings: Best Short Documentary, or a short-film prize)."
 Venice,Best Short Film,2009,2009,Best Short Film,"The Corto Cortissimo Lion ('Leone Corto Cortissimo', Eersgeborene / Firstborn), the short-film competition's top prize."
 Venice,Best Technical Perfection,1932,1932,Technical Prize,"1932: the prizes of a public referendum, not a jury (the first Mostra had no competition); kept in the kind group of the prize: how a winner was chosen does not move a regular prize of the award into Audience Award."
 Venice,Biennale Award,1942,1942,Special Award,"The archive's 'Premio della Biennale' to six films, listed below the Mussolini Cups and above the Biennale Medals. Grouped Special Award with the 1947 prize of the same name (map decision); other reading: Jury Prize. The 1942 edition was later declared void. The file has a seventh row, Odessa in Flames, which the archive gives only a documentary medal (researched: the wire reports count seven Biennale prizes including a Romanian film; kept, with a note on the row)."
@@ -712,21 +968,21 @@ Venice,Brian Award,2008,,Other Independent Prize,"Brian Award of the UAAR (Itali
 Venice,Brian Award – Special Mention,2026,,Special Mention,
 Venice,Bronze Lion,1953,1953,Jury Prize,"'Leone di bronzo' to four films, ranked below the Silver Lions in a year with no Golden Lion (the jury found no film worthy of it)."
 Venice,Bronze Medal,1939,1939,Jury Prize,"The archive's 'Medaglia di bronzo' (seven films), the lowest feature medal of 1939, below the Mussolini Cup, the Biennale Cups and the medals. Other reading: Special Mention."
-Venice,CICT-UNESCO Enrico Fulchignoni Award,2008,,Social Cause Prize,"CICT-UNESCO's Enrico Fulchignoni prize, for the film that best embodies UNESCO's values (peace, tolerance, inclusion)."
+Venice,CICT-UNESCO Enrico Fulchignoni Award,1995,,Social Cause Prize,"CICT-UNESCO's Enrico Fulchignoni prize, for the film that best embodies UNESCO's values (peace, tolerance, inclusion)."
 Venice,Campari Passion for Film Award,2018,,Career Honour,"An honour from the Biennale with its sponsor Campari to a film professional for their work, mostly craft workers (editor, cinematographer, composer, costume and set designers; a director in 2025, an actress in 2026), handed over before a screening; other reading: Other Honour."
 Venice,Cinema comunicazione intervento,1974,1974,Selection – Other Section,"Cinema as communication and intervention, with a programme of videotapes: a named section of a non-competitive edition, from the Biennale's archive."
 Venice,Cinema Cooperativo,1974,1974,Selection – Other Section,"Films made by cooperatives: a named section of a non-competitive edition, from the Biennale's archive."
 Venice,Cinema Svizzero Oggi,1974,1974,Selection – Other Section,"Swiss cinema of the day: a named section of a non-competitive edition, from the Biennale's archive."
 Venice,"Cinema, Industria e cultura",1974,1974,Selection – Other Section,"Films on cinema as industry and culture: a named section of a non-competitive edition, from the Biennale's archive."
 Venice,"Cinema, televisione e libertà",1975,1975,Selection – Other Section,"Cinema, television and freedom: a named section of a non-competitive edition, from the Biennale's archive."
-Venice,CinemAvvenire Award,1993,2010,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver.
+Venice,CinemAvvenire Award,1992,2010,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver.
 Venice,"CinemAvvenire Award – ""The Circle is Not Round. Cinema for Peace and the Richness of Diversity"" Award",2008,2008,Youth Jury Prize,"CinemAvvenire's jury of young people; grouped by its giver. A prize for a cause (peace, diversity); the giver's group comes first by the order of rules; other reading: Social Cause Prize."
 Venice,CinemAvvenire Award – Best Film,1998,2011,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver.
 Venice,CinemAvvenire Award – Best Film - Il Cerchio non è Rotondo,2003,2012,Youth Jury Prize,"CinemAvvenire's jury of young people; grouped by its giver. A prize for a cause (peace, diversity); the giver's group comes first by the order of rules; other reading: Social Cause Prize."
 Venice,CinemAvvenire Award – Best Film - Venezia 69,2012,2012,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver.
 Venice,CinemAvvenire Award – Best Film in Competition,1994,2005,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver.
 Venice,CinemAvvenire Award – Best Film on the Relationship Man-Nature,1996,2001,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver. A prize for a cause (man and nature); the giver's group comes first by the order of rules; other reading: Social Cause Prize.
-Venice,CinemAvvenire Award – Best First Film,1996,2004,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver. Limited to first films by its terms; the giver's group comes first; other reading: Best First Film.
+Venice,CinemAvvenire Award – Best First Film,1995,2004,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver. Limited to first films by its terms; the giver's group comes first; other reading: Best First Film.
 Venice,CinemAvvenire Award – Cinema for Peace Award,1999,2007,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver. A prize for a cause (peace); the giver's group comes first by the order of rules; other reading: Social Cause Prize.
 Venice,Cinema del Presente,1999,2001,Selection – Other Section,"Cinema del Presente (1999-2001), a competitive section of the official selection beside the main competition."
 Venice,Cinema del Presente Award,2001,2001,Top Prize (Other Section),"2001: the Lion of the Year (Leone dell'anno), the highest prize of the Cinema del Presente section. The page gives it to Seafood (Haixian, Zhu Wen), but the Biennale's own archive gives it to L'emploi du temps (Laurent Cantet) and lists Haixian under the section's Special Jury Prize, ex aequo with Le souffle; the rows follow the archive (l'Unità, 9 September 2001, agrees)."
@@ -754,11 +1010,11 @@ Venice,Edipo Re Award – Award Presented by the Official Jury,2026,,Social Caus
 Venice,Edipo Re Award – Ca' Foscari Young Jury Award,2023,2025,Youth Jury Prize,"The Edipo Re Award's youth jury of Ca' Foscari University students (from 2023), beside the official jury; a jury of students goes to Youth Jury Prize before the prize's cause (inclusion and sustainability); other reading: Social Cause Prize."
 Venice,Edipo Re Award – Special Mention,2024,2024,Special Mention,
 Venice,Elvira Notari Prize,1987,2001,Other Independent Prize,"Founded in 1987 by Lina Mangiacapre (feminist collective Le Nemesiache), who chaired its jury until 2001; for the portrayal of women in film; later renamed Lina Mangiacapre Award (grouped the same); other reading: Social Cause Prize."
-Venice,Elvira Notari Prize – Special Mention,1995,2001,Special Mention,
+Venice,Elvira Notari Prize – Special Mention,1992,2001,Special Mention,
 Venice,Eventi Speciali,1984,2002,Selection – Out of Competition,"Eventi Speciali (Special Events, 1984-2002): the official selection's special screenings, outside competition; the Biennale's archive files the main Special Screenings rows of 1996-1997 under the same name; other reading: Selection – Other Section. Some years hold many shorts, kept in one category."
-Venice,FEDIC Award,1996,2024,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas; other reading: Art Cinema Award."
-Venice,FEDIC Award – Best Film,2026,,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas; other reading: Art Cinema Award."
-Venice,FEDIC Award – Best Short Film,2026,,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas. A short-film prize: by the order of rules the outside giver decides before format; other reading: Other Short Film Prize."
+Venice,FEDIC Award,1994,2024,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas; other reading: Art Cinema Award."
+Venice,FEDIC Award – Best Film,2025,,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas; other reading: Art Cinema Award."
+Venice,FEDIC Award – Best Short Film,2024,,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas. A short-film prize: by the order of rules the outside giver decides before format; other reading: Other Short Film Prize."
 Venice,FEDIC Award – Honorable Mention,1997,1997,Special Mention,
 Venice,FEDIC Award – Jury Special Prize,2023,2023,Other Independent Prize,"FEDIC (Federazione Italiana dei Cineclub), a federation of film clubs, not of cinemas; other reading: Art Cinema Award."
 Venice,FEDIC Award – Mention FEDIC Il Giornale del Cibo,2018,2018,Special Mention,
@@ -788,7 +1044,7 @@ Venice,FIPRESCI Prize – Honorable Mention,1979,1997,Special Mention,
 Venice,FIPRESCI Prize – Out of Competition,1989,1989,FIPRESCI Prize,
 Venice,FIPRESCI Prize – Parallel Section,2003,2003,FIPRESCI Prize,
 Venice,FIPRESCI Prize – Parallel Sections,1999,2004,FIPRESCI Prize,
-Venice,FIPRESCI Prize – Special Mention,2015,2015,Special Mention,
+Venice,FIPRESCI Prize – Special Mention,1952,2015,Special Mention,
 Venice,FIPRESCI Prize – Venezia 60,2003,2003,FIPRESCI Prize,
 Venice,Fanheart3 Award – Golden Clip for Best Film,2026,,Other Independent Prize,"Jury of the fan-culture association Fanheart3, for the film most likely to become a fans' cult; other reading: Audience Award."
 Venice,Fanheart3 Award – Graffetta d'Oro for Best Film,2019,2025,Other Independent Prize,"Jury of the fan-culture association Fanheart3, for the film most likely to become a fans' cult; other reading: Audience Award."
@@ -800,7 +1056,7 @@ Venice,Fanheart3 Award – XR Fan Experience,2022,,Other Independent Prize,Jury 
 Venice,Fanheart3 Award – XR Special Mention,2022,2024,Special Mention,
 Venice,Film a passo ridotto,1934,1947,Selection – Other Section,"The show of films on narrow-gauge stock (16, 9.5 and 8 mm), much of it by amateurs, held beside the Mostra in 1934-1936 (the Biennale's archive; called 'Concorso Internazionale per la Cinematografia' in 1935), and again in 1947."
 Venice,Finestra sulle Immagini,1992,1996,Selection – Other Section,"Finestra sulle Immagini (Window on Images, 1992-1996): a section of new forms, documentaries and shorts; about half its films are short or medium-length, so it is not a short-film programme as such; other reading: Selection – Short Films. 1996 rows under the page heading 'Documentaries' belong to it."
-Venice,Fondazione Mimmo Rotella Award,2001,2021,Other Independent Prize,"Prize of the Mimmo Rotella Foundation (an artist's foundation), given to a film or to people for a film shown at the Mostra."
+Venice,Fondazione Mimmo Rotella Award,2001,2026,Other Independent Prize,"Prize of the Mimmo Rotella Foundation (an artist's foundation), given to a film or to people for a film shown at the Mostra."
 Venice,Fondazione Mimmo Rotella Award – Special Award for the Production,2016,2016,Other Independent Prize,"Prize of the Mimmo Rotella Foundation (an artist's foundation), given to a film or to people for a film shown at the Mostra."
 Venice,Fuori programma,1990,1992,Selection – Out of Competition,"Fuori programma (1990-1992): films shown outside the regular programme of the official selection, without competing; other reading: Selection – Other Section."
 Venice,Future Film Festival Digital Award,1999,2017,Independent Craft Prize,Given by Bologna's Future Film Festival to the film of the Mostra with the most innovative use of digital technology and effects; other reading: Other Independent Prize.
@@ -937,7 +1193,7 @@ Venice,Leoncino d'Oro Award,1989,,Youth Jury Prize,"Agiscuola's prize, chosen by
 Venice,Leoncino d'Oro Award – Cinema for UNICEF,2015,2025,Special Mention,"The same Segnalazione Cinema for UNICEF of the Leoncino d'Oro student jury (Biennale's own lists); see UNICEF Award 2007-2018. Other reading: Youth Jury Prize, for the student jury that chooses it."
 Venice,Leoncino d'Oro Award – Mention Cinema for UNICEF,2026,,Special Mention,"Named a mention this year (Segnalazione Cinema for UNICEF, by the Leoncino d'Oro student jury); the same recognition is Special Mention from 2007, see UNICEF Award."
 Venice,Lina Mangiacapre Award,2003,2017,Other Independent Prize,"Outside prize named after the feminist filmmaker Lina Mangiacapre, for films that change the image of women. Other reading: Social Cause Prize."
-Venice,Lina Mangiacapre Award – Special Mention,2010,2013,Special Mention,
+Venice,Lina Mangiacapre Award – Special Mention,2009,2013,Special Mention,
 Venice,Lion for Best Short Film,1997,2008,Best Short Film,"The top prize of the short-film competition (Corto Cortissimo from 1999), named Silver Lion or Corto Cortissimo Lion."
 Venice,Lizzani Award,2017,,Other Independent Prize,"Premio Carlo Lizzani, set up by ANAC (the Italian film authors' association) for an Italian film of the festival, judged by a jury of cinema exhibitors. Other reading: Art Cinema Award (an exhibitors' jury, but not an art-house association)."
 Venice,Lizzani Award – Special Mention,2022,2022,Special Mention,
@@ -988,7 +1244,6 @@ Venice,Out of Competition,1954,2025,Selection – Out of Competition,From 2026 t
 Venice,Out of Competition,1934,1952,Selection – Out of Competition,"1934-1942: the films the Biennale's archive marks 'Fuori Concorso' in the country sections (1934), or as shown outside the programme (1942); the Mostra had no out-of-competition section of its own then. 1951-1952: films shown out of competition."
 Venice,Out of Competition – Series,2021,,Selection – Series,Series in the Out of Competition strand for series (Fuori Concorso - Series in the Biennale's archive).
 Venice,Out of Competition – Short films,1948,,Selection – Short Films,Short films shown out of competition.
-Venice,Outstanding Technical Contribution,1948,1950,Best Production Design,"The archive's 'Premio internazionale per la migliore scenografia' (John Bryan for Oliver Twist, Jean d'Eaubonne for La Ronde); 'technical contribution' is the English page's name."
 Venice,Panorama Italiano,1992,1995,Selection – Other Section,"Italian Panorama, a named section of Italian films."
 Venice,Pasinetti Award,1950,,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group. The plain name is the best-film prize of the 1950s-1960s and of 2022 on."
 Venice,Pasinetti Award – Best Actor,1979,,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
@@ -996,7 +1251,7 @@ Venice,Pasinetti Award – Best Actress,1979,,Critics' and Journalists' Prize,"F
 Venice,Pasinetti Award – Best Cast,2017,2017,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
 Venice,Pasinetti Award – Best Debut (or Special Mention),2011,2011,Special Mention,"The SNGCI's 2011 recognition of Gipi's debut L'ultimo terrestre was a segnalazione (a mention) of the journalists' union, as the reports of the time put it; the page's label leaves both readings open. Other reading: Critics' and Journalists' Prize."
 Venice,Pasinetti Award – Best Director,2009,2009,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
-Venice,Pasinetti Award – Best Documentary,2012,2012,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
+Venice,Pasinetti Award – Best Documentary,2007,2012,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
 Venice,Pasinetti Award – Best Film,1954,2021,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
 Venice,Pasinetti Award – Best Film (Horizons),2005,2005,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group. For a film of Orizzonti."
 Venice,Pasinetti Award – Best Film (Main Competition),2005,2005,Critics' and Journalists' Prize,"Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists), an outside body; its sub-awards keep the giver's group."
@@ -1019,11 +1274,10 @@ Venice,SIGNIS Award,1948,,Ecumenical Jury Prize,"Prize of the Catholic film orga
 Venice,SIGNIS Award – Honorable Mention,1956,2004,Special Mention,
 Venice,SIGNIS Award – Special Award,1980,1999,Ecumenical Jury Prize,"Prize of the Catholic film organisation OCIC (to 2001), SIGNIS from 2002; a further prize of the same jury, not a mention."
 Venice,SIGNIS Award – Special Mention,1955,2023,Special Mention,
-Venice,SIGNIS Award – Special Prize,1966,1966,Ecumenical Jury Prize,"Prize of the Catholic film organisation OCIC (to 2001), SIGNIS from 2002; a further prize of the same jury, not a mention."
 Venice,Sconfini,2018,2019,Selection – Other Section,"Named section of the official selection in 2018-2019, beside the Fuori Concorso line-up. Other reading: Selection – Out of Competition."
 Venice,Selected Films,1971,1971,Selection – Non-Competitive Edition,'Film Selezionati': no competition and no prizes in 1971.
 Venice,Sergio Trasatti Award,1985,2012,Other Independent Prize,"Premio Sergio Trasatti – La Navicella / Venezia Cinema (Biennale archive): the Navicella is the prize of the Rivista del Cinematografo of the Fondazione Ente dello Spettacolo, a Catholic film magazine's prize and not a church film jury. Other readings: Critics' and Journalists' Prize (a film magazine's jury) or Ecumenical Jury Prize."
-Venice,Sergio Trasatti Award – Special Mention,1985,1998,Special Mention,
+Venice,Sergio Trasatti Award – Special Mention,1985,1999,Special Mention,
 Venice,Settimana del Cinema Italiano,1996,1996,Selection – Other Section,"Italian Cinema Week of 1996, a named section of the official programme (not the Critics' Week)."
 Venice,Short Film Bronze Column (Colour Film),1956,1956,Other Short Film Prize,"'Colonna di bronzo', colour short films, below the Silver Column."
 Venice,Short Film Bronze Osella (Animation),1962,1964,Other Short Film Prize,"'Osella di bronzo' for animated shorts, below the Saint Mark plaque for animation. Other reading: Best Short Animation."
@@ -1086,12 +1340,12 @@ Venice,Sogni e visioni,1999,2000,Selection – Other Section,"Dreams and Visions
 Venice,Soundtrack Stars Award,2015,2017,Independent Craft Prize,Soundtrack Stars Award: an outside body's prize for film music; its sub-awards keep the giver's group.
 Venice,Soundtrack Stars Award – Best Soundtrack,2013,,Independent Craft Prize,Soundtrack Stars Award: an outside body's prize for film music; its sub-awards keep the giver's group.
 Venice,Soundtrack Stars Award – Special Award,2017,2026,Independent Craft Prize,"Soundtrack Stars Award: an outside body's prize for film music; its sub-awards keep the giver's group. A further prize, not a mention."
-Venice,Soundtrack Stars Award – Special Mention,2018,2024,Special Mention,
+Venice,Soundtrack Stars Award – Special Mention,2013,2024,Special Mention,
 Venice,Soundtrack Stars Award – Special Prize,2013,,Independent Craft Prize,"Soundtrack Stars Award: an outside body's prize for film music; its sub-awards keep the giver's group. A further prize, not a mention."
 Venice,Spazio Aperto,1975,1975,Selection – Other Section,"Open space, for Italian films not meant for cinema release: a named section of a non-competitive edition, from the Biennale's archive."
 Venice,Special Award (The Grand Art Trophy),1938,1938,Special Award,"'Grande trofeo d'arte della Biennale' (Snow White and the Seven Dwarfs), given once."
 Venice,Special Golden Lion,1985,1985,Career Honour,"Leone d'oro Speciale (Biennale archive) to John Huston and Manoel de Oliveira, named without a film, in the year of Fellini's career Golden Lion; read as an honour for their work as a whole. Other reading: Other Honour."
-Venice,Special Jury Prize,1951,1968,Second Prize,"'Premio speciale della Giuria', the prize directly below the Golden Lion (no prize in 1953-1957)."
+Venice,Special Jury Prize,1950,1968,Second Prize,"'Premio speciale della Giuria', the prize directly below the Golden Lion (no prize in 1953-1957)."
 Venice,Special Jury Prize,1981,1982,Second Prize,The prize directly below the Golden Lion; in 1981 the jury split it ex aequo against the rules.
 Venice,Special Jury Prize,1985,1986,Jury Prize,"The archive's 'Premio Speciale' (The Lightship, X), a further prize beside the Grand Special Jury Prize, which was the second prize."
 Venice,Special Jury Prize,2007,2012,Second Prize,The prize directly below the Golden Lion (no Grand Jury Prize 2007-2012).
@@ -1110,7 +1364,7 @@ Venice,Special Volpi Cup,1992,1992,Career Honour,"The cup in memory of Ingrid Be
 Venice,Targa di segnalazione,1941,1941,Special Mention,
 Venice,Testimonianze Cinematografiche sul Cile,1974,1974,Selection – Other Section,"Film testimonies on Chile, to which the Biennale of 1974 was dedicated: a named section of a non-competitive edition, from the Biennale's archive."
 Venice,UIP Award for Best European Short Film,2001,2008,European Short Film Nomination,The UIP award made the short Venice's candidate for the European Film Awards.
-Venice,UNESCO Award,1987,2006,Social Cause Prize,"UNESCO's prize to a film of the festival for the values UNESCO promotes (culture, tolerance, human rights). Kept apart from the CICT-UNESCO Enrico Fulchignoni Award. Other reading: Other Independent Prize."
+Venice,UNESCO Award,1983,2006,Social Cause Prize,"UNESCO's prize to a film of the festival for the values UNESCO promotes (culture, tolerance, human rights). Kept apart from the CICT-UNESCO Enrico Fulchignoni Award. Other reading: Other Independent Prize."
 Venice,UNESCO Award – Special Mention,1998,1998,Special Mention,
 Venice,UNICEF Award,1980,2006,Social Cause Prize,"Premio UNICEF of the Italian Committee for UNICEF, as the Biennale's archive (ASAC) names it in 1989, 1997, 2000 and 2002. How it was given in 2003-2006 is not checked."
 Venice,UNICEF Award,2007,2018,Special Mention,"From 2007 at the latest this is the Segnalazione Cinema for UNICEF, a recommendation given by the Agiscuola student jury of the Leoncino d'Oro (Biennale archive 2007-2009 and 2012, the Biennale's Italian list of 2017), so it goes to Special Mention as a mention or recommendation. Other reading: Social Cause Prize, as in 1982-2006."
@@ -1200,18 +1454,20 @@ Venice,Venice International Critics' Week – Verona Film Club Award,2017,2023,O
 Venice,Venice International Critics' Week – Verona Film Club Award for Most Innovative Feature,2025,2025,Other Independent Prize,"Premio Circolo del Cinema di Verona: a jury of members of an outside cinephile association, the Verona film club, chooses the most innovative film of the section (the Critics' Week's own winners lists), like the Rail d'Or of the Cannes Critics' Week. Other readings: Audience Award (a jury drawn from the public) or Jury Prize (Other Section). The jury is made of the club's members under 35, so Youth Jury Prize is another reading. The rows are filed as the section's own prize (scope parallel); who gives it is to be researched."
 Venice,Venice International Critics' Week – Verona Film Club Award for Most Innovative Film,2024,,Other Independent Prize,"Premio Circolo del Cinema di Verona: a jury of members of an outside cinephile association, the Verona film club, chooses the most innovative film of the section (the Critics' Week's own winners lists), like the Rail d'Or of the Cannes Critics' Week. Other readings: Audience Award (a jury drawn from the public) or Jury Prize (Other Section). The jury is made of the club's members under 35, so Youth Jury Prize is another reading. The rows are filed as the section's own prize (scope parallel); who gives it is to be researched."
 Venice,Venice Open — Out of Competition,2026,,Selection – Out of Competition,The out-of-competition strand under its 2026 name.
-Venice,Venice Short Film Nominee for the European Film Awards,2009,2021,European Short Film Nomination,
+Venice,Venice Short Film Nominee for the European Film Awards,2009,2026,European Short Film Nomination,
 Venice,Venice Spotlight,2025,,Selection – Other Section,
 Venice,Venice Spotlight – Audience Award,2025,,Audience Award,The public's prize for the films of the Spotlight section of the official selection.
 Venice,Volpi Cup,1935,1942,Best Performance,One category holds the actor's and the actress's Volpi Cup of the same year (the archive has separate cups 'per la migliore interpretazione maschile / femminile'). Other reading: Best Actor and Best Actress; a split of the main category is listed for a later batch of corrections.
 Venice,Volpi Cup Special Mention,1959,1988,Special Mention,
 Venice,Volpi Cup Special mentions,1985,1985,Special Mention,
 Venice,Volpi Cup for Best Actor,1941,1992,Best Actor,"1950 and 1983-1987 the Biennale names it 'Premio per il miglior attore / la migliore interpretazione maschile'; no acting prizes 1969-1982. 1983: the 'Premio per il miglior attore' went jointly to the six actors of Streamers (Guy Boyd, George Dzundza, David Alan Grier, Mitchell Lichtenstein, Matthew Modine, Michael Wright); other reading for that year: Best Ensemble."
-Venice,Volpi Cup for Best Actor,1993,1996,Best Actor,"Mixed: these years the category also holds the Volpi Cup for the best supporting actor ('attore non protagonista': Marcello Mastroianni 1993, Roberto Citran 1994, Ian Hart 1995, Chris Penn 1996), told apart only by `detail`. Conservative group Best Actor; other reading for those rows: Best Supporting Actor. A split of main is listed for a later batch of corrections."
+Venice,Volpi Cup for Best Actor,1993,1996,Best Actor,The cup for a supporting role had its own category in these years.
 Venice,Volpi Cup for Best Actor,1997,,Best Actor,
 Venice,Volpi Cup for Best Actress,1941,1992,Best Actress,1950 and 1983-1987 the Biennale names it 'Premio per la migliore attrice / interpretazione femminile'; no acting prizes 1969-1982.
-Venice,Volpi Cup for Best Actress,1993,1995,Best Actress,"Mixed: these years the category also holds the Volpi Cup for the best supporting actress ('attrice non protagonista': Anna Bonaiuto 1993, Vanessa Redgrave 1994, Isabella Ferrari 1995), told apart only by `detail`. Conservative group Best Actress; other reading for those rows: Best Supporting Actress. A split of main is listed for a later batch of corrections."
+Venice,Volpi Cup for Best Actress,1993,1995,Best Actress,The cup for a supporting role had its own category in these years.
 Venice,Volpi Cup for Best Actress,1996,,Best Actress,
+Venice,Volpi Cup for Best Supporting Actor,1993,1996,Best Supporting Actor,"The Biennale's 'Coppa Volpi per il miglior attore non protagonista'."
+Venice,Volpi Cup for Best Supporting Actress,1993,1995,Best Supporting Actress,"The Biennale's 'Coppa Volpi per la migliore attrice non protagonista'."
 Venice,Volpi Cup for Best Ensemble Cast,1993,1993,Best Ensemble,
 Berlin,AG Kino – Gilde – Cinema Vision 14plus,2020,,Art Cinema Award,Prize of the AG Kino – Gilde (Guild of German Art House Cinemas) for a film of Generation 14plus.
 Berlin,AG Kino – Gilde – Cinema Vision 14plus – Special Mention,2024,,Special Mention,
@@ -1228,7 +1484,7 @@ Berlin,Berlinale Documentary Award Special Mention,2018,,Special Mention,
 Berlin,Berlinale Series,2018,2023,Selection – Series,
 Berlin,Berlinale Series Award,2023,2023,Television – Best Series,
 Berlin,Berlinale Series Award – Jury Special Mention,2023,2023,Special Mention,
-Berlin,Berlinale Shorts,2003,,Selection – Short Films,
+Berlin,Berlinale Shorts,2007,,Selection – Short Films,
 Berlin,Berlinale Special,2004,2025,Selection – Out of Competition,Berlinale Special and its Gala and Events strands are the official selection's out-of-competition programme (the Berlinale's archive files the films under Berlinale Special or Competition (out of competition)).
 Berlin,Berlinale Special Events,2023,2023,Selection – Out of Competition,Berlinale Special and its Gala and Events strands are the official selection's out-of-competition programme (the Berlinale's archive files the films under Berlinale Special or Competition (out of competition)).
 Berlin,Berlinale Special Gala,2002,2018,Selection – Out of Competition,Berlinale Special and its Gala and Events strands are the official selection's out-of-competition programme (the Berlinale's archive files the films under Berlinale Special or Competition (out of competition)).
@@ -1236,7 +1492,7 @@ Berlin,Berlinale Special – Series,2015,,Selection – Series,"Series shown in 
 Berlin,Berlinale Special – Short films,2004,,Selection – Short Films,A short film shown in Berlinale Special; format decides the group.
 Berlin,Berlinale Special — Out of Competition,2026,,Selection – Out of Competition,Berlinale Special and its Gala and Events strands are the official selection's out-of-competition programme (the Berlinale's archive files the films under Berlinale Special or Competition (out of competition)).
 Berlin,Berliner Morgenpost Readers' Jury Award,1974,,Audience Award,A jury of the newspaper's readers (from the public).
-Berlin,Berliner Zeitung Readers' Jury Award,1998,2006,Audience Award,A jury of the newspaper's readers (from the public).
+Berlin,Berliner Zeitung Readers' Jury Award,1996,2006,Audience Award,A jury of the newspaper's readers (from the public).
 Berlin,Best First Feature Award,2006,,Best First Film,"The festival's prize for a first feature across sections, with its own jury (called the GWFF Best First Feature Award in the Berlinale archive for its earlier years); from 2025 given to a film of the Perspectives competition."
 Berlin,Best First Feature Award Special Mention,2009,,Special Mention,
 Berlin,Big Bronze Medal (Documentaries and Culture Films),1954,1955,Other Documentary Prize,"1954-1955: audience vote, third prize for feature-length documentaries and culture films. The festival's regular documentary prizes of those years, chosen by the audience; kept in the kind group, as the 1952-1955 Golden Bears chosen by the audience are Top Prize."
@@ -1277,7 +1533,7 @@ Berlin,Forum Expanded,2010,,Selection – Parallel Section,"Forum's strand for e
 Berlin,Forum 50,2020,2020,Selection – Parallel Section,"The Forum's 50th edition: the films of its first programme (1971) shown again; other reading: Classics, since they are older films."
 Berlin,Forum – Short films,2026,,Selection – Short Films,Short films of the Forum programme; format decides the group (the Forum itself is Selection – Parallel Section).
 Berlin,Generation,1982,,Selection – Other Section,"Includes the Kinderfilmfest (children's film festival) line-ups before the section was named Generation (2007), with feature and short films together."
-Berlin,Generation 14plus,2017,2022,Selection – Other Section,
+Berlin,Generation 14plus,2017,2026,Selection – Other Section,
 Berlin,Generation 14plus – Best Film,2017,2017,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation 14plus – Best Film – Special Mention,2017,2017,Special Mention,
 Berlin,Generation 14plus – Crystal Bear for Best Film,2019,2019,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
@@ -1310,7 +1566,7 @@ Berlin,Generation 14plus – Special Prize of the International Jury for the Bes
 Berlin,Generation 14plus – Special Prize of the International Jury for the Best Short Film – Special Mention,2013,2024,Special Mention,
 Berlin,Generation 14plus – The Grand Prix of the Generation 14plus International Jury for Best Film,2017,2017,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation 14plus – The Grand Prix of the Generation 14plus International Jury for Best Film – Special Mention,2017,2017,Special Mention,
-Berlin,Generation Kplus,2017,2023,Selection – Other Section,
+Berlin,Generation Kplus,2017,2026,Selection – Other Section,
 Berlin,Generation Kplus – Crystal Bear for Best Film,2020,2020,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation Kplus – Crystal Bear for Best Film – Special Mention,2020,2020,Special Mention,
 Berlin,Generation Kplus – Crystal Bear for Best Short Film,2018,2018,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize)."
@@ -1336,17 +1592,6 @@ Berlin,Generation Kplus – Special Prize of the International Jury in Generatio
 Berlin,Generation Kplus – Special Prize of the International Jury in Generation Kplus for the Best Short Film – Special Mention,2020,2020,Special Mention,
 Berlin,Generation Kplus – The Grand Prix of the International Jury in Generation Kplus for the Best Film,2020,2020,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation Kplus – The Grand Prix of the International Jury in Generation Kplus for the Best Film – Special Mention,2020,2020,Special Mention,
-Berlin,Generation – 14Plus Best Feature Film,2006,2006,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
-Berlin,Generation – 14Plus Best Feature Film – Special Mention,2006,2006,Special Mention,
-Berlin,Generation – 14plus,2004,2010,Top Prize (Other Section),"The Crystal Bear for the best film of the children's jury (Kplus) or youth jury (14plus) (Berlinale archive). Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
-Berlin,Generation – 14plus (Feature Length Film),2012,2012,Top Prize (Other Section),"The Crystal Bear for the best film of the children's jury (Kplus) or youth jury (14plus) (Berlinale archive). Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
-Berlin,Generation – 14plus Best Feature Film,2005,2005,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
-Berlin,Generation – 14plus Best Feature Film – Special Mention,2005,2005,Special Mention,
-Berlin,Generation – 14plus – Special Mention,2004,2004,Special Mention,
-Berlin,Generation – Best Feature Film,2003,2006,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
-Berlin,Generation – Best Feature Film – Special Mention,2004,2006,Special Mention,
-Berlin,Generation – Best Short Film,2003,2006,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize)."
-Berlin,Generation – Best Short Film – Special Mention,2004,2006,Special Mention,
 Berlin,Generation – Crystal Bear for the Best Film in Generation 14plus,2026,,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation – Crystal Bear for the Best Film in Generation 14plus – Special Mention,2026,,Special Mention,
 Berlin,Generation – Crystal Bear for the Best Film in Generation Kplus,2026,,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
@@ -1355,13 +1600,10 @@ Berlin,Generation – Crystal Bear for the Best Short Film in Generation 14plus,
 Berlin,Generation – Crystal Bear for the Best Short Film in Generation 14plus – Special Mention,2026,,Special Mention,
 Berlin,Generation – Crystal Bear for the Best Short Film in Generation Kplus,2026,,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize)."
 Berlin,Generation – Crystal Bear for the Best Short Film in Generation Kplus – Special Mention,2026,,Special Mention,
-Berlin,Generation – Generation14plus (Feature Length Film),2011,2011,Top Prize (Other Section),"The Crystal Bear for the best film of the children's jury (Kplus) or youth jury (14plus) (Berlinale archive). Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation – Grand Prix for the Best Film in Generation 14plus,2026,,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation – Grand Prix for the Best Film in Generation 14plus – Special Mention,2026,,Special Mention,
 Berlin,Generation – Grand Prix for the Best Film in Generation Kplus,2026,,Top Prize (Other Section),"Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation – Grand Prix for the Best Film in Generation Kplus – Special Mention,2026,,Special Mention,
-Berlin,Generation – Kplus,2010,2010,Top Prize (Other Section),"The Crystal Bear for the best film of the children's jury (Kplus) or youth jury (14plus) (Berlinale archive). Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
-Berlin,Generation – Kplus (Feature Length Film),2011,2012,Top Prize (Other Section),"The Crystal Bear for the best film of the children's jury (Kplus) or youth jury (14plus) (Berlinale archive). Generation section prize for features: Crystal Bear of the festival's own children's (Kplus) or youth (14plus) jury, or Grand Prix of its international jury (other reading for Crystal Bears: Youth Jury Prize)."
 Berlin,Generation – Special Prize for the Best Short Film in Generation 14plus,2026,,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize)."
 Berlin,Generation – Special Prize for the Best Short Film in Generation 14plus – Special Mention,2026,,Special Mention,
 Berlin,Generation – Special Prize for the Best Short Film in Generation Kplus,2026,,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize)."
@@ -1383,13 +1625,12 @@ Berlin,Honourable Mention (Best Humorous Film),1956,1956,Special Mention,
 Berlin,Honourable Mention (Colour),1956,1956,Special Mention,
 Berlin,Honourable Mention (Director),1956,1956,Special Mention,
 Berlin,Honourable Mention (Documentaries),1960,1960,Special Mention,
-Berlin,IWG Golden Plaque,1968,1968,Independent Craft Prize,"The International Writers' Guild's golden plaque for the best screenplay of a competition film (1968-1973, German Wikipedia)."
 Berlin,In Competition,1951,,Selection – Competition,1970: the competition was held but the festival was broken off and no prizes were given (the jury resigned in the dispute over Michael Verhoeven's o.k.). 1952-1955 the competition's prizes were decided by audience vote.
 Berlin,Interfilm Award,1963,1969,Ecumenical Jury Prize,Prize of the Protestant Interfilm jury (before the joint Ecumenical Jury of 1992).
 Berlin,Interfilm Award – Honorable Mention,1966,1967,Special Mention,
 Berlin,Interfilm Award – Otto Dibelius Film Award,1968,1990,Ecumenical Jury Prize,Interfilm's prize named after Bishop Otto Dibelius (1968).
 Berlin,Label Europa Cinemas,2005,,Europa Cinemas Label,
-Berlin,NETPAC Award,1997,2014,Other Independent Prize,NETPAC (Network for the Promotion of Asian Pacific Cinema) jury.
+Berlin,NETPAC Award,1994,2014,Other Independent Prize,NETPAC (Network for the Promotion of Asian Pacific Cinema) jury.
 Berlin,NETPAC Award – Best Asian Film,2013,2013,Other Independent Prize,NETPAC (Network for the Promotion of Asian Pacific Cinema) jury.
 Berlin,OCIC Award,1954,1991,Ecumenical Jury Prize,Prize of the Catholic OCIC jury (before the joint Ecumenical Jury of 1992).
 Berlin,OCIC Award – Special Mention,1954,1991,Special Mention,
@@ -1433,7 +1674,7 @@ Berlin,Prize of the Ecumenical Jury – Forum,1992,2024,Ecumenical Jury Prize,
 Berlin,Prize of the Ecumenical Jury – Forum of New Cinema,2006,2006,Ecumenical Jury Prize,
 Berlin,Prize of the Ecumenical Jury – Panorama,1997,2024,Ecumenical Jury Prize,
 Berlin,Prize of the Ecumenical Jury – Special Mention,2017,2023,Special Mention,
-Berlin,Prize of the Guild of German Art House Cinemas,1996,,Art Cinema Award,
+Berlin,Prize of the Guild of German Art House Cinemas,1990,,Art Cinema Award,
 Berlin,Prize of the Guild of German Art House Cinemas – Special Mention,2025,,Special Mention,
 Berlin,Retrospective,1977,,Selection – Classics,
 Berlin,Short Film CUPRA Filmmaker Award,2025,,Other Short Film Prize,"Given by the International Short Film Jury (Berlinale), sponsor CUPRA, from 2025."
@@ -1497,7 +1738,7 @@ Berlin,Youth Film Award – Best Feature Film Suitable for Young People,1959,196
 Berlin,Youth Film Award – Best Short Film Suitable for Young People,1959,1966,Other Short Film Prize,"Short-film format decides. Jugendfilmpreis (1959-1969; 'Preis der jungen Generation' 1968-1969) for films best suited to young audiences; not on the Berlinale's own awards list. It was handed out by Berlin's Senator for Youth (Landesarchiv Berlin, 1962-1963); who sat on its jury was not found (a youth jury would make it Youth Jury Prize; as an outside body's prize the other reading is Other Independent Prize)."
 Berlin,Youth Film Award – Honorable Mention,1960,1966,Special Mention,
 Berlin,Special Screenings,1956,2011,Selection – Out of Competition,Special screenings of the competition programme (the Berlinale's archive: Competition (Special Screening)).
-Berlin,Short Film Competition,1972,2002,Selection – Short Films,"The short films of the competition, 1972-2002; from 2003 the sheet has them as Berlinale Shorts."
+Berlin,Short Film Competition,1968,2006,Selection – Short Films,The short films of the competition; since 2007 they have a section of their own (Berlinale Shorts).
 Berlin,Panorama 40,2019,2019,Selection – Classics,Films of earlier Panorama years shown again for the section's 40th edition (2019).
 Golden Globes,New Foreign Star of the Year – Actor,1957,1957,Best Newcomer,1957: a separate award for newcomers from abroad.
 Golden Globes,New Foreign Star of the Year – Actress,1957,1957,Best Newcomer,1957: a separate award for newcomers from abroad.
@@ -1509,7 +1750,7 @@ Berlin,Manfred Salzgeber Prize – Special Mention,2003,2008,Special Mention,
 Venice,De Sica Prize,1983,1986,Top Prize (Other Section),"The prize of the section Venezia De Sica, given by its own jury, 1983-1986."
 Venice,De Sica Prize – Special Mention,1986,1986,Special Mention,
 Venice,FICE Prize,1985,1985,Art Cinema Award,Given to a film of the section Venezia De Sica (1985).
-Venice,Lega delle Cooperative Prize,1984,1984,Other Independent Prize,Given to films of the section Venezia De Sica (1984).
+Venice,Lega delle Cooperative Prize,1982,1986,Other Independent Prize,Given to films of the section Venezia De Sica (1984).
 Berlin,Information Show – Short films,1982,1985,Selection – Short Films,A short film shown in this section; format decides the group.
 Berlin,Panorama – Short films,1986,2024,Selection – Short Films,A short film shown in this section; format decides the group.
 Berlin,After Winter Comes Spring,2009,2009,Selection – Classics,A programme of older films.
@@ -1560,9 +1801,9 @@ Venice,Special Sections,1947,1949,Selection – Other Section,A named programme 
 Venice,Tendenze del Cinema Italiano 1969,1969,1969,Selection – Other Section,A named programme in the Biennale's archive.
 Venice,Venezia 70 – Future Reloaded,2013,2013,Selection – Short Films,A named programme in the Biennale's archive.
 Venice,Venezia Documenti,1986,1986,Selection – Other Section,A named programme in the Biennale's archive.
-Venice,Venezia Genti,1984,1985,Selection – Other Section,A named programme in the Biennale's archive.
+Venice,Venezia Genti,1972,1985,Selection – Other Section,A named programme in the Biennale's archive.
 Venice,Venezia Giorno - Programmi Speciali - Sezione Non Competitiva,1983,1983,Selection – Other Section,A named programme in the Biennale's archive.
-Venice,Venezia Speciali,1986,1986,Selection – Out of Competition,A named programme in the Biennale's archive.
+Venice,Venezia Speciali,1985,1986,Selection – Out of Competition,A named programme in the Biennale's archive.
 Venice,Venice VR Expanded,2021,2021,Selection – Immersive,In and out of competition; Venice Immersive from 2022.
 Venice,Venice Virtual Reality,2017,2020,Selection – Immersive,In and out of competition; Venice Immersive from 2022.
 Venice,Spettacolo d'Arte Metafisica e Surrealistica,1947,1947,Selection – Other Section,A named programme in the Biennale's archive.
@@ -1570,26 +1811,26 @@ Berlin,Kinderfilmfest – Children's Jury Prize,1986,1993,Top Prize (Other Secti
 Berlin,Kinderfilmfest – Children's Jury Prize – Special Mention,1992,1992,Special Mention,
 Berlin,Teddy Award – Special Mention,1991,2007,Special Mention,
 Berlin,Kinderfilmfest – Children's Jury Prize for the Best Short Film,1992,1993,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize); the section was the Kinderfilmfest until 2006."
-Berlin,Kinderfilmfest – Crystal Bear for the Best Film,1994,2002,Top Prize (Other Section),"Generation section prize for features: prize of the festival's own children's or youth jury, or Grand Prix of its international jury (other reading for the children's juries: Youth Jury Prize); the section was the Kinderfilmfest until 2006."
+Berlin,Kinderfilmfest – Crystal Bear for the Best Film,1994,2006,Top Prize (Other Section),"Generation section prize for features: prize of the festival's own children's or youth jury, or Grand Prix of its international jury (other reading for the children's juries: Youth Jury Prize); the section was the Kinderfilmfest until 2006."
 Berlin,Kinderfilmfest – Crystal Bear for the Best Short Film,1994,2006,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize); the section was the Kinderfilmfest until 2006."
-Berlin,Kinderfilmfest – Crystal Bear for the Best Film – Special Mention,1994,2003,Special Mention,
-Berlin,Kinderfilmfest – Crystal Bear for the Best Short Film – Special Mention,1997,2005,Special Mention,
+Berlin,Kinderfilmfest – Crystal Bear for the Best Film – Special Mention,1994,2006,Special Mention,
+Berlin,Kinderfilmfest – Crystal Bear for the Best Short Film – Special Mention,1997,2006,Special Mention,
 Berlin,CICAE Art Cinema Award – Panorama – Special Mention,1987,2005,Special Mention,
 Berlin,Panorama Short Film Award – New York Film Academy Scholarship,2002,2002,Other Short Film Prize (Other Section),2002.
 Berlin,Wolfgang Staudte Prize,1990,2006,Other Independent Prize,Given to a film of the Forum by a jury of its own (1990-2006).
-Berlin,NETPAC Award – Special Mention,1999,2011,Special Mention,
+Berlin,NETPAC Award – Special Mention,1994,2011,Special Mention,
 Berlin,Don Quixote Prize,1998,2005,Other Independent Prize,Prize of the International Federation of Film Societies (FICC).
 Berlin,Don Quixote Prize – Special Mention,1998,2005,Special Mention,
 Berlin,Kinderfilmfest – Grand Prix of the Deutsches Kinderhilfswerk for the Best Film,1999,2006,Top Prize (Other Section),"Generation section prize for features: prize of the festival's own children's or youth jury, or Grand Prix of its international jury (other reading for the children's juries: Youth Jury Prize); the section was the Kinderfilmfest until 2006."
-Berlin,Kinderfilmfest – Special Prize of the Deutsches Kinderhilfswerk for the Best Short Film,2002,2006,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize); the section was the Kinderfilmfest until 2006."
-Berlin,Kinderfilmfest – Grand Prix of the Deutsches Kinderhilfswerk for the Best Film – Special Mention,2001,2006,Special Mention,
-Berlin,Kinderfilmfest – Special Prize of the Deutsches Kinderhilfswerk for the Best Short Film – Special Mention,2001,2006,Special Mention,
-Berlin,CICAE Art Cinema Award – Forum – Special Mention,2003,2005,Special Mention,
+Berlin,Kinderfilmfest – Special Prize of the Deutsches Kinderhilfswerk for the Best Short Film,1999,2006,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize); the section was the Kinderfilmfest until 2006."
+Berlin,Kinderfilmfest – Grand Prix of the Deutsches Kinderhilfswerk for the Best Film – Special Mention,1999,2006,Special Mention,
+Berlin,Kinderfilmfest – Special Prize of the Deutsches Kinderhilfswerk for the Best Short Film – Special Mention,1999,2006,Special Mention,
+Berlin,CICAE Art Cinema Award – Forum – Special Mention,1999,2005,Special Mention,
 Berlin,Prize of the Ecumenical Jury – Competition – Special Mention,1992,2018,Special Mention,
 Berlin,Planet Documentary Film Award,2004,2004,Other Independent Prize,Given in 2004.
 Berlin,DIALOGUE en Perspective – Special Prize,2004,2004,Youth Jury Prize,
 Berlin,Femina Film Prize,2005,2011,Independent Craft Prize,"Given by the association of women working in film to a woman for set design, camera, costumes, music or editing of a German-language film, 2005-2011."
-Berlin,Caligari Film Prize – Special Mention,2007,2016,Special Mention,
+Berlin,Caligari Film Prize – Special Mention,2000,2016,Special Mention,
 Berlin,Generation Kplus – Grand Prix of the Deutsches Kinderhilfswerk for the Best Film,2007,2012,Top Prize (Other Section),"Generation section prize for features: prize of the festival's own children's or youth jury, or Grand Prix of its international jury (other reading for the children's juries: Youth Jury Prize); the section was the Kinderfilmfest until 2006."
 Berlin,Generation Kplus – Special Prize of the Deutsches Kinderhilfswerk for the Best Short Film,2007,2012,Best Short Film (Other Section),"Generation section short-film prize (Crystal Bear, or the international jury's Special Prize); the section was the Kinderfilmfest until 2006."
 Berlin,Generation Kplus – Grand Prix of the Deutsches Kinderhilfswerk for the Best Film – Special Mention,2007,2012,Special Mention,
@@ -1636,17 +1877,16 @@ Berlin,Prize of the Ecumenical Jury – Panorama – Special Prize,1997,2000,Ecu
 Berlin,Prize of the Ecumenical Jury – Forum – Special Prize,1997,2000,Ecumenical Jury Prize,
 Berlin,Prize of the Ecumenical Jury – Short Film Competition – Special Prize,1998,1998,Ecumenical Jury Prize,
 Berlin,Prize of the Ecumenical Jury – Competition – Special Prize,1999,2001,Ecumenical Jury Prize,
-Cannes,Interfilm Award,1969,1973,Ecumenical Jury Prize,Prize of the Protestant Interfilm jury (before the joint Ecumenical Jury of 1992).
-Cannes,Prize of the Ecumenical Jury – Special Prize,1980,1980,Ecumenical Jury Prize,
-Venice,Wella Award,2001,2006,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
+Cannes,Interfilm Award,1969,1973,Ecumenical Jury Prize,Prize of the Protestant Interfilm jury (before the joint Ecumenical Jury of 1974).
+Venice,Wella Award,2001,2007,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,CAM/Rota Prize for Best Soundtrack,1999,2003,Independent Craft Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Open Award,2003,2017,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Leone del Pubblico – Best Film,2003,2003,Audience Award,2003: the Lions of the Public.
 Venice,Leone del Pubblico – Best Actor,2003,2003,Audience Award,2003: the Lions of the Public.
 Venice,Leone del Pubblico – Best Actress,2003,2003,Audience Award,2003: the Lions of the Public.
-Venice,Città di Roma – Arcobaleno Latino Award – Best Film,2003,2003,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
+Venice,Città di Roma – Arcobaleno Latino Award – Best Film,2002,2003,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Città di Roma – Arcobaleno Latino Award – Best Debut Director,2003,2003,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
-Venice,Città di Roma – Arcobaleno Latino Award – Special Mention,2003,2003,Special Mention,
+Venice,Città di Roma – Arcobaleno Latino Award – Special Mention,2003,2007,Special Mention,
 Venice,Venice International Critics' Week – Cult Prize,2003,2003,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Venice International Critics' Week – Cult Prize – Special Mention,2003,2003,Special Mention,
 Venice,Smithers Foundation Award,2009,2024,Social Cause Prize,"An outside body's prize for a cause, on the Biennale's list of collateral awards."
@@ -1654,7 +1894,7 @@ Venice,Biografilm Lancia Award – Fiction,2009,2009,Other Independent Prize,"An
 Venice,Biografilm Lancia Award – Documentary,2009,2009,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Nazareno Taddei Award,2007,2016,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Air For Film Fest Award,2008,2009,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
-Venice,Gianni Astrei Award,2009,2015,Social Cause Prize,"An outside body's prize for a cause, on the Biennale's list of collateral awards."
+Venice,Gianni Astrei Award,2009,2017,Social Cause Prize,"An outside body's prize for a cause, on the Biennale's list of collateral awards."
 Venice,CICAE Award,1988,2014,Art Cinema Award,
 Venice,Biografilm Lancia Award,2008,2012,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Equal Opportunity Award,2010,2011,Social Cause Prize,"An outside body's prize for a cause, on the Biennale's list of collateral awards."
@@ -1679,11 +1919,11 @@ Venice,HRNs Award,2015,2019,Social Cause Prize,"An outside body's prize for a ca
 Venice,HRNs Award – Special Mention,2016,2019,Special Mention,
 Venice,NuovoImaie Talent Award,2017,2018,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Sfera 1932 Award,2016,2021,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
-Venice,Sorriso Diverso Award,2014,2019,Social Cause Prize,"An outside body's prize for a cause, on the Biennale's list of collateral awards."
+Venice,Sorriso Diverso Award,2012,2019,Social Cause Prize,"An outside body's prize for a cause, on the Biennale's list of collateral awards."
 Venice,Soundtrack Stars Award – Lifetime Achievement,2015,2022,Career Honour,
 Venice,UNIMED Award,2017,2026,Youth Jury Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,UNIMED Award – Special Mention,2017,2017,Special Mention,
-Venice,Casa Wabi-Mantarraya Award,2018,2025,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
+Venice,Casa Wabi-Mantarraya Award,2018,2026,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Pasinetti Award – Best Actor and Actress,2018,2018,Critics' and Journalists' Prize,Francesco Pasinetti Award of the SNGCI (Italian national union of film journalists).
 Venice,Smithers Foundation Award – Special Mention,2018,2018,Special Mention,
 Venice,Soundtrack Stars Award – Best Original Song,2018,2018,Independent Craft Prize,"An outside body's prize, on the Biennale's list of collateral awards."
@@ -1734,17 +1974,16 @@ Cannes,Palm Dog – Palm Hound Dog,2022,2022,Other Independent Prize,Prize of a 
 Venice,SIGNIS Award – Honorary Prize,1993,1993,Career Honour,
 Venice,Telepiù Leoncino d'Oro Award,1993,1993,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Ciak Award,1993,1993,Critics' and Journalists' Prize,"An outside body's prize, on the Biennale's list of collateral awards."
-Venice,Ciak d'Oro Award,1993,1995,Critics' and Journalists' Prize,"An outside body's prize, on the Biennale's list of collateral awards."
+Venice,Ciak d'Oro Award,1985,1995,Critics' and Journalists' Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Giovani Leoni Telepiù Award,1994,1996,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Giovani Leoni Telepiù Award – Special Mention,1994,1996,Special Mention,
-Venice,Children and Cinema Award,1989,2001,Other Independent Prize,An outside body's prize.
-Venice,Circoli del Cinema Italiani Award,2001,2001,Other Independent Prize,An outside body's prize.
+Venice,Children and Cinema Award,1988,2001,Other Independent Prize,An outside body's prize.
 Venice,Cult Network Italia Award,1998,2001,Other Independent Prize,An outside body's prize.
 Venice,Don Quixote Award,2000,2002,Other Independent Prize,An outside body's prize.
 Venice,Filmcritica Award – Bastone Bianco,1988,2008,Critics' and Journalists' Prize,An outside body's prize.
-Venice,Kinematrix Film Award – Feature Films,2002,2002,Other Independent Prize,An outside body's prize.
-Venice,Kinematrix Film Award – Other Formats,2002,2002,Other Independent Prize,An outside body's prize.
-Venice,Kinematrix Film Award – Special Award to the Director,2002,2002,Other Independent Prize,An outside body's prize.
+Venice,Kinematrix Film Award – Feature Films,2002,2002,Critics' and Journalists' Prize,Prize of the web magazine Kinematrix.
+Venice,Kinematrix Film Award – Other Formats,2002,2002,Critics' and Journalists' Prize,Prize of the web magazine Kinematrix.
+Venice,Kinematrix Film Award – Special Award to the Director,2002,2002,Critics' and Journalists' Prize,Prize of the web magazine Kinematrix.
 Venice,Arca CinemaGiovani Award – Best International Film,2004,2006,Youth Jury Prize,Arca CinemaGiovani's jury of young people; grouped by its giver.
 Venice,Arca CinemaGiovani Award – Best Digital Film,2004,2004,Youth Jury Prize,Arca CinemaGiovani's jury of young people; grouped by its giver.
 Venice,Lino Miccichè Award,2004,2004,Other Independent Prize,An outside body's prize.
@@ -1770,7 +2009,7 @@ Venice,Venice International Critics' Week – Fedeora Award – Best Film,2013,2
 Venice,Venice International Critics' Week – Fedeora Award – Best Cinematography,2013,2015,Critics' and Journalists' Prize,An outside body's prize.
 Venice,Venice International Critics' Week – Fedeora Award – Special Mention,2013,2013,Special Mention,
 Venice,Fedeora Award – Best European Film of the Mediterranean Area,2013,2014,Critics' and Journalists' Prize,Federation of film critics of Europe and the Mediterranean.
-Venice,Schermi di Qualità Award,2014,2015,Other Independent Prize,An outside body's prize.
+Venice,Schermi di Qualità Award,2012,2015,Other Independent Prize,An outside body's prize.
 Venice,Vittorio Veneto Film Festival Award – Best Actor,2014,2014,Other Independent Prize,An outside body's prize.
 Venice,Soundtrack Stars Award – Critics' Award,2014,2014,Independent Craft Prize,An outside body's prize.
 Venice,Amnesty International Italia Award,2015,2015,Social Cause Prize,An outside body's prize.
@@ -1799,21 +2038,20 @@ Venice,ANICA Cup,1946,1948,Other Independent Prize,"An outside body's prize, on 
 Venice,Cinecittà Cup,1948,1948,Other Independent Prize,An outside body's prize.
 Venice,ENIC Cup,1948,1948,Other Independent Prize,An outside body's prize.
 Venice,Italian Film Critics Award,1950,1971,Critics' and Journalists' Prize,
-Venice,Italian Film Critics Award – Special Prize,1951,1951,Critics' and Journalists' Prize,
-Venice,New Cinema Award – Best Film,1956,1958,Other Independent Prize,An outside body's prize.
-Venice,New Cinema Award – Best Actor,1956,1957,Other Independent Prize,An outside body's prize.
-Venice,New Cinema Award – Best Actress,1956,1958,Other Independent Prize,An outside body's prize.
-Venice,San Giorgio Prize,1956,1966,Other Independent Prize,An outside body's prize.
-Venice,Italian Cinema Clubs Award,1958,1964,Other Independent Prize,An outside body's prize.
-Venice,New Cinema Award,1959,1992,Other Independent Prize,An outside body's prize.
-Venice,Award of the City of Imola,1961,1962,Other Independent Prize,An outside body's prize.
-Venice,Award of the City of Venice,1961,1964,Other Independent Prize,An outside body's prize.
+Venice,New Cinema Award – Best Film,1956,1958,Critics' and Journalists' Prize,An outside body's prize.
+Venice,New Cinema Award – Best Actor,1956,1961,Critics' and Journalists' Prize,An outside body's prize.
+Venice,New Cinema Award – Best Actress,1956,1961,Critics' and Journalists' Prize,An outside body's prize.
+Venice,San Giorgio Prize,1956,1968,Other Independent Prize,An outside body's prize.
+Venice,Italian Cinema Clubs Award,1958,2001,Other Independent Prize,An outside body's prize.
+Venice,New Cinema Award,1959,1992,Critics' and Journalists' Prize,An outside body's prize.
+Venice,Award of the City of Imola,1961,1967,Other Independent Prize,An outside body's prize.
+Venice,Award of the City of Venice,1961,1967,Other Independent Prize,An outside body's prize.
 Venice,Catholic Cinema Clubs Award,1962,1962,Other Independent Prize,An outside body's prize.
-Venice,Cinema 60 Award,1962,1964,Critics' and Journalists' Prize,An outside body's prize.
-Venice,UNICRIT Award,1965,1965,Critics' and Journalists' Prize,
-Venice,Golden Rudder,1967,1971,Other Independent Prize,An outside body's prize.
-Venice,CIDALC Award,1969,1972,Other Independent Prize,
-Venice,Luis Buñuel Award,1969,1969,Other Independent Prize,An outside body's prize.
+Venice,Cinema 60 Award,1962,1967,Critics' and Journalists' Prize,An outside body's prize.
+Venice,UNICRIT Award,1963,1965,Critics' and Journalists' Prize,
+Venice,Golden Rudder,1965,1971,Other Independent Prize,An outside body's prize.
+Venice,CIDALC Award,1953,1972,Other Independent Prize,
+Venice,Luis Buñuel Award,1966,1969,Critics' and Journalists' Prize,An outside body's prize.
 Venice,Italian Film Critics Award – Best Film,1972,1972,Critics' and Journalists' Prize,
 Venice,Italian Film Critics Award – Best Actress,1972,1972,Critics' and Journalists' Prize,
 Venice,Italian Film Critics Award – Best First Film,1972,1972,Critics' and Journalists' Prize,
@@ -1822,20 +2060,20 @@ Venice,AGIS-Banca Nazionale del Lavoro Award,1980,1981,Other Independent Prize,A
 Venice,Golden Phoenix – Best Actor,1981,1982,Other Independent Prize,An outside body's prize.
 Venice,Golden Phoenix – Best Actress,1981,1982,Other Independent Prize,An outside body's prize.
 Venice,Technical Prize,1983,1983,Technical Prize,"1983, for cinematography and sound together."
-Venice,President of the Italian Senate's Gold Medal,1987,2000,Other Independent Prize,An outside body's prize.
-Venice,Ciak d'Oro Award – Best Actor,1987,1991,Critics' and Journalists' Prize,An outside body's prize.
-Venice,Ciak d'Oro Award – Best Actress,1987,1992,Critics' and Journalists' Prize,An outside body's prize.
-Venice,Cinecritica Award,1987,1987,Critics' and Journalists' Prize,
+Venice,President of the Italian Senate's Gold Medal,1986,2000,Other Independent Prize,An outside body's prize.
+Venice,Ciak d'Oro Award – Best Actor,1986,1992,Critics' and Journalists' Prize,An outside body's prize.
+Venice,Ciak d'Oro Award – Best Actress,1986,1992,Critics' and Journalists' Prize,An outside body's prize.
+Venice,Cinecritica Award,1986,1987,Critics' and Journalists' Prize,
 Venice,Award of the Society for Psychology,1987,1987,Other Independent Prize,An outside body's prize.
 Venice,New Cinema Award – Special Mention,1988,1988,Special Mention,
 Venice,Prize of the Students of the University 'La Sapienza',1988,1988,Youth Jury Prize,An outside body's prize.
-Venice,Ciak d'Oro Award – Best Film,1987,1992,Critics' and Journalists' Prize,An outside body's prize.
+Venice,Ciak d'Oro Award – Best Film,1986,1992,Critics' and Journalists' Prize,An outside body's prize.
 Venice,Italian Critics Prize,1988,1988,Critics' and Journalists' Prize,
 Venice,Kodak-Cinecritica Award,1989,1992,Critics' and Journalists' Prize,
-Venice,Audience Award,1990,1992,Audience Award,
-Venice,La Navicella – Venezia Cinema Award,1990,2012,Other Independent Prize,An outside body's prize.
+Venice,Audience Award,1989,1992,Audience Award,
+Venice,La Navicella – Venezia Cinema Award,1986,2012,Other Independent Prize,An outside body's prize.
 Venice,Filmcritica Award – Bastone Bianco – Special Mention,1990,1990,Special Mention,
-Venice,UCCA Venticittà Award,1990,1994,Other Independent Prize,An outside body's prize.
+Venice,UCCA Venticittà Award,1990,1995,Other Independent Prize,An outside body's prize.
 Venice,UCCA Venticittà Award – Special Mention,1990,1993,Special Mention,
 Venice,Special Prize on the Festival's Jubilee,1992,1992,Other Independent Prize,An outside body's prize.
 Venice,Grand Prize of the European Academy,1993,1993,Other Independent Prize,An outside body's prize.
@@ -1868,7 +2106,6 @@ Venice,Arca CinemaGiovani Award – Best Film in Parallel Sections,2007,2007,You
 Venice,Doc/It Award – Special Mention,2007,2007,Special Mention,
 Venice,EIUC Award – Main Competition,2007,2007,Youth Jury Prize,
 Venice,EIUC Award – Horizons,2007,2007,Youth Jury Prize,
-Venice,Fondazione Mimmo Rotella Award – Special Mention,2011,2011,Special Mention,
 Venice,Bisato d'Oro Award – Best Film,2012,2012,Critics' and Journalists' Prize,An outside body's prize.
 Venice,Bisato d'Oro Award – Best Director,2012,2012,Critics' and Journalists' Prize,An outside body's prize.
 Venice,Bisato d'Oro Award – Best Actress,2012,2012,Critics' and Journalists' Prize,An outside body's prize.
@@ -1908,8 +2145,8 @@ Venice,Biennale Cup – Best Documentary,1935,1935,Best Documentary,"The Biennal
 Venice,Festival Cup – Best Colour Film,1935,1935,Technical Prize,"The Biennale's own list (archive), 1935: Becky Sharp."
 Venice,Ministry of Press and Propaganda Cup – Italian Film,1935,1935,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
 Venice,Ministry of Press and Propaganda Cup – Foreign Film,1935,1935,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
-Venice,National Fascist Party Cup – Foreign Film,1935,1935,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
-Venice,National Fascist Party Cup – Italian Film,1935,1935,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
+Venice,National Fascist Party Cup – Foreign Film,1935,1938,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
+Venice,National Fascist Party Cup – Italian Film,1935,1938,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
 Venice,Istituto Luce Cup,1935,1946,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
 Venice,Ministry of Colonies Cup,1935,1935,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
 Venice,Ministry of Corporations Cup – Best Italian Comedy,1935,1935,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after (a ministry, the Fascist party, a company or an institute); the reading that counts it among the festival's prizes is possible for 1934-1941."
@@ -1974,7 +2211,7 @@ Berlin,C.I.D.A.L.C. Award – Recommendation,1977,1977,Special Mention,
 Berlin,C.I.D.A.L.C. Award – Special Mention,1979,1983,Special Mention,
 Berlin,OCIC Award – Forum – Special Mention,1982,1984,Special Mention,
 Berlin,UNICEF Award – Special Mention,1982,1997,Special Mention,
-Berlin,UNICEF Award – Short Film – Special Mention,1987,1987,Special Mention,
+Berlin,UNICEF Award – Short Film – Special Mention,1987,1998,Special Mention,
 Berlin,UNICEF Award – Short Film,1985,1998,Social Cause Prize,
 Venice,Italian Film Critics Award – Best Supporting Actor,1972,1972,Critics' and Journalists' Prize,
 Venice,Ciak d'Oro Award – Best Film (Panorama italiano),1988,1988,Critics' and Journalists' Prize,
@@ -1987,7 +2224,7 @@ Cannes,Cannes Junior Award,2000,2005,Youth Jury Prize,
 Cannes,Coup de Cœur,1994,1994,Other Independent Prize,Known from two Polish sources; who gave it is not established.
 Cannes,France Culture Award – French Filmmaker of the Year,2000,2005,Other Honour,"Prize of the radio station France Culture to a filmmaker, announced at Cannes."
 Cannes,France Culture Award – Foreign Filmmaker of the Year,2001,2005,Other Honour,"Prize of the radio station France Culture to a filmmaker, announced at Cannes."
-Cannes,Prize of the French National Education System,2003,2009,Other Independent Prize,
+Cannes,Prize of the French National Education System,2001,2009,Other Independent Prize,
 Cannes,Directors' Fortnight – Gras Savoye Award – Special Mention,2004,2004,Special Mention,
 Cannes,GNCR Prize – Special Mention,2005,2005,Special Mention,
 Cannes,Prize of the City of Rome,2005,2009,Other Independent Prize,
@@ -1996,10 +2233,10 @@ Berlin,Journalists' Special Award,1970,1970,Critics' and Journalists' Prize,
 Berlin,Zitty Readers' Jury Award,1983,1990,Audience Award,Prize of a newspaper or magazine's readers' jury.
 Berlin,"Prize of the Senator for Women, Youth and Family",1986,1996,Other Independent Prize,
 Berlin,Maria Schell Foundation Prize,1989,1990,Other Independent Prize,
-Berlin,New York Film Academy Award – Panorama – Special Mention,1998,2001,Special Mention,
+Berlin,New York Film Academy Award – Panorama – Special Mention,1998,2004,Special Mention,
 Berlin,Prix Pierrot,1998,1998,Other Independent Prize,
 Berlin,Berliner Zeitung Readers' Jury Award – Special Mention,2000,2010,Special Mention,
-Berlin,New York Film Academy Award – Panorama,2000,2001,Best Short Film (Other Section),
+Berlin,New York Film Academy Award – Panorama,1998,2001,Best Short Film (Other Section),
 Berlin,New York Film Academy Award – Panorama,2005,2005,Other Short Film Prize (Other Section),
 Berlin,Berlin Today Award,2004,2012,Other Independent Prize,Given at the Berlinale Talent Campus to one of a few short films made for it.
 Berlin,Berlin Today Award – Special Mention,2009,2012,Special Mention,Given at the Berlinale Talent Campus to one of a few short films made for it.
@@ -2078,7 +2315,6 @@ Venice,Prize – Children's Entertainment Film (7 to 12),1952,1957,Jury Prize (O
 Venice,Prize – Children's Entertainment Film (12 to 18),1952,1957,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Prize – Children's Entertainment Film (Up to 7),1952,1957,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Prize – Children's Educational Film (Up to 7),1952,1957,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,First Prize – Feature Film,1952,1952,Top Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,First Prize – Films on Art,1952,1957,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Second Prize – Films on Art,1952,1955,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Mention – Films on Art,1952,1956,Special Mention,
@@ -2214,7 +2450,7 @@ Venice,Diploma – Geography and Folklore,1959,1959,Special Mention,"The Biennal
 Venice,Bronze Todaro – Children's Educational Film (7 to 12),1959,1959,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Special Diploma – Children's Television Film (12 to 18),1959,1959,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Grand Prize – European Film Day,1959,1959,Top Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,Silver Medal – European Film Day,1959,1959,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
+Venice,Silver Medal – European Film Day,1958,1959,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Special Jury Prize – Special Sections,1960,1967,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Experimental Film,1960,1960,Other Short Film Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Social Documentary,1960,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
@@ -2246,7 +2482,7 @@ Venice,Grand Prize – Films on Art,1960,1968,Other Documentary Prize,"The Bienn
 Venice,Special Prize – Films on Art,1960,1960,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Special Diploma – Fiction Film,1960,1961,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Silver Medal – Newsreel,1961,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,Lion of San Marco – Cultural Film,1961,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
+Venice,Lion of San Marco – Cultural Film,1960,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Science and Technology,1961,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Television Film,1961,1968,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Honorary Diploma – Science and Technology,1961,1961,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
@@ -2265,10 +2501,10 @@ Venice,Bronze Osella – Cultural Film,1961,1961,Other Documentary Prize,"The Bi
 Venice,Bronze Osella – Fiction Film,1961,1961,Other Short Film Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Bronze Osella – Fiction Film,1964,1964,Other Short Film Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,First Prize – Children's Fiction Film,1961,1961,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,Bronze Medal – Newsreel,1961,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
+Venice,Bronze Medal – Newsreel,1959,1961,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Special Diploma – Children's Fiction Film,1961,1961,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Special Diploma – Films on Art,1961,1961,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,Special Diploma – Newsreel,1961,1961,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
+Venice,Special Diploma – Newsreel,1958,1961,Special Mention,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Grand Prize – Television Film,1962,1964,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Children's Entertainment Film (Up to 7),1962,1962,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Children's Entertainment Film (12 to 18),1962,1962,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
@@ -2292,7 +2528,7 @@ Venice,Bronze Osella – Geography and Folklore,1962,1964,Other Documentary Priz
 Venice,Bronze Osella – Newsreel,1962,1964,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Bronze Osella – Children's Television Film,1962,1962,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco Plaque – Geography and Folklore,1962,1967,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,Silver Osella – Children's Educational Film (Up to 7),1962,1963,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
+Venice,Silver Osella – Children's Educational Film (Up to 7),1962,1964,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Silver Osella – Children's Educational Film (7 to 12),1962,1964,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco Plaque – Sports and Tourism,1962,1967,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco Plaque – Films on Painting,1962,1966,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
@@ -2302,7 +2538,7 @@ Venice,Lion of San Marco – Children's Film (Up to 7),1963,1967,Jury Prize (Oth
 Venice,Lion of San Marco – Children's Film (12 to 18),1963,1968,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Children's Film (7 to 12),1963,1967,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Bronze Osella – Children's Educational Film (7 to 12),1963,1964,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
-Venice,Lion of San Marco Plaque – Newsreel,1963,1963,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
+Venice,Lion of San Marco Plaque – Newsreel,1963,1964,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Bronze Osella – Films on Art,1963,1968,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Lion of San Marco – Children's Fiction Film,1964,1964,Jury Prize (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
 Venice,Special Prize – Performance,1964,1964,Best Performance (Other Section),"The Biennale's own list (archive), the shows of documentary, scientific, art and children's films, prizes by kind of film."
@@ -2334,10 +2570,10 @@ Venice,Lion of San Marco Plaque – Children's Films on Young People,1968,1968,J
 Cannes,CICAE Prize – Special Mention,2007,2007,Special Mention,
 Cannes,France Culture Award,2007,2007,Other Honour,"Prize of the radio station France Culture to a filmmaker, announced at Cannes."
 Cannes,Palme d'Or,1939,1939,Top Prize,"The Palme d'Or of the festival of 1939, called off when the war began; given in 2002."
-Venice,Children's Film Show,1947,1968,Selection – Other Section,A named programme in the Biennale's archive.
-Venice,Documentary and Short Film Show,1947,1968,Selection – Other Section,A named programme in the Biennale's archive.
+Venice,Children's Film Show,1947,1972,Selection – Other Section,A named programme in the Biennale's archive.
+Venice,Documentary and Short Film Show,1947,1972,Selection – Other Section,A named programme in the Biennale's archive.
 Venice,European Film Day,1957,1960,Selection – Other Section,A named programme in the Biennale's archive.
-Venice,Films on Art Show,1958,1968,Selection – Other Section,A named programme in the Biennale's archive.
+Venice,Films on Art Show,1958,1970,Selection – Other Section,A named programme in the Biennale's archive.
 Venice,Newsreel Show,1957,1961,Selection – Other Section,A named programme in the Biennale's archive.
 Venice,Scientific Film and Art Documentary Show,1950,1952,Selection – Other Section,A named programme in the Biennale's archive.
 Venice,Tourist Film Show,1956,1956,Selection – Other Section,A named programme in the Biennale's archive.
@@ -2348,14 +2584,159 @@ Venice,ISDAP Award – Special Mention,1981,1981,Special Mention,
 Venice,ISDAP Award – Best New Author,1981,1981,Other Independent Prize,An outside body's prize.
 Venice,ISDAP Award – Best Television Film,1981,1981,Other Independent Prize,An outside body's prize.
 Venice,ISDAP Award – Best Italian Film,1981,1981,Other Independent Prize,An outside body's prize.
-Berlin,CIFEJ Award – Special Mention,1992,1992,Special Mention,
+Berlin,CIFEJ Award – Special Mention,1992,1993,Special Mention,
 Berlin,CICAE Art Cinema Award – Special Mention,1996,1996,Special Mention,
 Berlin,CICAE Art Cinema Award – Forum – Best European Film,2004,2006,Art Cinema Award,
 Berlin,CICAE Art Cinema Award – Panorama – Best European Film,2004,2006,Art Cinema Award,
-Venice,Ciak d'Oro Award – Special Award,1987,1987,Critics' and Journalists' Prize,
+Berlin,Kinderfilmfest 14plus – Crystal Bear for the Best Film,2004,2006,Top Prize (Other Section),Generation section prize for features: Crystal Bear of the festival's own youth (14plus) jury (other reading: Youth Jury Prize); the section was the Kinderfilmfest until 2006.
+Berlin,Kinderfilmfest 14plus – Crystal Bear for the Best Film – Special Mention,2004,2006,Special Mention,
+Berlin,Wolfgang Staudte Prize – Special Mention,1997,2000,Special Mention,
+Berlin,Mionetto Film Award,1996,1996,Other Independent Prize,
+Berlin,New York Film Academy Award – Panorama – Scholarship,1998,2004,Other Independent Prize,A scholarship of the academy for a short film.
+Berlin,Bacco Award,1993,1993,Critics' and Journalists' Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Berlin,C.I.D.A.L.C. Award – UNESCO Prize,1979,1979,Other Independent Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Berlin,Information Section,1965,1970,Selection – Other Section,A non-competitive section; from newspapers and film journals of the time.
+Berlin,International Writers Guild Golden Plaque,1968,1968,Independent Craft Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Berlin,Council of Europe Award – Special Mention,1957,1957,Special Mention,
+Berlin,Kinderfilmfest – Children's Jury Special Mention,1990,1990,Special Mention,
+Berlin,Council of Europe Award,1957,1957,Social Cause Prize,"Prize of the Council of Europe, an outside body."
+Venice,Ciak d'Oro Award – Special Award,1986,1992,Critics' and Journalists' Prize,
 Venice,CICAE Award – Best European Film,2004,2005,Art Cinema Award,
 Cannes,Directors' Fortnight – Art Cinema Award – Best European Film,2004,2004,Art Cinema Award,"CICAE's second prize, for the best European film; a partner's prize at the Directors' Fortnight."
-Cannes,Palm Dog – Special Mention,2001,2001,Special Mention,
+Cannes,Palm Dog – Special Mention,2001,2009,Special Mention,
+Cannes,Ecoprod Prize – Jury Prize,2022,2025,Social Cause Prize,"Second prize of the Ecoprod association, for a film made with care for the environment."
+Cannes,Ecoprod Prize – Special Mention,2025,2026,Special Mention,
+Cannes,Perspectives du cinéma français Award – Short Film,1988,1988,Other Short Film Prize,Prize of the Perspectives du cinéma français section for a short film; one source.
+Cannes,CST Prize – Vulcan Award of Honour,2012,2012,Career Honour,
+Cannes,Cannes Soundtrack Award – Honorary Award,2025,2025,Career Honour,
+Cannes,Palm Dog – Lifetime Achievement Award,2023,2023,Career Honour,
+Cannes,Palm Dog – Palm Dog of Palm Dogs,2020,2020,Other Independent Prize,"The best Palm Dog of all years, 2020."
+Cannes,Prize of the Ecumenical Jury – 50th Anniversary Prize,2024,2024,Career Honour,
+Cannes,Immersive Competition Award – Special Mention,2026,2026,Special Mention,
+Cannes,Association Internationale de la Jeunesse Award,1963,1964,Youth Jury Prize,Prize of an international youth association (other reading: Other Independent Prize).
+Cannes,Best Film for Youth Award,1965,1965,Best Children's Film,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Best Film for Youth Award – Feature Film,1959,1964,Best Children's Film,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Best Film for Youth Award – Short Film,1959,1964,Best Children's Film,"An outside body's prize, known from newspapers and film journals of the time. For a short film."
+Cannes,Best National Selection,1951,1961,Other Honour,The main jury's prize to a country for its films as a whole; from newspapers of the time.
+Cannes,CST Prize – Technical Mention,1959,1959,Special Mention,A mention of the CST (Commission Supérieure Technique).
+Cannes,Career Prize,1989,1989,Career Honour,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Directors' Fortnight – Un Regard Neuf Short Film Prize,2008,2008,Other Short Film Prize,A prize for a short film of the Directors' Fortnight.
+Cannes,Ecoprod Prize – International,2023,2023,Social Cause Prize,"Prize of the Ecoprod association, for a film made with care for the environment."
+Cannes,FIPRESCI Prize – Parallel Sections,1992,1992,FIPRESCI Prize,
+Cannes,Fédération Internationale des Cinémas d'Art et d'Essai Award,1964,1964,Art Cinema Award,Prize of the art-house cinemas' federation.
+Cannes,Italian Film Journalists' Union Award,1989,1999,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Italian Film Journalists' Union Award – Best Actor,1992,1999,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Italian Film Journalists' Union Award – Best Actress,1992,1999,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Italian Film Journalists' Union Award – Best Film,1988,1993,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Italian Film Journalists' Union Award – Best Italian Actor,1988,1988,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Italian Film Journalists' Union Award – Best Italian Actress,1988,1988,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Jeune Critique Award,1963,1963,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Luis Buñuel Award,1970,1971,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,Nouvelle Critique Award,1964,1964,Critics' and Journalists' Prize,Critics' prize; from newspapers and film journals of the time.
+Cannes,OCIC Award – Second Prize,1955,1955,Ecumenical Jury Prize,Second prize of the Catholic OCIC.
+Cannes,Société des Écrivains de Cinéma et de Télévision Award,1959,1961,Other Independent Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Société des Écrivains de Cinéma et de Télévision Award – Film in Competition,1963,1964,Other Independent Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Société des Écrivains de Cinéma et de Télévision Award – Film out of Competition,1963,1964,Other Independent Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Special Mention – Young Directors,1964,1964,Special Mention,Mentions of the main jury to encourage young directors; from newspapers of the time.
+Cannes,Ticket d'or,1964,1964,Other Independent Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Tribute of the Jury,1953,1984,Career Honour,The main jury's tribute to a person; from newspapers of the time.
+Cannes,UNESCO Award – Best Feature,1993,1993,Social Cause Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,UNESCO Award – Best Short,1993,1993,Social Cause Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Cannes,Immersive Selection – Focus Luxembourg,2025,2025,Selection – Immersive,"Works of the immersive programme's focus on Luxembourg, not in competition."
+Cannes,Immersive Selection – Out of Competition,2024,2025,Selection – Immersive,Works shown out of competition in the festival's immersive programme.
 Venice,Henkel Award,1992,1992,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Giuliani G. De Negri Award,1992,1992,Other Independent Prize,"An outside body's prize, on the Biennale's list of collateral awards."
 Venice,Ciak d'Oro Award – Best Screenplay,1992,1992,Critics' and Journalists' Prize,
+Venice,Award of the City of Imola – Special Mention,1962,1962,Special Mention,
+Venice,Bronze Osella – Television Documentary,1964,1964,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, educational and children's films."
+Venice,City of Venice Prize – Venezia Genti,1972,1972,Other Documentary Prize,Prize of the city in the ethnographic film show Venezia Genti.
+Venice,Dziga Vertov Prize – Best Sociological Film,1972,1972,Other Documentary Prize,Prize of the ethnographic film show Venezia Genti.
+Venice,ENIC Award,1947,1947,Independent Craft Prize,"The Biennale's own list (archive), given by the outside body it is named after."
+Venice,Ethnographic and Sociological Film,1971,1971,Selection – Other Section,A named programme in the Biennale's archive.
+Venice,Grand Prize – Venezia Genti,1972,1972,Top Prize (Other Section),The top prize of the ethnographic film show Venezia Genti.
+Venice,Kodak Award – International Film,1995,1995,Other Independent Prize,An outside body's prize.
+Venice,Kodak Award – Italian Film,1995,1995,Other Independent Prize,An outside body's prize.
+Venice,Lion of San Marco Plaque – Television Documentary,1964,1964,Other Documentary Prize,"The Biennale's own list (archive), the shows of documentary, scientific, educational and children's films."
+Venice,Medal of the Presidency of the Council of Ministers,1948,1948,Other Independent Prize,"The Biennale's own list (archive), given by the outside body it is named after."
+Venice,Robert Flaherty Prize – Best Ethnographic Film,1972,1972,Other Documentary Prize,Prize of the ethnographic film show Venezia Genti.
+Venice,AIACE Award – Special Award,1995,1995,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,AIC Award – Best Film,1982,1982,Other Independent Prize,Prize of the Italian cinematographers (AIC); from the newspapers of the time.
+Venice,AIC Award – Italian Author,1982,1982,Other Independent Prize,Prize of the Italian cinematographers (AIC); from the newspapers of the time.
+Venice,AIC Award – Italian Filmmaker Working Abroad,1982,1982,Other Independent Prize,Prize of the Italian cinematographers (AIC); from the newspapers of the time.
+Venice,Award of the Society for Psychology – Special Mention,1987,1987,Special Mention,
+Venice,Banca Cattolica del Veneto Award – New Italian Author,1982,1982,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,CIDALC Award – Special Mention,1955,1968,Special Mention,
+Venice,Ciak d'Oro Award – Best Director,1991,1991,Critics' and Journalists' Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Cineforum Award,1961,1968,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,CinemAvvenire Award – Airone Award,1995,1995,Youth Jury Prize,CinemAvvenire's jury of young people; grouped by its giver.
+Venice,CinemAvvenire Award – Airone Special Mention,1995,1995,Special Mention,
+Venice,European Radio and Television Critics Award,1987,1987,Critics' and Journalists' Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Fascino-Alitalia Award,1995,1995,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Gingerly Award,1989,1991,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,La Fenice del Cinema Award – Best Cinematography,1983,1983,Independent Craft Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,La Navicella – Venezia Cinema Award – Special Mention,1986,1986,Special Mention,
+Venice,Mionetto Award – Best Director,1995,1995,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,New Cinema Award – Best Actor – Special Mention,1966,1966,Special Mention,
+Venice,New Cinema Award – Best Actress – Special Mention,1966,1966,Special Mention,
+Venice,New Cinema Award – Recommendation,1980,1980,Special Mention,
+Venice,Radiouno Jury – Best Actor,1980,1980,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Radiouno Jury – Best Actress,1980,1980,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Radiouno Jury – Best Supporting Actor,1980,1980,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Radiouno Jury – Best Supporting Actress,1980,1980,Other Independent Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,SIGNIS Award – Plaque of Honour,1982,1982,Career Honour,A plaque of the Catholic film organisation OCIC beside its main prize.
+Venice,Youth Award,1996,1996,Youth Jury Prize,"An outside body's prize, known from the newspapers of the time."
+Venice,Special Golden Osella,1996,1996,Career Honour,"An official recognition to a person for a life in film, from the newspapers of the time."
+Venice,Special Prize of the Centenary,1996,1996,Career Honour,"An official recognition to a person for a life in film, from the newspapers of the time."
+Venice,Special Recognition of the Jury,1982,1982,Career Honour,"An official recognition to a person for a life in film, from the newspapers of the time. Given in memory."
+Venice,Venezia Autori Award,1986,1986,Other Independent Prize,"Founded by the newspaper Il Gazzettino with the festival, for the section Venezia Autori."
+Venice,Venezia Autori Award – Recommendation,1986,1986,Special Mention,
+Venice,Venezia Genti Award – Feature Film,1984,1985,Top Prize (Other Section),The prize for features of the ethnographic section Venezia Genti.
+Venice,Venezia Genti Award – Short Film,1984,1985,Other Short Film Prize (Other Section),The prize for shorts of the ethnographic section Venezia Genti.
+Venice,Venezia Genti Award – Special Award for New African Cinema,1985,1985,Jury Prize (Other Section),A further prize of the ethnographic section Venezia Genti.
+Venice,Venezia Giovani Award,1985,1985,Top Prize (Other Section),The prize of the section Venezia Giovani.
+Venice,Venezia TV Award,1984,1985,Television – Other Programme Prize,The prize of the television section Venezia TV.
+Venice,Venezia TV Award – Silver Osella,1986,1986,Television – Other Programme Prize,The prize of the television section Venezia TV; two of equal rank.
+Venice,CIDALC Award – Children's Film – Special Mention,1957,1958,Special Mention,
+Venice,CIDALC Award – Documentary – Special Mention,1957,1958,Special Mention,
+Venice,Mercurio d'Oro Award – Special Mention,1958,1958,Special Mention,
+Venice,Prix Cendrillon – Special Mention,1957,1957,Special Mention,
+Venice,Antonio Jannotta Award,1961,1961,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Bronze Plaque – Newsreel,1958,1958,Other Documentary Prize,"Prize of the juries of the Biennale's separate shows (documentary, art, children's films, newsreels), printed in the film journal Bianco e Nero."
+Venice,CIDALC Award – Children's Film,1957,1962,Best Children's Film,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,CIDALC Award – Documentary,1957,1958,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,CIDIS Award,1961,1963,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Commendation – Newsreel,1957,1957,Special Mention,"Prize of the juries of the Biennale's separate shows (documentary, art, children's films, newsreels), printed in the film journal Bianco e Nero."
+Venice,Committee for Children's Cinema Award,1962,1962,Best Children's Film,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Direzione Generale per il Teatro Cup – Best Animated Film,1937,1937,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,First Prize – Best Film,1952,1952,Top Prize (Other Section),"The absolute first prize of the documentary show of 1952, for films of any length."
+Venice,Georges Méliès Gold Plaque,1959,1959,Independent Craft Prize,"An outside body's prize, printed in the film journal Bianco e Nero. For technical and spectacular values (other reading: Technical Prize)."
+Venice,Mercurio d'Oro Award,1958,1958,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Ministry of National Education Cup,1938,1938,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Primi Piani Award,1963,1963,Critics' and Journalists' Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Prix Cendrillon,1957,1957,Best Children's Film,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Prix Cendrillon – Special Prize,1957,1957,Best Children's Film,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Prize – Best Programme of Children's Films (11 to 14),1952,1952,Jury Prize (Other Section),The Biennale's own list (archive): a prize to a country for its whole programme for the age group.
+Venice,Prize – Best Programme of Children's Films (7 to 11),1952,1952,Jury Prize (Other Section),The Biennale's own list (archive): a prize to a country for its whole programme for the age group.
+Venice,Ramo d'Oro Award,1962,1968,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,San Giorgio Prize – Children's Film,1957,1967,Best Children's Film,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,San Giorgio Prize – Documentary,1957,1961,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Special Mention – Films on Art,1958,1958,Special Mention,"Prize of the juries of the Biennale's separate shows (documentary, art, children's films, newsreels), printed in the film journal Bianco e Nero."
+Venice,Special Recognition – Children's Film,1953,1953,Special Mention,"Prize of the juries of the Biennale's separate shows (documentary, art, children's films, newsreels), printed in the film journal Bianco e Nero."
+Venice,Filmcritica Award – Special Mention,1966,1966,Special Mention,
+Venice,Bucintoro Award,1968,1968,Career Honour,"The main jury's prize to a producer, 1968; printed in Bianco e Nero."
+Venice,Filmcritica Award,1965,1965,Critics' and Journalists' Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Minerva d'Argento Award,1968,1968,Other Independent Prize,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Special Prize for the Performance of a Child,1968,1968,Best Young Performer,"Prize of the juries of the Biennale's separate shows (documentary, art, children's films, newsreels), printed in the film journal Bianco e Nero."
+Venice,TVC Award – Honorary Diploma,1966,1966,Special Mention,"An outside body's prize, printed in the film journal Bianco e Nero."
+Venice,Biografilm Award – Special Mention,2006,2007,Special Mention,
+Venice,Pasinetti Award – Lifetime Achievement,2002,2002,Career Honour,
+Venice,Queer Lion – Honorary Award,2014,2014,Queer Prize,A restored film of 1977 honoured in 2014.
+Venice,Queer Lion – Lifetime Achievement,2009,2009,Career Honour,
+Venice,CinemAvvenire Award – Special Mention,1992,1992,Special Mention,
+Venice,Venezia Cinema Digitale Award – Special Mention,2004,2004,Special Mention,
+Venice,CIDALC Award – Best Writer,1967,1967,Independent Craft Prize,"An outside body's prize, known from newspapers and film journals of the time."
+Venice,Kinematrix Film Award – Original Score,2001,2001,Critics' and Journalists' Prize,Prize of the web magazine Kinematrix.
+Venice,Kinematrix Film Award – Screenplay,2001,2001,Critics' and Journalists' Prize,Prize of the web magazine Kinematrix.
+Venice,Kinematrix Film Award – Technical Contribution,2001,2001,Critics' and Journalists' Prize,Prize of the web magazine Kinematrix.
+Cannes,Tous les Cinémas du Monde,2005,2007,Selection – Other Section,"A side programme of the festival in which guest countries showed films of their own choice; only the films named in the festival's news pages are in the file."
+Venice,Venice International Critics' Week – SIC 30 Special Award,2015,2015,Special Award,"The Critics' Week's own special award of its 30th edition, to an earlier film (Orphans, 1998)."
